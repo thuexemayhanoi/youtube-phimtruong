@@ -21,7 +21,7 @@ Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800
 | Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
 | **Tổng** | **120** | |
 
-**Trạng thái:** Sau lô 3 (27/12/2026): 62/120 ID đã sản xuất — **59 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 58 QUEUED (MI-001..010, MO-001..016, FX-001..020, CL-001..008, AU-001..004). Lô 3: PR-015..020 + EN-001..016 PASS 22/22, bối cảnh có layer_notes phân lớp; alpha PNG tách nền rembg cho PR-001..020. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-03.md`. Chuyển động: MOTION-HOLD/KEYFRAME-READY.
+**Trạng thái:** Sau lô 4 (27/12/2026): 84/120 ID đã sản xuất — **81 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 36 QUEUED (MO-013..016, FX-001..020, CL-001..008, AU-001..004). Lô 4: MI-001..010 PASS 10/10 (ảnh master + alpha PNG + WAV âm sắc tổng hợp nguyên bản, không phải bản ghi thật) + MO-001..012 PASS ở mức gói keyframe triptych đầu/giữa/cuối kèm motion_package; chuyển động thật vẫn MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động bằng ảnh tĩnh. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-04.md`.
 
 Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
 
@@ -111,33 +111,33 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-MI-001 | Trống đồng | QUEUED | — | — |
-| VN-STTT-MI-002 | Trống da | QUEUED | — | — |
-| VN-STTT-MI-003 | Cồng | QUEUED | — | — |
-| VN-STTT-MI-004 | Chiêng | QUEUED | — | — |
-| VN-STTT-MI-005 | Chuông đồng | QUEUED | — | — |
-| VN-STTT-MI-006 | Mõ gỗ | QUEUED | — | — |
-| VN-STTT-MI-007 | Phách gỗ | QUEUED | — | — |
-| VN-STTT-MI-008 | Sáo tre | QUEUED | — | — |
-| VN-STTT-MI-009 | Đàn môi | QUEUED | — | — |
-| VN-STTT-MI-010 | Bộ gõ đá | QUEUED | — | — |
+| VN-STTT-MI-001 | Trống đồng | PASS | 9.17 | Drive 1B6LP2fj6v6pHBsU5ZGvI30QIoai39Rv6; manifest docs/pilots/manifest-vn-sttt.json; alpha 11SNDRlYQ3jrS9jYm1heZ2nRhx3xlREVI; timbre WAV tổng hợp 1Pa3NtJcTr-U8YWzinlsRgsG6bTRsnsmS |
+| VN-STTT-MI-002 | Trống da | PASS | 8.83 | Drive 1tf1bCgRTIl7jlB6X6ZwHCKkRvkfqVDkY; manifest docs/pilots/manifest-vn-sttt.json; alpha 1qRw1JsH_fSVCcti33PjrkVQp3Lzcu0h3; timbre WAV tổng hợp 1WF7X5sIuVzuUG1c8qt9Q6-Sra1UMiG9Q |
+| VN-STTT-MI-003 | Cồng | PASS | 9.0 | Drive 1JEnpAou-XrVCBiGxkPIpwGrVTMNCH1yb; manifest docs/pilots/manifest-vn-sttt.json; alpha 11aN97rd6Bq2Q8BN-GRKra5zhlBsL5Rlk; timbre WAV tổng hợp 1XmPrQTmEqs8IevxQOlyMd6BWn_xuPW6W |
+| VN-STTT-MI-004 | Chiêng | PASS | 8.83 | Drive 18up3wH0LsTYGyuiIF-3IDD1KJ_JpgqE_; manifest docs/pilots/manifest-vn-sttt.json; alpha 1L77fYqyoFDQn2pLkrq3HtjPykhyxaN3m; timbre WAV tổng hợp 1ouNQUfIzqOxqLpAJ9Lh2VJNYSlInf6oo |
+| VN-STTT-MI-005 | Chuông đồng | PASS | 9.17 | Drive 1YjmWRD_H25WKGRkdgNK4XimotRKrzTrj; manifest docs/pilots/manifest-vn-sttt.json; alpha 1iP5axftYuvYjTUItzKE6WOW3HtKVcCF9; timbre WAV tổng hợp 10ET4p6mnX5GQoel0P21FoFO6XYDHtWdz |
+| VN-STTT-MI-006 | Mõ gỗ | PASS | 8.83 | Drive 1ey38U6nh5rYnaV4JiKrfuQ6UhUn4YaGv; manifest docs/pilots/manifest-vn-sttt.json; alpha 1ZikXcH25Td3GcKekZB7wVWx9iygkGcs8; timbre WAV tổng hợp 13Dd074VgTH5GGBiTX_nA-l4TGl9EWWV1 |
+| VN-STTT-MI-007 | Phách gỗ | PASS | 9.0 | Drive 1nHq9EFodVmele68PbWwFypwKWnB3lT7r; manifest docs/pilots/manifest-vn-sttt.json; alpha 1bGO1qLDT0esECuY1GwbTqGJPOU6r8G7A; timbre WAV tổng hợp 1qvy63Ym9lYlTH2kXs1p1PKKlNZA_o8ik |
+| VN-STTT-MI-008 | Sáo tre | PASS | 8.5 | Drive 1KOwofWd7S2AwmG8xUwXuZXCw2qIZqcES; manifest docs/pilots/manifest-vn-sttt.json; alpha 1FUv6MKvzCapda_vfUqzZ2vjOtTpbaWSb; timbre WAV tổng hợp 1SyDYAflEqGqpl0QQKTTOH1KPto8IHuoX |
+| VN-STTT-MI-009 | Đàn môi | PASS | 8.67 | Drive 1yUXcuzWPDemVvdd1uUnO9J8jOmfrblKQ; manifest docs/pilots/manifest-vn-sttt.json; alpha 10H8H2evb5tee8LzUbguOX2D3a5PoB8vy; timbre WAV tổng hợp 1TzQZzAU7BrRQoMUx9KhJTPhjrXB0JU15 |
+| VN-STTT-MI-010 | Bộ gõ đá | PASS | 8.83 | Drive 1EqfEiuR1K0wh-bE0SC0FDyV6YQvUGfdP; manifest docs/pilots/manifest-vn-sttt.json; alpha 1evVay-vrdEWd3ytShspba96eHEoD333Q; timbre WAV tổng hợp 1qZdO9jxd_P8-1uZPFS_Rw56C9LYt2QWD |
 
 ### Chuyển động và biểu cảm (16)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-MO-001 | Đi bộ trang nghiêm | QUEUED | — | — |
-| VN-STTT-MO-002 | Chạy qua địa hình núi | QUEUED | — | — |
-| VN-STTT-MO-003 | Chạy trên đường làng | QUEUED | — | — |
-| VN-STTT-MO-004 | Cúi chào hành lễ | QUEUED | — | — |
-| VN-STTT-MO-005 | Nói chuyện cận mặt | QUEUED | — | — |
-| VN-STTT-MO-006 | Ngạc nhiên và sợ hãi | QUEUED | — | — |
-| VN-STTT-MO-007 | Giận dữ | QUEUED | — | — |
-| VN-STTT-MO-008 | Mỉm cười nhẹ | QUEUED | — | — |
-| VN-STTT-MO-009 | Ra hiệu bằng tay | QUEUED | — | — |
-| VN-STTT-MO-010 | Rút quyền trượng | QUEUED | — | — |
-| VN-STTT-MO-011 | Triệu hồi đất đá (diễn xuất) | QUEUED | — | — |
-| VN-STTT-MO-012 | Triệu hồi nước (diễn xuất) | QUEUED | — | — |
+| VN-STTT-MO-001 | Đi bộ trang nghiêm | PASS | 8.83 | Drive 13XPkDkhLVU4vXZEHiTp2brGd-5NMCl4_; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-002 | Chạy qua địa hình núi | PASS | 8.83 | Drive 1zlkL9rUeK99MG4HODjph9xAfwI_Y6dq3; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-003 | Chạy trên đường làng | PASS | 8.83 | Drive 1Lmz5E034Q3pdsQqyqFIAHbicJiqHTgzL; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-004 | Cúi chào hành lễ | PASS | 9.0 | Drive 1-PAslMrUP3SeIdieC9SiLsIIu_b0vv6N; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-005 | Nói chuyện cận mặt | PASS | 8.83 | Drive 14g5r9GuXpj_yg6syzJIqNOta8HkLWasO; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-006 | Ngạc nhiên và sợ hãi | PASS | 8.83 | Drive 1DhrM-OLliPasd74XbpGN3sSKf5aOmXF_; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-007 | Giận dữ | PASS | 8.83 | Drive 1F-JStZVqx1PckTS6q_vX9qDgwmo7YC3c; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-008 | Mỉm cười nhẹ | PASS | 8.67 | Drive 1OI_c7sg-h58u60mJVX4yfPpZzX1J-KdW; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-009 | Ra hiệu bằng tay | PASS | 9.0 | Drive 1FjS-oQYqLvjkypTZsU6aAIVOrkF2TtOB; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-010 | Rút quyền trượng | PASS | 8.67 | Drive 1vINAhLFwLef7ODp7Ppkxr84x4Zi3wBTb; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-011 | Triệu hồi đất đá (diễn xuất) | PASS | 8.67 | Drive 1mqnsUFFfhJczvJ5cotZA39WvNO86AyAa; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-012 | Triệu hồi nước (diễn xuất) | PASS | 8.83 | Drive 1gb2D7rzetgMra7FOZWlI0NpakOmMnj5K; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
 | VN-STTT-MO-013 | Né đòn và phản ứng phòng thủ | QUEUED | — | — |
 | VN-STTT-MO-014 | Di chuyển qua nước nông | QUEUED | — | — |
 | VN-STTT-MO-015 | Cưỡi ngựa thần thoại | QUEUED | — | — |
