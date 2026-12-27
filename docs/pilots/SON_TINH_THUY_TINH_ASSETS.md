@@ -196,7 +196,9 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 - Không lấy ảnh tĩnh có chất lượng cao để giả định rằng rig, chuyển động hoặc hiệu ứng đã hoàn thành. Nếu chỉ mới có concept, ghi rõ CONCEPT trong phiên bản/ghi chú, không PASS tài sản cần animation.
 - Thiết kế ba nhân vật trung tâm (Sơn Tinh, Thủy Tinh, Mỵ Nương) và Vua Hùng trước: ảnh chuẩn toàn thân, cận mặt, chính diện, góc 3/4, bảng màu/trang phục. Dùng lại ảnh chuẩn mỗi lần tạo cảnh để giảm đổi mặt.
 - Pilot phong cách: thử ảnh chân thực bằng Muse nếu tài khoản hỗ trợ, không tự mua tín dụng. Kiểm tra kỹ hình dạng tay, khuôn mặt, trang phục, đạo cụ và thẩm mỹ Việt cổ; không sao chép thiết kế phim hiện đại hoặc nhân vật độc quyền.
-- Kích thước đích tham chiếu 1920×1080 (16:9) hoặc cao hơn nếu có; ghi độ phân giải thực, không báo 4K khi chỉ upscale.
+- **CPU-first, không yêu cầu GPU:** ảnh/tài sản, cảnh mẫu và QA mặc định 1280×720 (720p, 16:9); bản phim cuối tối đa 1920×1080 (1080p, 16:9) nếu CPU, RAM và thời gian render đáp ứng.
+- Không tạo tài sản hoặc xuất phim 4K; không upscale giả 4K. Nếu 1080p quá nặng, xuất 720p và ghi đúng thông số thật.
+- Chia render thành cảnh/lô nhỏ, tận dụng cache, proxy 720p và FFmpeg mã hóa CPU; tránh phụ thuộc bắt buộc vào CUDA, GPU hoặc dịch vụ render trả phí. Chỉ dùng Muse tạo ảnh/clip từ xa nếu quyền và hạn mức có sẵn, giữ đầu ra trong phạm vi 720p–1080p.
 - Với nhạc cụ, tách phần hình ảnh/đạo cụ và âm sắc. Các giai điệu, nhạc nền sau này phải nguyên bản hoặc có quyền sử dụng; không tái tạo nhạc phim có bản quyền.
 - Lưu mã nguồn, cấu hình, metadata, manifest và checkpoint trên GitHub; file nặng có thể lưu Drive nếu kết nối và quyền đã xác minh, giữ đường dẫn thực trong manifest.
 - Làm theo lô 20–30 ID, kiểm tra và cập nhật Matrix sau mỗi lô. Không render phim dài hàng loạt trước khi có tài sản đạt yêu cầu và đoạn test chuyển động/âm thanh.
