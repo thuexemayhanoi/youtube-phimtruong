@@ -54,31 +54,31 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 | VN-STTT-CO-004 | Chiến phục Thủy Tinh | PASS | 8.5 | Drive vn-sttt/VN-STTT-CO-004.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CO-005 | Lễ phục Mỵ Nương | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-005.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CO-006 | Trang phục Mỵ Nương khi di tản | PASS | 8.3 | Drive vn-sttt/VN-STTT-CO-006.jpg; manifest docs/pilots/manifest-vn-sttt.json |
-| VN-STTT-CO-007 | Áo lễ Vua Hùng | QUEUED | — | — |
-| VN-STTT-CO-008 | Trang phục lễ quan | QUEUED | — | — |
-| VN-STTT-CO-009 | Trang phục sứ giả | QUEUED | — | — |
-| VN-STTT-CO-010 | Giáp lính hộ vệ | QUEUED | — | — |
-| VN-STTT-CO-011 | Trang phục dân làng | QUEUED | — | — |
-| VN-STTT-CO-012 | Bộ trang sức lấy cảm hứng hoa văn Đông Sơn | QUEUED | — | — |
+| VN-STTT-CO-007 | Áo lễ Vua Hùng | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-007.jpg (ID 1XtTY3DSExlW44bhLKbYlxw8LgBqK-Ugg); manifest QA 6 trục |
+| VN-STTT-CO-008 | Trang phục lễ quan | PASS | 8.8 | Drive vn-sttt/VN-STTT-CO-008.jpg (ID 14eGz26PJ7S_y1BD_IynqtXolRkW5Gn84); manifest QA 6 trục |
+| VN-STTT-CO-009 | Trang phục sứ giả | PASS | 8.8 | Drive vn-sttt/VN-STTT-CO-009.jpg (ID 1Y7aBNtFWbtM1f_Uh28DGii16udpSvJoW); manifest QA 6 trục |
+| VN-STTT-CO-010 | Giáp lính hộ vệ | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-010.jpg (ID 1hlfjCDtPQVX52fyqtdlhY18g_Gy3R3p6); manifest QA 6 trục |
+| VN-STTT-CO-011 | Trang phục dân làng | PASS | 8.8 | Drive vn-sttt/VN-STTT-CO-011.jpg (ID 1es9EOPMFKVO9G2N_ZUxg3JkJYCwe7kwJ); manifest QA 6 trục |
+| VN-STTT-CO-012 | Bộ trang sức lấy cảm hứng hoa văn Đông Sơn | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-012.jpg (ID 1nhj9FrNDYWEHxCaug7WvS0U1IKD25jAC); manifest QA 6 trục |
 
 ### Đạo cụ và vật thể (20)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-PR-001 | Quyền trượng Sơn Tinh | QUEUED | — | — |
-| VN-STTT-PR-002 | Quyền trượng Thủy Tinh | QUEUED | — | — |
-| VN-STTT-PR-003 | Kiếm nghi lễ | QUEUED | — | — |
-| VN-STTT-PR-004 | Khiên hoa văn đồng | QUEUED | — | — |
-| VN-STTT-PR-005 | Giáo của hộ vệ | QUEUED | — | — |
-| VN-STTT-PR-006 | Cờ hiệu Văn Lang hư cấu | QUEUED | — | — |
-| VN-STTT-PR-007 | Ngai vua | QUEUED | — | — |
-| VN-STTT-PR-008 | Chiếu lễ cưới | QUEUED | — | — |
-| VN-STTT-PR-009 | Khay sính lễ | QUEUED | — | — |
-| VN-STTT-PR-010 | Bình gốm | QUEUED | — | — |
-| VN-STTT-PR-011 | Bát và chén gốm | QUEUED | — | — |
-| VN-STTT-PR-012 | Vòng tay đồng | QUEUED | — | — |
-| VN-STTT-PR-013 | Mâm lễ vật | QUEUED | — | — |
-| VN-STTT-PR-014 | Đuốc | QUEUED | — | — |
+| VN-STTT-PR-001 | Quyền trượng Sơn Tinh | PASS | 9.2 | Drive vn-sttt/VN-STTT-PR-001.jpg (ID 1ALjavVsoFotZ8rYMEzmhl_Wqko-RdJr5); manifest QA 6 trục |
+| VN-STTT-PR-002 | Quyền trượng Thủy Tinh | PASS | 8.8 | Drive vn-sttt/VN-STTT-PR-002.jpg (ID 1oMbDjS9AFYtWUjL5tTZhVc5TguGzGCYZ); manifest QA 6 trục |
+| VN-STTT-PR-003 | Kiếm nghi lễ | PASS | 8.83 | Drive vn-sttt/VN-STTT-PR-003.jpg (ID 1mBKrbxn19ktF-zxQOQ9bzG8Y0lIV1tue); manifest QA 6 trục |
+| VN-STTT-PR-004 | Khiên hoa văn đồng | PASS | 9.17 | Drive vn-sttt/VN-STTT-PR-004.jpg (ID 15gjUervAQhaFhgAgkJBT3Lch0OQtA0Gt); manifest QA 6 trục |
+| VN-STTT-PR-005 | Giáo của hộ vệ | PASS | 8.67 | Drive vn-sttt/VN-STTT-PR-005.jpg (ID 1fmY22ExcCyntI9i7ZE4ubL32lDUD4fHV); manifest QA 6 trục |
+| VN-STTT-PR-006 | Cờ hiệu Văn Lang hư cấu | PASS | 9.0 | Drive vn-sttt/VN-STTT-PR-006.jpg (ID 18gH8Twf7zNgf0gm9BPd7OY6M7ZfJFAvR); manifest QA 6 trục |
+| VN-STTT-PR-007 | Ngai vua | PASS | 8.92 | Drive vn-sttt/VN-STTT-PR-007.jpg (ID 1z2juQdi0ODDBqD8nyZxJGQdMvNmTfuv3); manifest QA 6 trục |
+| VN-STTT-PR-008 | Chiếu lễ cưới | PASS | 8.83 | Drive vn-sttt/VN-STTT-PR-008.jpg (ID 1wai9az0zX2obAUKs7iIXp3yhF7Y4QNpq); manifest QA 6 trục |
+| VN-STTT-PR-009 | Khay sính lễ | PASS | 9.08 | Drive vn-sttt/VN-STTT-PR-009.jpg (ID 1wquTcNhg3YSBCrL1FbBzDTOTPMlPtgDI); manifest QA 6 trục |
+| VN-STTT-PR-010 | Bình gốm | PASS | 9.33 | Drive vn-sttt/VN-STTT-PR-010.jpg (ID 1V_frgNua3v6V1nFzBKH8B1dooV6f9qTe); manifest QA 6 trục |
+| VN-STTT-PR-011 | Bát và chén gốm | PASS | 8.92 | Drive vn-sttt/VN-STTT-PR-011.jpg (ID 1TlHYCDW_H_abbFSp5pwaB3iQEdpGefOr); manifest QA 6 trục |
+| VN-STTT-PR-012 | Vòng tay đồng | PASS | 9.0 | Drive vn-sttt/VN-STTT-PR-012.jpg (ID 1BXQ7G_GxnUp6T41rJBNRpTIxYFU7xIwZ); manifest QA 6 trục |
+| VN-STTT-PR-013 | Mâm lễ vật | PASS | 8.58 | Drive vn-sttt/VN-STTT-PR-013.jpg (ID 16bqM_oU7zj0zGIEsABqbxS4ENZ7-I-vr); manifest QA 6 trục |
+| VN-STTT-PR-014 | Đuốc | PASS | 9.08 | Drive vn-sttt/VN-STTT-PR-014.jpg (ID 1B1fRVHE-0loVvqdXvhXq9vnK5T0BjTor); manifest QA 6 trục |
 | VN-STTT-PR-015 | Lồng đèn dầu | QUEUED | — | — |
 | VN-STTT-PR-016 | Thuyền độc mộc | QUEUED | — | — |
 | VN-STTT-PR-017 | Mái chèo | QUEUED | — | — |
