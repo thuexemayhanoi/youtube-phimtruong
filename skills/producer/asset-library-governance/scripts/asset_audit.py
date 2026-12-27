@@ -18,7 +18,8 @@ for m in a.manifests or [REPO / m for m in MANIFESTS if (REPO / m).exists()]:
         if st == "PASS" and not (x.get("qa_scores") or x.get("qa_axes") or x.get("audio_qa") or x.get("qa")): R.warn(f"{i}: PASS nhưng không có điểm từng trục")
         for f in ("source", "cost"):
             if x.get(f) in (None, ""): R.err(f"{i}: thiếu {f}")
-        q6 = x.get("qa_scores") or x.get("qa_axes") or {}; ax = [v for v in (q6.values() if isinstance(q6, dict) else q6) if isinstance(v, (int, float))]
+        q6 = x.get("qa_scores") or x.get("qa_axes") or {}; ax = [v for v in (q6.values() if isinstance(q6, dict) else q6 if isinstance(q6, list) else [q6]) if isinstance(v, (int, float))]
+        if isinstance(q6, (int, float)): R.warn(f"{i}: qa_axes chỉ là một số, không phải điểm từng trục")
         if st == "PASS" and ax and min(ax) < 7: R.err(f"{i}: PASS nhưng có trục {min(ax)} < 7 (AGENTS.md mục 4)")
         f = x.get("drive_file_id")
         if f and f in drive: R.err(f"{i}: dùng chung file Drive với {drive[f]}")

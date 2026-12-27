@@ -35,7 +35,7 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 | Hạng mục | Đạt | Tổng | Ghi chú |
 |---|---:|---:|---|
-| Tài sản V1 | 400 | 800 | US 200, CN 200; KR và UK chưa có manifest |
+| Tài sản V1 | 600 | 800 | US, CN, KR mỗi bên 200 theo manifest; UK chưa có. 5 mục KR đang ghi PASS sai chuẩn, xem dưới |
 | Tài sản pilot | 118 | 120 | HOLD: CH-012, CH-014 |
 | Công cụ | 37 | 41 | HOLD: `compile_prompt.py`, `rockfall.py`, `sfx_synth.py`, `retention.py` |
 | Chi phí phát sinh | 0 | – | |
@@ -48,8 +48,9 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 1. `vn-sttt-animatic-test-480p.mp4` dùng pixel `yuvj444p` (nhiều điện thoại không phát được) và chỉ −21,6 LUFS.
 2. CH-012 và CH-014: điểm trong Asset Bible (8,5 và 8,0) khác manifest (6,8 và 7,5).
-3. 8 tài sản CN PASS mà không có điểm từng trục: CN-MO-031…034, CN-FX-015…018.
-4. 400 tài sản US/CN thiếu trường `rights`.
+3. KR ghi PASS trái AGENTS.md mục 4: KR-MO-031…034 không có điểm; KR-FX-013 có một trục 6/10. Cần chấm lại hoặc chuyển HOLD.
+4. 16 tài sản PASS không có điểm từng trục: CN-MO-031…034, CN-FX-015…018, KR-PR-023…026, KR-FX-015…018.
+5. 600 tài sản US/CN/KR thiếu trường `rights`.
 
 ### Bước tiếp theo
 

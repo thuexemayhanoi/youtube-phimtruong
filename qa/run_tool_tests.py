@@ -56,7 +56,7 @@ bd = str(T / "BOARD.json"); board = lambda c, who, *ids: ["checkpoint.py", c, "-
 # skill: (ca đúng, ca sai, mức dữ liệu C, media cần)
 C = {
 "producer/production-planning|plan_budget.py": ([P("plan_budget.py", SC, "--sec-per-frame", .03)], [P("plan_budget.py", bad_sc, "--sec-per-frame", .03)], 1, []),
-"producer/asset-library-governance|asset_audit.py": ([P("asset_audit.py", "--bible", R / "docs/pilots/SON_TINH_THUY_TINH_ASSETS.md")], [P("asset_audit.py", broken)], 2, []),
+"producer/asset-library-governance|asset_audit.py": ([P("asset_audit.py", R / VN, "--bible", R / "docs/pilots/SON_TINH_THUY_TINH_ASSETS.md")], [P("asset_audit.py", broken)], 2, []),
 "producer/checkpoint-manifest|checkpoint.py": ([board("claim", "claude", "KR-CH-001", "KR-CH-002"), board("status", "claude")], [board("claim", "codex", "KR-CH-002"), board("release", "muse")], 1, []),
 "producer/rights-license-clearance|rights_check.py": ([P("rights_check.py")], [P("rights_check.py", broken)], 2, []),
 "producer/qa-gate-review|gate.py": ([P("gate.py", g1)], [P("gate.py", g2)], 1, []),

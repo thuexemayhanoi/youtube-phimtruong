@@ -22,7 +22,7 @@
    {
     "cmd": "asset_audit.py",
     "exit": 0,
-    "result": "{\"tool\": \"asset_audit\", \"ok\": true, \"errors\": 0, \"warnings\": 10, \"assets\": 520, \"PASS\": 518, \"HOLD\": 2, \"KHÁC\": 0, \"motion_hold\": 454}"
+    "result": "{\"tool\": \"asset_audit\", \"ok\": true, \"errors\": 0, \"warnings\": 2, \"assets\": 120, \"PASS\": 118, \"HOLD\": 2, \"KHÁC\": 0, \"motion_hold\": 54}"
    }
   ],
   "negative": [
@@ -66,7 +66,7 @@
    {
     "cmd": "rights_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"rights_check\", \"ok\": true, \"errors\": 0, \"warnings\": 2, \"sources\": 5, \"paid\": 0, \"vendored\": 3}"
+    "result": "{\"tool\": \"rights_check\", \"ok\": true, \"errors\": 0, \"warnings\": 3, \"sources\": 5, \"paid\": 0, \"vendored\": 3}"
    }
   ],
   "negative": [
@@ -185,19 +185,19 @@
    {
     "cmd": "shot_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"shot_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"dolly_in\": 2, \"static\": 1, \"crane\": 1, \"tilt\": 1}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"static\": 1, \"crane\": 1, \"tilt\": 1, \"dolly_in\": 2}}"
    }
   ],
   "negative": [
    {
     "cmd": "shot_check.py",
     "exit": 1,
-    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"tilt\": 1, \"dolly_in\": 1, \"crane\": 1, \"static\": 1, \"dolly_in + orbit\": 1}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"crane\": 1, \"tilt\": 1, \"static\": 1, \"dolly_in + orbit\": 1, \"dolly_in\": 1}}"
    },
    {
     "cmd": "shot_check.py",
     "exit": 1,
-    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"dolly_in\": 2, \"tilt\": 1, \"static\": 1, \"crane\": 1}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"crane\": 1, \"static\": 1, \"tilt\": 1, \"dolly_in\": 2}}"
    }
   ]
  },
@@ -490,12 +490,12 @@
    {
     "cmd": "parallax.py",
     "exit": 0,
-    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"size\": \"854x480\", \"s_per_frame\": 0.03, \"depth_std\": 0.345, \"edge\": 0.853, \"layers\": 2, \"motion_mean\": 1.09}"
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"size\": \"854x480\", \"s_per_frame\": 0.029, \"depth_std\": 0.345, \"edge\": 0.853, \"layers\": 2, \"motion_mean\": 1.09}"
    },
    {
     "cmd": "parallax.py",
     "exit": 0,
-    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"size\": \"854x480\", \"s_per_frame\": 0.03, \"depth_std\": 0.313, \"edge\": 0.309, \"layers\": 2, \"motion_mean\": 0.39}"
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"size\": \"854x480\", \"s_per_frame\": 0.029, \"depth_std\": 0.313, \"edge\": 0.309, \"layers\": 2, \"motion_mean\": 0.39}"
    }
   ],
   "negative": [
@@ -512,7 +512,7 @@
    {
     "cmd": "flow_water.py",
     "exit": 0,
-    "result": "{\"tool\": \"flow_water\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.012, \"water_motion\": 2.93, \"pulse_cv\": 0.048}"
+    "result": "{\"tool\": \"flow_water\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.011, \"water_motion\": 2.93, \"pulse_cv\": 0.048}"
    }
   ],
   "negative": [
@@ -529,7 +529,7 @@
    {
     "cmd": "atmosphere.py",
     "exit": 0,
-    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.037, \"flashes\": 2, \"luma_peak_jump\": 23.0}"
+    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.031, \"flashes\": 2, \"luma_peak_jump\": 23.0}"
    },
    {
     "cmd": "atmosphere.py",
@@ -568,7 +568,7 @@
    {
     "cmd": "rockfall.py",
     "exit": 0,
-    "result": "{\"tool\": \"rockfall\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.011, \"impacts\": 27, \"max_penetration_px\": 0.0}"
+    "result": "{\"tool\": \"rockfall\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.013, \"impacts\": 27, \"max_penetration_px\": 0.0}"
    }
   ],
   "negative": [

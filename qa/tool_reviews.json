@@ -7,7 +7,7 @@
  "asset_audit.py": {
   "score": 2,
   "by": "Claude 27/12/2026",
-  "note": "khớp checkpoint: 520 tài sản, 518 PASS, 2 HOLD; phát hiện 2 điểm lệch, 8 thiếu trục"
+  "note": "720 tài sản: phát hiện 5 PASS sai chuẩn ở KR, 16 thiếu trục, 2 điểm lệch Bible"
  },
  "checkpoint.py": {
   "score": 1,
@@ -17,7 +17,7 @@
  "rights_check.py": {
   "score": 2,
   "by": "Claude 27/12/2026",
-  "note": "400 tài sản US/CN thiếu trường rights, đã đối chiếu manifest"
+  "note": "600 tài sản US/CN/KR thiếu trường rights, đã đối chiếu manifest"
  },
  "gate.py": {
   "score": 1,
