@@ -30,209 +30,209 @@ Sci-fi/action/siêu anh hùng nguyên bản. QA PASS >=7/10 có bằng chứng x
 | US-CH-022 | Old Man Ferro — thợ đóng tàu | PASS | 9.17 |
 | US-CH-023 | Yara Haddad — thuyền trưởng chở hàng | PASS | 9.0 |
 | US-CH-024 | The Cartographer — nhân vật bí ẩn | PASS | 9.17 |
-| US-CH-025 | Sera Voss — em gái Kael, kỹ sư drone | QUEUED | — |
-| US-CH-026 | Dax Mercer — tay đua hover nguyên bản | QUEUED | — |
-| US-CH-027 | Ines Duarte — nhà ngoại giao liên sao | QUEUED | — |
-| US-CH-028 | Pavel Orlov — lính gác mái vòm | QUEUED | — |
-| US-CH-029 | The Hollow King — thực thể cổ nguyên bản | QUEUED | — |
-| US-CH-030 | Child of the Signal — đứa trẻ bí ẩn | QUEUED | — |
+| US-CH-025 | Sera Voss — em gái Kael, kỹ sư drone | PASS | 8.83 |
+| US-CH-026 | Dax Mercer — tay đua hover nguyên bản | PASS | 8.83 |
+| US-CH-027 | Ines Duarte — nhà ngoại giao liên sao | PASS | 9.0 |
+| US-CH-028 | Pavel Orlov — lính gác mái vòm | PASS | 8.83 |
+| US-CH-029 | The Hollow King — thực thể cổ nguyên bản | PASS | 8.83 |
+| US-CH-030 | Child of the Signal — đứa trẻ bí ẩn | PASS | 9.0 |
 
 ## Trang phục/phụ kiện (30)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-CO-001 | Giáp cứu hộ Kael | QUEUED | — |
-| US-CO-002 | Đồ kỹ thuật Mira | QUEUED | — |
-| US-CO-003 | Quân phục chỉ huy Rhea | QUEUED | — |
-| US-CO-004 | Trang phục trinh sát Joren | QUEUED | — |
-| US-CO-005 | Áo lab Elena | QUEUED | — |
-| US-CO-006 | Đồ thợ máy Tobin | QUEUED | — |
-| US-CO-007 | Đồ bay Aiko | QUEUED | — |
-| US-CO-008 | Vest thị trưởng Silas | QUEUED | — |
-| US-CO-009 | Trang phục Pulse | QUEUED | — |
-| US-CO-010 | Giáp Bastion | QUEUED | — |
-| US-CO-011 | Đồ hacker Wren | QUEUED | — |
-| US-CO-012 | Áo choàng Anselm | QUEUED | — |
-| US-CO-013 | Vỏ Sable dự phòng | QUEUED | — |
-| US-CO-014 | Phụ kiện KORV-9 | QUEUED | — |
-| US-CO-015 | Lễ phục Zha'Rin | QUEUED | — |
-| US-CO-016 | Giáp lễ Vera | QUEUED | — |
-| US-CO-017 | Giáp chiến thuật Hollis | QUEUED | — |
-| US-CO-018 | Đồ y tế Petra | QUEUED | — |
-| US-CO-019 | Đồ giữ nhiệt Ilya | QUEUED | — |
-| US-CO-020 | Đồng phục học viên June | QUEUED | — |
-| US-CO-021 | Tạp dề Ferro | QUEUED | — |
-| US-CO-022 | Áo thuyền trưởng Yara | QUEUED | — |
-| US-CO-023 | Áo choàng Cartographer | QUEUED | — |
-| US-CO-024 | Bộ đồ EVA tiêu chuẩn | QUEUED | — |
-| US-CO-025 | Bộ đồ EVA hạng nặng | QUEUED | — |
-| US-CO-026 | Trang phục dân thuộc địa | QUEUED | — |
-| US-CO-027 | Trang phục giới thượng lưu mái vòm | QUEUED | — |
-| US-CO-028 | Giáp lính gác | QUEUED | — |
-| US-CO-029 | Trang phục nghi lễ tín hiệu | QUEUED | — |
-| US-CO-030 | Bộ phụ kiện mặt nạ/kính | QUEUED | — |
+| US-CO-001 | Giáp cứu hộ Kael | PASS | 9.0 |
+| US-CO-002 | Đồ kỹ thuật Mira | PASS | 9.0 |
+| US-CO-003 | Quân phục chỉ huy Rhea | PASS | 9.0 |
+| US-CO-004 | Trang phục trinh sát Joren | PASS | 9.17 |
+| US-CO-005 | Áo lab Elena | PASS | 8.83 |
+| US-CO-006 | Đồ thợ máy Tobin | PASS | 9.17 |
+| US-CO-007 | Đồ bay Aiko | PASS | 9.0 |
+| US-CO-008 | Vest thị trưởng Silas | PASS | 9.0 |
+| US-CO-009 | Trang phục Pulse | PASS | 8.83 |
+| US-CO-010 | Giáp Bastion | PASS | 8.83 |
+| US-CO-011 | Đồ hacker Wren | PASS | 9.0 |
+| US-CO-012 | Áo choàng Anselm | PASS | 8.83 |
+| US-CO-013 | Vỏ Sable dự phòng | PASS | 9.0 |
+| US-CO-014 | Phụ kiện KORV-9 | PASS | 9.17 |
+| US-CO-015 | Lễ phục Zha'Rin | PASS | 9.0 |
+| US-CO-016 | Giáp lễ Vera | PASS | 9.0 |
+| US-CO-017 | Giáp chiến thuật Hollis | PASS | 9.0 |
+| US-CO-018 | Đồ y tế Petra | PASS | 9.0 |
+| US-CO-019 | Đồ giữ nhiệt Ilya | PASS | 9.0 |
+| US-CO-020 | Đồng phục học viên June | PASS | 8.83 |
+| US-CO-021 | Tạp dề Ferro | PASS | 9.0 |
+| US-CO-022 | Áo thuyền trưởng Yara | PASS | 8.5 |
+| US-CO-023 | Áo choàng Cartographer | PASS | 9.0 |
+| US-CO-024 | Bộ đồ EVA tiêu chuẩn | PASS | 8.83 |
+| US-CO-025 | Bộ đồ EVA hạng nặng | PASS | 9.0 |
+| US-CO-026 | Trang phục dân thuộc địa | PASS | 9.0 |
+| US-CO-027 | Trang phục giới thượng lưu mái vòm | PASS | 9.17 |
+| US-CO-028 | Giáp lính gác | PASS | 9.0 |
+| US-CO-029 | Trang phục nghi lễ tín hiệu | PASS | 9.17 |
+| US-CO-030 | Bộ phụ kiện mặt nạ/kính | PASS | 8.83 |
 
 ## Bối cảnh (30)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-EN-001 | Thành phố mái vòm toàn cảnh | QUEUED | — |
-| US-EN-002 | Cảng vũ trụ thuộc địa | QUEUED | — |
-| US-EN-003 | Cầu tàu hạm đội | QUEUED | — |
-| US-EN-004 | Khoang tàu thế hệ | QUEUED | — |
-| US-EN-005 | Phòng lab terraforming | QUEUED | — |
-| US-EN-006 | Sa mạc hành tinh đỏ | QUEUED | — |
-| US-EN-007 | Rừng nấm phát sáng | QUEUED | — |
-| US-EN-008 | Thành phố ngầm băng | QUEUED | — |
-| US-EN-009 | Chợ thuộc địa | QUEUED | — |
-| US-EN-010 | Tháp tín hiệu cổ | QUEUED | — |
-| US-EN-011 | Đền ngoài hành tinh | QUEUED | — |
-| US-EN-012 | Hẻm núi pha lê | QUEUED | — |
-| US-EN-013 | Biển metan vệ tinh | QUEUED | — |
-| US-EN-014 | Trạm quỹ đạo vòng | QUEUED | — |
-| US-EN-015 | Khu ổ chuột container | QUEUED | — |
-| US-EN-016 | Cung điện tập đoàn | QUEUED | — |
-| US-EN-017 | Mỏ băng sâu | QUEUED | — |
-| US-EN-018 | Đồng bằng bão điện | QUEUED | — |
-| US-EN-019 | Hồ gương hành tinh | QUEUED | — |
-| US-EN-020 | Rừng cây cột đá | QUEUED | — |
-| US-EN-021 | Khu dân cư mái vòm | QUEUED | — |
-| US-EN-022 | Bệnh viện thuộc địa | QUEUED | — |
-| US-EN-023 | Nhà máy robot | QUEUED | — |
-| US-EN-024 | Đài quan sát | QUEUED | — |
-| US-EN-025 | Cổng dịch chuyển cổ | QUEUED | — |
-| US-EN-026 | Bãi xác tàu | QUEUED | — |
-| US-EN-027 | Thung lũng sương độc | QUEUED | — |
-| US-EN-028 | Đỉnh núi lửa băng | QUEUED | — |
-| US-EN-029 | Vườn sinh quyển | QUEUED | — |
-| US-EN-030 | Biên giới vùng tối | QUEUED | — |
+| US-EN-001 | Thành phố mái vòm toàn cảnh | PASS | 9.0 |
+| US-EN-002 | Cảng vũ trụ thuộc địa | PASS | 8.83 |
+| US-EN-003 | Cầu tàu hạm đội | PASS | 9.0 |
+| US-EN-004 | Khoang tàu thế hệ | PASS | 8.83 |
+| US-EN-005 | Phòng lab terraforming | PASS | 9.17 |
+| US-EN-006 | Sa mạc hành tinh đỏ | PASS | 9.67 |
+| US-EN-007 | Rừng nấm phát sáng | PASS | 9.33 |
+| US-EN-008 | Thành phố ngầm băng | PASS | 9.17 |
+| US-EN-009 | Chợ thuộc địa | PASS | 8.83 |
+| US-EN-010 | Tháp tín hiệu cổ | PASS | 9.17 |
+| US-EN-011 | Đền ngoài hành tinh | PASS | 9.0 |
+| US-EN-012 | Hẻm núi pha lê | PASS | 9.0 |
+| US-EN-013 | Biển metan vệ tinh | PASS | 9.0 |
+| US-EN-014 | Trạm quỹ đạo vòng | PASS | 8.83 |
+| US-EN-015 | Khu ổ chuột container | PASS | 9.17 |
+| US-EN-016 | Cung điện tập đoàn | PASS | 9.17 |
+| US-EN-017 | Mỏ băng sâu | PASS | 9.0 |
+| US-EN-018 | Đồng bằng bão điện | PASS | 9.0 |
+| US-EN-019 | Hồ gương hành tinh | PASS | 8.83 |
+| US-EN-020 | Rừng cây cột đá | PASS | 9.0 |
+| US-EN-021 | Khu dân cư mái vòm | PASS | 8.92 |
+| US-EN-022 | Bệnh viện thuộc địa | PASS | 9.17 |
+| US-EN-023 | Nhà máy robot | PASS | 9.0 |
+| US-EN-024 | Đài quan sát | PASS | 9.33 |
+| US-EN-025 | Cổng dịch chuyển cổ | PASS | 9.0 |
+| US-EN-026 | Bãi xác tàu | PASS | 9.0 |
+| US-EN-027 | Thung lũng sương độc | PASS | 8.83 |
+| US-EN-028 | Đỉnh núi lửa băng | PASS | 9.0 |
+| US-EN-029 | Vườn sinh quyển | PASS | 9.3 |
+| US-EN-030 | Biên giới vùng tối | PASS | 9.2 |
 
 ## Đạo cụ/phương tiện (40)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-PR-001 | Tàu cứu hộ Kael | QUEUED | — |
-| US-PR-002 | Tiêm kích quỹ đạo Aiko | QUEUED | — |
-| US-PR-003 | Tàu chở hàng Yara | QUEUED | — |
-| US-PR-004 | Hover bike Dax | QUEUED | — |
-| US-PR-005 | Drone trinh sát | QUEUED | — |
-| US-PR-006 | Drone y tế | QUEUED | — |
-| US-PR-007 | Súng trường năng lượng Hollis | QUEUED | — |
-| US-PR-008 | Khiên Bastion | QUEUED | — |
-| US-PR-009 | Găng Pulse | QUEUED | — |
-| US-PR-010 | Thiết bị quét Elena | QUEUED | — |
-| US-PR-011 | Tay máy Tobin | QUEUED | — |
-| US-PR-012 | Hộp lưu trữ Anselm | QUEUED | — |
-| US-PR-013 | Gậy la bàn Cartographer | QUEUED | — |
-| US-PR-014 | Mũ EVA | QUEUED | — |
-| US-PR-015 | Ba lô oxy | QUEUED | — |
-| US-PR-016 | Máy khoan băng | QUEUED | — |
-| US-PR-017 | Xe rover 6 bánh | QUEUED | — |
-| US-PR-018 | Xe bọc thép thuộc địa | QUEUED | — |
-| US-PR-019 | Phi thuyền con thoi | QUEUED | — |
-| US-PR-020 | Trạm sạc di động | QUEUED | — |
-| US-PR-021 | Hologram bản đồ sao | QUEUED | — |
-| US-PR-022 | Thiết bị liên lạc | QUEUED | — |
-| US-PR-023 | Dao plasma nguyên bản | QUEUED | — |
-| US-PR-024 | Cung năng lượng nguyên bản | QUEUED | — |
-| US-PR-025 | Lựu đạn EMP hư cấu | QUEUED | — |
-| US-PR-026 | Bộ đàm cổ | QUEUED | — |
-| US-PR-027 | Chìa khóa tín hiệu | QUEUED | — |
-| US-PR-028 | Mẫu vật pha lê | QUEUED | — |
-| US-PR-029 | Trứng sinh vật Lume | QUEUED | — |
-| US-PR-030 | Hộp đen tàu | QUEUED | — |
-| US-PR-031 | Kính AR Wren | QUEUED | — |
-| US-PR-032 | Mặt nạ đồng | QUEUED | — |
-| US-PR-033 | Thẻ định danh thuộc địa | QUEUED | — |
-| US-PR-034 | Bình dưỡng chất | QUEUED | — |
-| US-PR-035 | Lều sinh tồn | QUEUED | — |
-| US-PR-036 | Máy lọc nước | QUEUED | — |
-| US-PR-037 | Đèn bão plasma | QUEUED | — |
-| US-PR-038 | Robot chó nguyên bản | QUEUED | — |
-| US-PR-039 | Cánh tay robot y tế | QUEUED | — |
-| US-PR-040 | Ngai tập đoàn Vera | QUEUED | — |
+| US-PR-001 | Tàu cứu hộ Kael | PASS | 9.3 |
+| US-PR-002 | Tiêm kích quỹ đạo Aiko | PASS | 9.2 |
+| US-PR-003 | Tàu chở hàng Yara | PASS | 9.0 |
+| US-PR-004 | Hover bike Dax | PASS | 9.0 |
+| US-PR-005 | Drone trinh sát | PASS | 8.8 |
+| US-PR-006 | Drone y tế | PASS | 9.0 |
+| US-PR-007 | Súng trường năng lượng Hollis | PASS | 9.0 |
+| US-PR-008 | Khiên Bastion | PASS | 9.0 |
+| US-PR-009 | Găng Pulse | PASS | 8.8 |
+| US-PR-010 | Thiết bị quét Elena | PASS | 9.0 |
+| US-PR-011 | Tay máy Tobin | PASS | 9.0 |
+| US-PR-012 | Hộp lưu trữ Anselm | PASS | 9.0 |
+| US-PR-013 | Gậy la bàn Cartographer | PASS | 9.0 |
+| US-PR-014 | Mũ EVA | PASS | 9.0 |
+| US-PR-015 | Ba lô oxy | PASS | 9.0 |
+| US-PR-016 | Máy khoan băng | PASS | 8.5 |
+| US-PR-017 | Xe rover 6 bánh | PASS | 8.8 |
+| US-PR-018 | Xe bọc thép thuộc địa | PASS | 8.5 |
+| US-PR-019 | Phi thuyền con thoi | PASS | 8.8 |
+| US-PR-020 | Trạm sạc di động | PASS | 9.0 |
+| US-PR-021 | Hologram bản đồ sao | PASS | 9.0 |
+| US-PR-022 | Thiết bị liên lạc | PASS | 9.0 |
+| US-PR-023 | Dao plasma nguyên bản | PASS | 9.0 |
+| US-PR-024 | Cung năng lượng nguyên bản | PASS | 8.42 |
+| US-PR-025 | Lựu đạn EMP hư cấu | PASS | 9.17 |
+| US-PR-026 | Bộ đàm cổ | PASS | 8.83 |
+| US-PR-027 | Chìa khóa tín hiệu | PASS | 9.0 |
+| US-PR-028 | Mẫu vật pha lê | PASS | 8.7 |
+| US-PR-029 | Trứng sinh vật Lume | PASS | 8.8 |
+| US-PR-030 | Hộp đen tàu | PASS | 9.0 |
+| US-PR-031 | Kính AR Wren | PASS | 9.0 |
+| US-PR-032 | Mặt nạ đồng | PASS | 9.2 |
+| US-PR-033 | Thẻ định danh thuộc địa | PASS | 8.8 |
+| US-PR-034 | Bình dưỡng chất | PASS | 9.0 |
+| US-PR-035 | Lều sinh tồn | PASS | 8.83 |
+| US-PR-036 | Máy lọc nước | PASS | 9.0 |
+| US-PR-037 | Đèn bão plasma | PASS | 9.33 |
+| US-PR-038 | Robot chó nguyên bản | PASS | 9.0 |
+| US-PR-039 | Cánh tay robot y tế | PASS | 9.0 |
+| US-PR-040 | Ngai tập đoàn Vera | PASS | 9.0 |
 
 ## Chuyển động/biểu cảm (40)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-MO-001 | Đi tuần tra mái vòm | QUEUED | — |
-| US-MO-002 | Chạy qua sa mạc hành tinh | QUEUED | — |
-| US-MO-003 | Nhảy trọng lực thấp | QUEUED | — |
-| US-MO-004 | Leo vách pha lê | QUEUED | — |
-| US-MO-005 | Cúi chào ngoại giao | QUEUED | — |
-| US-MO-006 | Nói cận mặt chỉ huy | QUEUED | — |
-| US-MO-007 | Ngạc nhiên phát hiện tín hiệu | QUEUED | — |
-| US-MO-008 | Giận dữ Vera | QUEUED | — |
-| US-MO-009 | Mỉm cười June | QUEUED | — |
-| US-MO-010 | Ra hiệu đội hình | QUEUED | — |
-| US-MO-011 | Rút vũ khí năng lượng | QUEUED | — |
-| US-MO-012 | Pulse tung sóng | QUEUED | — |
-| US-MO-013 | Bastion dựng khiên | QUEUED | — |
-| US-MO-014 | Né đòn robot | QUEUED | — |
-| US-MO-015 | Di chuyển EVA ngoài tàu | QUEUED | — |
-| US-MO-016 | Lái hover bike | QUEUED | — |
-| US-MO-017 | Cưỡi sinh vật Lume | QUEUED | — |
-| US-MO-018 | Bảo vệ dân thuộc địa | QUEUED | — |
-| US-MO-019 | Sơ cứu chiến trường | QUEUED | — |
-| US-MO-020 | Sửa chữa tàu | QUEUED | — |
-| US-MO-021 | Gõ hologram | QUEUED | — |
-| US-MO-022 | Quét sinh vật | QUEUED | — |
-| US-MO-023 | Đối đầu Cartographer | QUEUED | — |
-| US-MO-024 | Tháo mũ EVA | QUEUED | — |
-| US-MO-025 | Ôm đoàn tụ | QUEUED | — |
-| US-MO-026 | Ngã trong bão điện | QUEUED | — |
-| US-MO-027 | Đứng dậy sau vụ nổ | QUEUED | — |
-| US-MO-028 | Nhìn bầu trời hai mặt trăng | QUEUED | — |
-| US-MO-029 | Bước vào cổng cổ | QUEUED | — |
-| US-MO-030 | Chạy thoát bãi xác tàu | QUEUED | — |
-| US-MO-031 | Đấu tay đôi năng lượng | QUEUED | — |
-| US-MO-032 | Trốn truy quét drone | QUEUED | — |
-| US-MO-033 | Phát biểu trước thuộc địa | QUEUED | — |
-| US-MO-034 | Khóc mất mát | QUEUED | — |
-| US-MO-035 | Cười trong chợ | QUEUED | — |
-| US-MO-036 | Ngủ đông thức giấc | QUEUED | — |
-| US-MO-037 | Tập luyện trọng lực | QUEUED | — |
-| US-MO-038 | Diễu hành hạm đội | QUEUED | — |
-| US-MO-039 | Hy sinh chắn đòn | QUEUED | — |
-| US-MO-040 | Giơ tay chạm tín hiệu | QUEUED | — |
+| US-MO-001 | Đi tuần tra mái vòm | KEYFRAME-READY | 8.8 |
+| US-MO-002 | Chạy qua sa mạc hành tinh | KEYFRAME-READY | 8.7 |
+| US-MO-003 | Nhảy trọng lực thấp | PASS | 9.0 |
+| US-MO-004 | Leo vách pha lê | PASS | 8.83 |
+| US-MO-005 | Cúi chào ngoại giao | PASS | 9.0 |
+| US-MO-006 | Nói cận mặt chỉ huy | PASS | 9.0 |
+| US-MO-007 | Ngạc nhiên phát hiện tín hiệu | PASS | 9.3 |
+| US-MO-008 | Giận dữ Vera | PASS | 9.3 |
+| US-MO-009 | Mỉm cười June | PASS | 9.5 |
+| US-MO-010 | Ra hiệu đội hình | PASS | 9.2 |
+| US-MO-011 | Rút vũ khí năng lượng | PASS | 8.8 |
+| US-MO-012 | Pulse tung sóng | PASS | 8.8 |
+| US-MO-013 | Bastion dựng khiên | PASS | 8.9 |
+| US-MO-014 | Né đòn robot | PASS | 8.8 |
+| US-MO-015 | Di chuyển EVA ngoài tàu | PASS | 9.0 |
+| US-MO-016 | Lái hover bike | PASS | 8.8 |
+| US-MO-017 | Cưỡi sinh vật Lume | PASS | 8.8 |
+| US-MO-018 | Bảo vệ dân thuộc địa | PASS | 9.0 |
+| US-MO-019 | Sơ cứu chiến trường | PASS | 9.0 |
+| US-MO-020 | Sửa chữa tàu | PASS | 9.1 |
+| US-MO-021 | Gõ hologram | PASS | 8.8 |
+| US-MO-022 | Quét sinh vật | PASS | 9.0 |
+| US-MO-023 | Đối đầu Cartographer | PASS | 8.9 |
+| US-MO-024 | Tháo mũ EVA | PASS | 9.0 |
+| US-MO-025 | Ôm đoàn tụ | PASS | 8.9 |
+| US-MO-026 | Ngã trong bão điện | PASS | 8.8 |
+| US-MO-027 | Đứng dậy sau vụ nổ | PASS | 8.8 |
+| US-MO-028 | Nhìn bầu trời hai mặt trăng | PASS | 9.0 |
+| US-MO-029 | Bước vào cổng cổ | PASS | 9.0 |
+| US-MO-030 | Chạy thoát bãi xác tàu | PASS | 9.0 |
+| US-MO-031 | Đấu tay đôi năng lượng | PASS | 8.8 |
+| US-MO-032 | Trốn truy quét drone | PASS | 8.8 |
+| US-MO-033 | Phát biểu trước thuộc địa | PASS | 9.0 |
+| US-MO-034 | Khóc mất mát | PASS | 9.2 |
+| US-MO-035 | Cười trong chợ | PASS | 9.33 |
+| US-MO-036 | Ngủ đông thức giấc | PASS | 9.33 |
+| US-MO-037 | Tập luyện trọng lực | PASS | 9.17 |
+| US-MO-038 | Diễu hành hạm đội | PASS | 9.25 |
+| US-MO-039 | Hy sinh chắn đòn | PASS | 9.0 |
+| US-MO-040 | Giơ tay chạm tín hiệu | PASS | 9.0 |
 
 ## Camera/ánh sáng/VFX (20)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-FX-001 | Toàn cảnh hành tinh bình minh | QUEUED | — |
-| US-FX-002 | Dolly cảng vũ trụ | QUEUED | — |
-| US-FX-003 | Cận đối thoại rim light neon | QUEUED | — |
-| US-FX-004 | Góc thấp siêu anh hùng | QUEUED | — |
-| US-FX-005 | Tracking hover bike | QUEUED | — |
-| US-FX-006 | Toàn cảnh chiến trận quỹ đạo | QUEUED | — |
-| US-FX-007 | Cận mặt nạ Cartographer | QUEUED | — |
-| US-FX-008 | Hoàng hôn hai mặt trăng | QUEUED | — |
-| US-FX-009 | Bão điện hành tinh | QUEUED | — |
-| US-FX-010 | Sóng Pulse | QUEUED | — |
-| US-FX-011 | Khiên năng lượng Bastion | QUEUED | — |
-| US-FX-012 | Cổng dịch chuyển mở | QUEUED | — |
-| US-FX-013 | Mưa sao băng | QUEUED | — |
-| US-FX-014 | Sương độc cuộn | QUEUED | — |
-| US-FX-015 | Nổ tàu xa | QUEUED | — |
-| US-FX-016 | Tia năng lượng | QUEUED | — |
-| US-FX-017 | Hologram nhiễu | QUEUED | — |
-| US-FX-018 | Động đất thuộc địa | QUEUED | — |
-| US-FX-019 | Biển metan dâng | QUEUED | — |
-| US-FX-020 | Ánh sáng tín hiệu cổ | QUEUED | — |
+| US-FX-001 | Toàn cảnh hành tinh bình minh | PASS | 9.0 |
+| US-FX-002 | Dolly cảng vũ trụ | PASS | 8.7 |
+| US-FX-003 | Cận đối thoại rim light neon | PASS | 9.2 |
+| US-FX-004 | Góc thấp siêu anh hùng | PASS | 9.2 |
+| US-FX-005 | Tracking hover bike | PASS | 9.0 |
+| US-FX-006 | Toàn cảnh chiến trận quỹ đạo | PASS | 9.2 |
+| US-FX-007 | Cận mặt nạ Cartographer | PASS | 8.7 |
+| US-FX-008 | Hoàng hôn hai mặt trăng | PASS | 9.0 |
+| US-FX-009 | Bão điện hành tinh | PASS | 9.0 |
+| US-FX-010 | Sóng Pulse | PASS | 8.8 |
+| US-FX-011 | Khiên năng lượng Bastion | PASS | 9.2 |
+| US-FX-012 | Cổng dịch chuyển mở | PASS | 9.2 |
+| US-FX-013 | Mưa sao băng | PASS | 9.3 |
+| US-FX-014 | Sương độc cuộn | PASS | 9.2 |
+| US-FX-015 | Nổ tàu xa | PASS | 9.3 |
+| US-FX-016 | Tia năng lượng | PASS | 9.4 |
+| US-FX-017 | Hologram nhiễu | PASS | 9.2 |
+| US-FX-018 | Động đất thuộc địa | PASS | 9.3 |
+| US-FX-019 | Biển metan dâng | PASS | 9.2 |
+| US-FX-020 | Ánh sáng tín hiệu cổ | PASS | 9.2 |
 
 ## SFX/ambience (10)
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-AU-001 | Gió sa mạc hành tinh | QUEUED | — |
-| US-AU-002 | Động cơ tàu trầm | QUEUED | — |
-| US-AU-003 | Tín hiệu cổ bí ẩn | QUEUED | — |
-| US-AU-004 | Bão điện xa | QUEUED | — |
-| US-AU-005 | Chợ thuộc địa | QUEUED | — |
-| US-AU-006 | Báo động mái vòm | QUEUED | — |
-| US-AU-007 | Sóng Pulse tổng hợp | QUEUED | — |
-| US-AU-008 | Khiên năng lượng hum | QUEUED | — |
-| US-AU-009 | Sinh vật Lume kêu | QUEUED | — |
-| US-AU-010 | Im lặng không gian + radio | QUEUED | — |
+| US-AU-001 | Gió sa mạc hành tinh | PASS | 8.0 |
+| US-AU-002 | Động cơ tàu trầm | PASS | 8.0 |
+| US-AU-003 | Tín hiệu cổ bí ẩn | PASS | 8.0 |
+| US-AU-004 | Bão điện xa | PASS | 8.0 |
+| US-AU-005 | Chợ thuộc địa | PASS | 8.0 |
+| US-AU-006 | Báo động mái vòm | PASS | 8.0 |
+| US-AU-007 | Sóng Pulse tổng hợp | PASS | 8.0 |
+| US-AU-008 | Khiên năng lượng hum | PASS | 8.0 |
+| US-AU-009 | Sinh vật Lume kêu | PASS | 8.0 |
+| US-AU-010 | Im lặng không gian + radio | PASS | 8.0 |
