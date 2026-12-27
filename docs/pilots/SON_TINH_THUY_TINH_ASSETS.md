@@ -21,7 +21,7 @@ Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800
 | Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
 | **Tổng** | **120** | |
 
-**Trạng thái:** Sau lô 4 (27/12/2026): 84/120 ID đã sản xuất — **81 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 36 QUEUED (MO-013..016, FX-001..020, CL-001..008, AU-001..004). Lô 4: MI-001..010 PASS 10/10 (ảnh master + alpha PNG + WAV âm sắc tổng hợp nguyên bản, không phải bản ghi thật) + MO-001..012 PASS ở mức gói keyframe triptych đầu/giữa/cuối kèm motion_package; chuyển động thật vẫn MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động bằng ảnh tĩnh. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-04.md`.
+**Trạng thái:** Sau lô 5 (27/12/2026): 108/120 ID đã sản xuất — **105 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 12 QUEUED (CL-001..008, AU-001..004). Lô 5: MO-013..016 PASS ở mức gói keyframe triptych + FX-001..020 PASS plate hiệu ứng phân lớp kèm motion_package; alpha dùng được FX-013/FX-017, 5 hiệu ứng thử tách không sạch đã ghi lý do; chuyển động/sim thật vẫn MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động bằng ảnh tĩnh. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-05.md`.
 
 Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
 
@@ -138,35 +138,35 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 | VN-STTT-MO-010 | Rút quyền trượng | PASS | 8.67 | Drive 1vINAhLFwLef7ODp7Ppkxr84x4Zi3wBTb; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
 | VN-STTT-MO-011 | Triệu hồi đất đá (diễn xuất) | PASS | 8.67 | Drive 1mqnsUFFfhJczvJ5cotZA39WvNO86AyAa; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
 | VN-STTT-MO-012 | Triệu hồi nước (diễn xuất) | PASS | 8.83 | Drive 1gb2D7rzetgMra7FOZWlI0NpakOmMnj5K; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
-| VN-STTT-MO-013 | Né đòn và phản ứng phòng thủ | QUEUED | — | — |
-| VN-STTT-MO-014 | Di chuyển qua nước nông | QUEUED | — | — |
-| VN-STTT-MO-015 | Cưỡi ngựa thần thoại | QUEUED | — | — |
-| VN-STTT-MO-016 | Bảo vệ dân làng và dìu người | QUEUED | — | — |
+| VN-STTT-MO-013 | Né đòn và phản ứng phòng thủ | PASS | 8.83 | Drive 10XpjtW75mdvYicZIyNTIxRjJC22NMUD5; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-014 | Di chuyển qua nước nông | PASS | 8.67 | Drive 1V12Xg-wKMEr1PdFAiPMSEQ4C-nc_4B-R; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-015 | Cưỡi ngựa thần thoại | PASS | 8.83 | Drive 19jGjMyHOmRO4gun3GK7XIbnR2XacTbDD; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
+| VN-STTT-MO-016 | Bảo vệ dân làng và dìu người | PASS | 8.67 | Drive 1DxO4Turls-7-iV3-gOqTh7vI5GvZh9u1; manifest docs/pilots/manifest-vn-sttt.json; KEYFRAME-READY, motion_status=MOTION-HOLD (không PASS chuyển động) |
 
 ### Hiệu ứng hình ảnh (20)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-FX-001 | Mây giông kéo đến | QUEUED | — | — |
-| VN-STTT-FX-002 | Sét trên bầu trời | QUEUED | — | — |
-| VN-STTT-FX-003 | Mưa nhẹ | QUEUED | — | — |
-| VN-STTT-FX-004 | Mưa xối xả | QUEUED | — | — |
-| VN-STTT-FX-005 | Sương núi | QUEUED | — | — |
-| VN-STTT-FX-006 | Gió cuốn lá | QUEUED | — | — |
-| VN-STTT-FX-007 | Sóng sông dâng | QUEUED | — | — |
-| VN-STTT-FX-008 | Nước cuộn xoáy | QUEUED | — | — |
-| VN-STTT-FX-009 | Bọt và tia nước | QUEUED | — | — |
-| VN-STTT-FX-010 | Sóng lớn đập bờ | QUEUED | — | — |
-| VN-STTT-FX-011 | Nước tràn qua làng (mô phỏng) | QUEUED | — | — |
-| VN-STTT-FX-012 | Dòng nước chảy quanh thành | QUEUED | — | — |
-| VN-STTT-FX-013 | Bụi đất | QUEUED | — | — |
-| VN-STTT-FX-014 | Đá vụn lăn | QUEUED | — | — |
-| VN-STTT-FX-015 | Đất đá trồi lên | QUEUED | — | — |
-| VN-STTT-FX-016 | Núi nâng cao (hiệu ứng thần thoại) | QUEUED | — | — |
-| VN-STTT-FX-017 | Ánh sáng thần lực Sơn Tinh | QUEUED | — | — |
-| VN-STTT-FX-018 | Ánh sáng thần lực Thủy Tinh | QUEUED | — | — |
-| VN-STTT-FX-019 | Va chạm thần lực núi–nước | QUEUED | — | — |
-| VN-STTT-FX-020 | Mây tan và ánh bình minh sau lũ | QUEUED | — | — |
+| VN-STTT-FX-001 | Mây giông kéo đến | PASS | 8.83 | Drive 1hBqGDjKDEdYI8nhjNQQp_MkzFlcSvfPV; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-002 | Sét trên bầu trời | PASS | 8.83 | Drive 1IgOmL5ykIHJR15mkz7eDm00zt9DkYYSh; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-003 | Mưa nhẹ | PASS | 8.67 | Drive 1YyRTfPIPySSUdsI60kv7bT1ZW_n4rnAB; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-004 | Mưa xối xả | PASS | 8.83 | Drive 1MieLTV31P5JvjDUzLbvEoi_y3FpAF7J1; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-005 | Sương núi | PASS | 9.17 | Drive 14jcEEXgXoJtJhUwH9-QSeVkBGltdiddF; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-006 | Gió cuốn lá | PASS | 8.33 | Drive 1y-0L0GUkU5hWgRgo7lqrycAICQHhkX5n; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-007 | Sóng sông dâng | PASS | 8.83 | Drive 1LtC1qwTg9mnZpV16Nd2CGDjABjlG-RJo; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-008 | Nước cuộn xoáy | PASS | 8.67 | Drive 1KCcxDVwWpo6a67oCuwi9zSQ9OgaOWKLr; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-009 | Bọt và tia nước | PASS | 8.83 | Drive 15eWkYxdpgVNPflYFRZ-A-UBvwW5_smuq; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-010 | Sóng lớn đập bờ | PASS | 8.83 | Drive 1SwbcPMInIfvPjeim4Rj87AQ2q7xyGWge; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-011 | Nước tràn qua làng (mô phỏng) | PASS | 8.83 | Drive 1v4wSWOAm3IHhbEeOqBCUnyjoSHFOVslH; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-012 | Dòng nước chảy quanh thành | PASS | 8.83 | Drive 141qdxwjP0KCDDxulNUI4qYGQ2oL2EcyQ; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-013 | Bụi đất | PASS | 9.0 | Drive 1aZTctDD53wJI1yS7vRmEGmtYY1NloqBS; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim); alpha Drive 1py6U54pi2vq5nfgHh_77qRcaY82Ax1Ho |
+| VN-STTT-FX-014 | Đá vụn lăn | PASS | 8.67 | Drive 1-WsQh6eHLSJqc15Lwxa7nWOtoWOaIe_5; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-015 | Đất đá trồi lên | PASS | 8.83 | Drive 1TqWT9O3V0HLx6PBZhnW3TYOqDRH2aQeQ; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-016 | Núi nâng cao (hiệu ứng thần thoại) | PASS | 9.17 | Drive 18iDTbH6QWrZbU4IVOXN56lc4iGNAB8gi; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-017 | Ánh sáng thần lực Sơn Tinh | PASS | 8.83 | Drive 1swc8092WfULAju3R7g87IqSQr_pVfc6O; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim); alpha Drive 11ofDUskFxgdgHl92OYRkT6lZ5Ge2pzSo |
+| VN-STTT-FX-018 | Ánh sáng thần lực Thủy Tinh | PASS | 8.67 | Drive 1cwOfpV3B2G8Ulu1hKlN8dXgvZbXjnLS7; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-019 | Va chạm thần lực núi–nước | PASS | 8.5 | Drive 1pFNuqex2qrFiAPWzQah75O4KegP-AsTp; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
+| VN-STTT-FX-020 | Mây tan và ánh bình minh sau lũ | PASS | 9.0 | Drive 1mpvpmJm2dSN4HLzpMutHci19p7qa5W5R; manifest docs/pilots/manifest-vn-sttt.json; VFX plate phân lớp + motion_package, MOTION-HOLD (không PASS chuyển động/sim) |
 
 ### Camera và ánh sáng (8)
 
