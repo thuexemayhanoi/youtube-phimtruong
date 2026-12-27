@@ -63,3 +63,7 @@ Khóa hành trình màu núi–nước để 120 asset pilot và thư viện 800
 - Cảm hứng color-script từ Benitoow/cinema-skills; hành trình màu Sơn Tinh–Thủy Tinh viết độc lập.
 - License: MIT (Benitoow/cinema-skills) — giữ copyright/permission notice.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--color-script.json).
+- Chạy python scripts/skill_qa.py --skill cinematographer--color-script. PASS fixture không phải PASS media thực.

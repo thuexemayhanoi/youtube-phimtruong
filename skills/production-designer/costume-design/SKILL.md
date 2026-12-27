@@ -64,3 +64,7 @@ Thiết kế trang phục đúng thời, đúng vai, đọc được ở 480p v�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: AlterLab CDM/GenAI (khung prompt ảnh, bỏ nền tảng trả phí) + film-production design-production-assets.
 - License nguồn: MIT (AlterLab Cem İpek; zhangzhangco). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/production-designer--costume-design.json).
+- Chạy python scripts/skill_qa.py --skill production-designer--costume-design. PASS fixture không phải PASS media thực.

@@ -1,0 +1,105 @@
+{
+  "slug": "distribution--youtube-seo",
+  "department": "distribution",
+  "fixture": {
+    "title": "Sơn Tinh – Thủy Tinh: Đại chiến non sông",
+    "description": "Phim sử thi nguyên bản, diễn giải sáng tạo từ truyền thuyết dân gian Việt Nam.",
+    "chapters": [
+      0,
+      300,
+      900,
+      1800,
+      2400
+    ],
+    "duration_s": 2700,
+    "demand_claim_verified": true,
+    "upload": false
+  },
+  "rules": [
+    [
+      "title",
+      "nonempty",
+      null
+    ],
+    [
+      "title",
+      "text_len_le",
+      100
+    ],
+    [
+      "description",
+      "byte_len_le",
+      5000
+    ],
+    [
+      "chapters",
+      "chapter_times",
+      "duration_s"
+    ],
+    [
+      "demand_claim_verified",
+      "eq",
+      true
+    ],
+    [
+      "upload",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "description": "Phim sử thi nguyên bản, diễn giải sáng tạo từ truyền thuyết dân gian Việt Nam.",
+      "chapters": [
+        0,
+        300,
+        900,
+        1800,
+        2400
+      ],
+      "duration_s": 2700,
+      "demand_claim_verified": true,
+      "upload": false
+    },
+    {
+      "title": "Sơn Tinh – Thủy Tinh: Đại chiến non sông",
+      "description": "Phim sử thi nguyên bản, diễn giải sáng tạo từ truyền thuyết dân gian Việt Nam.",
+      "chapters": [
+        1,
+        300,
+        900
+      ],
+      "duration_s": 2700,
+      "demand_claim_verified": true,
+      "upload": false
+    },
+    {
+      "title": "Sơn Tinh – Thủy Tinh: Đại chiến non sông",
+      "description": "Phim sử thi nguyên bản, diễn giải sáng tạo từ truyền thuyết dân gian Việt Nam.",
+      "chapters": [
+        0,
+        5,
+        900
+      ],
+      "duration_s": 2700,
+      "demand_claim_verified": true,
+      "upload": false
+    },
+    {
+      "title": "Sơn Tinh – Thủy Tinh: Đại chiến non sông",
+      "description": "Phim sử thi nguyên bản, diễn giải sáng tạo từ truyền thuyết dân gian Việt Nam.",
+      "chapters": [
+        0,
+        300,
+        900,
+        1800,
+        2400
+      ],
+      "duration_s": 2700,
+      "demand_claim_verified": false,
+      "upload": false
+    }
+  ],
+  "skill_path": "skills/distribution/youtube-seo/SKILL.md"
+}

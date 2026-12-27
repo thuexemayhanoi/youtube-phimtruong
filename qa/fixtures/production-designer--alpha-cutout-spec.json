@@ -1,0 +1,79 @@
+{
+  "slug": "production-designer--alpha-cutout-spec",
+  "department": "production-designer",
+  "fixture": {
+    "alpha_ids": [
+      "VN-STTT-PR-001"
+    ],
+    "fractions": [
+      0.6627,
+      0.3021
+    ],
+    "scope": "metadata-only"
+  },
+  "rules": [
+    [
+      "alpha_ids",
+      "asset_pass",
+      null
+    ],
+    [
+      "alpha_ids",
+      "asset_alpha",
+      null
+    ],
+    [
+      "alpha_ids",
+      "asset_rights",
+      null
+    ],
+    [
+      "fractions",
+      "alpha_fractions",
+      null
+    ],
+    [
+      "fractions",
+      "asset_alpha_fraction",
+      null
+    ],
+    [
+      "scope",
+      "eq",
+      "metadata-only"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "alpha_ids": [
+        "VN-STTT-FX-002"
+      ],
+      "fractions": [
+        0.6627,
+        0.3021
+      ],
+      "scope": "metadata-only"
+    },
+    {
+      "alpha_ids": [
+        "VN-STTT-PR-001"
+      ],
+      "fractions": [
+        0,
+        1
+      ],
+      "scope": "metadata-only"
+    },
+    {
+      "alpha_ids": [
+        "VN-STTT-PR-001"
+      ],
+      "fractions": [
+        0.6627,
+        0.3021
+      ],
+      "scope": "visual-pass"
+    }
+  ],
+  "skill_path": "skills/production-designer/alpha-cutout-spec/SKILL.md"
+}

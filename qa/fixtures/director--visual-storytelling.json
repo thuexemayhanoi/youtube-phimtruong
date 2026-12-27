@@ -1,0 +1,76 @@
+{
+  "slug": "director--visual-storytelling",
+  "department": "director",
+  "skill_path": "skills/director/visual-storytelling/SKILL.md",
+  "fixture": {
+    "motifs": [
+      "núi",
+      "mực nước",
+      "lễ vật"
+    ],
+    "appearances": [
+      3,
+      4,
+      3
+    ],
+    "consequence": "làng di tản",
+    "voice_exposition": false
+  },
+  "rules": [
+    [
+      "motifs",
+      "unique",
+      null
+    ],
+    [
+      "motifs",
+      "count",
+      3
+    ],
+    [
+      "appearances",
+      "min_ge",
+      3
+    ],
+    [
+      "consequence",
+      "nonempty",
+      null
+    ],
+    [
+      "voice_exposition",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "motifs": [
+        "núi",
+        "mực nước",
+        "lễ vật"
+      ],
+      "appearances": [
+        1,
+        4,
+        3
+      ],
+      "consequence": "làng di tản",
+      "voice_exposition": false
+    },
+    {
+      "motifs": [
+        "núi",
+        "mực nước",
+        "lễ vật"
+      ],
+      "appearances": [
+        3,
+        4,
+        3
+      ],
+      "consequence": "",
+      "voice_exposition": false
+    }
+  ]
+}

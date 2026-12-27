@@ -1,0 +1,94 @@
+{
+  "slug": "post-production--edit-assembly",
+  "department": "post-production",
+  "skill_path": "skills/post-production/edit-assembly/SKILL.md",
+  "fixture": {
+    "frames": 624,
+    "segments": [
+      [
+        0,
+        144
+      ],
+      [
+        144,
+        408
+      ],
+      [
+        408,
+        624
+      ]
+    ],
+    "fps": 24,
+    "transition": "clear cut",
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "segments",
+      "partition",
+      "frames"
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "frames",
+      "eq",
+      624
+    ],
+    [
+      "transition",
+      "nonempty",
+      null
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "frames": 624,
+      "segments": [
+        [
+          0,
+          144
+        ],
+        [
+          145,
+          408
+        ],
+        [
+          408,
+          624
+        ]
+      ],
+      "fps": 24,
+      "transition": "clear cut",
+      "motion": "HOLD"
+    },
+    {
+      "frames": 624,
+      "segments": [
+        [
+          0,
+          144
+        ],
+        [
+          144,
+          408
+        ],
+        [
+          408,
+          624
+        ]
+      ],
+      "fps": 24,
+      "transition": "clear cut",
+      "motion": "PASS"
+    }
+  ]
+}

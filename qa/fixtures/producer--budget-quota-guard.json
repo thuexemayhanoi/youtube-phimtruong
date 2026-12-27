@@ -1,0 +1,152 @@
+{
+  "slug": "producer--budget-quota-guard",
+  "department": "producer",
+  "fixture": {
+    "runtime_s": 2700,
+    "fps": 24,
+    "frames": 64800,
+    "profile": [
+      1280,
+      720
+    ],
+    "cpu": true,
+    "spend": 0,
+    "v1": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "pilot": 120
+  },
+  "rules": [
+    [
+      "runtime_s",
+      "eq",
+      2700
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "frames",
+      "eq",
+      64800
+    ],
+    [
+      "runtime_s",
+      "mul_eq",
+      [
+        "fps",
+        "frames"
+      ]
+    ],
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "cpu",
+      "eq",
+      true
+    ],
+    [
+      "spend",
+      "eq",
+      0
+    ],
+    [
+      "v1",
+      "sum_eq",
+      800
+    ],
+    [
+      "v1",
+      "all_eq",
+      200
+    ],
+    [
+      "pilot",
+      "eq",
+      120
+    ]
+  ],
+  "negative_cases": [
+    {
+      "runtime_s": 2700,
+      "fps": 30,
+      "frames": 64800,
+      "profile": [
+        1280,
+        720
+      ],
+      "cpu": true,
+      "spend": 0,
+      "v1": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "pilot": 120
+    },
+    {
+      "runtime_s": 2700,
+      "fps": 24,
+      "frames": 64800,
+      "profile": [
+        1280,
+        720
+      ],
+      "cpu": true,
+      "spend": 10,
+      "v1": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "pilot": 120
+    },
+    {
+      "runtime_s": 2700,
+      "fps": 24,
+      "frames": 64800,
+      "profile": [
+        1280,
+        720
+      ],
+      "cpu": true,
+      "spend": 0,
+      "v1": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "pilot": 120
+    },
+    {
+      "runtime_s": 2700,
+      "fps": 24,
+      "frames": 64800,
+      "profile": [
+        3840,
+        2160
+      ],
+      "cpu": true,
+      "spend": 0,
+      "v1": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "pilot": 120
+    }
+  ],
+  "skill_path": "skills/producer/budget-quota-guard/SKILL.md"
+}

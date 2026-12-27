@@ -64,3 +64,7 @@ Tạo hào quang, tia sáng, quét sáng cho thần linh/sính lễ kỳ ảo m�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: Gorden-vfx (quét sáng/glow trên ảnh tĩnh) + cinematic still-to-film (energy pulse).
 - License nguồn: Apache-2.0 (GordenSun) + MIT (AustinZ21). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/vfx-supervisor--divine-light-effects.json).
+- Chạy python scripts/skill_qa.py --skill vfx-supervisor--divine-light-effects. PASS fixture không phải PASS media thực.

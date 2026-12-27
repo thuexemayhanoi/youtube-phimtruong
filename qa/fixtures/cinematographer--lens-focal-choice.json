@@ -1,0 +1,59 @@
+{
+  "slug": "cinematographer--lens-focal-choice",
+  "department": "cinematographer",
+  "skill_path": "skills/cinematographer/lens-focal-choice/SKILL.md",
+  "fixture": {
+    "lens_mm": 35,
+    "profile": [
+      1280,
+      720
+    ],
+    "reason": "không gian tự nhiên",
+    "projection": "perspective"
+  },
+  "rules": [
+    [
+      "lens_mm",
+      "between",
+      [
+        18,
+        135
+      ]
+    ],
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "reason",
+      "nonempty",
+      null
+    ],
+    [
+      "projection",
+      "eq",
+      "perspective"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "lens_mm": 0,
+      "profile": [
+        1280,
+        720
+      ],
+      "reason": "không gian tự nhiên",
+      "projection": "perspective"
+    },
+    {
+      "lens_mm": 35,
+      "profile": [
+        3840,
+        2160
+      ],
+      "reason": "không gian tự nhiên",
+      "projection": "perspective"
+    }
+  ]
+}

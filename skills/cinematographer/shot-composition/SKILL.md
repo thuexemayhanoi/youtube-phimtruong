@@ -63,3 +63,7 @@ Tạo khung hình đọc rõ chủ thể ở 480-720p, đẹp ở 1080p, không 
 - Cảm hứng composition/cheat-sheet từ AustinZ21/cinematic-skills (shot-director); quy tắc lớp 2D viết độc lập.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--shot-composition.json).
+- Chạy python scripts/skill_qa.py --skill cinematographer--shot-composition. PASS fixture không phải PASS media thực.

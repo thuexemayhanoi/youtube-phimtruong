@@ -1,0 +1,78 @@
+{
+  "slug": "producer--checkpoint-manifest",
+  "department": "producer",
+  "skill_path": "skills/producer/checkpoint-manifest/SKILL.md",
+  "fixture": {
+    "ids": [
+      "VN-STTT-CH-001",
+      "VN-STTT-CH-012"
+    ],
+    "version": "v1",
+    "stage": "asset",
+    "changed": false,
+    "hold_ids": [
+      "VN-STTT-CH-012"
+    ],
+    "checkpoint": "docs/pilots/manifest-vn-sttt.json"
+  },
+  "rules": [
+    [
+      "ids",
+      "asset_ids",
+      null
+    ],
+    [
+      "ids",
+      "unique",
+      null
+    ],
+    [
+      "version",
+      "nonempty",
+      null
+    ],
+    [
+      "changed",
+      "eq",
+      false
+    ],
+    [
+      "hold_ids",
+      "eq",
+      [
+        "VN-STTT-CH-012"
+      ]
+    ],
+    [
+      "checkpoint",
+      "eq",
+      "docs/pilots/manifest-vn-sttt.json"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "ids": [
+        "VN-STTT-CH-001",
+        "VN-STTT-CH-012"
+      ],
+      "version": "v1",
+      "stage": "asset",
+      "changed": false,
+      "hold_ids": [],
+      "checkpoint": "docs/pilots/manifest-vn-sttt.json"
+    },
+    {
+      "ids": [
+        "VN-STTT-CH-001",
+        "VN-STTT-CH-001"
+      ],
+      "version": "v1",
+      "stage": "asset",
+      "changed": false,
+      "hold_ids": [
+        "VN-STTT-CH-012"
+      ],
+      "checkpoint": "docs/pilots/manifest-vn-sttt.json"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "vfx-supervisor--weather-effects",
+  "department": "vfx-supervisor",
+  "skill_path": "skills/vfx-supervisor/weather-effects/SKILL.md",
+  "fixture": {
+    "storm": 3,
+    "rain_layers": [
+      "near",
+      "far"
+    ],
+    "wind": "từ biển vào đất",
+    "rain_speed": [
+      2,
+      1
+    ],
+    "fps": 24,
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "storm",
+      "between",
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      "rain_layers",
+      "unique",
+      null
+    ],
+    [
+      "wind",
+      "nonempty",
+      null
+    ],
+    [
+      "rain_speed",
+      "positive",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "storm": 6,
+      "rain_layers": [
+        "near",
+        "far"
+      ],
+      "wind": "từ biển vào đất",
+      "rain_speed": [
+        2,
+        1
+      ],
+      "fps": 24,
+      "motion": "HOLD"
+    },
+    {
+      "storm": 3,
+      "rain_layers": [
+        "near",
+        "far"
+      ],
+      "wind": "",
+      "rain_speed": [
+        2,
+        1
+      ],
+      "fps": 24,
+      "motion": "HOLD"
+    }
+  ]
+}

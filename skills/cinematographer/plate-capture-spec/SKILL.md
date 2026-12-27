@@ -63,3 +63,7 @@ Chuẩn hóa đầu vào plate để parallax/keyframe ghép được trên CPU,
 - Cảm hứng plate/depth workflow từ AustinZ21/cinematic-skills (still-to-film) ở mức khái niệm; spec CPU-first viết độc lập, không dùng script/weights nguồn.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE); không dùng Depth Anything V2 Large (non-commercial theo NOTICE nguồn).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--plate-capture-spec.json).
+- Chạy python scripts/skill_qa.py --skill cinematographer--plate-capture-spec. PASS fixture không phải PASS media thực.

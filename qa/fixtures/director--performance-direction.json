@@ -1,0 +1,77 @@
+{
+  "slug": "director--performance-direction",
+  "department": "director",
+  "skill_path": "skills/director/performance-direction/SKILL.md",
+  "fixture": {
+    "actor": [
+      "VN-STTT-CH-003"
+    ],
+    "verb": "thuyết phục",
+    "action": "ra hiệu dẫn dân",
+    "reaction": "ngoảnh nhìn",
+    "expression_frames": 24,
+    "fps": 24,
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "actor",
+      "asset_pass",
+      null
+    ],
+    [
+      "verb",
+      "nonempty",
+      null
+    ],
+    [
+      "action",
+      "nonempty",
+      null
+    ],
+    [
+      "reaction",
+      "nonempty",
+      null
+    ],
+    [
+      "expression_frames",
+      "ge",
+      24
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "actor": [
+        "VN-STTT-CH-003"
+      ],
+      "verb": "thuyết phục",
+      "action": "ra hiệu dẫn dân",
+      "reaction": "ngoảnh nhìn",
+      "expression_frames": 12,
+      "fps": 24,
+      "motion": "HOLD"
+    },
+    {
+      "actor": [
+        "VN-STTT-CH-003"
+      ],
+      "verb": "thuyết phục",
+      "action": "ra hiệu dẫn dân",
+      "reaction": "ngoảnh nhìn",
+      "expression_frames": 24,
+      "fps": 24,
+      "motion": "PASS"
+    }
+  ]
+}

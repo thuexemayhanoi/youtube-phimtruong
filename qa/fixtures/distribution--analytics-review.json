@@ -1,0 +1,74 @@
+{
+  "slug": "distribution--analytics-review",
+  "department": "distribution",
+  "skill_path": "skills/distribution/analytics-review/SKILL.md",
+  "fixture": {
+    "days": 7,
+    "data_source": "Studio readback fixture",
+    "impressions": 1200,
+    "ctr": 3.5,
+    "watch_s": 92,
+    "action": "test thumbnail sau review",
+    "fictional_metrics": true
+  },
+  "rules": [
+    [
+      "days",
+      "ge",
+      3
+    ],
+    [
+      "data_source",
+      "nonempty",
+      null
+    ],
+    [
+      "impressions",
+      "ge",
+      0
+    ],
+    [
+      "ctr",
+      "between",
+      [
+        0,
+        100
+      ]
+    ],
+    [
+      "watch_s",
+      "ge",
+      0
+    ],
+    [
+      "fictional_metrics",
+      "eq",
+      true
+    ],
+    [
+      "action",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "days": 0,
+      "data_source": "Studio readback fixture",
+      "impressions": 1200,
+      "ctr": 3.5,
+      "watch_s": 92,
+      "action": "test thumbnail sau review",
+      "fictional_metrics": true
+    },
+    {
+      "days": 7,
+      "data_source": "Studio readback fixture",
+      "impressions": 1200,
+      "ctr": 105,
+      "watch_s": 92,
+      "action": "test thumbnail sau review",
+      "fictional_metrics": true
+    }
+  ]
+}

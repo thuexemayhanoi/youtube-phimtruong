@@ -1,0 +1,107 @@
+{
+  "slug": "screenwriter--script-continuity-check",
+  "department": "screenwriter",
+  "fixture": {
+    "ids": [
+      "SC01",
+      "SC02"
+    ],
+    "assets": [
+      "VN-STTT-CH-003",
+      "VN-STTT-CO-005",
+      "VN-STTT-CO-006",
+      "VN-STTT-EN-016"
+    ],
+    "exit": "làng-di-tản-ướt",
+    "entry": "làng-di-tản-ướt",
+    "turn": "Dẫn dân lên dốc",
+    "seconds": [
+      60,
+      80
+    ]
+  },
+  "rules": [
+    [
+      "ids",
+      "unique",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "exit",
+      "same_as",
+      "entry"
+    ],
+    [
+      "turn",
+      "nonempty",
+      null
+    ],
+    [
+      "seconds",
+      "positive",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "ids": [
+        "SC01",
+        "SC02"
+      ],
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-CO-005",
+        "VN-STTT-CO-006",
+        "VN-STTT-EN-016"
+      ],
+      "exit": "làng-di-tản-ướt",
+      "entry": "cung-lễ-khô",
+      "turn": "Dẫn dân lên dốc",
+      "seconds": [
+        60,
+        80
+      ]
+    },
+    {
+      "ids": [
+        "SC01",
+        "SC02"
+      ],
+      "assets": [
+        "VN-STTT-CH-014"
+      ],
+      "exit": "làng-di-tản-ướt",
+      "entry": "làng-di-tản-ướt",
+      "turn": "Dẫn dân lên dốc",
+      "seconds": [
+        60,
+        80
+      ]
+    },
+    {
+      "ids": [
+        "SC01",
+        "SC02"
+      ],
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-CO-005",
+        "VN-STTT-CO-006",
+        "VN-STTT-EN-016"
+      ],
+      "exit": "làng-di-tản-ướt",
+      "entry": "làng-di-tản-ướt",
+      "turn": "",
+      "seconds": [
+        60,
+        80
+      ]
+    }
+  ],
+  "skill_path": "skills/screenwriter/script-continuity-check/SKILL.md"
+}

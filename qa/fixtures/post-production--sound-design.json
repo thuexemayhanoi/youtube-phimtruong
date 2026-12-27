@@ -1,0 +1,73 @@
+{
+  "slug": "post-production--sound-design",
+  "department": "post-production",
+  "skill_path": "skills/post-production/sound-design/SKILL.md",
+  "fixture": {
+    "stems": [
+      "dialogue",
+      "ambience",
+      "foley"
+    ],
+    "assets": [
+      "VN-STTT-AU-001"
+    ],
+    "sample_rate": 48000,
+    "clip_peak": -1.5,
+    "listening": "HOLD"
+  },
+  "rules": [
+    [
+      "stems",
+      "unique",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "sample_rate",
+      "eq",
+      48000
+    ],
+    [
+      "clip_peak",
+      "le",
+      -1
+    ],
+    [
+      "listening",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "stems": [
+        "dialogue",
+        "ambience",
+        "foley"
+      ],
+      "assets": [
+        "VN-STTT-AU-001"
+      ],
+      "sample_rate": 48000,
+      "clip_peak": 0,
+      "listening": "HOLD"
+    },
+    {
+      "stems": [
+        "dialogue",
+        "dialogue",
+        "foley"
+      ],
+      "assets": [
+        "VN-STTT-AU-001"
+      ],
+      "sample_rate": 48000,
+      "clip_peak": -1.5,
+      "listening": "HOLD"
+    }
+  ]
+}

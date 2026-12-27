@@ -1,0 +1,155 @@
+{
+  "slug": "director--blocking-staging",
+  "department": "director",
+  "fixture": {
+    "frames": 120,
+    "ranges": [
+      [
+        0,
+        60
+      ],
+      [
+        60,
+        120
+      ]
+    ],
+    "actor": [
+      "VN-STTT-CH-003"
+    ],
+    "eyeline": [
+      "VN-STTT-CH-004"
+    ],
+    "mark_out": [
+      1,
+      0
+    ],
+    "mark_next": [
+      1,
+      0
+    ],
+    "motion_required": true,
+    "motion_state": "HOLD"
+  },
+  "rules": [
+    [
+      "ranges",
+      "partition",
+      "frames"
+    ],
+    [
+      "actor",
+      "asset_pass",
+      null
+    ],
+    [
+      "eyeline",
+      "asset_pass",
+      null
+    ],
+    [
+      "mark_out",
+      "same_as",
+      "mark_next"
+    ],
+    [
+      "motion_required",
+      "eq",
+      true
+    ],
+    [
+      "motion_state",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "frames": 120,
+      "ranges": [
+        [
+          0,
+          60
+        ],
+        [
+          60,
+          121
+        ]
+      ],
+      "actor": [
+        "VN-STTT-CH-003"
+      ],
+      "eyeline": [
+        "VN-STTT-CH-004"
+      ],
+      "mark_out": [
+        1,
+        0
+      ],
+      "mark_next": [
+        1,
+        0
+      ],
+      "motion_required": true,
+      "motion_state": "HOLD"
+    },
+    {
+      "frames": 120,
+      "ranges": [
+        [
+          0,
+          60
+        ],
+        [
+          60,
+          120
+        ]
+      ],
+      "actor": [
+        "VN-STTT-CH-003"
+      ],
+      "eyeline": [
+        "VN-STTT-CH-004"
+      ],
+      "mark_out": [
+        1,
+        0
+      ],
+      "mark_next": [
+        3,
+        0
+      ],
+      "motion_required": true,
+      "motion_state": "HOLD"
+    },
+    {
+      "frames": 120,
+      "ranges": [
+        [
+          0,
+          60
+        ],
+        [
+          60,
+          120
+        ]
+      ],
+      "actor": [
+        "VN-STTT-CH-003"
+      ],
+      "eyeline": [
+        "VN-STTT-CH-004"
+      ],
+      "mark_out": [
+        1,
+        0
+      ],
+      "mark_next": [
+        1,
+        0
+      ],
+      "motion_required": true,
+      "motion_state": "PASS"
+    }
+  ],
+  "skill_path": "skills/director/blocking-staging/SKILL.md"
+}

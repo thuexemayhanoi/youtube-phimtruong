@@ -1,0 +1,109 @@
+{
+  "slug": "producer--production-planning",
+  "department": "producer",
+  "fixture": {
+    "v1": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "vn": 120,
+    "fps": 24,
+    "film_frames": 64800,
+    "predecessor": "script-v1",
+    "approval": "limited-test",
+    "stage": "limited-test",
+    "spend": 0
+  },
+  "rules": [
+    [
+      "v1",
+      "sum_eq",
+      800
+    ],
+    [
+      "v1",
+      "all_eq",
+      200
+    ],
+    [
+      "vn",
+      "eq",
+      120
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "film_frames",
+      "eq",
+      64800
+    ],
+    [
+      "predecessor",
+      "nonempty",
+      null
+    ],
+    [
+      "stage",
+      "same_as",
+      "approval"
+    ],
+    [
+      "spend",
+      "eq",
+      0
+    ]
+  ],
+  "negative_cases": [
+    {
+      "v1": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "vn": 120,
+      "fps": 24,
+      "film_frames": 64800,
+      "predecessor": "script-v1",
+      "approval": "limited-test",
+      "stage": "limited-test",
+      "spend": 0
+    },
+    {
+      "v1": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "vn": 120,
+      "fps": 24,
+      "film_frames": 624,
+      "predecessor": "script-v1",
+      "approval": "limited-test",
+      "stage": "limited-test",
+      "spend": 0
+    },
+    {
+      "v1": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "vn": 120,
+      "fps": 24,
+      "film_frames": 64800,
+      "predecessor": "script-v1",
+      "approval": "limited-test",
+      "stage": "release",
+      "spend": 0
+    }
+  ],
+  "skill_path": "skills/producer/production-planning/SKILL.md"
+}

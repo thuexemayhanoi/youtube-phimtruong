@@ -64,3 +64,7 @@ Tách nền thành lớp sâu độc lập để VFX tạo parallax/chuyển đ�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: cinematic-skills still-to-film (depth-parallax, giới hạn pan ~10%) + Gorden-vfx (parallax 2D).
 - License nguồn: MIT (AustinZ21) + Apache-2.0 (GordenSun). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/production-designer--layered-background.json).
+- Chạy python scripts/skill_qa.py --skill production-designer--layered-background. PASS fixture không phải PASS media thực.

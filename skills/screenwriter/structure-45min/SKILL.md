@@ -77,3 +77,7 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 - Cảm hứng kiến trúc: screenwriting (sw-story-structure, sw-truby-anatomy đối trọng beat-sheet).
 - License: MIT phần nguyên tác — adapt nguyên tắc cấu trúc; không sao chép bảng beat của sách nguồn.
 - File này tự viết cho phim trường; không sao chép văn bản, bảng biểu hay hình ảnh của nguồn.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/screenwriter--structure-45min.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill screenwriter--structure-45min. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

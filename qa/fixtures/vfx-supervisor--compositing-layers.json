@@ -1,0 +1,81 @@
+{
+  "slug": "vfx-supervisor--compositing-layers",
+  "department": "vfx-supervisor",
+  "fixture": {
+    "plate": [
+      "VN-STTT-EN-001"
+    ],
+    "alpha_ids": [
+      "VN-STTT-FX-013",
+      "VN-STTT-FX-017"
+    ],
+    "depth": [
+      0,
+      1,
+      2
+    ],
+    "occlusion": "occlude theo depth map",
+    "contact_shadow": "đá tiếp xúc nền"
+  },
+  "rules": [
+    [
+      "plate",
+      "asset_pass",
+      null
+    ],
+    [
+      "alpha_ids",
+      "asset_alpha",
+      null
+    ],
+    [
+      "depth",
+      "ordered",
+      null
+    ],
+    [
+      "occlusion",
+      "nonempty",
+      null
+    ],
+    [
+      "contact_shadow",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "plate": [
+        "VN-STTT-EN-001"
+      ],
+      "alpha_ids": [
+        "VN-STTT-FX-002"
+      ],
+      "depth": [
+        0,
+        1,
+        2
+      ],
+      "occlusion": "occlude theo depth map",
+      "contact_shadow": "đá tiếp xúc nền"
+    },
+    {
+      "plate": [
+        "VN-STTT-EN-001"
+      ],
+      "alpha_ids": [
+        "VN-STTT-FX-013",
+        "VN-STTT-FX-017"
+      ],
+      "depth": [
+        0,
+        1,
+        1
+      ],
+      "occlusion": "occlude theo depth map",
+      "contact_shadow": "đá tiếp xúc nền"
+    }
+  ],
+  "skill_path": "skills/vfx-supervisor/compositing-layers/SKILL.md"
+}

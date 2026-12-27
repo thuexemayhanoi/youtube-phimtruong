@@ -1,0 +1,63 @@
+{
+  "slug": "cinematographer--lighting-design",
+  "department": "cinematographer",
+  "skill_path": "skills/cinematographer/lighting-design/SKILL.md",
+  "fixture": {
+    "key_source": "mặt trời",
+    "key_side": "trái trên",
+    "key_count": 1,
+    "fill": 100,
+    "dominant": 400,
+    "time": "bình minh"
+  },
+  "rules": [
+    [
+      "key_source",
+      "nonempty",
+      null
+    ],
+    [
+      "key_side",
+      "nonempty",
+      null
+    ],
+    [
+      "key_count",
+      "eq",
+      1
+    ],
+    [
+      "fill",
+      "ge",
+      1
+    ],
+    [
+      "dominant",
+      "ge",
+      1
+    ],
+    [
+      "time",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "key_source": "mặt trời",
+      "key_side": "trái trên",
+      "key_count": 2,
+      "fill": 100,
+      "dominant": 400,
+      "time": "bình minh"
+    },
+    {
+      "key_source": "mặt trời",
+      "key_side": "trái trên",
+      "key_count": 1,
+      "fill": 0,
+      "dominant": 400,
+      "time": "bình minh"
+    }
+  ]
+}

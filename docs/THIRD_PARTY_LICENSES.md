@@ -47,3 +47,6 @@ Không sao chép nguyên văn văn bản/mã nguồn bên thứ ba vào `skills/
 | alfaris/full-production-studio | MIT + upstream MIT/pin | 78 | Adapt nguyên tắc post/distribution | Toolkit clone, API key, downloader ToS, ads/posting loại |
 
 Tổng khảo sát: 266 skill/module. Attribution từng skill: cột source/license trong `qa/SKILL_MATRIX.csv`. Trước khi vendor/chạy bất kỳ code nguồn nào: audit source + pin commit SHA + đọc lại LICENSE/NOTICE trực tiếp (một số nội dung khảo sát qua index thứ cấp do GitHub 429).
+
+## Bổ sung kiểm tra độc lập commit và an toàn
+[Bản kiểm tra 10 kho ghim commit](skill-research/PINNED_SOURCE_AUDIT.md) ghi cụ thể phạm vi SKILL/references/templates/scripts, LICENSE/NOTICE, dependencies, quyết định sử dụng hoặc HOLD. Không vendor, cài, chạy code hoặc mua dịch vụ từ nguồn. Các source mơ hồ hoặc installer ghi đè không được cài triển khai.

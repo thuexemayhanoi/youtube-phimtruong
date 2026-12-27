@@ -1,0 +1,55 @@
+{
+  "slug": "post-production--music-original",
+  "department": "post-production",
+  "skill_path": "skills/post-production/music-original/SKILL.md",
+  "fixture": {
+    "status": "HOLD",
+    "source": "no music generated in integration",
+    "rights": "pending-actual-source",
+    "copy_protected": false,
+    "cost": 0
+  },
+  "rules": [
+    [
+      "status",
+      "eq",
+      "HOLD"
+    ],
+    [
+      "source",
+      "nonempty",
+      null
+    ],
+    [
+      "rights",
+      "eq",
+      "pending-actual-source"
+    ],
+    [
+      "copy_protected",
+      "eq",
+      false
+    ],
+    [
+      "cost",
+      "eq",
+      0
+    ]
+  ],
+  "negative_cases": [
+    {
+      "status": "HOLD",
+      "source": "no music generated in integration",
+      "rights": "pending-actual-source",
+      "copy_protected": true,
+      "cost": 0
+    },
+    {
+      "status": "HOLD",
+      "source": "no music generated in integration",
+      "rights": "pending-actual-source",
+      "copy_protected": false,
+      "cost": 10
+    }
+  ]
+}

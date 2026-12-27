@@ -1,0 +1,92 @@
+{
+  "slug": "production-designer--layered-background",
+  "department": "production-designer",
+  "skill_path": "skills/production-designer/layered-background/SKILL.md",
+  "fixture": {
+    "plate": [
+      "VN-STTT-EN-001"
+    ],
+    "layers": [
+      "foreground",
+      "midground",
+      "background",
+      "sky"
+    ],
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "profile": [
+      1280,
+      720
+    ]
+  },
+  "rules": [
+    [
+      "plate",
+      "asset_pass",
+      null
+    ],
+    [
+      "layers",
+      "unique",
+      null
+    ],
+    [
+      "order",
+      "ordered",
+      null
+    ],
+    [
+      "profile",
+      "profile",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "plate": [
+        "VN-STTT-EN-001"
+      ],
+      "layers": [
+        "foreground",
+        "midground",
+        "background",
+        "sky"
+      ],
+      "order": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "profile": [
+        1280,
+        720
+      ]
+    },
+    {
+      "plate": [
+        "VN-STTT-EN-999"
+      ],
+      "layers": [
+        "foreground",
+        "midground",
+        "background",
+        "sky"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "profile": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

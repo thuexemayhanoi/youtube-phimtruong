@@ -64,3 +64,7 @@ license: "Apache-2.0 (GordenSun) + MIT (AlterLab)"
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: Gorden-vfx (keyframe/easing kiểu After Effects) + AlterLab CDM animation-previz.
 - License nguồn: Apache-2.0 (GordenSun) + MIT (AlterLab). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/vfx-supervisor--keyframe-motion-package.json).
+- Chạy python scripts/skill_qa.py --skill vfx-supervisor--keyframe-motion-package. PASS fixture không phải PASS media thực.

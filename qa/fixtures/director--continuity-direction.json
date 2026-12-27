@@ -1,0 +1,107 @@
+{
+  "slug": "director--continuity-direction",
+  "department": "director",
+  "fixture": {
+    "ids": [
+      "SC01-S01",
+      "SC01-S02"
+    ],
+    "assets": [
+      "VN-STTT-CH-003",
+      "VN-STTT-CO-005"
+    ],
+    "end": {
+      "actor": "CH-003:v1",
+      "costume": "CO-005",
+      "light": "day",
+      "prop": "none",
+      "direction": "right"
+    },
+    "start": {
+      "actor": "CH-003:v1",
+      "costume": "CO-005",
+      "light": "day",
+      "prop": "none",
+      "direction": "right"
+    },
+    "side1": "left",
+    "side2": "left"
+  },
+  "rules": [
+    [
+      "ids",
+      "unique",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "end",
+      "same_as",
+      "start"
+    ],
+    [
+      "side1",
+      "same_as",
+      "side2"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "ids": [
+        "SC01-S01",
+        "SC01-S02"
+      ],
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-CO-005"
+      ],
+      "end": {
+        "actor": "CH-003:v1",
+        "costume": "CO-005",
+        "light": "day",
+        "prop": "none",
+        "direction": "right"
+      },
+      "start": {
+        "actor": "CH-003:v1",
+        "costume": "CO-006",
+        "light": "day",
+        "prop": "none",
+        "direction": "right"
+      },
+      "side1": "left",
+      "side2": "left"
+    },
+    {
+      "ids": [
+        "SC01-S01",
+        "SC01-S02"
+      ],
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-CO-005"
+      ],
+      "end": {
+        "actor": "CH-003:v1",
+        "costume": "CO-005",
+        "light": "day",
+        "prop": "none",
+        "direction": "right"
+      },
+      "start": {
+        "actor": "CH-003:v1",
+        "costume": "CO-005",
+        "light": "day",
+        "prop": "none",
+        "direction": "right"
+      },
+      "side1": "left",
+      "side2": "right"
+    }
+  ],
+  "skill_path": "skills/director/continuity-direction/SKILL.md"
+}

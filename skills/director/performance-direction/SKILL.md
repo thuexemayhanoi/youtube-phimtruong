@@ -63,3 +63,7 @@ Biến cảm xúc trừu tượng thành hành động/gương mặt/tư thế v
 - Cảm hứng blocking-and-performance từ SHIFT-R/director-agent; nội dung diễn xuất viết độc lập cho nhân vật truyền thuyết.
 - License: MIT (SHIFT-R/director-agent) — giữ copyright/permission notice.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/director--performance-direction.json).
+- Chạy python scripts/skill_qa.py --skill director--performance-direction. PASS fixture không phải PASS media thực.

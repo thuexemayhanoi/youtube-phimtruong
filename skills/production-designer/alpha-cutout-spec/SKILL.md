@@ -64,3 +64,7 @@ Chuẩn hóa cắt nền trong suốt cho nhân vật/đạo cụ/sinh vật đ�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: AlterLab VCD photo-editor (compositing ảnh) + Canva background-removal được Tu cho phép.
 - License nguồn: MIT (AlterLab); Canva theo điều khoản dịch vụ. Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/production-designer--alpha-cutout-spec.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill production-designer--alpha-cutout-spec. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

@@ -76,3 +76,7 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 - Cảm hứng kiến trúc: AlterLab (production-manager) + film-production (quality gates, retry/diagnosis).
 - License: MIT — adapt nguyên tắc gate/chẩn đoán; sổ HOLD tự thiết kế.
 - File này tự viết cho phim trường; không sao chép văn bản, bảng biểu hay hình ảnh của nguồn.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/producer--risk-hold-management.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill producer--risk-hold-management. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

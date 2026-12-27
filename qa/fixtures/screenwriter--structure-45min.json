@@ -1,0 +1,105 @@
+{
+  "slug": "screenwriter--structure-45min",
+  "department": "screenwriter",
+  "fixture": {
+    "seconds": [
+      300,
+      360,
+      420,
+      420,
+      480,
+      420,
+      300
+    ],
+    "fps": 24,
+    "frames": 64800,
+    "ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07"
+    ]
+  },
+  "rules": [
+    [
+      "seconds",
+      "positive",
+      null
+    ],
+    [
+      "seconds",
+      "sum_eq",
+      2700
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "frames",
+      "eq",
+      64800
+    ],
+    [
+      "ids",
+      "count",
+      7
+    ],
+    [
+      "ids",
+      "unique",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "seconds": [
+        301,
+        360,
+        420,
+        420,
+        480,
+        420,
+        300
+      ],
+      "fps": 24,
+      "frames": 64800,
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "seconds": [
+        300,
+        360,
+        420,
+        420,
+        480,
+        420,
+        300
+      ],
+      "fps": 24,
+      "frames": 64800,
+      "ids": [
+        "B02",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ]
+    }
+  ],
+  "skill_path": "skills/screenwriter/structure-45min/SKILL.md"
+}

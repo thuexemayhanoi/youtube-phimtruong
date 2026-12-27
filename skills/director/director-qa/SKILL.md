@@ -63,3 +63,7 @@ Cho điểm minh bạch /10 và quyết định PASS/HOLD trước khi chuyển 
 - Cảm hứng director-review/quality-checklist và tách directorial quality vs feasibility từ SHIFT-R/director-agent; thang điểm viết độc lập.
 - License: MIT (SHIFT-R/director-agent) — giữ copyright/permission notice.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/director--director-qa.json).
+- Chạy python scripts/skill_qa.py --skill director--director-qa. PASS fixture không phải PASS media thực.

@@ -1,0 +1,79 @@
+{
+  "slug": "director--director-qa",
+  "department": "director",
+  "skill_path": "skills/director/director-qa/SKILL.md",
+  "fixture": {
+    "story_scores": [
+      8,
+      7,
+      8
+    ],
+    "production_scores": [
+      7,
+      8,
+      7
+    ],
+    "critical": false,
+    "evidence": "storyboard-reference",
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "story_scores",
+      "valid_score",
+      null
+    ],
+    [
+      "production_scores",
+      "valid_score",
+      null
+    ],
+    [
+      "critical",
+      "eq",
+      false
+    ],
+    [
+      "evidence",
+      "nonempty",
+      null
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "story_scores": [
+        8,
+        7,
+        8
+      ],
+      "production_scores": [
+        6,
+        8,
+        7
+      ],
+      "critical": false,
+      "evidence": "storyboard-reference",
+      "motion": "HOLD"
+    },
+    {
+      "story_scores": [
+        8,
+        7,
+        8
+      ],
+      "production_scores": [
+        7,
+        8,
+        7
+      ],
+      "critical": true,
+      "evidence": "storyboard-reference",
+      "motion": "HOLD"
+    }
+  ]
+}

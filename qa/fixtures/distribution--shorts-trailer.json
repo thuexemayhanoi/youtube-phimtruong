@@ -1,0 +1,90 @@
+{
+  "slug": "distribution--shorts-trailer",
+  "department": "distribution",
+  "skill_path": "skills/distribution/shorts-trailer/SKILL.md",
+  "fixture": {
+    "source": "approved-film-fixture",
+    "runtime": 2700,
+    "range": [
+      100,
+      148
+    ],
+    "profile": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "cta": "Đăng ký kênh",
+    "published": false
+  },
+  "rules": [
+    [
+      "source",
+      "eq",
+      "approved-film-fixture"
+    ],
+    [
+      "range",
+      "range_len",
+      [
+        35,
+        60
+      ]
+    ],
+    [
+      "profile",
+      "eq",
+      [
+        1080,
+        1920
+      ]
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "cta",
+      "nonempty",
+      null
+    ],
+    [
+      "published",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "source": "approved-film-fixture",
+      "runtime": 2700,
+      "range": [
+        100,
+        190
+      ],
+      "profile": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "cta": "Đăng ký kênh",
+      "published": false
+    },
+    {
+      "source": "approved-film-fixture",
+      "runtime": 2700,
+      "range": [
+        100,
+        148
+      ],
+      "profile": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "cta": "Đăng ký kênh",
+      "published": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "post-production--cut-list-edl",
+  "department": "post-production",
+  "fixture": {
+    "frames": 64800,
+    "ranges": [
+      [
+        0,
+        14400
+      ],
+      [
+        14400,
+        36000
+      ],
+      [
+        36000,
+        64800
+      ]
+    ],
+    "test_frame_count": 624,
+    "fps": 24,
+    "ids": [
+      "SC01",
+      "SC02",
+      "SC03"
+    ]
+  },
+  "rules": [
+    [
+      "frames",
+      "eq",
+      64800
+    ],
+    [
+      "ranges",
+      "partition",
+      "frames"
+    ],
+    [
+      "test_frame_count",
+      "eq",
+      624
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "ids",
+      "unique",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "frames": 64800,
+      "ranges": [
+        [
+          0,
+          14400
+        ],
+        [
+          14399,
+          36000
+        ],
+        [
+          36000,
+          64800
+        ]
+      ],
+      "test_frame_count": 624,
+      "fps": 24,
+      "ids": [
+        "SC01",
+        "SC02",
+        "SC03"
+      ]
+    },
+    {
+      "frames": 64800,
+      "ranges": [
+        [
+          0,
+          14400
+        ],
+        [
+          14400,
+          36000
+        ],
+        [
+          36000,
+          64799
+        ]
+      ],
+      "test_frame_count": 624,
+      "fps": 24,
+      "ids": [
+        "SC01",
+        "SC02",
+        "SC03"
+      ]
+    }
+  ],
+  "skill_path": "skills/post-production/cut-list-edl/SKILL.md"
+}

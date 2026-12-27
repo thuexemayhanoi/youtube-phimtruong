@@ -1,0 +1,113 @@
+{
+  "slug": "screenwriter--premise-logline",
+  "department": "screenwriter",
+  "fixture": {
+    "cast": [
+      "VN-STTT-CH-003"
+    ],
+    "goal": "Cứu dân làng",
+    "obstacle": "Lũ dâng và nghi lễ",
+    "stakes": "An nguy dân làng",
+    "choice": "Rời cung giúp dân lên núi",
+    "source": "Truyền thuyết dân gian Việt Nam",
+    "fiction": true,
+    "alternatives": [
+      "Mỵ Nương",
+      "Sơn Tinh",
+      "Dân làng"
+    ]
+  },
+  "rules": [
+    [
+      "cast",
+      "asset_pass",
+      null
+    ],
+    [
+      "goal",
+      "nonempty",
+      null
+    ],
+    [
+      "obstacle",
+      "nonempty",
+      null
+    ],
+    [
+      "stakes",
+      "nonempty",
+      null
+    ],
+    [
+      "choice",
+      "nonempty",
+      null
+    ],
+    [
+      "source",
+      "nonempty",
+      null
+    ],
+    [
+      "fiction",
+      "eq",
+      true
+    ],
+    [
+      "alternatives",
+      "count",
+      3
+    ]
+  ],
+  "negative_cases": [
+    {
+      "cast": [
+        "VN-STTT-CH-003"
+      ],
+      "goal": "Cứu dân làng",
+      "obstacle": "Lũ dâng và nghi lễ",
+      "stakes": "An nguy dân làng",
+      "choice": "",
+      "source": "Truyền thuyết dân gian Việt Nam",
+      "fiction": true,
+      "alternatives": [
+        "Mỵ Nương",
+        "Sơn Tinh",
+        "Dân làng"
+      ]
+    },
+    {
+      "cast": [
+        "VN-STTT-CH-003"
+      ],
+      "goal": "Cứu dân làng",
+      "obstacle": "Lũ dâng và nghi lễ",
+      "stakes": "An nguy dân làng",
+      "choice": "Rời cung giúp dân lên núi",
+      "source": "Truyền thuyết dân gian Việt Nam",
+      "fiction": false,
+      "alternatives": [
+        "Mỵ Nương",
+        "Sơn Tinh",
+        "Dân làng"
+      ]
+    },
+    {
+      "cast": [
+        "VN-STTT-CH-999"
+      ],
+      "goal": "Cứu dân làng",
+      "obstacle": "Lũ dâng và nghi lễ",
+      "stakes": "An nguy dân làng",
+      "choice": "Rời cung giúp dân lên núi",
+      "source": "Truyền thuyết dân gian Việt Nam",
+      "fiction": true,
+      "alternatives": [
+        "Mỵ Nương",
+        "Sơn Tinh",
+        "Dân làng"
+      ]
+    }
+  ],
+  "skill_path": "skills/screenwriter/premise-logline/SKILL.md"
+}

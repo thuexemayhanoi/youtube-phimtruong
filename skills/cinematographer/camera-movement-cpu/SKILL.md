@@ -63,3 +63,7 @@ Cho cảm giác điện ảnh bằng chuyển động đo được, render CPU 4
 - Cảm hứng 22 moves/look-alike và giới hạn depth-parallax từ AustinZ21/cinematic-skills; giới hạn CPU viết độc lập, không dùng script/weights nguồn.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE); lưu ý weights Depth Anything V2 Large của nguồn là non-commercial — không dùng.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/cinematographer--camera-movement-cpu.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill cinematographer--camera-movement-cpu. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

@@ -1,0 +1,55 @@
+{
+  "slug": "screenwriter--script-format",
+  "department": "screenwriter",
+  "skill_path": "skills/screenwriter/script-format/SKILL.md",
+  "fixture": {
+    "scene": "SC-01",
+    "slugline": "NGOẠI – LÀNG – SÁNG",
+    "speaker": "MỴ NƯƠNG",
+    "action": "Mỵ Nương ra hiệu.",
+    "dialogue": "Lên núi!"
+  },
+  "rules": [
+    [
+      "scene",
+      "regex",
+      "SC-[0-9]+"
+    ],
+    [
+      "slugline",
+      "regex",
+      "(NỘI|NGOẠI) – .+ – .+"
+    ],
+    [
+      "speaker",
+      "eq",
+      "MỴ NƯƠNG"
+    ],
+    [
+      "action",
+      "nonempty",
+      null
+    ],
+    [
+      "dialogue",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "scene": "SC-01",
+      "slugline": "Làng sáng",
+      "speaker": "MỴ NƯƠNG",
+      "action": "Mỵ Nương ra hiệu.",
+      "dialogue": "Lên núi!"
+    },
+    {
+      "scene": "SC-01",
+      "slugline": "NGOẠI – LÀNG – SÁNG",
+      "speaker": "MỴ NƯƠNG",
+      "action": "Mỵ Nương ra hiệu.",
+      "dialogue": ""
+    }
+  ]
+}

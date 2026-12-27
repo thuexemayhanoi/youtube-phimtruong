@@ -77,3 +77,7 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 - Cảm hứng kiến trúc: full-production (catalog.json/sources.json quản trị thư viện) + film-production (design-production-assets).
 - License: MIT — adapt ý tưởng catalog/manifest; schema tự thiết kế cho phim trường.
 - File này tự viết cho phim trường; không sao chép văn bản, bảng biểu hay hình ảnh của nguồn.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/producer--asset-library-governance.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill producer--asset-library-governance. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

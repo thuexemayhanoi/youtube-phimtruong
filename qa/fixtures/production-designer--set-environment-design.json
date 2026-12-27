@@ -1,0 +1,82 @@
+{
+  "slug": "production-designer--set-environment-design",
+  "department": "production-designer",
+  "skill_path": "skills/production-designer/set-environment-design/SKILL.md",
+  "fixture": {
+    "sets": [
+      "VN-STTT-EN-001"
+    ],
+    "axis": "núi-trái nước-phải",
+    "layers": [
+      "fg",
+      "mg",
+      "bg"
+    ],
+    "anchors": [
+      "đỉnh núi",
+      "cổng làng"
+    ],
+    "fiction": true
+  },
+  "rules": [
+    [
+      "sets",
+      "asset_pass",
+      null
+    ],
+    [
+      "axis",
+      "nonempty",
+      null
+    ],
+    [
+      "layers",
+      "count",
+      3
+    ],
+    [
+      "anchors",
+      "unique",
+      null
+    ],
+    [
+      "fiction",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "sets": [
+        "VN-STTT-EN-001"
+      ],
+      "axis": "núi-trái nước-phải",
+      "layers": [
+        "fg",
+        "mg",
+        "bg"
+      ],
+      "anchors": [
+        "đỉnh núi",
+        "đỉnh núi"
+      ],
+      "fiction": true
+    },
+    {
+      "sets": [
+        "VN-STTT-EN-001"
+      ],
+      "axis": "núi-trái nước-phải",
+      "layers": [
+        "fg",
+        "mg",
+        "bg"
+      ],
+      "anchors": [
+        "đỉnh núi",
+        "cổng làng"
+      ],
+      "fiction": false
+    }
+  ]
+}

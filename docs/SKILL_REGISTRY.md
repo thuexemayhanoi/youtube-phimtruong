@@ -125,3 +125,12 @@ Khảo sát 266 skill/module từ 10 repo nguồn; chọn lọc, loại trùng/l
 | title-thumbnail | 8.5 | `skills/distribution/title-thumbnail/SKILL.md` |
 | upload-scheduling | 9.0 | `skills/distribution/upload-scheduling/SKILL.md` |
 | youtube-seo | 8.5 | `skills/distribution/youtube-seo/SKILL.md` |
+
+## Lớp QA thực thi độc lập (không thêm skill trùng)
+64 skill chi tiết × 1 fixture, 8 router. **Không mở thêm 32 thư mục SKILL.md trùng.** 32 hợp đồng chuyên sâu từ nghiên cứu đã gộp vào skill hiện có, 32 hợp đồng còn lại tự kiểm thử. Mỗi skill đã có QA_CONTRACT.md và liên kết fixture cụ thể.
+
+- [QA Matrix thực thi 64 skill](../qa/SKILL_CONTRACT_MATRIX.csv): 64/64 PASS, điểm 8/10 phạm vi contract. Đây là điểm có bằng chứng chạy thực tế trên fixture; điểm khảo sát ban đầu phía trên và qa/SKILL_MATRIX_64.csv được giữ nguyên như lịch sử checkpoint, không đồng nghĩa QA nghệ thuật.
+- [QA evidence](../qa/evidence/skill-qa.json): 64 positive, 373 missing-field rejected, 155 wrong-value rejected, test chart CPU 48 frames.
+- [Audit 10 nguồn ghim commit, license/dependency](skill-research/PINNED_SOURCE_AUDIT.md).
+- Chạy python scripts/skill_qa.py --skill department--skill-name. Có thể kiểm JSON đầu ra riêng với --input path/to/handoff.json; fixture/hợp đồng hiện dành cho pilot, khi đổi project phải cập nhật giới hạn qua Producer.
+- 2 điểm còn lại dành cho thử nghiệm live/creative review. Motion, diễn xuất, bản phim master vẫn HOLD, không đánh giá từ chart hoặc metadata.

@@ -56,3 +56,10 @@ Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), ch�
 - Định tuyến theo bộ phận: producer (kế hoạch/quota/checkpoint/QA gate), screenwriter (kịch bản 45p), director (breakdown/shot/blocking), cinematographer (camera/ánh sáng), production-designer (nhân vật/trang phục/đạo cụ/bối cảnh/alpha), vfx-supervisor (keyframe/motion package/compositing), post-production (dựng/âm thanh/màu/SRT/xuất bản), distribution (SEO/thumbnail/lịch đăng chờ duyệt).
 - Trước khi làm một đầu việc, đọc SKILL.md của bộ phận tương ứng và áp QA gate của skill đó (PASS ≥7/10, dưới 7 sửa hoặc HOLD, không PASS không bằng chứng).
 - Không sao chép nội dung kho proprietary/không rõ phép; không chạy code/cài dependency nguồn khi chưa audit + pin commit; không mua API/tín dụng; không tự đăng nội dung khi chưa được duyệt.
+
+## 8. QA thực thi và bảo toàn thư viện (bổ sung sau hội tụ)
+- 64 skill hiện có ở skills/<department>/<skill>/SKILL.md, 8 router ở skills/<department>/SKILL.md. Các QA_CONTRACT.md là hướng dẫn/bài test hỗ trợ, **không tính thêm skill**. Không cài thêm bản trùng, không ghi đè native skills.
+- Mỗi skill chi tiết có fixture; đọc QA_CONTRACT.md, chạy python scripts/skill_qa.py --skill department--skill-name. Có thể kiểm handoff JSON bằng --input path/to/handoff.json. Toàn bộ chạy offline; --media chỉ test chart CPU 2 giây và audio silence, không render phim hàng loạt.
+- Đọc qa/SKILL_CONTRACT_MATRIX.csv (64 skill; QA hợp đồng 8/10 với đối chứng lỗi) và qa/evidence/skill-qa.json, không đánh đồng với QA hình/chuyển động/nghe. Bảo lưu qa/SKILL_MATRIX.csv và qa/SKILL_MATRIX_64.csv cho checkpoint trước.
+- Phạm vi 800 ID V1 = bốn phim trường ×200, pilot VN-STTT có 120 ID RIÊNG, không cộng/gộp vào 800. Asset PASS tĩnh, 2 ID CH-012/014 HOLD và keyframe/animatic không phải real motion PASS.
+- [Audit 10 nguồn ghim commit](docs/skill-research/PINNED_SOURCE_AUDIT.md) xác định license và dependencies; không chạy installer hay script không tin cậy, không mua dịch vụ, không tự đăng YouTube.

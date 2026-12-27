@@ -63,3 +63,7 @@ Khóa địa lý cảnh để mọi shot/keyframe cùng một không gian, trán
 - Cảm hứng blocking/performance từ SHIFT-R/director-agent và zhangzhangco/film-production-skills (plan-camera-shots); viết lại độc lập.
 - License: MIT (SHIFT-R/director-agent; zhangzhangco/film-production-skills) — giữ notice khi phân phối.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--blocking-staging.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill director--blocking-staging. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

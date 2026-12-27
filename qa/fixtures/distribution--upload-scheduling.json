@@ -1,0 +1,99 @@
+{
+  "slug": "distribution--upload-scheduling",
+  "department": "distribution",
+  "fixture": {
+    "channel": "UC-fixture-vn",
+    "approved_channel": "UC-fixture-vn",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "day_time": "2027-03-22T19:30:00+07:00",
+    "existing_times": [
+      "2027-03-21T19:30:00+07:00"
+    ],
+    "approval": true,
+    "existing_id": "",
+    "dry_run": true
+  },
+  "rules": [
+    [
+      "channel",
+      "same_as",
+      "approved_channel"
+    ],
+    [
+      "sha256",
+      "hash_sha256",
+      null
+    ],
+    [
+      "day_time",
+      "release_collision_free",
+      "existing_times"
+    ],
+    [
+      "approval",
+      "eq",
+      true
+    ],
+    [
+      "existing_id",
+      "eq",
+      ""
+    ],
+    [
+      "dry_run",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "channel": "UC-fixture-vn",
+      "approved_channel": "UC-fixture-vn",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "day_time": "2027-03-22T19:30:00+07:00",
+      "existing_times": [
+        "2027-03-21T19:30:00+07:00"
+      ],
+      "approval": false,
+      "existing_id": "",
+      "dry_run": true
+    },
+    {
+      "channel": "UC-other",
+      "approved_channel": "UC-fixture-vn",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "day_time": "2027-03-22T19:30:00+07:00",
+      "existing_times": [
+        "2027-03-21T19:30:00+07:00"
+      ],
+      "approval": true,
+      "existing_id": "",
+      "dry_run": true
+    },
+    {
+      "channel": "UC-fixture-vn",
+      "approved_channel": "UC-fixture-vn",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "day_time": "2027-03-21T19:30:00+07:00",
+      "existing_times": [
+        "2027-03-21T19:30:00+07:00"
+      ],
+      "approval": true,
+      "existing_id": "",
+      "dry_run": true
+    },
+    {
+      "channel": "UC-fixture-vn",
+      "approved_channel": "UC-fixture-vn",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "day_time": "2027-03-22T19:30:00+07:00",
+      "existing_times": [
+        "2027-03-21T19:30:00+07:00"
+      ],
+      "approval": true,
+      "existing_id": "already-uploaded",
+      "dry_run": true
+    }
+  ],
+  "skill_path": "skills/distribution/upload-scheduling/SKILL.md"
+}

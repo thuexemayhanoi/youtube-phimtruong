@@ -1,0 +1,69 @@
+{
+  "slug": "production-designer--creature-design-count",
+  "department": "production-designer",
+  "skill_path": "skills/production-designer/creature-design-count/SKILL.md",
+  "fixture": {
+    "elephant": 7,
+    "horse": 10,
+    "expected": 9,
+    "hold_ids": [
+      "VN-STTT-CH-012",
+      "VN-STTT-CH-014"
+    ],
+    "promote": false
+  },
+  "rules": [
+    [
+      "elephant",
+      "different_from",
+      "expected"
+    ],
+    [
+      "horse",
+      "different_from",
+      "expected"
+    ],
+    [
+      "expected",
+      "eq",
+      9
+    ],
+    [
+      "hold_ids",
+      "asset_ids",
+      null
+    ],
+    [
+      "hold_ids",
+      "eq",
+      [
+        "VN-STTT-CH-012",
+        "VN-STTT-CH-014"
+      ]
+    ],
+    [
+      "promote",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "elephant": 7,
+      "horse": 10,
+      "expected": 9,
+      "hold_ids": [
+        "VN-STTT-CH-012",
+        "VN-STTT-CH-014"
+      ],
+      "promote": true
+    },
+    {
+      "elephant": 7,
+      "horse": 10,
+      "expected": 9,
+      "hold_ids": [],
+      "promote": false
+    }
+  ]
+}

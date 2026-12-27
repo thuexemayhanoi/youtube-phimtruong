@@ -1,0 +1,55 @@
+{
+  "slug": "distribution--pinned-comment-cta",
+  "department": "distribution",
+  "skill_path": "skills/distribution/pinned-comment-cta/SKILL.md",
+  "fixture": {
+    "film_id": "STTT-PILOT",
+    "question": "Bạn chọn cách cứu làng nào?",
+    "cta": "Đăng ký để xem phim mới",
+    "approved": false,
+    "posted": false
+  },
+  "rules": [
+    [
+      "film_id",
+      "nonempty",
+      null
+    ],
+    [
+      "question",
+      "nonempty",
+      null
+    ],
+    [
+      "cta",
+      "nonempty",
+      null
+    ],
+    [
+      "approved",
+      "eq",
+      false
+    ],
+    [
+      "posted",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "film_id": "STTT-PILOT",
+      "question": "",
+      "cta": "Đăng ký để xem phim mới",
+      "approved": false,
+      "posted": false
+    },
+    {
+      "film_id": "STTT-PILOT",
+      "question": "Bạn chọn cách cứu làng nào?",
+      "cta": "Đăng ký để xem phim mới",
+      "approved": false,
+      "posted": true
+    }
+  ]
+}

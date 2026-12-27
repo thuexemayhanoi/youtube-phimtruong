@@ -1,0 +1,105 @@
+{
+  "slug": "production-designer--material-palette",
+  "department": "production-designer",
+  "fixture": {
+    "materials": [
+      "gỗ",
+      "tre",
+      "đồng",
+      "vải"
+    ],
+    "unit": "m",
+    "actor_height": 1.7,
+    "historical_status": "interpretation",
+    "asset_ids": [
+      "VN-STTT-EN-001",
+      "VN-STTT-CO-001"
+    ]
+  },
+  "rules": [
+    [
+      "materials",
+      "all_in",
+      [
+        "gỗ",
+        "tre",
+        "đồng",
+        "vải",
+        "đất",
+        "đá",
+        "da"
+      ]
+    ],
+    [
+      "unit",
+      "eq",
+      "m"
+    ],
+    [
+      "actor_height",
+      "between",
+      [
+        1,
+        2.5
+      ]
+    ],
+    [
+      "historical_status",
+      "eq",
+      "interpretation"
+    ],
+    [
+      "asset_ids",
+      "asset_pass",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "materials": [
+        "nhựa hiện đại",
+        "tre",
+        "đồng",
+        "vải"
+      ],
+      "unit": "m",
+      "actor_height": 1.7,
+      "historical_status": "interpretation",
+      "asset_ids": [
+        "VN-STTT-EN-001",
+        "VN-STTT-CO-001"
+      ]
+    },
+    {
+      "materials": [
+        "gỗ",
+        "tre",
+        "đồng",
+        "vải"
+      ],
+      "unit": "",
+      "actor_height": 1.7,
+      "historical_status": "interpretation",
+      "asset_ids": [
+        "VN-STTT-EN-001",
+        "VN-STTT-CO-001"
+      ]
+    },
+    {
+      "materials": [
+        "gỗ",
+        "tre",
+        "đồng",
+        "vải"
+      ],
+      "unit": "m",
+      "actor_height": 1.7,
+      "historical_status": "documented",
+      "asset_ids": [
+        "VN-STTT-EN-001",
+        "VN-STTT-CO-001"
+      ]
+    }
+  ],
+  "skill_path": "skills/production-designer/material-palette/SKILL.md"
+}
