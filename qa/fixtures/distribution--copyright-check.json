@@ -1,0 +1,68 @@
+{
+  "slug": "distribution--copyright-check",
+  "department": "distribution",
+  "skill_path": "skills/distribution/copyright-check/SKILL.md",
+  "fixture": {
+    "assets": [
+      "VN-STTT-CH-001",
+      "VN-STTT-EN-001"
+    ],
+    "music_rights": "not-in-fixture",
+    "font_rights": "verified",
+    "license_gate": "HOLD",
+    "release": false
+  },
+  "rules": [
+    [
+      "assets",
+      "asset_rights",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "music_rights",
+      "eq",
+      "not-in-fixture"
+    ],
+    [
+      "font_rights",
+      "nonempty",
+      null
+    ],
+    [
+      "license_gate",
+      "eq",
+      "HOLD"
+    ],
+    [
+      "release",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "assets": [
+        "VN-STTT-CH-999"
+      ],
+      "music_rights": "not-in-fixture",
+      "font_rights": "verified",
+      "license_gate": "HOLD",
+      "release": false
+    },
+    {
+      "assets": [
+        "VN-STTT-CH-001",
+        "VN-STTT-EN-001"
+      ],
+      "music_rights": "not-in-fixture",
+      "font_rights": "verified",
+      "license_gate": "HOLD",
+      "release": true
+    }
+  ]
+}

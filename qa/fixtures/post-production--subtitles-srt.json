@@ -1,0 +1,97 @@
+{
+  "slug": "post-production--subtitles-srt",
+  "department": "post-production",
+  "fixture": {
+    "duration_ms": 26000,
+    "cues": [
+      [
+        100,
+        2400,
+        "Đưa dân lên núi!"
+      ],
+      [
+        2500,
+        4700,
+        "Mỵ Nương, đi thôi."
+      ]
+    ],
+    "encoding": "utf-8",
+    "sync": "HOLD"
+  },
+  "rules": [
+    [
+      "duration_ms",
+      "ge",
+      1
+    ],
+    [
+      "cues",
+      "captions",
+      "duration_ms"
+    ],
+    [
+      "encoding",
+      "eq",
+      "utf-8"
+    ],
+    [
+      "sync",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "duration_ms": 26000,
+      "cues": [
+        [
+          100,
+          2400,
+          "Đưa dân lên núi!"
+        ],
+        [
+          2300,
+          4700,
+          "Mỵ Nương, đi thôi."
+        ]
+      ],
+      "encoding": "utf-8",
+      "sync": "HOLD"
+    },
+    {
+      "duration_ms": 26000,
+      "cues": [
+        [
+          100,
+          2400,
+          "Đưa dân lên núi!"
+        ],
+        [
+          2500,
+          4700,
+          ""
+        ]
+      ],
+      "encoding": "utf-8",
+      "sync": "HOLD"
+    },
+    {
+      "duration_ms": 26000,
+      "cues": [
+        [
+          100,
+          2400,
+          "Đưa dân lên núi!"
+        ],
+        [
+          2500,
+          27000,
+          "Mỵ Nương, đi thôi."
+        ]
+      ],
+      "encoding": "utf-8",
+      "sync": "HOLD"
+    }
+  ],
+  "skill_path": "skills/post-production/subtitles-srt/SKILL.md"
+}

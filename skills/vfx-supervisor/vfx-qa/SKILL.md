@@ -64,3 +64,7 @@ Chấm mọi shot/hiệu ứng VFX theo thang /10 thống nhất, quyết PASS/H
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: cinematic still-to-film QA (flash/contact-sheet) + film-production review-and-assemble.
 - License nguồn: MIT (AustinZ21; zhangzhangco). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/vfx-supervisor--vfx-qa.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill vfx-supervisor--vfx-qa. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

@@ -1,0 +1,93 @@
+{
+  "slug": "production-designer--costume-design",
+  "department": "production-designer",
+  "skill_path": "skills/production-designer/costume-design/SKILL.md",
+  "fixture": {
+    "costume": [
+      "VN-STTT-CO-001"
+    ],
+    "character": [
+      "VN-STTT-CH-001"
+    ],
+    "angles": [
+      "front",
+      "back",
+      "3-4"
+    ],
+    "palette": [
+      "nâu đất",
+      "đồng"
+    ],
+    "variant": "v1"
+  },
+  "rules": [
+    [
+      "costume",
+      "asset_pass",
+      null
+    ],
+    [
+      "character",
+      "asset_pass",
+      null
+    ],
+    [
+      "angles",
+      "count",
+      3
+    ],
+    [
+      "angles",
+      "unique",
+      null
+    ],
+    [
+      "palette",
+      "nonempty",
+      null
+    ],
+    [
+      "variant",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "costume": [
+        "VN-STTT-CO-999"
+      ],
+      "character": [
+        "VN-STTT-CH-001"
+      ],
+      "angles": [
+        "front",
+        "back",
+        "3-4"
+      ],
+      "palette": [
+        "nâu đất",
+        "đồng"
+      ],
+      "variant": "v1"
+    },
+    {
+      "costume": [
+        "VN-STTT-CO-001"
+      ],
+      "character": [
+        "VN-STTT-CH-001"
+      ],
+      "angles": [
+        "front",
+        "front",
+        "3-4"
+      ],
+      "palette": [
+        "nâu đất",
+        "đồng"
+      ],
+      "variant": "v1"
+    }
+  ]
+}

@@ -64,3 +64,7 @@ Thiết kế hạt (bọt, bụi, lá, tia lửa, đom đóm thần) đẹp mà 
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: Gorden-vfx (particles + mô phỏng vật lý numpy/scipy).
 - License nguồn: Apache-2.0 (GordenSun). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/vfx-supervisor--particle-effects-cpu.json).
+- Chạy python scripts/skill_qa.py --skill vfx-supervisor--particle-effects-cpu. PASS fixture không phải PASS media thực.

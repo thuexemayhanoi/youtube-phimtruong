@@ -1,0 +1,108 @@
+{
+  "slug": "screenwriter--dialogue-vietnamese",
+  "department": "screenwriter",
+  "fixture": {
+    "speaker": [
+      "VN-STTT-CH-003"
+    ],
+    "line": "Đưa mọi người lên núi ngay!",
+    "words": 6,
+    "seconds": 4,
+    "pause": 1,
+    "speech_s": 3,
+    "emotion": "quyết tâm",
+    "tts_final": false
+  },
+  "rules": [
+    [
+      "speaker",
+      "asset_pass",
+      null
+    ],
+    [
+      "line",
+      "nonempty",
+      null
+    ],
+    [
+      "seconds",
+      "ge",
+      1
+    ],
+    [
+      "pause",
+      "ge",
+      0
+    ],
+    [
+      "seconds",
+      "diff_ge",
+      [
+        "pause",
+        1
+      ]
+    ],
+    [
+      "speech_s",
+      "eq",
+      3
+    ],
+    [
+      "words",
+      "ratio_le",
+      [
+        "speech_s",
+        2.5
+      ]
+    ],
+    [
+      "emotion",
+      "nonempty",
+      null
+    ],
+    [
+      "tts_final",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "speaker": [
+        "VN-STTT-CH-003"
+      ],
+      "line": "Đưa mọi người lên núi ngay!",
+      "words": 6,
+      "seconds": 4,
+      "pause": 1,
+      "speech_s": 1,
+      "emotion": "quyết tâm",
+      "tts_final": false
+    },
+    {
+      "speaker": [
+        "VN-STTT-CH-003"
+      ],
+      "line": "Đưa mọi người lên núi ngay!",
+      "words": 6,
+      "seconds": 0,
+      "pause": 1,
+      "speech_s": 3,
+      "emotion": "quyết tâm",
+      "tts_final": false
+    },
+    {
+      "speaker": [
+        "VN-STTT-CH-003"
+      ],
+      "line": "Đưa mọi người lên núi ngay!",
+      "words": 12,
+      "seconds": 4,
+      "pause": 1,
+      "speech_s": 3,
+      "emotion": "quyết tâm",
+      "tts_final": false
+    }
+  ],
+  "skill_path": "skills/screenwriter/dialogue-vietnamese/SKILL.md"
+}

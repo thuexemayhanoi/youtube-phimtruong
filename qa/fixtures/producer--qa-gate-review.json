@@ -1,0 +1,114 @@
+{
+  "slug": "producer--qa-gate-review",
+  "department": "producer",
+  "fixture": {
+    "animatic_s": 26,
+    "fps": 24,
+    "frames": 624,
+    "scores": [
+      8,
+      8,
+      7
+    ],
+    "evidence": "manifest:animatic",
+    "critical": false,
+    "motion": "HOLD",
+    "actual_visual": true
+  },
+  "rules": [
+    [
+      "animatic_s",
+      "duration_matches",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "scores",
+      "valid_score",
+      null
+    ],
+    [
+      "evidence",
+      "nonempty",
+      null
+    ],
+    [
+      "critical",
+      "eq",
+      false
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ],
+    [
+      "actual_visual",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "animatic_s": 26,
+      "fps": 24,
+      "frames": 64800,
+      "scores": [
+        8,
+        8,
+        7
+      ],
+      "evidence": "manifest:animatic",
+      "critical": false,
+      "motion": "HOLD",
+      "actual_visual": true
+    },
+    {
+      "animatic_s": 26,
+      "fps": 24,
+      "frames": 624,
+      "scores": [
+        8,
+        8,
+        6
+      ],
+      "evidence": "manifest:animatic",
+      "critical": false,
+      "motion": "HOLD",
+      "actual_visual": true
+    },
+    {
+      "animatic_s": 26,
+      "fps": 24,
+      "frames": 624,
+      "scores": [
+        8,
+        8,
+        7
+      ],
+      "evidence": "manifest:animatic",
+      "critical": false,
+      "motion": "HOLD",
+      "actual_visual": false
+    },
+    {
+      "animatic_s": 26,
+      "fps": 24,
+      "frames": 624,
+      "scores": [
+        8,
+        8,
+        7
+      ],
+      "evidence": "manifest:animatic",
+      "critical": false,
+      "motion": "PASS",
+      "actual_visual": true
+    }
+  ],
+  "skill_path": "skills/producer/qa-gate-review/SKILL.md"
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "cinematographer--plate-capture-spec",
+  "department": "cinematographer",
+  "skill_path": "skills/cinematographer/plate-capture-spec/SKILL.md",
+  "fixture": {
+    "shot": "SC01-S01",
+    "frame_w": 1280,
+    "plate_w": 1440,
+    "pan_px": 120,
+    "layers": [
+      "fg",
+      "mg",
+      "bg"
+    ],
+    "version": "v1"
+  },
+  "rules": [
+    [
+      "shot",
+      "regex",
+      "SC[0-9]+-S[0-9]+"
+    ],
+    [
+      "plate_w",
+      "diff_ge",
+      [
+        "frame_w",
+        120
+      ]
+    ],
+    [
+      "pan_px",
+      "eq",
+      120
+    ],
+    [
+      "layers",
+      "count",
+      3
+    ],
+    [
+      "layers",
+      "unique",
+      null
+    ],
+    [
+      "version",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "shot": "SC01-S01",
+      "frame_w": 1280,
+      "plate_w": 1280,
+      "pan_px": 120,
+      "layers": [
+        "fg",
+        "mg",
+        "bg"
+      ],
+      "version": "v1"
+    },
+    {
+      "shot": "SC01-S01",
+      "frame_w": 1280,
+      "plate_w": 1440,
+      "pan_px": 120,
+      "layers": [
+        "fg",
+        "fg",
+        "bg"
+      ],
+      "version": "v1"
+    }
+  ]
+}

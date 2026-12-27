@@ -24,3 +24,8 @@ Chạy `python3 qa/check.py plan.json` với Python 3.9+ từ gốc kho. Bộ ki
 | 8 | Distribution | Bản phim, metadata | SEO, thumbnail, lịch đăng chờ duyệt | 8 |
 
 Nguyên tắc: một đầu mối tích hợp; mỗi agent một nhóm file tránh xung đột; checkpoint mỗi lô; CPU-first 480–720p (tối đa 1080p), 24fps; không render hàng loạt khi tích hợp skill; không mua API/tín dụng; chuyển động thật chưa có thì MOTION-HOLD/KEYFRAME-READY, không PASS bằng ảnh tĩnh.
+
+## Gate bằng chứng theo 8 bộ phận
+Producer khóa phạm vi và budget, Screenwriter khóa beat/scene, Director khóa shot/cut, Cinematographer khóa camera/ánh sáng, Production Designer khóa phiên bản asset, VFX Supervisor khóa layer/timing/motion test, Post-production khóa timeline/audio/SRT/encode, Distribution chuẩn bị gói phát hành. Lead hợp nhất đầu ra độc lập theo một Matrix và checkpoint, không chỉnh tài sản cùng lúc.
+
+**Định tuyến thực thi:** mỗi skill hiện có QA_CONTRACT.md; chạy fixture tương ứng trước khi dùng và kiểm handoff JSON với --input khi phù hợp. [Matrix QA mới](../qa/SKILL_CONTRACT_MATRIX.csv) chỉ kiểm hợp đồng dữ liệu/logic; không kết luận phim đạt nghệ thuật. QA asset thực và quyền phát hành là các gate riêng.

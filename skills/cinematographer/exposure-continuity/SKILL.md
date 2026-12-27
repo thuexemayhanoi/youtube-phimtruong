@@ -63,3 +63,7 @@ Tránh nhảy sáng gây giật khi dựng, giữ mặt chủ thể và chi ti�
 - Cảm hứng finishing/QA sáng từ AustinZ21/cinematic-skills và continuity từ SHIFT-R/director-agent; thang đo viết độc lập.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE; SHIFT-R/director-agent).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/cinematographer--exposure-continuity.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill cinematographer--exposure-continuity. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

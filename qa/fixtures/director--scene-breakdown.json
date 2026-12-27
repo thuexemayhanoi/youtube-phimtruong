@@ -1,0 +1,83 @@
+{
+  "slug": "director--scene-breakdown",
+  "department": "director",
+  "fixture": {
+    "goal": "Mỵ Nương hiểu nguy cơ",
+    "obstacle": "Triều đình hoang mang",
+    "state_in": "chưa biết",
+    "state_out": "quyết sơ tán",
+    "beats": [
+      "nhìn nước dâng",
+      "ra hiệu"
+    ],
+    "assets": [
+      "VN-STTT-CH-003",
+      "VN-STTT-EN-004"
+    ],
+    "fiction": true
+  },
+  "rules": [
+    [
+      "goal",
+      "nonempty",
+      null
+    ],
+    [
+      "obstacle",
+      "nonempty",
+      null
+    ],
+    [
+      "state_out",
+      "different_from",
+      "state_in"
+    ],
+    [
+      "beats",
+      "nonempty",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "fiction",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "goal": "Mỵ Nương hiểu nguy cơ",
+      "obstacle": "Triều đình hoang mang",
+      "state_in": "chưa biết",
+      "state_out": "chưa biết",
+      "beats": [
+        "nhìn nước dâng",
+        "ra hiệu"
+      ],
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-EN-004"
+      ],
+      "fiction": true
+    },
+    {
+      "goal": "Mỵ Nương hiểu nguy cơ",
+      "obstacle": "Triều đình hoang mang",
+      "state_in": "chưa biết",
+      "state_out": "quyết sơ tán",
+      "beats": [
+        "nhìn nước dâng",
+        "ra hiệu"
+      ],
+      "assets": [
+        "VN-STTT-CH-012"
+      ],
+      "fiction": true
+    }
+  ],
+  "skill_path": "skills/director/scene-breakdown/SKILL.md"
+}

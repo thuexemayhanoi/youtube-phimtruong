@@ -1,0 +1,68 @@
+{
+  "slug": "producer--asset-library-governance",
+  "department": "producer",
+  "fixture": {
+    "assets": [
+      "VN-STTT-CH-001",
+      "VN-STTT-CO-001",
+      "VN-STTT-PR-001",
+      "VN-STTT-EN-001"
+    ],
+    "v1": 800,
+    "vn": 120
+  },
+  "rules": [
+    [
+      "assets",
+      "unique",
+      null
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ],
+    [
+      "assets",
+      "asset_rights",
+      null
+    ],
+    [
+      "v1",
+      "eq",
+      800
+    ],
+    [
+      "vn",
+      "eq",
+      120
+    ]
+  ],
+  "negative_cases": [
+    {
+      "assets": [
+        "VN-STTT-CH-012"
+      ],
+      "v1": 800,
+      "vn": 120
+    },
+    {
+      "assets": [
+        "VN-STTT-PR-999"
+      ],
+      "v1": 800,
+      "vn": 120
+    },
+    {
+      "assets": [
+        "VN-STTT-CH-001",
+        "VN-STTT-CO-001",
+        "VN-STTT-PR-001",
+        "VN-STTT-EN-001"
+      ],
+      "v1": 920,
+      "vn": 120
+    }
+  ],
+  "skill_path": "skills/producer/asset-library-governance/SKILL.md"
+}

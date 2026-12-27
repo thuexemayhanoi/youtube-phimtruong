@@ -63,3 +63,7 @@ description: "Kể chuyện bằng hình: motif thị giác, ẩn dụ, nhịp h
 - Cảm hứng phân tích kịch tính/hình ảnh từ SHIFT-R/director-agent và AustinZ21/cinematic-skills (cheat-sheet cảm xúc); viết lại độc lập.
 - License: MIT (SHIFT-R/director-agent; AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/director--visual-storytelling.json).
+- Chạy python scripts/skill_qa.py --skill director--visual-storytelling. PASS fixture không phải PASS media thực.

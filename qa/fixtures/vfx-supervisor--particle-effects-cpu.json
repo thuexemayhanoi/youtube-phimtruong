@@ -1,0 +1,78 @@
+{
+  "slug": "vfx-supervisor--particle-effects-cpu",
+  "department": "vfx-supervisor",
+  "skill_path": "skills/vfx-supervisor/particle-effects-cpu/SKILL.md",
+  "fixture": {
+    "profile": [
+      854,
+      480
+    ],
+    "particles": 650,
+    "seed": 21,
+    "lifetime": 48,
+    "direction": "gió biển",
+    "fps": 24
+  },
+  "rules": [
+    [
+      "profile",
+      "eq",
+      [
+        854,
+        480
+      ]
+    ],
+    [
+      "particles",
+      "between",
+      [
+        1,
+        800
+      ]
+    ],
+    [
+      "seed",
+      "ge",
+      0
+    ],
+    [
+      "lifetime",
+      "ge",
+      1
+    ],
+    [
+      "direction",
+      "nonempty",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ]
+  ],
+  "negative_cases": [
+    {
+      "profile": [
+        854,
+        480
+      ],
+      "particles": 1000,
+      "seed": 21,
+      "lifetime": 48,
+      "direction": "gió biển",
+      "fps": 24
+    },
+    {
+      "profile": [
+        854,
+        480
+      ],
+      "particles": 650,
+      "seed": 21,
+      "lifetime": 0,
+      "direction": "gió biển",
+      "fps": 24
+    }
+  ]
+}

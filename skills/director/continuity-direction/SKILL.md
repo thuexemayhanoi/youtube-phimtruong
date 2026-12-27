@@ -63,3 +63,7 @@ Phát hiện lỗi nhảy hình trước khi sản xuất/dựng, với báo cá
 - Cảm hứng continuity-rules/multi-shot audit từ SHIFT-R/director-agent; quy trình audit viết độc lập.
 - License: MIT (SHIFT-R/director-agent) — giữ notice khi phân phối bản phái sinh.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--continuity-direction.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill director--continuity-direction. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

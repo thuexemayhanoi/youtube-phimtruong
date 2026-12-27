@@ -1,0 +1,74 @@
+{
+  "slug": "production-designer--character-identity-sheet",
+  "department": "production-designer",
+  "fixture": {
+    "asset": [
+      "VN-STTT-CH-001",
+      "VN-STTT-CO-001"
+    ],
+    "identity1": "CH-001/v1-face",
+    "identity2": "CH-001/v1-face",
+    "wardrobe1": "CO-001",
+    "wardrobe2": "CO-001",
+    "materials": [
+      "đồng",
+      "vải",
+      "da"
+    ]
+  },
+  "rules": [
+    [
+      "asset",
+      "asset_pass",
+      null
+    ],
+    [
+      "identity1",
+      "same_as",
+      "identity2"
+    ],
+    [
+      "wardrobe1",
+      "same_as",
+      "wardrobe2"
+    ],
+    [
+      "materials",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "asset": [
+        "VN-STTT-CH-001",
+        "VN-STTT-CO-001"
+      ],
+      "identity1": "CH-001/v1-face",
+      "identity2": "CH-002/v1-face",
+      "wardrobe1": "CO-001",
+      "wardrobe2": "CO-001",
+      "materials": [
+        "đồng",
+        "vải",
+        "da"
+      ]
+    },
+    {
+      "asset": [
+        "VN-STTT-CH-001",
+        "VN-STTT-CO-001"
+      ],
+      "identity1": "CH-001/v1-face",
+      "identity2": "CH-001/v1-face",
+      "wardrobe1": "CO-001",
+      "wardrobe2": "CO-002",
+      "materials": [
+        "đồng",
+        "vải",
+        "da"
+      ]
+    }
+  ],
+  "skill_path": "skills/production-designer/character-identity-sheet/SKILL.md"
+}

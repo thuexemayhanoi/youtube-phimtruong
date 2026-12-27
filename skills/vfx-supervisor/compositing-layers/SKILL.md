@@ -64,3 +64,7 @@ Ghép nhân vật, nền, hiệu ứng thành khung hình cuối sạch viền, 
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: Gorden-vfx vfxkit/comp (layer/compositing/effect stack).
 - License nguồn: Apache-2.0 (GordenSun; giữ LICENSE+NOTICE). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/vfx-supervisor--compositing-layers.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill vfx-supervisor--compositing-layers. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

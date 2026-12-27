@@ -1,0 +1,105 @@
+{
+  "slug": "post-production--export-delivery-spec",
+  "department": "post-production",
+  "fixture": {
+    "profile": [
+      854,
+      480
+    ],
+    "fps": 24,
+    "duration_s": 2,
+    "frames": 48,
+    "video": "h264",
+    "pixel": "yuv420p",
+    "audio": "aac",
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "rules": [
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "duration_s",
+      "duration_matches",
+      null
+    ],
+    [
+      "video",
+      "eq",
+      "h264"
+    ],
+    [
+      "pixel",
+      "eq",
+      "yuv420p"
+    ],
+    [
+      "audio",
+      "eq",
+      "aac"
+    ],
+    [
+      "sample_rate",
+      "eq",
+      48000
+    ],
+    [
+      "channels",
+      "eq",
+      2
+    ]
+  ],
+  "negative_cases": [
+    {
+      "profile": [
+        854,
+        480
+      ],
+      "fps": 30,
+      "duration_s": 2,
+      "frames": 48,
+      "video": "h264",
+      "pixel": "yuv420p",
+      "audio": "aac",
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "profile": [
+        3840,
+        2160
+      ],
+      "fps": 24,
+      "duration_s": 2,
+      "frames": 48,
+      "video": "h264",
+      "pixel": "yuv420p",
+      "audio": "aac",
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "profile": [
+        854,
+        480
+      ],
+      "fps": 24,
+      "duration_s": 2,
+      "frames": 48,
+      "video": "h264",
+      "pixel": "yuv420p",
+      "audio": "aac",
+      "sample_rate": 44100,
+      "channels": 2
+    }
+  ],
+  "skill_path": "skills/post-production/export-delivery-spec/SKILL.md"
+}

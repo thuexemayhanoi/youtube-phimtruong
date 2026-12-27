@@ -1,0 +1,84 @@
+{
+  "slug": "screenwriter--adaptation-folklore",
+  "department": "screenwriter",
+  "skill_path": "skills/screenwriter/adaptation-folklore/SKILL.md",
+  "fixture": {
+    "source_labels": [
+      "dị bản A (fixture)",
+      "dị bản B (fixture)"
+    ],
+    "preserve": [
+      "lễ vật",
+      "núi và nước"
+    ],
+    "invented": [
+      "thoại Mỵ Nương"
+    ],
+    "rights": "folklore-inspired original",
+    "fiction": true
+  },
+  "rules": [
+    [
+      "source_labels",
+      "unique",
+      null
+    ],
+    [
+      "source_labels",
+      "count",
+      2
+    ],
+    [
+      "preserve",
+      "nonempty",
+      null
+    ],
+    [
+      "invented",
+      "nonempty",
+      null
+    ],
+    [
+      "rights",
+      "eq",
+      "folklore-inspired original"
+    ],
+    [
+      "fiction",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "source_labels": [
+        "dị bản A (fixture)",
+        "dị bản A (fixture)"
+      ],
+      "preserve": [
+        "lễ vật",
+        "núi và nước"
+      ],
+      "invented": [
+        "thoại Mỵ Nương"
+      ],
+      "rights": "folklore-inspired original",
+      "fiction": true
+    },
+    {
+      "source_labels": [
+        "dị bản A (fixture)",
+        "dị bản B (fixture)"
+      ],
+      "preserve": [
+        "lễ vật",
+        "núi và nước"
+      ],
+      "invented": [
+        "thoại Mỵ Nương"
+      ],
+      "rights": "folklore-inspired original",
+      "fiction": false
+    }
+  ]
+}

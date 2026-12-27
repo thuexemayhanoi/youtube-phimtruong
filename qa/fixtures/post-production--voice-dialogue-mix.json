@@ -1,0 +1,74 @@
+{
+  "slug": "post-production--voice-dialogue-mix",
+  "department": "post-production",
+  "fixture": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "lufs": -14,
+    "peak_dbtp": -1.2,
+    "rights": "original-or-authorized",
+    "listening": "HOLD"
+  },
+  "rules": [
+    [
+      "sample_rate",
+      "eq",
+      48000
+    ],
+    [
+      "channels",
+      "eq",
+      2
+    ],
+    [
+      "lufs",
+      "between",
+      [
+        -16,
+        -12
+      ]
+    ],
+    [
+      "peak_dbtp",
+      "le",
+      -1
+    ],
+    [
+      "rights",
+      "eq",
+      "original-or-authorized"
+    ],
+    [
+      "listening",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "sample_rate": 48000,
+      "channels": 2,
+      "lufs": -14,
+      "peak_dbtp": 0.5,
+      "rights": "original-or-authorized",
+      "listening": "HOLD"
+    },
+    {
+      "sample_rate": 48000,
+      "channels": 2,
+      "lufs": -14,
+      "peak_dbtp": -1.2,
+      "rights": "unknown",
+      "listening": "HOLD"
+    },
+    {
+      "sample_rate": 44100,
+      "channels": 2,
+      "lufs": -14,
+      "peak_dbtp": -1.2,
+      "rights": "original-or-authorized",
+      "listening": "HOLD"
+    }
+  ],
+  "skill_path": "skills/post-production/voice-dialogue-mix/SKILL.md"
+}

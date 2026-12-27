@@ -1,0 +1,67 @@
+{
+  "slug": "cinematographer--camera-grammar",
+  "department": "cinematographer",
+  "skill_path": "skills/cinematographer/camera-grammar/SKILL.md",
+  "fixture": {
+    "scale": "medium",
+    "angle": "low",
+    "axis": "left",
+    "beat": "Sơn Tinh quyết định",
+    "fps": 24
+  },
+  "rules": [
+    [
+      "scale",
+      "one_of",
+      [
+        "wide",
+        "medium",
+        "close"
+      ]
+    ],
+    [
+      "angle",
+      "one_of",
+      [
+        "low",
+        "eye",
+        "high"
+      ]
+    ],
+    [
+      "axis",
+      "one_of",
+      [
+        "left",
+        "right",
+        "neutral"
+      ]
+    ],
+    [
+      "beat",
+      "nonempty",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ]
+  ],
+  "negative_cases": [
+    {
+      "scale": "medium",
+      "angle": "low",
+      "axis": "unknown",
+      "beat": "Sơn Tinh quyết định",
+      "fps": 24
+    },
+    {
+      "scale": "medium",
+      "angle": "low",
+      "axis": "left",
+      "beat": "",
+      "fps": 24
+    }
+  ]
+}

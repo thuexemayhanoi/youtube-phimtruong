@@ -76,3 +76,7 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 - Cảm hứng kiến trúc: cinema-skills (scene-breakdown, thứ tự quay hiệu quả) + AlterLab (preproduction).
 - License: MIT — adapt nguyên tắc breakdown/xếp thứ tự, tự viết quy trình.
 - File này tự viết cho phim trường; không sao chép văn bản, bảng biểu hay hình ảnh của nguồn.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/producer--schedule-batching.json).
+- Chạy python scripts/skill_qa.py --skill producer--schedule-batching. PASS fixture không phải PASS media thực.

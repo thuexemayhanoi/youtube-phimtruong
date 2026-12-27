@@ -1,0 +1,76 @@
+{
+  "slug": "production-designer--prop-design",
+  "department": "production-designer",
+  "skill_path": "skills/production-designer/prop-design/SKILL.md",
+  "fixture": {
+    "props": [
+      "VN-STTT-PR-009"
+    ],
+    "scale_m": 0.45,
+    "material": "gỗ",
+    "views": [
+      "front",
+      "side",
+      "3-4"
+    ],
+    "purpose": "khay sính lễ"
+  },
+  "rules": [
+    [
+      "props",
+      "asset_pass",
+      null
+    ],
+    [
+      "scale_m",
+      "between",
+      [
+        0.01,
+        10
+      ]
+    ],
+    [
+      "material",
+      "nonempty",
+      null
+    ],
+    [
+      "views",
+      "unique",
+      null
+    ],
+    [
+      "purpose",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "props": [
+        "VN-STTT-PR-009"
+      ],
+      "scale_m": 0,
+      "material": "gỗ",
+      "views": [
+        "front",
+        "side",
+        "3-4"
+      ],
+      "purpose": "khay sính lễ"
+    },
+    {
+      "props": [
+        "VN-STTT-PR-009"
+      ],
+      "scale_m": 0.45,
+      "material": "gỗ",
+      "views": [
+        "front",
+        "front",
+        "3-4"
+      ],
+      "purpose": "khay sính lễ"
+    }
+  ]
+}

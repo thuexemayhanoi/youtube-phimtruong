@@ -1,0 +1,71 @@
+{
+  "slug": "screenwriter--scene-outline",
+  "department": "screenwriter",
+  "skill_path": "skills/screenwriter/scene-outline/SKILL.md",
+  "fixture": {
+    "scene": "SC-01",
+    "goal": "cứu người",
+    "conflict": "lũ dâng",
+    "turn": "đưa dân lên dốc",
+    "duration_s": 60,
+    "assets": [
+      "VN-STTT-CH-003",
+      "VN-STTT-EN-001"
+    ]
+  },
+  "rules": [
+    [
+      "scene",
+      "regex",
+      "SC-[0-9]+"
+    ],
+    [
+      "goal",
+      "nonempty",
+      null
+    ],
+    [
+      "conflict",
+      "nonempty",
+      null
+    ],
+    [
+      "turn",
+      "nonempty",
+      null
+    ],
+    [
+      "duration_s",
+      "ge",
+      1
+    ],
+    [
+      "assets",
+      "asset_pass",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "scene": "SC-01",
+      "goal": "cứu người",
+      "conflict": "lũ dâng",
+      "turn": "",
+      "duration_s": 60,
+      "assets": [
+        "VN-STTT-CH-003",
+        "VN-STTT-EN-001"
+      ]
+    },
+    {
+      "scene": "SC-01",
+      "goal": "cứu người",
+      "conflict": "lũ dâng",
+      "turn": "đưa dân lên dốc",
+      "duration_s": 60,
+      "assets": [
+        "VN-STTT-CH-014"
+      ]
+    }
+  ]
+}

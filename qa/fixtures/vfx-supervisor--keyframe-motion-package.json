@@ -1,0 +1,94 @@
+{
+  "slug": "vfx-supervisor--keyframe-motion-package",
+  "department": "vfx-supervisor",
+  "skill_path": "skills/vfx-supervisor/keyframe-motion-package/SKILL.md",
+  "fixture": {
+    "asset": [
+      "VN-STTT-MO-001"
+    ],
+    "times": [
+      0,
+      12,
+      24
+    ],
+    "fps": 24,
+    "modes": [
+      "start",
+      "peak",
+      "end"
+    ],
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "asset",
+      "motion_hold",
+      null
+    ],
+    [
+      "times",
+      "ordered",
+      null
+    ],
+    [
+      "times",
+      "count",
+      3
+    ],
+    [
+      "modes",
+      "eq",
+      [
+        "start",
+        "peak",
+        "end"
+      ]
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "asset": [
+        "VN-STTT-MO-001"
+      ],
+      "times": [
+        0,
+        0,
+        24
+      ],
+      "fps": 24,
+      "modes": [
+        "start",
+        "peak",
+        "end"
+      ],
+      "motion": "HOLD"
+    },
+    {
+      "asset": [
+        "VN-STTT-MO-001"
+      ],
+      "times": [
+        0,
+        12,
+        24
+      ],
+      "fps": 24,
+      "modes": [
+        "start",
+        "peak",
+        "end"
+      ],
+      "motion": "PASS"
+    }
+  ]
+}

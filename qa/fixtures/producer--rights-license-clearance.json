@@ -1,0 +1,83 @@
+{
+  "slug": "producer--rights-license-clearance",
+  "department": "producer",
+  "fixture": {
+    "license": "MIT",
+    "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "notice": "verified",
+    "origin": "independent",
+    "installer": false,
+    "paid": false,
+    "scope_clear": true
+  },
+  "rules": [
+    [
+      "license",
+      "one_of",
+      [
+        "MIT",
+        "Apache-2.0"
+      ]
+    ],
+    [
+      "commit",
+      "regex",
+      "[0-9a-f]{40}"
+    ],
+    [
+      "notice",
+      "eq",
+      "verified"
+    ],
+    [
+      "origin",
+      "eq",
+      "independent"
+    ],
+    [
+      "installer",
+      "eq",
+      false
+    ],
+    [
+      "paid",
+      "eq",
+      false
+    ],
+    [
+      "scope_clear",
+      "eq",
+      true
+    ]
+  ],
+  "negative_cases": [
+    {
+      "license": "MIT",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "notice": "verified",
+      "origin": "independent",
+      "installer": false,
+      "paid": false,
+      "scope_clear": false
+    },
+    {
+      "license": "MIT",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "notice": "verified",
+      "origin": "independent",
+      "installer": true,
+      "paid": false,
+      "scope_clear": true
+    },
+    {
+      "license": "MIT",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "notice": "verified",
+      "origin": "independent",
+      "installer": false,
+      "paid": true,
+      "scope_clear": true
+    }
+  ],
+  "skill_path": "skills/producer/rights-license-clearance/SKILL.md"
+}

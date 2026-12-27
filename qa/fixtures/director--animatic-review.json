@@ -1,0 +1,189 @@
+{
+  "slug": "director--animatic-review",
+  "department": "director",
+  "fixture": {
+    "film": 64800,
+    "ranges": [
+      [
+        0,
+        14400
+      ],
+      [
+        14400,
+        36000
+      ],
+      [
+        36000,
+        64800
+      ]
+    ],
+    "test": [
+      0,
+      600
+    ],
+    "fps": 24,
+    "profile": [
+      854,
+      480
+    ],
+    "coverage": [
+      "wide",
+      "acted-close",
+      "water-earth-fx"
+    ],
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "film",
+      "eq",
+      64800
+    ],
+    [
+      "ranges",
+      "partition",
+      "film"
+    ],
+    [
+      "test",
+      "range_len",
+      [
+        480,
+        720
+      ]
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "profile",
+      "one_of",
+      [
+        [
+          854,
+          480
+        ],
+        [
+          1280,
+          720
+        ]
+      ]
+    ],
+    [
+      "coverage",
+      "contains",
+      "acted-close"
+    ],
+    [
+      "coverage",
+      "contains",
+      "water-earth-fx"
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "film": 64800,
+      "ranges": [
+        [
+          0,
+          14400
+        ],
+        [
+          14401,
+          36000
+        ],
+        [
+          36000,
+          64800
+        ]
+      ],
+      "test": [
+        0,
+        600
+      ],
+      "fps": 24,
+      "profile": [
+        854,
+        480
+      ],
+      "coverage": [
+        "wide",
+        "acted-close",
+        "water-earth-fx"
+      ],
+      "motion": "HOLD"
+    },
+    {
+      "film": 64800,
+      "ranges": [
+        [
+          0,
+          14400
+        ],
+        [
+          14400,
+          36000
+        ],
+        [
+          36000,
+          64800
+        ]
+      ],
+      "test": [
+        0,
+        721
+      ],
+      "fps": 24,
+      "profile": [
+        854,
+        480
+      ],
+      "coverage": [
+        "wide",
+        "acted-close",
+        "water-earth-fx"
+      ],
+      "motion": "HOLD"
+    },
+    {
+      "film": 64801,
+      "ranges": [
+        [
+          0,
+          14400
+        ],
+        [
+          14400,
+          36000
+        ],
+        [
+          36000,
+          64800
+        ]
+      ],
+      "test": [
+        0,
+        600
+      ],
+      "fps": 24,
+      "profile": [
+        854,
+        480
+      ],
+      "coverage": [
+        "wide",
+        "acted-close",
+        "water-earth-fx"
+      ],
+      "motion": "HOLD"
+    }
+  ],
+  "skill_path": "skills/director/animatic-review/SKILL.md"
+}

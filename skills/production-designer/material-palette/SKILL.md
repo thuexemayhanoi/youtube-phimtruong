@@ -64,3 +64,7 @@ Khóa hệ màu-chất liệu toàn phim để núi, biển, người, thần ph
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: AlterLab VCD color-theorist (palette) + cinematic-skills (matching palette giữa stills).
 - License nguồn: MIT (AlterLab; AustinZ21). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/production-designer--material-palette.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill production-designer--material-palette. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

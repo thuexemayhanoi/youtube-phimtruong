@@ -77,3 +77,7 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 - Cảm hứng kiến trúc: screenwriting (sw-character-conflict, sw-character-bio, unity of opposites).
 - License: MIT phần nguyên tác — adapt nguyên tắc; hồ sơ nhân vật tự viết.
 - File này tự viết cho phim trường; không sao chép văn bản, bảng biểu hay hình ảnh của nguồn.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/screenwriter--character-arc.json).
+- Chạy python scripts/skill_qa.py --skill screenwriter--character-arc. PASS fixture không phải PASS media thực.

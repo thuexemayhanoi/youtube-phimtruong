@@ -1,0 +1,144 @@
+{
+  "slug": "cinematographer--camera-movement-cpu",
+  "department": "cinematographer",
+  "fixture": {
+    "profile": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "lens_start": 35,
+    "lens_end": 35,
+    "move": "dolly",
+    "move_reason": "theo ánh mắt nhân vật",
+    "camera_start": [
+      0,
+      0,
+      3
+    ],
+    "camera_end": [
+      0,
+      0,
+      2
+    ],
+    "hold": 12,
+    "frames": 120
+  },
+  "rules": [
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "lens_start",
+      "ge",
+      1
+    ],
+    [
+      "lens_end",
+      "ge",
+      1
+    ],
+    [
+      "move",
+      "camera_semantics",
+      null
+    ],
+    [
+      "move_reason",
+      "nonempty",
+      null
+    ],
+    [
+      "hold",
+      "ge",
+      0
+    ],
+    [
+      "frames",
+      "diff_ge",
+      [
+        "hold",
+        1
+      ]
+    ]
+  ],
+  "negative_cases": [
+    {
+      "profile": [
+        1280,
+        720
+      ],
+      "fps": 24,
+      "lens_start": 35,
+      "lens_end": 35,
+      "move": "zoom",
+      "move_reason": "theo ánh mắt nhân vật",
+      "camera_start": [
+        0,
+        0,
+        3
+      ],
+      "camera_end": [
+        0,
+        0,
+        2
+      ],
+      "hold": 12,
+      "frames": 120
+    },
+    {
+      "profile": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "lens_start": 35,
+      "lens_end": 35,
+      "move": "dolly",
+      "move_reason": "theo ánh mắt nhân vật",
+      "camera_start": [
+        0,
+        0,
+        3
+      ],
+      "camera_end": [
+        0,
+        0,
+        2
+      ],
+      "hold": 12,
+      "frames": 120
+    },
+    {
+      "profile": [
+        1280,
+        720
+      ],
+      "fps": 24,
+      "lens_start": 0,
+      "lens_end": 35,
+      "move": "dolly",
+      "move_reason": "theo ánh mắt nhân vật",
+      "camera_start": [
+        0,
+        0,
+        3
+      ],
+      "camera_end": [
+        0,
+        0,
+        2
+      ],
+      "hold": 12,
+      "frames": 120
+    }
+  ],
+  "skill_path": "skills/cinematographer/camera-movement-cpu/SKILL.md"
+}

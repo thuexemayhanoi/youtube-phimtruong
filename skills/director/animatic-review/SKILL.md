@@ -63,3 +63,7 @@ Quyết định giữ/cắt/gộp/tách shot trên animatic trước khi tốn c
 - Cảm hứng storyboard-revision/animatic beat-grid từ SHIFT-R/director-agent và AustinZ21/cinematic-skills (still-to-film); viết lại độc lập, không dùng code/weights của nguồn.
 - License: MIT (SHIFT-R/director-agent; AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--animatic-review.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill director--animatic-review. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

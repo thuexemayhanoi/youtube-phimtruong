@@ -64,3 +64,7 @@ Thiết kế đạo cụ kể chuyện: nhìn là hiểu công dụng, chủ nh�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: film-production design-production-assets (spec đạo cụ tái dùng).
 - License nguồn: MIT (zhangzhangco). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/production-designer--prop-design.json).
+- Chạy python scripts/skill_qa.py --skill production-designer--prop-design. PASS fixture không phải PASS media thực.

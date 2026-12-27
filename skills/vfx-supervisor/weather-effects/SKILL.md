@@ -64,3 +64,7 @@ Tạo mưa, gió, mây, sấm sét bằng lớp hạt/ánh sáng CPU, đồng b�
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: Gorden-vfx (hạt/particles, chỉnh màu) + AlterLab GenAI motion-designer (khung, bỏ trả phí).
 - License nguồn: Apache-2.0 (GordenSun) + MIT (AlterLab). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/vfx-supervisor--weather-effects.json).
+- Chạy python scripts/skill_qa.py --skill vfx-supervisor--weather-effects. PASS fixture không phải PASS media thực.

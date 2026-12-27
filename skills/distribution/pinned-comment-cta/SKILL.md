@@ -59,3 +59,7 @@ Không tự nới tiêu chí để qua cổng; trường hợp ngoại lệ ph�
 - License: MIT (nguồn tham khảo); nội dung skill tự viết.
 - Skill này viết độc lập bằng tiếng Việt cho phimtruong, không sao chép nguyên văn tài liệu nguồn; khi dùng lại ý tưởng từ nguồn MIT phải giữ ghi nhận nguồn như trên.
 - Asset/nhạc/font dùng trong sản phẩm vẫn phải tự kiểm tra quyền riêng, license của skill không thay thế quyền của asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/distribution--pinned-comment-cta.json).
+- Chạy python scripts/skill_qa.py --skill distribution--pinned-comment-cta. PASS fixture không phải PASS media thực.

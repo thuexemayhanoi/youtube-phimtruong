@@ -1,0 +1,95 @@
+{
+  "slug": "cinematographer--color-script",
+  "department": "cinematographer",
+  "skill_path": "skills/cinematographer/color-script/SKILL.md",
+  "fixture": {
+    "acts": [
+      "setup",
+      "flood",
+      "rescue"
+    ],
+    "palette": [
+      "earth-green",
+      "cold-grey",
+      "warm-gold"
+    ],
+    "accent": [
+      "bronze",
+      "silver",
+      "green"
+    ],
+    "costume": [
+      "VN-STTT-CO-001"
+    ],
+    "space": "Rec.709"
+  },
+  "rules": [
+    [
+      "acts",
+      "unique",
+      null
+    ],
+    [
+      "palette",
+      "count",
+      3
+    ],
+    [
+      "accent",
+      "count",
+      3
+    ],
+    [
+      "costume",
+      "asset_pass",
+      null
+    ],
+    [
+      "space",
+      "eq",
+      "Rec.709"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "acts": [
+        "setup",
+        "flood",
+        "rescue"
+      ],
+      "palette": [
+        "earth-green"
+      ],
+      "accent": [
+        "bronze",
+        "silver",
+        "green"
+      ],
+      "costume": [
+        "VN-STTT-CO-001"
+      ],
+      "space": "Rec.709"
+    },
+    {
+      "acts": [
+        "setup",
+        "flood",
+        "rescue"
+      ],
+      "palette": [
+        "earth-green",
+        "cold-grey",
+        "warm-gold"
+      ],
+      "accent": [
+        "bronze",
+        "silver",
+        "green"
+      ],
+      "costume": [
+        "VN-STTT-CO-001"
+      ],
+      "space": "HDR"
+    }
+  ]
+}

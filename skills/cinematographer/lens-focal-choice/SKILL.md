@@ -63,3 +63,7 @@ Dịch lựa chọn ống kính quay thật thành góc nhìn/parallax khả thi
 - Cảm hứng lens/look-alike pairs từ AustinZ21/cinematic-skills và Benitoow/cinema-skills (cột lens); dịch sang camera ảo độc lập.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE; Benitoow/cinema-skills).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--lens-focal-choice.json).
+- Chạy python scripts/skill_qa.py --skill cinematographer--lens-focal-choice. PASS fixture không phải PASS media thực.

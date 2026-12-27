@@ -1,0 +1,80 @@
+{
+  "slug": "producer--risk-hold-management",
+  "department": "producer",
+  "fixture": {
+    "still_ids": [
+      "VN-STTT-CH-001",
+      "VN-STTT-EN-004"
+    ],
+    "motion_ids": [
+      "VN-STTT-MO-001"
+    ],
+    "motion_status": "HOLD",
+    "owner": "Producer",
+    "approval": false
+  },
+  "rules": [
+    [
+      "still_ids",
+      "asset_pass",
+      null
+    ],
+    [
+      "motion_ids",
+      "motion_hold",
+      null
+    ],
+    [
+      "motion_status",
+      "eq",
+      "HOLD"
+    ],
+    [
+      "owner",
+      "nonempty",
+      null
+    ],
+    [
+      "approval",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "still_ids": [
+        "VN-STTT-CH-012"
+      ],
+      "motion_ids": [
+        "VN-STTT-MO-001"
+      ],
+      "motion_status": "HOLD",
+      "owner": "Producer",
+      "approval": false
+    },
+    {
+      "still_ids": [
+        "VN-STTT-PR-999"
+      ],
+      "motion_ids": [
+        "VN-STTT-MO-001"
+      ],
+      "motion_status": "HOLD",
+      "owner": "Producer",
+      "approval": false
+    },
+    {
+      "still_ids": [
+        "VN-STTT-CH-001",
+        "VN-STTT-EN-004"
+      ],
+      "motion_ids": [
+        "VN-STTT-MO-001"
+      ],
+      "motion_status": "PASS",
+      "owner": "Producer",
+      "approval": false
+    }
+  ],
+  "skill_path": "skills/producer/risk-hold-management/SKILL.md"
+}

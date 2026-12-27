@@ -85,3 +85,7 @@ Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh tr
 Giữ nguyên sáng tạo riêng của từng phim trường; không sao chép nhân vật, thiết kế, cảnh phim hay tài sản có bản quyền. Không tự mua API, tín dụng hoặc dịch vụ trả phí khi chưa được chủ repo duyệt.
 
 **Tiến độ ban đầu:** Đây là mục tiêu và tiêu chuẩn V1, chưa xác nhận tài sản thực tế đã được tạo.
+
+## Agent Skills chuyên ngành điện ảnh
+- 64 skill thuộc 8 bộ phận và 8 bộ định tuyến; [danh mục](docs/SKILL_REGISTRY.md), [tổ chức](docs/STUDIO_ORGANIZATION.md), [QA hợp đồng](qa/SKILL_CONTRACT_MATRIX.csv), [audit nguồn](docs/skill-research/PINNED_SOURCE_AUDIT.md).
+- Không cần cài plugin; đọc AGENTS.md. QA contract offline, riêng media test CPU nhỏ; không render hàng loạt hoặc thay đổi tài sản sẵn có.

@@ -1,0 +1,83 @@
+{
+  "slug": "vfx-supervisor--divine-light-effects",
+  "department": "vfx-supervisor",
+  "skill_path": "skills/vfx-supervisor/divine-light-effects/SKILL.md",
+  "fixture": {
+    "palette": "vàng đất",
+    "faction": "Sơn Tinh",
+    "layers": [
+      "quầng",
+      "lõi"
+    ],
+    "pulse_frames": 60,
+    "burst_frames": 8,
+    "fps": 24
+  },
+  "rules": [
+    [
+      "palette",
+      "eq",
+      "vàng đất"
+    ],
+    [
+      "faction",
+      "eq",
+      "Sơn Tinh"
+    ],
+    [
+      "layers",
+      "count",
+      2
+    ],
+    [
+      "layers",
+      "unique",
+      null
+    ],
+    [
+      "pulse_frames",
+      "between",
+      [
+        48,
+        72
+      ]
+    ],
+    [
+      "burst_frames",
+      "between",
+      [
+        6,
+        12
+      ]
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ]
+  ],
+  "negative_cases": [
+    {
+      "palette": "vàng đất",
+      "faction": "Sơn Tinh",
+      "layers": [
+        "quầng",
+        "lõi"
+      ],
+      "pulse_frames": 60,
+      "burst_frames": 30,
+      "fps": 24
+    },
+    {
+      "palette": "vàng đất",
+      "faction": "Sơn Tinh",
+      "layers": [
+        "quầng",
+        "quầng"
+      ],
+      "pulse_frames": 60,
+      "burst_frames": 8,
+      "fps": 24
+    }
+  ]
+}

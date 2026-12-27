@@ -1,0 +1,91 @@
+{
+  "slug": "vfx-supervisor--vfx-qa",
+  "department": "vfx-supervisor",
+  "fixture": {
+    "frames": 6,
+    "ranges": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "end_intensity": 0.4,
+    "next_intensity": 0.5,
+    "motion": "HOLD"
+  },
+  "rules": [
+    [
+      "ranges",
+      "partition",
+      "frames"
+    ],
+    [
+      "end_intensity",
+      "between",
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "next_intensity",
+      "between",
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "next_intensity",
+      "endstate_gap",
+      [
+        "end_intensity",
+        0.2
+      ]
+    ],
+    [
+      "motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "frames": 6,
+      "ranges": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "end_intensity": 0.4,
+      "next_intensity": 0.5,
+      "motion": "HOLD"
+    },
+    {
+      "frames": 6,
+      "ranges": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "end_intensity": 0.4,
+      "next_intensity": 0.9,
+      "motion": "HOLD"
+    }
+  ],
+  "skill_path": "skills/vfx-supervisor/vfx-qa/SKILL.md"
+}

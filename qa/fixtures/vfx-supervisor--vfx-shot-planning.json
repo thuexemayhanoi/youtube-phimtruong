@@ -1,0 +1,96 @@
+{
+  "slug": "vfx-supervisor--vfx-shot-planning",
+  "department": "vfx-supervisor",
+  "fixture": {
+    "profile": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "duration_s": 2,
+    "frames": 48,
+    "layers": 6,
+    "base_budget_mib": 32,
+    "gpu": false,
+    "real_motion": "HOLD"
+  },
+  "rules": [
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "duration_s",
+      "duration_matches",
+      null
+    ],
+    [
+      "layers",
+      "ge",
+      1
+    ],
+    [
+      "gpu",
+      "eq",
+      false
+    ],
+    [
+      "base_budget_mib",
+      "memory_rgba",
+      null
+    ],
+    [
+      "real_motion",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "profile": [
+        3840,
+        2160
+      ],
+      "fps": 24,
+      "duration_s": 2,
+      "frames": 48,
+      "layers": 6,
+      "base_budget_mib": 32,
+      "gpu": false,
+      "real_motion": "HOLD"
+    },
+    {
+      "profile": [
+        1280,
+        720
+      ],
+      "fps": 24,
+      "duration_s": 2,
+      "frames": 48,
+      "layers": 20,
+      "base_budget_mib": 32,
+      "gpu": false,
+      "real_motion": "HOLD"
+    },
+    {
+      "profile": [
+        1280,
+        720
+      ],
+      "fps": 24,
+      "duration_s": 2,
+      "frames": 48,
+      "layers": 6,
+      "base_budget_mib": 32,
+      "gpu": true,
+      "real_motion": "HOLD"
+    }
+  ],
+  "skill_path": "skills/vfx-supervisor/vfx-shot-planning/SKILL.md"
+}

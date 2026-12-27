@@ -63,3 +63,7 @@ Chuẩn hóa cách gọi và lý do chọn shot để director/cinematographer/p
 - Cảm hứng foundations/shot language từ AustinZ21/cinematic-skills (shot-director) và SHIFT-R/director-agent (cinematography); viết lại độc lập.
 - License: MIT (AustinZ21/cinematic-skills + credit Adrian Punk theo NOTICE; SHIFT-R/director-agent).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--camera-grammar.json).
+- Chạy python scripts/skill_qa.py --skill cinematographer--camera-grammar. PASS fixture không phải PASS media thực.

@@ -1,0 +1,56 @@
+{
+  "slug": "screenwriter--character-arc",
+  "department": "screenwriter",
+  "skill_path": "skills/screenwriter/character-arc/SKILL.md",
+  "fixture": {
+    "character": [
+      "VN-STTT-CH-003"
+    ],
+    "want": "giữ nghi lễ",
+    "need": "tự quyết cứu dân",
+    "choice": "rời cung",
+    "opponent_reason": "giữ lời thề"
+  },
+  "rules": [
+    [
+      "character",
+      "asset_pass",
+      null
+    ],
+    [
+      "want",
+      "different_from",
+      "need"
+    ],
+    [
+      "choice",
+      "nonempty",
+      null
+    ],
+    [
+      "opponent_reason",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "character": [
+        "VN-STTT-CH-003"
+      ],
+      "want": "giữ nghi lễ",
+      "need": "giữ nghi lễ",
+      "choice": "rời cung",
+      "opponent_reason": "giữ lời thề"
+    },
+    {
+      "character": [
+        "VN-STTT-CH-003"
+      ],
+      "want": "giữ nghi lễ",
+      "need": "tự quyết cứu dân",
+      "choice": "",
+      "opponent_reason": "giữ lời thề"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "producer--schedule-batching",
+  "department": "producer",
+  "skill_path": "skills/producer/schedule-batching/SKILL.md",
+  "fixture": {
+    "batch_size": 24,
+    "total": 120,
+    "owned_by": "lead",
+    "next": "verify active IDs",
+    "render_all": false
+  },
+  "rules": [
+    [
+      "batch_size",
+      "between",
+      [
+        20,
+        30
+      ]
+    ],
+    [
+      "total",
+      "eq",
+      120
+    ],
+    [
+      "owned_by",
+      "nonempty",
+      null
+    ],
+    [
+      "next",
+      "nonempty",
+      null
+    ],
+    [
+      "render_all",
+      "eq",
+      false
+    ]
+  ],
+  "negative_cases": [
+    {
+      "batch_size": 120,
+      "total": 120,
+      "owned_by": "lead",
+      "next": "verify active IDs",
+      "render_all": false
+    },
+    {
+      "batch_size": 24,
+      "total": 120,
+      "owned_by": "lead",
+      "next": "verify active IDs",
+      "render_all": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "director--shot-list",
+  "department": "director",
+  "fixture": {
+    "shot": "SC01-S01",
+    "parent": "SC01-S01",
+    "beats": [
+      "B01"
+    ],
+    "segments": [
+      [
+        0,
+        72
+      ],
+      [
+        72,
+        144
+      ]
+    ],
+    "frames": 144,
+    "fps": 24,
+    "limit": 120,
+    "function": "establish+reaction"
+  },
+  "rules": [
+    [
+      "shot",
+      "same_as",
+      "parent"
+    ],
+    [
+      "beats",
+      "nonempty",
+      null
+    ],
+    [
+      "segments",
+      "partition",
+      "frames"
+    ],
+    [
+      "segments",
+      "span_le",
+      120
+    ],
+    [
+      "fps",
+      "eq",
+      24
+    ],
+    [
+      "function",
+      "nonempty",
+      null
+    ]
+  ],
+  "negative_cases": [
+    {
+      "shot": "SC01-S01",
+      "parent": "SC01-S01",
+      "beats": [
+        "B01"
+      ],
+      "segments": [
+        [
+          0,
+          72
+        ],
+        [
+          73,
+          144
+        ]
+      ],
+      "frames": 144,
+      "fps": 24,
+      "limit": 120,
+      "function": "establish+reaction"
+    },
+    {
+      "shot": "SC01-S01",
+      "parent": "SC01-S02",
+      "beats": [
+        "B01"
+      ],
+      "segments": [
+        [
+          0,
+          72
+        ],
+        [
+          72,
+          144
+        ]
+      ],
+      "frames": 144,
+      "fps": 24,
+      "limit": 120,
+      "function": "establish+reaction"
+    },
+    {
+      "shot": "SC01-S01",
+      "parent": "SC01-S01",
+      "beats": [
+        "B01"
+      ],
+      "segments": [
+        [
+          0,
+          144
+        ]
+      ],
+      "frames": 144,
+      "fps": 24,
+      "limit": 120,
+      "function": "establish+reaction"
+    }
+  ],
+  "skill_path": "skills/director/shot-list/SKILL.md"
+}

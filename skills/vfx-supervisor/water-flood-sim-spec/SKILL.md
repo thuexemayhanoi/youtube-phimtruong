@@ -64,3 +64,7 @@ license: "MIT (AustinZ21) + Apache-2.0 (GordenSun)"
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: cinematic-skills still-to-film (water mask/flow) + Gorden-vfx (mô phỏng quỹ đạo scipy).
 - License nguồn: MIT (AustinZ21) + Apache-2.0 (GordenSun). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/vfx-supervisor--water-flood-sim-spec.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill vfx-supervisor--water-flood-sim-spec. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

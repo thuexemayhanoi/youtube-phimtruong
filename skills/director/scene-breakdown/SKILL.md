@@ -64,3 +64,7 @@ Biến đoạn kịch bản/beat sheet thành bản breakdown dùng được nga
 - Cảm hứng cấu trúc breakdown từ Benitoow/cinema-skills (scene-breakdown) và SHIFT-R/director-agent (phân loại bằng chứng); viết lại độc lập cho phimtruong.
 - License: MIT (Benitoow/cinema-skills; SHIFT-R/director-agent) — giữ copyright/permission notice khi phân phối bản phái sinh.
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--scene-breakdown.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill director--scene-breakdown. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

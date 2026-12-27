@@ -63,3 +63,7 @@ Chuyển beat thành danh sách shot quay/ghép được bằng asset tĩnh + ke
 - Cảm hứng bảng shot/must-get từ Benitoow/cinema-skills (shot-list) và ngôn ngữ shot của AustinZ21/cinematic-skills; viết lại độc lập.
 - License: MIT (Benitoow/cinema-skills; AustinZ21/cinematic-skills, kèm credit Adrian Punk theo NOTICE của repo nguồn).
 - File này viết độc lập, không sao chép văn bản/code của nguồn; chỉ học cấu trúc khái niệm qua bản research nội bộ.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--shot-list.json).
+- Chạy từ gốc repo: python scripts/skill_qa.py --skill director--shot-list. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.

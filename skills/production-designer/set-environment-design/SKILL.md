@@ -64,3 +64,7 @@ Dựng không gian cảnh có địa lý rõ ràng để khán giả luôn biế
 ## Nguồn + license
 - Tham khảo khung ý tưởng, viết lại độc lập, không copy nguyên văn: film-production design-production-assets + cinematic-skills still-to-film (matching geography/palette).
 - License nguồn: MIT (zhangzhangco; AustinZ21 + NOTICE). Giữ ghi công/license khi phân phối; kiểm tra lại LICENSE gốc trước khi vendor code/asset.
+
+## Kiểm thử hợp đồng thực thi (bổ sung)
+- [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/production-designer--set-environment-design.json).
+- Chạy python scripts/skill_qa.py --skill production-designer--set-environment-design. PASS fixture không phải PASS media thực.

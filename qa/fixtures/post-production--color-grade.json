@@ -1,0 +1,86 @@
+{
+  "slug": "post-production--color-grade",
+  "department": "post-production",
+  "fixture": {
+    "mode": "RGB",
+    "profile": [
+      1280,
+      720
+    ],
+    "reference": [
+      140,
+      120,
+      100
+    ],
+    "sample": [
+      145,
+      125,
+      105
+    ],
+    "visual_review": "HOLD"
+  },
+  "rules": [
+    [
+      "mode",
+      "eq",
+      "RGB"
+    ],
+    [
+      "profile",
+      "profile",
+      null
+    ],
+    [
+      "sample",
+      "pixel_delta",
+      [
+        "reference",
+        8
+      ]
+    ],
+    [
+      "visual_review",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "mode": "RGB",
+      "profile": [
+        1280,
+        720
+      ],
+      "reference": [
+        140,
+        120,
+        100
+      ],
+      "sample": [
+        12,
+        120,
+        100
+      ],
+      "visual_review": "HOLD"
+    },
+    {
+      "mode": "CMYK",
+      "profile": [
+        1280,
+        720
+      ],
+      "reference": [
+        140,
+        120,
+        100
+      ],
+      "sample": [
+        145,
+        125,
+        105
+      ],
+      "visual_review": "HOLD"
+    }
+  ],
+  "skill_path": "skills/post-production/color-grade/SKILL.md"
+}

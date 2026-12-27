@@ -1,0 +1,146 @@
+{
+  "slug": "distribution--title-thumbnail",
+  "department": "distribution",
+  "fixture": {
+    "thumb": [
+      1280,
+      720
+    ],
+    "mobile": [
+      320,
+      180
+    ],
+    "format": "jpg",
+    "ranges": [
+      [
+        30,
+        100
+      ],
+      [
+        400,
+        520
+      ]
+    ],
+    "rights": "approved-source",
+    "upload": false,
+    "visual": "HOLD"
+  },
+  "rules": [
+    [
+      "thumb",
+      "eq",
+      [
+        1280,
+        720
+      ]
+    ],
+    [
+      "mobile",
+      "eq",
+      [
+        320,
+        180
+      ]
+    ],
+    [
+      "format",
+      "eq",
+      "jpg"
+    ],
+    [
+      "ranges",
+      "no_overlap",
+      null
+    ],
+    [
+      "rights",
+      "eq",
+      "approved-source"
+    ],
+    [
+      "upload",
+      "eq",
+      false
+    ],
+    [
+      "visual",
+      "eq",
+      "HOLD"
+    ]
+  ],
+  "negative_cases": [
+    {
+      "thumb": [
+        1080,
+        1920
+      ],
+      "mobile": [
+        320,
+        180
+      ],
+      "format": "jpg",
+      "ranges": [
+        [
+          30,
+          100
+        ],
+        [
+          400,
+          520
+        ]
+      ],
+      "rights": "approved-source",
+      "upload": false,
+      "visual": "HOLD"
+    },
+    {
+      "thumb": [
+        1280,
+        720
+      ],
+      "mobile": [
+        320,
+        180
+      ],
+      "format": "jpg",
+      "ranges": [
+        [
+          30,
+          100
+        ],
+        [
+          400,
+          520
+        ]
+      ],
+      "rights": "unknown",
+      "upload": false,
+      "visual": "HOLD"
+    },
+    {
+      "thumb": [
+        1280,
+        720
+      ],
+      "mobile": [
+        320,
+        180
+      ],
+      "format": "jpg",
+      "ranges": [
+        [
+          30,
+          100
+        ],
+        [
+          50,
+          520
+        ]
+      ],
+      "rights": "approved-source",
+      "upload": false,
+      "visual": "HOLD"
+    }
+  ],
+  "skill_path": "skills/distribution/title-thumbnail/SKILL.md"
+}
