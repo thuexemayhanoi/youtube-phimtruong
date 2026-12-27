@@ -6,30 +6,30 @@ Sci-fi/action/siêu anh hùng nguyên bản. QA PASS >=7/10 có bằng chứng x
 
 | ID | Tên | Trạng thái | QA |
 |---|---|---|---:|
-| US-CH-001 | Kael Voss — cựu phi công cứu hộ | QUEUED | — |
-| US-CH-002 | Mira Solace — kỹ sư terraforming | QUEUED | — |
-| US-CH-003 | Rhea Okonkwo — chỉ huy hạm đội | QUEUED | — |
-| US-CH-004 | Joren Pike — trinh sát mặt đất | QUEUED | — |
-| US-CH-005 | Elena Varga — nhà sinh học ngoài hành tinh | QUEUED | — |
-| US-CH-006 | Tobin Reyes — thợ máy tàu | QUEUED | — |
-| US-CH-007 | Aiko Tanabe — phi công quỹ đạo | QUEUED | — |
-| US-CH-008 | Silas Grant — thị trưởng mái vòm | QUEUED | — |
-| US-CH-009 | Nova Chen 'Pulse' — siêu anh hùng nguyên bản | QUEUED | — |
-| US-CH-010 | Darius Cole 'Bastion' — siêu anh hùng nguyên bản | QUEUED | — |
-| US-CH-011 | Wren Halloway — hacker thuộc địa | QUEUED | — |
-| US-CH-012 | Brother Anselm — tu sĩ lưu trữ | QUEUED | — |
-| US-CH-013 | UNIT-7 'Sable' — robot nhân hình | QUEUED | — |
-| US-CH-014 | KORV-9 — robot công nghiệp | QUEUED | — |
-| US-CH-015 | Zha'Rin — người ngoài hành tinh | QUEUED | — |
-| US-CH-016 | Mother Lume — sinh vật phát sáng | QUEUED | — |
-| US-CH-017 | Vera Kaine — phản diện tập đoàn | QUEUED | — |
-| US-CH-018 | Hollis Crane — lính đánh thuê | QUEUED | — |
-| US-CH-019 | Petra Lindqvist — bác sĩ chiến trường | QUEUED | — |
-| US-CH-020 | Ilya Morozov — thợ mỏ băng | QUEUED | — |
-| US-CH-021 | June Park — thiếu niên tàu thế hệ | QUEUED | — |
-| US-CH-022 | Old Man Ferro — thợ đóng tàu | QUEUED | — |
-| US-CH-023 | Yara Haddad — thuyền trưởng chở hàng | QUEUED | — |
-| US-CH-024 | The Cartographer — nhân vật bí ẩn | QUEUED | — |
+| US-CH-001 | Kael Voss — cựu phi công cứu hộ | PASS | 9.0 |
+| US-CH-002 | Mira Solace — kỹ sư terraforming | PASS | 9.0 |
+| US-CH-003 | Rhea Okonkwo — chỉ huy hạm đội | PASS | 9.0 |
+| US-CH-004 | Joren Pike — trinh sát mặt đất | PASS | 9.17 |
+| US-CH-005 | Elena Varga — nhà sinh học ngoài hành tinh | PASS | 9.0 |
+| US-CH-006 | Tobin Reyes — thợ máy tàu | PASS | 9.17 |
+| US-CH-007 | Aiko Tanabe — phi công quỹ đạo | PASS | 9.0 |
+| US-CH-008 | Silas Grant — thị trưởng mái vòm | PASS | 9.0 |
+| US-CH-009 | Nova Chen 'Pulse' — siêu anh hùng nguyên bản | PASS | 8.83 |
+| US-CH-010 | Darius Cole 'Bastion' — siêu anh hùng nguyên bản | PASS | 9.0 |
+| US-CH-011 | Wren Halloway — hacker thuộc địa | PASS | 8.83 |
+| US-CH-012 | Brother Anselm — tu sĩ lưu trữ | PASS | 9.0 |
+| US-CH-013 | UNIT-7 'Sable' — robot nhân hình | PASS | 9.0 |
+| US-CH-014 | KORV-9 — robot công nghiệp | PASS | 9.0 |
+| US-CH-015 | Zha'Rin — người ngoài hành tinh | PASS | 8.8 |
+| US-CH-016 | Mother Lume — sinh vật phát sáng | PASS | 9.2 |
+| US-CH-017 | Vera Kaine — phản diện tập đoàn | PASS | 9.0 |
+| US-CH-018 | Hollis Crane — lính đánh thuê | PASS | 9.0 |
+| US-CH-019 | Petra Lindqvist — bác sĩ chiến trường | PASS | 9.0 |
+| US-CH-020 | Ilya Morozov — thợ mỏ băng | PASS | 9.2 |
+| US-CH-021 | June Park — thiếu niên tàu thế hệ | PASS | 9.0 |
+| US-CH-022 | Old Man Ferro — thợ đóng tàu | PASS | 9.17 |
+| US-CH-023 | Yara Haddad — thuyền trưởng chở hàng | PASS | 9.0 |
+| US-CH-024 | The Cartographer — nhân vật bí ẩn | PASS | 9.17 |
 | US-CH-025 | Sera Voss — em gái Kael, kỹ sư drone | QUEUED | — |
 | US-CH-026 | Dax Mercer — tay đua hover nguyên bản | QUEUED | — |
 | US-CH-027 | Ines Duarte — nhà ngoại giao liên sao | QUEUED | — |
