@@ -36,3 +36,14 @@
 
 ## 5. Nguyên tắc báo cáo
 - Nêu rõ kết quả thực tế, PASS/HOLD, phần còn thiếu, cấu hình render và lỗi cần sửa. Không báo cáo đã render, đã tạo đủ tài sản hay đạt điểm nếu chưa kiểm tra.
+
+## 6. Phân công Muse — tạo ảnh, chuyển động và tài sản điện ảnh
+- Khi Muse có quyền truy cập và chức năng phù hợp, dùng Muse như một nguồn sản xuất asset/footage AI chân thực cho từng ID trong Master Matrix, đặc biệt pilot Sơn Tinh – Thủy Tinh. Không tự mặc định Muse hỗ trợ video, 3D, kết nối repo hoặc Drive; xác minh khả năng thực tế và quota trước. Nếu thiếu chức năng, đánh HOLD phần đó, không báo cáo giả.
+- **Ảnh nhân vật:** ưu tiên character sheet nhất quán Sơn Tinh, Thủy Tinh, Mỵ Nương, Vua Hùng; ảnh chân dung, toàn thân, chính diện, nghiêng, góc 3/4, biểu cảm, trang phục và màu sắc. Dùng bộ ảnh chuẩn làm tham chiếu cho mọi shot tiếp theo.
+- **Bối cảnh, đạo cụ:** tạo ảnh chân thực 16:9 của núi, sông, thành quách, thung lũng, làng cổ, cung điện, trang phục, nhạc cụ, vật thể và VFX; tạo góc nhìn/biến thể hữu ích cho hậu kỳ. Đạo cụ riêng có nền trung tính hoặc alpha nếu hỗ trợ; không gọi ảnh phẳng là mô hình 3D/rig.
+- **Chuyển động:** nếu Muse hỗ trợ video, tạo shot nguyên bản ngắn theo khả năng thực tế (gợi ý 5–10 giây/shot), có khung đầu/cuối, hành động, ánh mắt, chuyển động cơ thể, camera, ánh sáng và hiệu ứng vật lý. Ưu tiên cảnh thật sự chuyển động (nhân vật, nước, mây, vải, gió), không dùng pan/zoom giả hoặc lặp clip để kéo dài phim.
+- Mỗi yêu cầu tạo shot gồm mã asset/shot, ảnh chuẩn nhân vật hoặc cảnh trước (nếu hỗ trợ), bối cảnh, hành động cụ thể, cỡ cảnh/góc máy, ánh sáng, bố cục, thời lượng, tỷ lệ 16:9 và tiêu chuẩn photorealistic cinematic. Cấm thay đổi khuôn mặt, trang phục, số ngón tay, màu vật liệu và hướng di chuyển giữa các shot liên tục.
+- **Thời lượng/FPS:** phim đích ở 24 FPS; 45 phút tương ứng 64.800 khung hình khi xuất. Không yêu cầu Muse tạo 64.800 ảnh riêng lẻ. Nếu tốc độ khung hình đầu ra khác, ghi FPS gốc và chuẩn hóa timeline bằng công cụ hậu kỳ; kiểm tra nhịp chuyển động, không chỉ đổi metadata hoặc nhân khung để giả chất lượng. Với ảnh tĩnh, FPS không áp dụng.
+- **Độ phân giải:** ưu tiên 720p, chấp nhận 480p cho phim hoàn chỉnh khi tài nguyên hạn chế; tối đa 1080p, không yêu cầu 4K. Ảnh master có thể giữ chất lượng gốc phù hợp, tạo proxy nhẹ phục vụ render CPU.
+- Lưu đầu ra thực (PNG/JPG, MP4 hoặc định dạng phù hợp), prompt/thông số, mã phiên bản, nguồn/quyền, thời lượng/FPS/độ phân giải thật (nếu là video), đường dẫn và điểm QA. Nếu có Drive và quyền đã xác minh, lưu media nặng tại Drive, repo giữ manifest/checkpoint để agent khác tiếp tục. Không commit video mẫu của bên thứ ba làm tài sản.
+- Làm lô nhỏ, kiểm tra nhất quán và chuyển động trước khi tạo thêm. Ghép thử một đoạn 20–30 giây từ nhiều shot khác nhau, QA từng shot và continuity toàn đoạn; dưới 7/10 thì HOLD. Không tự mua quota, không phát sinh phí ngoài hạn mức đã duyệt.
