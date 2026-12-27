@@ -50,3 +50,9 @@
 
 ## 7. Định tuyến skill
 Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), chọn theo đầu ra rồi đọc skills/<tên>/SKILL.md và [quy trình](docs/STUDIO_ORGANIZATION.md). Kiểm tra qa/SKILL_MATRIX.csv trước khi dùng. Skill HOLD chỉ dùng để sửa và thử lại. Các quy định trên luôn áp dụng.
+
+## 7. Định tuyến Agent Skills điện ảnh (bổ sung 2026-12-27)
+- Hệ thống 64 skill tự viết độc lập tại `skills/<department>/<skill>/SKILL.md`, dùng chung cho Claude/Codex/agent đọc repo. Danh mục: `docs/SKILL_REGISTRY.md`; tổ chức: `docs/STUDIO_ORGANIZATION.md`; QA: `qa/SKILL_MATRIX.csv (8 skill bộ phận) và qa/SKILL_MATRIX_64.csv (64 skill chi tiết)`; license nguồn: `docs/THIRD_PARTY_LICENSES.md`; tiến độ: `docs/PROGRESS.md`.
+- Định tuyến theo bộ phận: producer (kế hoạch/quota/checkpoint/QA gate), screenwriter (kịch bản 45p), director (breakdown/shot/blocking), cinematographer (camera/ánh sáng), production-designer (nhân vật/trang phục/đạo cụ/bối cảnh/alpha), vfx-supervisor (keyframe/motion package/compositing), post-production (dựng/âm thanh/màu/SRT/xuất bản), distribution (SEO/thumbnail/lịch đăng chờ duyệt).
+- Trước khi làm một đầu việc, đọc SKILL.md của bộ phận tương ứng và áp QA gate của skill đó (PASS ≥7/10, dưới 7 sửa hoặc HOLD, không PASS không bằng chứng).
+- Không sao chép nội dung kho proprietary/không rõ phép; không chạy code/cài dependency nguồn khi chưa audit + pin commit; không mua API/tín dụng; không tự đăng nội dung khi chưa được duyệt.

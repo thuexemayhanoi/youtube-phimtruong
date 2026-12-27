@@ -1,0 +1,61 @@
+---
+name: description-tags
+description: Viết mô tả, chapter, hashtag và tag đầy đủ, đúng giới hạn YouTube.
+version: 1.0.0
+department: distribution
+license: MIT (nội dung tự viết; xem mục Nguồn)
+---
+
+# Mô tả và thẻ (`description-tags`)
+
+## Mục đích
+Biến mô tả thành trang giới thiệu phim rõ ràng cho người xem và công cụ tìm kiếm, kèm chapter giúp xem lại từng hồi.
+
+## Ràng buộc chung
+- CPU-first: dựng/xuất proxy 480–720p, bản chính tối đa 1080p khi được duyệt riêng, khóa 24fps.
+- Áp dụng cho pilot Sơn Tinh–Thủy Tinh 45 phút và thư viện 800 tài sản; luôn gắn asset ID khi nhắc tới hình/âm thanh.
+- Không render hàng loạt, không mua API/dịch vụ trả phí, không tự đăng/tự sửa nội dung đã đăng khi chưa được duyệt.
+- Nhạc và âm thanh phải nguyên bản của dự án hoặc có hồ sơ quyền rõ ràng; không rõ quyền thì không dùng.
+
+## Đầu vào
+- Tóm tắt phim, transcript/phụ đề, EDL để lấy mốc chapter
+- Cụm SEO chính/phụ; thông tin kênh và liên kết đã duyệt
+- Khai báo cần thiết: nội dung AI, đối tượng người xem
+
+## Đầu ra
+- Mô tả hoàn chỉnh: đoạn mở, tóm tắt, chapter, hashtag
+- Danh sách tag trong giới hạn ký tự, không trùng lặp thừa
+- Bản kiểm tra độ dài/giới hạn và liên kết trước khi trình duyệt
+
+## Quy trình
+1. Hai dòng đầu mô tả nêu rõ phim gì, truyện gì, xem trong bao lâu; không chôn ý chính xuống dưới.
+2. Viết tóm tắt không tiết lộ toàn bộ kết thúc, nhắc lễ vật thách cưới làm điểm tò mò.
+3. Chapter bắt đầu 0:00, mỗi chapter tối thiểu 10 giây, tên ngắn theo hồi truyện, mốc lấy từ EDL.
+4. Hashtag ít và đúng chủ đề; tag gồm cụm chính/phụ và biến thể có dấu/không dấu hợp lý.
+5. Kiểm tra giới hạn: mô tả, tag, số hashtag; tiếng Việt có dấu tốn byte hơn nên phải đo thật.
+6. Chỉ đưa liên kết/thông tin đã duyệt; không tự thêm cam kết, giá hay lời hứa ngoài nội dung.
+
+## Lưu ý vận hành và bàn giao
+- Làm việc trên bản sao/phiên bản mới, giữ nguyên đầu vào đã khóa để đối chiếu khi có tranh cãi.
+- Ghi lại quyết định quan trọng kèm timecode hoặc asset ID, tránh ghi chú chung chung không truy vết được.
+- Gặp thiếu dữ liệu thì báo rõ thiếu gì và ảnh hưởng ra sao, không tự bịa nội dung, số liệu hay quyền sử dụng.
+- Ưu tiên sửa ở khâu gốc (asset, thoại, EDL) thay vì vá ở khâu cuối khiến lỗi lặp lại ở bản sau.
+- Bàn giao kèm: đầu ra chính, điểm QA, bằng chứng kiểm tra và danh sách việc còn tồn đọng nếu có.
+- Người nhận bàn giao xác nhận đã mở/kiểm tra được file trước khi khâu này coi như hoàn thành.
+- Mọi thay đổi sau khi đã PASS phải tăng phiên bản và chấm QA lại phần bị ảnh hưởng.
+
+## QA gate (thang 10, PASS ≥ 7)
+Chấm mỗi tiêu chí 0–2 điểm (0 = thiếu/sai, 1 = đạt một phần, 2 = đạt đầy đủ có bằng chứng):
+- [ ] Đoạn mở rõ ý, chứa cụm chính tự nhiên (0–2)
+- [ ] Chapter đúng mốc EDL, bắt đầu 0:00 (0–2)
+- [ ] Tag/hashtag đúng chủ đề, trong giới hạn (0–2)
+- [ ] Không thông tin chưa duyệt/cam kết thừa (0–2)
+- [ ] Khai báo AI/đối tượng đầy đủ (0–2)
+Tổng ≥ 7/10 mới PASS và bàn giao; dưới 7 phải sửa đúng tiêu chí mất điểm rồi chấm lại, ghi điểm và bằng chứng vào hồ sơ QA.
+Không tự nới tiêu chí để qua cổng; trường hợp ngoại lệ phải có người duyệt ghi rõ lý do.
+
+## Nguồn và license
+- Ý tưởng tham khảo: youtube-skill.md (description/chapters/tags) + full-production.md (yt-seo/yt-chapters); viết lại độc lập.
+- License: MIT (nguồn tham khảo); nội dung skill tự viết.
+- Skill này viết độc lập bằng tiếng Việt cho phimtruong, không sao chép nguyên văn tài liệu nguồn; khi dùng lại ý tưởng từ nguồn MIT phải giữ ghi nhận nguồn như trên.
+- Asset/nhạc/font dùng trong sản phẩm vẫn phải tự kiểm tra quyền riêng, license của skill không thay thế quyền của asset.

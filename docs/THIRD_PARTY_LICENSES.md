@@ -24,3 +24,26 @@ Quét tĩnh văn bản, không chạy mã nguồn ngoài. Cột S/R/T/C đếm t
 | [social-media-skills/youtube-skill](https://github.com/social-media-skills/youtube-skill/tree/0ea92bf1ecd0) | 1/2/0/6 | MIT, YuNet MIT, phông Inter và Poppins SIL OFL. Dùng phụ đề có sẵn để kiểm tra tiêu đề và chương ngoại tuyến. Bỏ truy vấn mạng suggest.py, API, WoopSocial và xử lý ảnh qua FFmpeg/Pillow. |
 | [rghrmkr1993/pro-cinematic-studio](https://github.com/rghrmkr1993/pro-cinematic-studio/tree/78971efc32ea) | 101/388/3/178 | Độc quyền theo README, điều khoản từng thành phần riêng trong THIRD_PARTY.md, kể cả Remotion. Chỉ nghiên cứu kiến trúc phân tuyến và bàn giao giữa các bộ phận. Loại gói, tránh tải mô hình và phông tự động. |
 | [alfaris/full-production-studio](https://github.com/alfaris/full-production-studio/tree/6eca872c56c0) | 95/102/13/53 | MIT cho gói, kiểm tra riêng THIRD_PARTY_LICENSES khi tái sử dụng. Có 78 nội dung SKILL.md khác nhau, 17 bản trùng ở originals/. Tham khảo phân vai và ghi phiên bản nguồn. Tránh scripts/install.sh xóa thư mục đích, studio.py tái tạo thư mục và các bước cần khóa Gemini/YouTube. |
+
+---
+
+<!-- Bổ sung lớp 64 skill chi tiết 2026-12-27 -->
+
+# THIRD_PARTY_LICENSES — nguồn nghiên cứu skills
+
+Không sao chép nguyên văn văn bản/mã nguồn bên thứ ba vào `skills/`; 64 skill tự viết độc lập, chỉ học kiến trúc/nguyên tắc. Không chạy code, không cài dependencies của các repo nguồn.
+
+| Nguồn | License | Skill khảo sát | Cách dùng | Rủi ro chính |
+|---|---|---:|---|---|
+| AlterLab-IEU/AlterLab-FC-Skills | MIT | 72 | Nguyên tắc adapt, strip chỉ thị autonomous/paid | Higgsfield/ElevenLabs/Suno trả phí, upscale 4K/8K, voice-cloner loại |
+| jtydhr88/screenwriting-skills | MIT, NOTICE loại trừ trích dẫn sách/kịch bản | 27 | Chỉ nguyên tắc/checklist nguyên tác | Bản quyền trích dẫn reference.md, context phình |
+| SHIFT-R/director-agent | MIT | 1 (11 modes) | Kiến trúc director/continuity | skill.zip không kiểm chứng, loại |
+| AustinZ21/cinematic-skills | MIT + NOTICE (Adrian Punk...) | 2 | Shot grammar, still-to-film có điều kiện | torch/HF weights, Depth Anything V2 Large non-commercial loại, YAML lỗi |
+| zhangzhangco/film-production-skills | MIT | 7 | Pipeline facts/asset/shot/QA | execute-media-generation nối provider trả phí, hoãn |
+| GordenSun/Gorden-vfx-video | Apache-2.0 + NOTICE | 1 | Kiến trúc VFX CPU 2D | setup.sh cài hệ thống, render nạp code tùy ý |
+| Benitoow/cinema-skills | MIT | 5 | Breakdown/shot/cut-list adapt | Thấp; supply-chain khi npx add |
+| social-media-skills/youtube-skill | MIT (+OFL font, YuNet riêng) | 1 | SEO/thumbnail/caption local | Gửi media Groq/OpenAI/WoopSocial, OAuth; không tự đăng |
+| rghrmkr1993/pro-cinematic-studio | Proprietary, không LICENSE gốc | 72+15 agents | CHỈ học cấu trúc crew/pipeline, tự viết | Paid MCP, Playwright session, Bash không giới hạn, license mâu thuẫn |
+| alfaris/full-production-studio | MIT + upstream MIT/pin | 78 | Adapt nguyên tắc post/distribution | Toolkit clone, API key, downloader ToS, ads/posting loại |
+
+Tổng khảo sát: 266 skill/module. Attribution từng skill: cột source/license trong `qa/SKILL_MATRIX.csv`. Trước khi vendor/chạy bất kỳ code nguồn nào: audit source + pin commit SHA + đọc lại LICENSE/NOTICE trực tiếp (một số nội dung khảo sát qua index thứ cấp do GitHub 429).

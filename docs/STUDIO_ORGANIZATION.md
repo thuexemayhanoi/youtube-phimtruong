@@ -5,3 +5,22 @@ Nhà sản xuất giữ bản tích hợp duy nhất và duyệt merge. Theo th�
 Sao chép qa/pilot.json thành plan.json ngoài vùng commit. Đây là đề xuất mới 26 giây, cắt thẳng ở frame 144 và 408, kết thúc trước 624. Không thay animatic 5 shot. Mốc toàn cục tính từ 0 ở 24 fps. ID rút gọn có tiền tố VN-STTT-. Hai giá trị hand ứng với trước/sau khi hạ trượng. Các mảng camera theo thứ tự shot.
 
 Chạy `python3 qa/check.py plan.json` với Python 3.9+ từ gốc kho. Bộ kiểm tra chỉ dành cho bài tập này. Đổi cấu trúc cảnh cần cập nhật test riêng. Khi thay shot, kiểm lại các bộ phận sau. Chưa đủ quyền, bằng chứng media hoặc QA sáng tạo thì HOLD sản xuất dù kiểm tra hồ sơ thành công.
+
+---
+
+<!-- Bổ sung lớp 64 skill chi tiết 2026-12-27 -->
+
+# STUDIO_ORGANIZATION — 8 bộ phận phim trường
+
+| # | Bộ phận | Đầu vào chính | Đầu ra chính | Skill |
+|---:|---|---|---|---:|
+| 1 | Producer | Brief, quota, thư viện 800 | Kế hoạch, checkpoint, QA gate | 8 |
+| 2 | Screenwriter | Truyền thuyết, premise | Kịch bản 45p, beat sheet | 8 |
+| 3 | Director | Kịch bản | Shot list, blocking, animatic | 8 |
+| 4 | Cinematographer | Shot list | Camera/lighting preset, plate spec | 8 |
+| 5 | Production Designer | Nhân vật/bối cảnh | Identity sheet, trang phục, đạo cụ, alpha | 8 |
+| 6 | VFX Supervisor | Keyframe/plate | Motion package, compositing spec | 8 |
+| 7 | Post-production | Shot, audio | EDL, mix, màu, SRT, bản xuất | 8 |
+| 8 | Distribution | Bản phim, metadata | SEO, thumbnail, lịch đăng chờ duyệt | 8 |
+
+Nguyên tắc: một đầu mối tích hợp; mỗi agent một nhóm file tránh xung đột; checkpoint mỗi lô; CPU-first 480–720p (tối đa 1080p), 24fps; không render hàng loạt khi tích hợp skill; không mua API/tín dụng; chuyển động thật chưa có thì MOTION-HOLD/KEYFRAME-READY, không PASS bằng ảnh tĩnh.
