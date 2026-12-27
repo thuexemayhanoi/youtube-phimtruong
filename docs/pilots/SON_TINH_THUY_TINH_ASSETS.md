@@ -192,17 +192,19 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 
 ## Quy cách sản xuất và QA
 
+Áp dụng [AGENTS.md](../../AGENTS.md): **chân thực, diễn xuất và continuity quan trọng hơn độ phân giải**. Cảnh cổ trang cần môi trường có chiều sâu, vật liệu tự nhiên, camera có chủ đích và chuyển động sống động; không dùng ảnh chỉ pan/zoom hoặc nhân vật kiểu game để thay cho cảnh diễn xuất đã kiểm thử.
+
 - QA 7–10/10, dưới 7 hoặc chưa kiểm thử phải HOLD. Với ảnh, chấm độ chân thực, giải phẫu, thiết kế, ánh sáng và nhất quán; với chuyển động, kiểm tra chuyển động thật và tính ổn định; với âm thanh, nghe kiểm tra; với preset kỹ thuật, chạy và so sánh mẫu.
 - Không lấy ảnh tĩnh có chất lượng cao để giả định rằng rig, chuyển động hoặc hiệu ứng đã hoàn thành. Nếu chỉ mới có concept, ghi rõ CONCEPT trong phiên bản/ghi chú, không PASS tài sản cần animation.
 - Thiết kế ba nhân vật trung tâm (Sơn Tinh, Thủy Tinh, Mỵ Nương) và Vua Hùng trước: ảnh chuẩn toàn thân, cận mặt, chính diện, góc 3/4, bảng màu/trang phục. Dùng lại ảnh chuẩn mỗi lần tạo cảnh để giảm đổi mặt.
 - Pilot phong cách: thử ảnh chân thực bằng Muse nếu tài khoản hỗ trợ, không tự mua tín dụng. Kiểm tra kỹ hình dạng tay, khuôn mặt, trang phục, đạo cụ và thẩm mỹ Việt cổ; không sao chép thiết kế phim hiện đại hoặc nhân vật độc quyền.
-- **CPU-first, không yêu cầu GPU:** ảnh/tài sản, cảnh mẫu và QA mặc định 1280×720 (720p, 16:9); bản phim cuối tối đa 1920×1080 (1080p, 16:9) nếu CPU, RAM và thời gian render đáp ứng.
-- Không tạo tài sản hoặc xuất phim 4K; không upscale giả 4K. Nếu 1080p quá nặng, xuất 720p và ghi đúng thông số thật.
-- Chia render thành cảnh/lô nhỏ, tận dụng cache, proxy 720p và FFmpeg mã hóa CPU; tránh phụ thuộc bắt buộc vào CUDA, GPU hoặc dịch vụ render trả phí. Chỉ dùng Muse tạo ảnh/clip từ xa nếu quyền và hạn mức có sẵn, giữ đầu ra trong phạm vi 720p–1080p.
+- **CPU-first, không yêu cầu GPU:** 854×480 (480p, 16:9) được phép cho preview, QA và phim cuối nếu máy không đáp ứng 720p; mục tiêu chuẩn 1280×720, tối đa 1920×1080 nếu thử nghiệm ổn định. FPS mục tiêu 24.
+- Không xuất phim 4K hay upscale giả. Hạ độ phân giải trước khi hy sinh độ chân thực, diễn xuất và tính nhất quán; ghi thông số thật.
+- Chia render theo shot/lô nhỏ, dùng cache, proxy 480p, LOD hậu cảnh và FFmpeg mã hóa CPU. Có thể phối hợp footage AI nguyên bản đã được phép, compositing và cảnh 3D CPU; không phụ thuộc bắt buộc vào CUDA/GPU hay dịch vụ trả phí. Đo thời gian render và RAM, mở video kiểm tra trước khi PASS.
 - Với nhạc cụ, tách phần hình ảnh/đạo cụ và âm sắc. Các giai điệu, nhạc nền sau này phải nguyên bản hoặc có quyền sử dụng; không tái tạo nhạc phim có bản quyền.
 - Lưu mã nguồn, cấu hình, metadata, manifest và checkpoint trên GitHub; file nặng có thể lưu Drive nếu kết nối và quyền đã xác minh, giữ đường dẫn thực trong manifest.
 - Làm theo lô 20–30 ID, kiểm tra và cập nhật Matrix sau mỗi lô. Không render phim dài hàng loạt trước khi có tài sản đạt yêu cầu và đoạn test chuyển động/âm thanh.
-- Chuẩn bị kịch bản và shot list riêng sau khi chốt thiết kế; đánh giá khả năng dựng thử 20–30 giây trước khi sản xuất phim 45 phút.
+- Chuẩn bị kịch bản và shot list riêng sau khi chốt thiết kế; dựng test 20–30 giây với toàn cảnh môi trường, nhân vật cận mặt/chuyển động, hiệu ứng nước/đất, chuyển cảnh và âm thanh. Kiểm thử 480p trước nếu tài nguyên hạn chế; chỉ mở rộng khi QA đạt.
 
 ## Checkpoint
 
