@@ -68,3 +68,12 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 - Alpha tách nền verified: 100/studio US/CN/KR/UK (CH/CO/PR) + supplements pilot.
 - Motion/rigging/compositing/render: MOTION-HOLD/KEYFRAME-READY; keyframe + motion_package + plate phân lớp sẵn cho engine.
 - Chi tiết: `docs/checkpoints/final-920-audit.md`.
+
+## 28/12/2026 — Bản sao media trong Git
+
+Đọc [danh sách file](../assets/MEDIA.csv) từ gốc repo để tìm tài sản cục bộ. Có 1.413 đường dẫn, 1.385.293.322 byte. Cột git_blob_sha tương ứng với kết quả git hash-object của file. Đối chiếu theo đường dẫn trong danh sách khi manifest cũ trỏ tới máy dựng hoặc Drive.
+
+- UK, KR, CN mỗi thư mục 300 file. US có 309 file, gồm 12 bản trùng trong assets/us/alternates. Khi dựng phim ưu tiên bản ngoài alternates.
+- VN-STTT có 179 file gồm bản dựng nháp 480p. Giữ trạng thái HOLD và QA cũ.
+- assets/voices có 25 ZIP gốc. Giải nén khi cần và xem [hướng dẫn giọng đọc](VOICE_LIBRARY.md) để ghi công.
+- Bản gốc trên Drive được giữ nguyên. Số file bao gồm bản bổ sung và các bản trùng, khác số ID trong manifest.

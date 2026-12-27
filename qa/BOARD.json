@@ -1,5 +1,6 @@
 {
- "claims": [
+ "claims": [],
+ "log": [
   {
    "agent": "codex",
    "batch": "drive-import",
@@ -10,8 +11,8 @@
     "us-media",
     "vn-sttt-media"
    ],
-   "at": 1798392395.221145
+   "note": "1,388 studio files and 25 voice archives indexed in assets/MEDIA.csv",
+   "done": "2026-12-28 02:59"
   }
- ],
- "log": []
+ ]
 }
