@@ -1,0 +1,17 @@
+{
+ "claims": [
+  {
+   "agent": "codex",
+   "batch": "drive-import",
+   "ids": [
+    "cn-media",
+    "kr-media",
+    "uk-media",
+    "us-media",
+    "vn-sttt-media"
+   ],
+   "at": 1798392395.221145
+  }
+ ],
+ "log": []
+}
