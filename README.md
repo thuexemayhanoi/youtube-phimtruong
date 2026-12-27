@@ -1,7 +1,51 @@
 # youtube-phimtruong
-Đạo cụ , phim trường 
-Phim trường Phong cách chủ lực
-🇺🇸 Mỹ Khoa học viễn tưởng, hành động, siêu anh hùng nguyên bản
-🇨🇳 Trung Quốc Kiếm hiệp, tiên hiệp, cổ trang
-🇰🇷 Hàn Quốc Tâm lý, tình cảm, kinh dị
-🇬🇧 Anh Lịch sử, trinh thám, tài liệu điện ảnh
+
+Kho tài sản và đạo cụ cho 4 phim trường AI, phục vụ sản xuất phim YouTube nguyên bản. Giai đoạn V1 ưu tiên tài sản thực sự sử dụng được, có kiểm thử và tái sử dụng; chưa mở rộng lên 8.000 tài sản.
+
+## Phim trường và mục tiêu V1
+
+| Mã | Phim trường | Phong cách chủ lực | Mục tiêu |
+|---|---|---|---:|
+| US | 🇺🇸 Mỹ | Khoa học viễn tưởng, hành động, siêu anh hùng nguyên bản | 200 |
+| CN | 🇨🇳 Trung Quốc | Kiếm hiệp, tiên hiệp, cổ trang | 200 |
+| KR | 🇰🇷 Hàn Quốc | Tâm lý, tình cảm, kinh dị | 200 |
+| UK | 🇬🇧 Anh | Lịch sử, trinh thám, tài liệu điện ảnh | 200 |
+| | **Tổng V1** | | **800** |
+
+## Master Matrix tài sản
+
+Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh trong cùng phim trường theo nhu cầu kịch bản, nhưng phải giữ tổng 800 tài sản V1.
+
+| Nhóm tài sản | Mỗi phim trường | Tổng 4 phim trường |
+|---|---:|---:|
+| Nhân vật | 30 | 120 |
+| Trang phục, phụ kiện | 30 | 120 |
+| Bối cảnh, môi trường | 30 | 120 |
+| Đạo cụ, phương tiện | 40 | 160 |
+| Chuyển động, diễn xuất, biểu cảm | 40 | 160 |
+| Camera, ánh sáng, hiệu ứng hình ảnh | 20 | 80 |
+| Hiệu ứng âm thanh, ambience | 10 | 40 |
+| **Tổng** | **200** | **800** |
+
+## Tiêu chuẩn QA: 7–10/10
+
+- **PASS:** 7/10 trở lên; ưu tiên 8–9/10, hướng tới 10/10 khi phù hợp.
+- **HOLD:** dưới 7/10, lỗi kỹ thuật hoặc chưa đủ bằng chứng kiểm thử; sửa và kiểm lại trước khi công nhận.
+- Tài sản hình ảnh/3D: kiểm tra hình dáng, vật liệu, ánh sáng, tỷ lệ, phong cách và khả năng render.
+- Nhân vật/chuyển động: kiểm tra rig (nếu có), biến dạng, tính nhất quán, biểu cảm và chuyển động trong cảnh mẫu.
+- Camera/ánh sáng/VFX: kiểm tra chức năng, bố cục, tính ổn định và khả năng áp dụng lại.
+- Âm thanh: nghe kiểm tra nội dung, mức âm, nhiễu và lỗi lặp; dùng âm thanh nguyên bản hoặc có quyền sử dụng.
+- Mỗi tài sản phải có mã ID duy nhất, đường dẫn, loại, phim trường, phiên bản, điểm QA và bằng chứng kiểm thử phù hợp. Không tính bản sao, placeholder hoặc mô tả chưa có tài sản thực.
+
+## Quy trình sản xuất
+
+1. Xây engine và chuẩn metadata dùng chung; mỗi phim trường có thư viện riêng.
+2. Tạo Master Matrix với 800 ID trước khi sản xuất. Trạng thái: QUEUED / IN_PROGRESS / PASS / HOLD.
+3. Làm theo lô 20–30 tài sản; tránh trùng ID và tránh làm lại tài sản đã PASS.
+4. Kiểm thử thực tế từng tài sản, lưu preview hoặc bằng chứng QA, cập nhật Matrix và checkpoint sau mỗi lô.
+5. Commit theo lô, không công nhận hoàn thành dựa trên số file hoặc điểm tự chấm không có bằng chứng.
+6. Hoàn thành đủ 800 tài sản PASS trước khi đề xuất mở rộng V2. Chưa mặc định render phim dài hàng loạt.
+
+Giữ nguyên sáng tạo riêng của từng phim trường; không sao chép nhân vật, thiết kế, cảnh phim hay tài sản có bản quyền. Không tự mua API, tín dụng hoặc dịch vụ trả phí khi chưa được chủ repo duyệt.
+
+**Tiến độ ban đầu:** Đây là mục tiêu và tiêu chuẩn V1, chưa xác nhận tài sản thực tế đã được tạo.
