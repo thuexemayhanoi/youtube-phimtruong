@@ -21,7 +21,7 @@ Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800
 | Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
 | **Tổng** | **120** | |
 
-**Trạng thái:** Lô 1 (27/12/2026) CH-001..014 + CO-001..006: 17 PASS, 3 HOLD (CH-012/013/014 sai số đặc điểm thần thoại), còn lại 100 QUEUED. Media trên Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-01.md`. Chuyển động: MOTION-HOLD/KEYFRAME-READY.
+**Trạng thái:** Sau lô 3 (27/12/2026): 62/120 ID đã sản xuất — **59 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 58 QUEUED (MI-001..010, MO-001..016, FX-001..020, CL-001..008, AU-001..004). Lô 3: PR-015..020 + EN-001..016 PASS 22/22, bối cảnh có layer_notes phân lớp; alpha PNG tách nền rembg cho PR-001..020. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-03.md`. Chuyển động: MOTION-HOLD/KEYFRAME-READY.
 
 Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
 
@@ -79,33 +79,33 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 | VN-STTT-PR-012 | Vòng tay đồng | PASS | 9.0 | Drive vn-sttt/VN-STTT-PR-012.jpg (ID 1BXQ7G_GxnUp6T41rJBNRpTIxYFU7xIwZ); manifest QA 6 trục |
 | VN-STTT-PR-013 | Mâm lễ vật | PASS | 8.58 | Drive vn-sttt/VN-STTT-PR-013.jpg (ID 16bqM_oU7zj0zGIEsABqbxS4ENZ7-I-vr); manifest QA 6 trục |
 | VN-STTT-PR-014 | Đuốc | PASS | 9.08 | Drive vn-sttt/VN-STTT-PR-014.jpg (ID 1B1fRVHE-0loVvqdXvhXq9vnK5T0BjTor); manifest QA 6 trục |
-| VN-STTT-PR-015 | Lồng đèn dầu | QUEUED | — | — |
-| VN-STTT-PR-016 | Thuyền độc mộc | QUEUED | — | — |
-| VN-STTT-PR-017 | Mái chèo | QUEUED | — | — |
-| VN-STTT-PR-018 | Giỏ tre | QUEUED | — | — |
-| VN-STTT-PR-019 | Gùi và dây thừng | QUEUED | — | — |
-| VN-STTT-PR-020 | Cổng gỗ phòng thủ | QUEUED | — | — |
+| VN-STTT-PR-015 | Lồng đèn dầu | PASS | 8.5 | Drive vn-sttt/VN-STTT-PR-015.jpg (ID 1in-zSpANIs2SNGUmpBI1oJpYMx4KmGLS); manifest QA 6 trục; alpha PNG tách nền |
+| VN-STTT-PR-016 | Thuyền độc mộc | PASS | 8.83 | Drive vn-sttt/VN-STTT-PR-016.jpg (ID 1TCOWD5W_H0TrRujB3lprJzgcF0oUthsY); manifest QA 6 trục; alpha PNG tách nền |
+| VN-STTT-PR-017 | Mái chèo | PASS | 9.0 | Drive vn-sttt/VN-STTT-PR-017.jpg (ID 1qomWh6WQdXb_IBffngNlMoGe2RIIuVgr); manifest QA 6 trục; alpha PNG tách nền |
+| VN-STTT-PR-018 | Giỏ tre | PASS | 8.83 | Drive vn-sttt/VN-STTT-PR-018.jpg (ID 189R1V7xpRoJz9Ers4bfsWULq7Pvp6GFc); manifest QA 6 trục; alpha PNG tách nền |
+| VN-STTT-PR-019 | Gùi và dây thừng | PASS | 9.0 | Drive vn-sttt/VN-STTT-PR-019.jpg (ID 1hySbnGFVHT6s8kiS1w5WiQLhcnK98erT); manifest QA 6 trục; alpha PNG tách nền |
+| VN-STTT-PR-020 | Cổng gỗ phòng thủ | PASS | 8.67 | Drive vn-sttt/VN-STTT-PR-020.jpg (ID 1ieeUmXPpzSy38SaqVbzKQxejDPRde-Gh); manifest QA 6 trục; alpha PNG tách nền |
 
 ### Bối cảnh và môi trường (16)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-EN-001 | Văn Lang – toàn cảnh thung lũng | QUEUED | — | — |
-| VN-STTT-EN-002 | Cổng thành gỗ | QUEUED | — | — |
-| VN-STTT-EN-003 | Sân cung đình Vua Hùng | QUEUED | — | — |
-| VN-STTT-EN-004 | Đại điện kén rể | QUEUED | — | — |
-| VN-STTT-EN-005 | Gian nghỉ Mỵ Nương | QUEUED | — | — |
-| VN-STTT-EN-006 | Sân lễ cưới | QUEUED | — | — |
-| VN-STTT-EN-007 | Bến sông | QUEUED | — | — |
-| VN-STTT-EN-008 | Làng nhà sàn | QUEUED | — | — |
-| VN-STTT-EN-009 | Ruộng ven sông | QUEUED | — | — |
-| VN-STTT-EN-010 | Rừng cổ | QUEUED | — | — |
-| VN-STTT-EN-011 | Hang đá thần núi | QUEUED | — | — |
-| VN-STTT-EN-012 | Đỉnh núi Tản Viên hư cấu | QUEUED | — | — |
-| VN-STTT-EN-013 | Thủy cung thần thoại | QUEUED | — | — |
-| VN-STTT-EN-014 | Mặt sông trước giông | QUEUED | — | — |
-| VN-STTT-EN-015 | Thung lũng ngập lụt | QUEUED | — | — |
-| VN-STTT-EN-016 | Thành trì trên núi giữa đại hồng thủy | QUEUED | — | — |
+| VN-STTT-EN-001 | Văn Lang – toàn cảnh thung lũng | PASS | 8.92 | Drive vn-sttt/VN-STTT-EN-001.jpg (ID 1qbbth0xhCzhxAwL2Y-uKjUPrcFeSNjgV); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-002 | Cổng thành gỗ | PASS | 8.92 | Drive vn-sttt/VN-STTT-EN-002.jpg (ID 1OO1YxoZsi4-M79gsdrXNnjgsCEFbABdY); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-003 | Sân cung đình Vua Hùng | PASS | 9.0 | Drive vn-sttt/VN-STTT-EN-003.jpg (ID 16GXvh3Ofagzjq9Psdv8BxIptmPIEys3o); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-004 | Đại điện kén rể | PASS | 9.0 | Drive vn-sttt/VN-STTT-EN-004.jpg (ID 1LlcDKTbFTJZNkbYsM-gnm1QZpxADoSpP); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-005 | Gian nghỉ Mỵ Nương | PASS | 8.83 | Drive vn-sttt/VN-STTT-EN-005.jpg (ID 1mHErSKHP7MRvF8JneAXiy1Lgo8m9jr7-); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-006 | Sân lễ cưới | PASS | 8.83 | Drive vn-sttt/VN-STTT-EN-006.jpg (ID 17aukTfGOHUyHQ0EiJKOrn_RyrQA976o8); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-007 | Bến sông | PASS | 9.2 | Drive vn-sttt/VN-STTT-EN-007.jpg (ID 1r2MqQj_OLF6C3RL5djxD51hyTJfav4MR); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-008 | Làng nhà sàn | PASS | 9.3 | Drive vn-sttt/VN-STTT-EN-008.jpg (ID 1izmJg2hqvh4wPIwKytCchhmnm7MZOWY2); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-009 | Ruộng ven sông | PASS | 9.2 | Drive vn-sttt/VN-STTT-EN-009.jpg (ID 1IL1732CdwHImie88pi_j6lXD1cHXX3SF); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-010 | Rừng cổ | PASS | 9.37 | Drive vn-sttt/VN-STTT-EN-010.jpg (ID 1rphjMWKmGcZs4flOR1ug6VKm-3Wh_by1); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-011 | Hang đá thần núi | PASS | 9.0 | Drive vn-sttt/VN-STTT-EN-011.jpg (ID 1osSlGXHF23G7V-adtZ48xNOY0SuZcp7f); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-012 | Đỉnh núi Tản Viên hư cấu | PASS | 9.17 | Drive vn-sttt/VN-STTT-EN-012.jpg (ID 1qSl7aRGNMLPeITzhd9uhZzhEqjJOr9vF); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-013 | Thủy cung thần thoại | PASS | 9.0 | Drive vn-sttt/VN-STTT-EN-013.jpg (ID 1NYJpV4pJ9eoYWAr0WcP1Qu_TGbgKxMDh); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-014 | Mặt sông trước giông | PASS | 9.33 | Drive vn-sttt/VN-STTT-EN-014.jpg (ID 1DPHA4D3jhxZ76Fl_tStnHehhUVv17ZDP); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-015 | Thung lũng ngập lụt | PASS | 8.83 | Drive vn-sttt/VN-STTT-EN-015.jpg (ID 17L0gDUdT8IR8O3WgTicHuh4mmp8kppt8); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
+| VN-STTT-EN-016 | Thành trì trên núi giữa đại hồng thủy | PASS | 8.67 | Drive vn-sttt/VN-STTT-EN-016.jpg (ID 1leeSAItic3zh0l6RYC_3IazpskJCH9Mw); manifest QA 6 trục; layer_notes tiền/trung/hậu cảnh |
 
 ### Nhạc cụ (hình ảnh và âm sắc) (10)
 
