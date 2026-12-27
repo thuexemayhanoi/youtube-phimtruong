@@ -1,0 +1,313 @@
+repo,skill,path,decision,reason
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-animation-previz,skills/cdm/alterlab-cdm-animation-previz/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-documentary-research,skills/cdm/alterlab-cdm-documentary-research/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-festival-strategy,skills/cdm/alterlab-cdm-festival-strategy/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-film-analysis,skills/cdm/alterlab-cdm-film-analysis/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-film-pitch,skills/cdm/alterlab-cdm-film-pitch/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-postproduction,skills/cdm/alterlab-cdm-postproduction/SKILL.md,"HỌC Ý, VIẾT LẠI","→ edit-assembly, color-grade"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-preproduction,skills/cdm/alterlab-cdm-preproduction/SKILL.md,"HỌC Ý, VIẾT LẠI","→ shot-list, costume-design"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-production-manager,skills/cdm/alterlab-cdm-production-manager/SKILL.md,"HỌC Ý, VIẾT LẠI",→ production-planning
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-screenwriter,skills/cdm/alterlab-cdm-screenwriter/SKILL.md,"HỌC Ý, VIẾT LẠI",→ structure-45min
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-sound-designer,skills/cdm/alterlab-cdm-sound-designer/SKILL.md,"HỌC Ý, VIẾT LẠI",→ sound-design
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-subtitle-loc,skills/cdm/alterlab-cdm-subtitle-loc/SKILL.md,"HỌC Ý, VIẾT LẠI",→ subtitles-srt
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-cdm-vfx-pipeline,skills/cdm/alterlab-cdm-vfx-pipeline/SKILL.md,"HỌC Ý, VIẾT LẠI",→ vfx-shot-planning
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-audio-producer,skills/genai/alterlab-genai-audio-producer/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-camera-director,skills/genai/alterlab-genai-camera-director/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-dubbing-specialist,skills/genai/alterlab-genai-dubbing-specialist/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-image-to-video,skills/genai/alterlab-genai-image-to-video/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-motion-designer,skills/genai/alterlab-genai-motion-designer/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-music-producer,skills/genai/alterlab-genai-music-producer/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-sound-effects,skills/genai/alterlab-genai-sound-effects/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-soundtrack-composer,skills/genai/alterlab-genai-soundtrack-composer/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-talking-head,skills/genai/alterlab-genai-talking-head/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-text-to-image,skills/genai/alterlab-genai-text-to-image/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-voice-cloner,skills/genai/alterlab-genai-voice-cloner/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-genai-voice-designer,skills/genai/alterlab-genai-voice-designer/SKILL.md,LOẠI,cần dịch vụ trả phí hoặc gắn với nhà cung cấp
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-community-manager,skills/nmc/alterlab-nmc-community-manager/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-data-journalist,skills/nmc/alterlab-nmc-data-journalist/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-digital-campaign,skills/nmc/alterlab-nmc-digital-campaign/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-digital-ethics,skills/nmc/alterlab-nmc-digital-ethics/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-media-theory,skills/nmc/alterlab-nmc-media-theory/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-multimedia-story,skills/nmc/alterlab-nmc-multimedia-story/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-newsletter,skills/nmc/alterlab-nmc-newsletter/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-podcast-producer,skills/nmc/alterlab-nmc-podcast-producer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-portfolio-curator,skills/nmc/alterlab-nmc-portfolio-curator/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-social-analyst,skills/nmc/alterlab-nmc-social-analyst/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-video-essay,skills/nmc/alterlab-nmc-video-essay/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-nmc-web-strategist,skills/nmc/alterlab-nmc-web-strategist/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-brand-analyst,skills/pra/alterlab-pra-brand-analyst/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-campaign-strategist,skills/pra/alterlab-pra-campaign-strategist/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-consumer-insight,skills/pra/alterlab-pra-consumer-insight/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-copywriter,skills/pra/alterlab-pra-copywriter/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-creative-brief,skills/pra/alterlab-pra-creative-brief/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-csr-designer,skills/pra/alterlab-pra-csr-designer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-market-research,skills/pra/alterlab-pra-market-research/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-media-planner,skills/pra/alterlab-pra-media-planner/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-pitch-builder,skills/pra/alterlab-pra-pitch-builder/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-pr-writer,skills/pra/alterlab-pra-pr-writer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-report-generator,skills/pra/alterlab-pra-report-generator/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-pra-social-content,skills/pra/alterlab-pra-social-content/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-abstract-writer,skills/rma/alterlab-rma-abstract-writer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-academic-writer,skills/rma/alterlab-rma-academic-writer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-citation-manager,skills/rma/alterlab-rma-citation-manager/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-content-analyst,skills/rma/alterlab-rma-content-analyst/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-interview-analyst,skills/rma/alterlab-rma-interview-analyst/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-literature-reviewer,skills/rma/alterlab-rma-literature-reviewer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-proposal-writer,skills/rma/alterlab-rma-proposal-writer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-qualitative-coder,skills/rma/alterlab-rma-qualitative-coder/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-research-designer,skills/rma/alterlab-rma-research-designer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-statistics-guide,skills/rma/alterlab-rma-statistics-guide/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-survey-builder,skills/rma/alterlab-rma-survey-builder/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-rma-thesis-architect,skills/rma/alterlab-rma-thesis-architect/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-brand-identity,skills/vcd/alterlab-vcd-brand-identity/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-color-theorist,skills/vcd/alterlab-vcd-color-theorist/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-design-critic,skills/vcd/alterlab-vcd-design-critic/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-exhibition,skills/vcd/alterlab-vcd-exhibition/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-infographic,skills/vcd/alterlab-vcd-infographic/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-layout-designer,skills/vcd/alterlab-vcd-layout-designer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-motion-graphics,skills/vcd/alterlab-vcd-motion-graphics/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-packaging,skills/vcd/alterlab-vcd-packaging/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-photo-editor,skills/vcd/alterlab-vcd-photo-editor/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-poster-designer,skills/vcd/alterlab-vcd-poster-designer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-typographer,skills/vcd/alterlab-vcd-typographer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AlterLab-IEU/AlterLab-FC-Skills,alterlab-vcd-ui-designer,skills/vcd/alterlab-vcd-ui-designer/SKILL.md,LOẠI,"ngoài phạm vi điện ảnh (báo chí, quảng cáo, học thuật, đồ hoạ)"
+AustinZ21/cinematic-skills,shot-director,skills/shot-director/SKILL.md,CHÉP MỘT PHẦN,"→ shot-list, camera-movement-cpu (8 file references)"
+AustinZ21/cinematic-skills,still-to-film,skills/still-to-film/SKILL.md,CHÉP MỘT PHẦN,"→ layered-background, animatic, export-delivery-spec (flash_check.py, contact_sheet.py)"
+Benitoow/cinema-skills,color-script,skills/color-script/SKILL.md,"HỌC Ý, VIẾT LẠI",→ color-script
+Benitoow/cinema-skills,cut-list,skills/cut-list/SKILL.md,"HỌC Ý, VIẾT LẠI",→ edit-assembly
+Benitoow/cinema-skills,export-checklist,skills/export-checklist/SKILL.md,"HỌC Ý, VIẾT LẠI","→ voice-dialogue-mix, export-delivery-spec"
+Benitoow/cinema-skills,scene-breakdown,skills/scene-breakdown/SKILL.md,"HỌC Ý, VIẾT LẠI","→ scene-outline, costume-design"
+Benitoow/cinema-skills,shot-list,skills/shot-list/SKILL.md,"HỌC Ý, VIẾT LẠI",→ shot-list
+GordenSun/Gorden-vfx-video,vfx-video,SKILL.md,"HỌC Ý, VIẾT LẠI",→ particle-effects-cpu (chỉ tham khảo)
+SHIFT-R/director-agent,director-agent,SKILL.md,CHÉP MỘT PHẦN,"→ performance-direction, continuity, director-qa, keyframe-motion-package (5 file references)"
+alfaris/full-production-studio,ai-tells,skills/ai-tells/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,anti-ai-writing,skills/anti-ai-writing/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,arabic-captions,skills/arabic-captions/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-hooks,skills/arabic-hooks/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-market-research,skills/arabic-market-research/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-motion-typography,skills/arabic-motion-typography/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-script,skills/arabic-script/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-shorts,skills/arabic-shorts/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-titles-thumbnails,skills/arabic-titles-thumbnails/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-transcript-cleanup,skills/arabic-transcript-cleanup/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-voice,skills/arabic-voice/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,arabic-youtube-seo,skills/arabic-youtube-seo/SKILL.md,LOẠI,dành cho tiếng Ả Rập
+alfaris/full-production-studio,audio-edit,skills/audio-edit/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,captions,skills/captions/SKILL.md,"HỌC Ý, VIẾT LẠI",→ subtitles-srt
+alfaris/full-production-studio,cold-open-creator,skills/cold-open-creator/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,color-grade,skills/color-grade/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,colorist,skills/colorist/SKILL.md,"HỌC Ý, VIẾT LẠI",→ color-grade
+alfaris/full-production-studio,cutting-rhythm,skills/cutting-rhythm/SKILL.md,"HỌC Ý, VIẾT LẠI",→ edit-assembly
+alfaris/full-production-studio,distribution-lead,skills/distribution-lead/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,dude-with-sign-writer,skills/dude-with-sign-writer/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,editor-apprentice,skills/editor-apprentice/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,editor,skills/editor/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,edl-edit,skills/edl-edit/SKILL.md,"HỌC Ý, VIẾT LẠI",→ edit-assembly
+alfaris/full-production-studio,email-writing,skills/email-writing/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,filler-removal,skills/filler-removal/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,find-your-margin,skills/find-your-margin/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,ghostwriter,skills/ghostwriter/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,grok-video-edit,skills/grok-video-edit/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,hook-and-headline-writing,skills/hook-and-headline-writing/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,how-newsletters,skills/how-newsletters/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,human-writing,skills/human-writing/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,invisible-threads,skills/invisible-threads/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,meta-ads-creative,skills/meta-ads-creative/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,motion-design-html,skills/motion-design-html/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,motion-design,skills/motion-design/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,motion-designer,skills/motion-designer/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,nano-banana-image-generator,skills/nano-banana-image-generator/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,packaging-lead,skills/packaging-lead/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,podcast-blog-post-creator,skills/podcast-blog-post-creator/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,podcast-production,skills/podcast-production/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,reframe-social,skills/reframe-social/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,remotion-graphics,skills/remotion-graphics/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,remotion-motion-graphics,skills/remotion-motion-graphics/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,review-loop,skills/review-loop/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,seo-content-writer,skills/seo-content-writer/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,seo-research,skills/seo-research/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,short-form-video,skills/short-form-video/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,social-content-creation,skills/social-content-creation/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,sound-design,skills/sound-design/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,sound-designer,skills/sound-designer/SKILL.md,"HỌC Ý, VIẾT LẠI",→ voice-dialogue-mix
+alfaris/full-production-studio,studio-director,skills/studio-director/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,style-trainer,skills/style-trainer/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,text-content,skills/text-content/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,transcript-polisher,skills/transcript-polisher/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,video-caption-creation,skills/video-caption-creation/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,video-overlay,skills/video-overlay/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,video-transitions,skills/video-transitions/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,voice-pirate-wires,skills/voice-pirate-wires/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,web-sims,skills/web-sims/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,writing-style,skills/writing-style/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,x-article-converter,skills/x-article-converter/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,x-posting,skills/x-posting/SKILL.md,LOẠI,"viết bài mạng xã hội, ngoài phạm vi"
+alfaris/full-production-studio,youtube-clip-extractor,skills/youtube-clip-extractor/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,youtube-downloader,skills/youtube-downloader/SKILL.md,LOẠI,cần API/phần mềm trả phí hoặc không hợp phim người thật
+alfaris/full-production-studio,youtube-script-writer,skills/youtube-script-writer/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,youtube-title-creator,skills/youtube-title-creator/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,youtube,skills/youtube/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-audit,skills/yt-audit/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-chapters,skills/yt-chapters/SKILL.md,"HỌC Ý, VIẾT LẠI",→ youtube-seo
+alfaris/full-production-studio,yt-comment,skills/yt-comment/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-edit,skills/yt-edit/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-package,skills/yt-package/SKILL.md,"HỌC Ý, VIẾT LẠI",→ thumbnail
+alfaris/full-production-studio,yt-plan,skills/yt-plan/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-retention,skills/yt-retention/SKILL.md,"HỌC Ý, VIẾT LẠI",→ analytics-review
+alfaris/full-production-studio,yt-script,skills/yt-script/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,yt-seo,skills/yt-seo/SKILL.md,"HỌC Ý, VIẾT LẠI",→ youtube-seo
+alfaris/full-production-studio,yt-shorts,skills/yt-shorts/SKILL.md,"HỌC Ý, VIẾT LẠI",→ shorts-trailer
+alfaris/full-production-studio,yt-viral,skills/yt-viral/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+alfaris/full-production-studio,arabic-captions,originals/arabic-captions/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-hooks,originals/arabic-hooks/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-market-research,originals/arabic-market-research/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-motion-typography,originals/arabic-motion-typography/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-script,originals/arabic-script/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-shorts,originals/arabic-shorts/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-titles-thumbnails,originals/arabic-titles-thumbnails/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-transcript-cleanup,originals/arabic-transcript-cleanup/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-voice,originals/arabic-voice/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,arabic-youtube-seo,originals/arabic-youtube-seo/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,colorist,originals/colorist/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,distribution-lead,originals/distribution-lead/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,motion-designer,originals/motion-designer/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,packaging-lead,originals/packaging-lead/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,sound-designer,originals/sound-designer/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,studio-director,originals/studio-director/SKILL.md,LOẠI,bản sao trong cùng kho
+alfaris/full-production-studio,style-trainer,originals/style-trainer/SKILL.md,LOẠI,bản sao trong cùng kho
+jtydhr88/screenwriting-skills,chekhov-dramaturgy,plugins/screenwriting/skills/chekhov-dramaturgy/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,ozu-screenplay-style,plugins/screenwriting/skills/ozu-screenplay-style/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,succession-series-writing,plugins/screenwriting/skills/succession-series-writing/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-american-case-studies,plugins/screenwriting/skills/sw-american-case-studies/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-character-bio,plugins/screenwriting/skills/sw-character-bio/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+jtydhr88/screenwriting-skills,sw-character-conflict,plugins/screenwriting/skills/sw-character-conflict/SKILL.md,"HỌC Ý, VIẾT LẠI",→ scene-outline
+jtydhr88/screenwriting-skills,sw-chinese-opera-banqiang-cases,plugins/screenwriting/skills/sw-chinese-opera-banqiang-cases/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-chinese-opera-banqiang,plugins/screenwriting/skills/sw-chinese-opera-banqiang/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-chinese-opera-qupai-cases,plugins/screenwriting/skills/sw-chinese-opera-qupai-cases/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-chinese-opera-qupai,plugins/screenwriting/skills/sw-chinese-opera-qupai/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-chinese-series-practice,plugins/screenwriting/skills/sw-chinese-series-practice/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-dialogue,plugins/screenwriting/skills/sw-dialogue/SKILL.md,"HỌC Ý, VIẾT LẠI",→ dialogue-vietnamese
+jtydhr88/screenwriting-skills,sw-format-adaptation,plugins/screenwriting/skills/sw-format-adaptation/SKILL.md,"HỌC Ý, VIẾT LẠI","→ script-format, adaptation-folklore"
+jtydhr88/screenwriting-skills,sw-genre-anatomy,plugins/screenwriting/skills/sw-genre-anatomy/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+jtydhr88/screenwriting-skills,sw-industry-business,plugins/screenwriting/skills/sw-industry-business/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-japanese-screenwriting,plugins/screenwriting/skills/sw-japanese-screenwriting/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-korean-french-screenwriting,plugins/screenwriting/skills/sw-korean-french-screenwriting/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-premise-theme,plugins/screenwriting/skills/sw-premise-theme/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+jtydhr88/screenwriting-skills,sw-scene-craft,plugins/screenwriting/skills/sw-scene-craft/SKILL.md,"HỌC Ý, VIẾT LẠI",→ scene-outline
+jtydhr88/screenwriting-skills,sw-series-case-studies,plugins/screenwriting/skills/sw-series-case-studies/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-series-engine-bible,plugins/screenwriting/skills/sw-series-engine-bible/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-series-structure,plugins/screenwriting/skills/sw-series-structure/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-sitcom-comedy,plugins/screenwriting/skills/sw-sitcom-comedy/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+jtydhr88/screenwriting-skills,sw-story-structure,plugins/screenwriting/skills/sw-story-structure/SKILL.md,"HỌC Ý, VIẾT LẠI",→ structure-45min
+jtydhr88/screenwriting-skills,sw-truby-anatomy,plugins/screenwriting/skills/sw-truby-anatomy/SKILL.md,LOẠI,trùng chức năng với skill đã chọn
+jtydhr88/screenwriting-skills,sw-workflow,plugins/screenwriting/skills/sw-workflow/SKILL.md,"HỌC Ý, VIẾT LẠI",→ checkpoint-manifest
+jtydhr88/screenwriting-skills,sw-writers-room,plugins/screenwriting/skills/sw-writers-room/SKILL.md,LOẠI,thể loại khác hoặc nhiều trích dẫn có bản quyền (NOTICE)
+rghrmkr1993/pro-cinematic-studio,seedance-cinematic,skills/01-cinematic/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-3d-cgi,skills/02-3d-cgi/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-cartoon,skills/03-cartoon/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-comic-to-video,skills/04-comic-to-video/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-fight-scenes,skills/05-fight-scenes/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-motion-design-ad,skills/06-motion-design-ad/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-ecommerce-ad,skills/07-ecommerce-ad/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-anime-action,skills/08-anime-action/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-product-360,skills/09-product-360/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-music-video,skills/10-music-video/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-social-hook,skills/11-social-hook/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-brand-story,skills/12-brand-story/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-fashion-lookbook,skills/13-fashion-lookbook/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-food-beverage,skills/14-food-beverage/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-real-estate,skills/15-real-estate/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,asian-human-reference,skills/asian-human-reference/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,cast-real-people,skills/cast-real-people/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,cinematography,skills/cinematography/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,color-grading,skills/color-grading/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,create-ads-with-agents,skills/create-ads-with-agents/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,creative-studio,skills/creative-studio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,edit-director,skills/edit-director/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,edit-gen,skills/edit-gen/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,edit-voice,skills/edit-voice/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,faceless-script-writer,skills/faceless-script-writer/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,faceless-video-prompts,skills/faceless-video-prompts/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,film-legal-distribution,skills/film-legal-distribution/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,film-studio,skills/film-studio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,graphics-rendering,skills/graphics-rendering/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,higgsfield-image-auto,skills/higgsfield-image-auto/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,higgsfield-master,skills/higgsfield-master/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,higgsfield-timed-prompts,skills/higgsfield-timed-prompts/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-animation,skills/hyperframes-animation/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-cli,skills/hyperframes-cli/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-core,skills/hyperframes-core/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-creative,skills/hyperframes-creative/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-faceless-explainer,skills/hyperframes-faceless-explainer/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-general-video,skills/hyperframes-general-video/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-keyframes,skills/hyperframes-keyframes/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-motion-graphics,skills/hyperframes-motion-graphics/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-pr-to-video,skills/hyperframes-pr-to-video/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-product-launch-video,skills/hyperframes-product-launch-video/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-registry,skills/hyperframes-registry/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-slideshow,skills/hyperframes-slideshow/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes-studio,skills/hyperframes-studio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,hyperframes,skills/hyperframes/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,indic-languages,skills/indic-languages/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,minimax-h3-motion-design,skills/minimax-h3-motion-design/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,motion-animation,skills/motion-animation/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,motion-reel,skills/motion-reel/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,music-and-sound,skills/music-and-sound/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,performance-direction,skills/performance-direction/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,photoreal-humans,skills/photoreal-humans/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,production-tracking,skills/production-tracking/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-captions,skills/remotion-captions/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-create,skills/remotion-create/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-docs,skills/remotion-docs/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-interactivity,skills/remotion-interactivity/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-maps,skills/remotion-maps/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-markup,skills/remotion-markup/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-maps,skills/remotion-markup/remotion-maps/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-multimedia,skills/remotion-multimedia/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-render,skills/remotion-render/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-saas,skills/remotion-saas/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,remotion-studio,skills/remotion-studio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-20,skills/seedance-20/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-antislop,skills/seedance-20/skills/seedance-antislop/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-audio,skills/seedance-20/skills/seedance-audio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-camera,skills/seedance-20/skills/seedance-camera/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-characters,skills/seedance-20/skills/seedance-characters/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-continuation,skills/seedance-20/skills/seedance-continuation/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-copyright,skills/seedance-20/skills/seedance-copyright/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-examples-ja,skills/seedance-20/skills/seedance-examples-ja/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-examples-ko,skills/seedance-20/skills/seedance-examples-ko/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-examples-zh,skills/seedance-20/skills/seedance-examples-zh/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-filter,skills/seedance-20/skills/seedance-filter/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-interview-short,skills/seedance-20/skills/seedance-interview-short/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-interview,skills/seedance-20/skills/seedance-interview/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-lighting,skills/seedance-20/skills/seedance-lighting/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-motion,skills/seedance-20/skills/seedance-motion/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-pipeline,skills/seedance-20/skills/seedance-pipeline/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-prompt-short,skills/seedance-20/skills/seedance-prompt-short/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-prompt,skills/seedance-20/skills/seedance-prompt/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-recipes,skills/seedance-20/skills/seedance-recipes/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-sequence,skills/seedance-20/skills/seedance-sequence/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-style,skills/seedance-20/skills/seedance-style/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-troubleshoot,skills/seedance-20/skills/seedance-troubleshoot/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vfx,skills/seedance-20/skills/seedance-vfx/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-en,skills/seedance-20/skills/seedance-vocab-en/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-es,skills/seedance-20/skills/seedance-vocab-es/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-ja,skills/seedance-20/skills/seedance-vocab-ja/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-ko,skills/seedance-20/skills/seedance-vocab-ko/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-ru,skills/seedance-20/skills/seedance-vocab-ru/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-vocab-zh,skills/seedance-20/skills/seedance-vocab-zh/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,seedance-auto-generate,skills/seedance-auto-generate/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,story-and-screenplay,skills/story-and-screenplay/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,title-and-key-art,skills/title-and-key-art/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,ugc-video-auto,skills/ugc-video-auto/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,vfx-compositing,skills/vfx-compositing/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,voice-studio,skills/voice-studio/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+rghrmkr1993/pro-cinematic-studio,webgpu-wgsl,skills/webgpu-wgsl/SKILL.md,CHỈ NGHIÊN CỨU,"sở hữu riêng; chỉ xem kiến trúc phân vai, không chép"
+social-media-skills/youtube-skill,youtube-skill,skills/youtube-skill/SKILL.md,"HỌC Ý, VIẾT LẠI","→ youtube-seo, thumbnail"
+zhangzhangco/film-production-skills,compile-generation-prompts,skills/compile-generation-prompts/SKILL.md,"HỌC Ý, VIẾT LẠI",→ keyframe-motion-package
+zhangzhangco/film-production-skills,design-production-assets,skills/design-production-assets/SKILL.md,"HỌC Ý, VIẾT LẠI",→ character-identity-sheet
+zhangzhangco/film-production-skills,execute-media-generation,skills/execute-media-generation/SKILL.md,"HỌC Ý, VIẾT LẠI","→ keyframe-motion-package, rights-license-clearance"
+zhangzhangco/film-production-skills,plan-camera-shots,skills/plan-camera-shots/SKILL.md,"HỌC Ý, VIẾT LẠI","→ shot-list, continuity"
+zhangzhangco/film-production-skills,review-and-assemble,skills/review-and-assemble/SKILL.md,"HỌC Ý, VIẾT LẠI","→ director-qa, edit-assembly"
+zhangzhangco/film-production-skills,shape-story-blueprint,skills/shape-story-blueprint/SKILL.md,"HỌC Ý, VIẾT LẠI",→ structure-45min
+zhangzhangco/film-production-skills,structure-screenplay,skills/structure-screenplay/SKILL.md,"HỌC Ý, VIẾT LẠI",→ script-format

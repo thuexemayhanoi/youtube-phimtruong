@@ -50,3 +50,21 @@ Tổng khảo sát: 266 skill/module. Attribution từng skill: cột source/lic
 
 ## Bổ sung kiểm tra độc lập commit và an toàn
 [Bản kiểm tra 10 kho ghim commit](skill-research/PINNED_SOURCE_AUDIT.md) ghi cụ thể phạm vi SKILL/references/templates/scripts, LICENSE/NOTICE, dependencies, quyết định sử dụng hoặc HOLD. Không vendor, cài, chạy code hoặc mua dịch vụ từ nguồn. Các source mơ hồ hoặc installer ghi đè không được cài triển khai.
+
+---
+
+## Thành phần bên thứ ba có trong repo (bổ sung 27/12/2026)
+
+Các mục trên nói không nhập mã ngoài; điều đó vẫn đúng với 64 skill. Lớp công cụ có chép một phần nhỏ, đúng giấy phép, tất cả nằm trong `skills/_vendor/`:
+
+| Thành phần | Commit | Đường dẫn | Giấy phép |
+|---|---|---|---|
+| 8 tài liệu máy quay, `flash_check.py`, `contact_sheet.py` © 2026 AustinZ21; cấu trúc gốc ghi công @AdrianPunk115 | `0e5b3fe` | `skills/_vendor/cinematic-skills/` | MIT, kèm LICENSE và NOTICE |
+| 5 tài liệu đạo diễn © 2026 SHIFT-R | `dd015f2` | `skills/_vendor/director-agent/` | MIT, kèm LICENSE |
+| Font Inter | – | `skills/_vendor/fonts/` | SIL OFL 1.1, kèm giấy phép |
+
+Hai script trên đã đọc hết mã: không gọi mạng, chỉ gọi ffmpeg/ffprobe. Quyết định cho từng file trong 312 SKILL.md: [`qa/SOURCE_SKILL_AUDIT.csv`](../qa/SOURCE_SKILL_AUDIT.csv). File bị loại được xét theo tên và mô tả, không đọc hết nội dung.
+
+Cài ngoài, không commit: NumPy, SciPy (BSD), OpenCV (Apache-2.0), Pillow (HPND), ONNX Runtime (MIT), FFmpeg (GPL khi có libx264), Depth Anything V2 **Small** ONNX (Apache-2.0, SHA-256 `fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d`), VieNeu-TTS v3 Turbo (Apache-2.0). Bản Depth Anything V2 Large phi thương mại, không dùng.
+
+Repo chưa có file LICENSE ở gốc: chủ repo cần chọn giấy phép cho phần tự viết.

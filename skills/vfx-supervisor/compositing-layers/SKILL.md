@@ -68,3 +68,6 @@ Ghép nhân vật, nền, hiệu ứng thành khung hình cuối sạch viền, 
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/vfx-supervisor--compositing-layers.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill vfx-supervisor--compositing-layers. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

@@ -134,3 +134,65 @@ Khảo sát 266 skill/module từ 10 repo nguồn; chọn lọc, loại trùng/l
 - [Audit 10 nguồn ghim commit, license/dependency](skill-research/PINNED_SOURCE_AUDIT.md).
 - Chạy python scripts/skill_qa.py --skill department--skill-name. Có thể kiểm JSON đầu ra riêng với --input path/to/handoff.json; fixture/hợp đồng hiện dành cho pilot, khi đổi project phải cập nhật giới hạn qua Producer.
 - 2 điểm còn lại dành cho thử nghiệm live/creative review. Motion, diễn xuất, bản phim master vẫn HOLD, không đánh giá từ chart hoặc metadata.
+
+---
+
+## Công cụ chạy thật (bổ sung 27/12/2026)
+
+41 script CPU gắn vào 40 skill sẵn có, không thêm skill mới: tổng vẫn 64 skill và 8 bộ định tuyến. Cách dùng nằm ở `TOOL.md` cạnh `SKILL.md`. Điểm: [`qa/TOOL_MATRIX.csv`](../qa/TOOL_MATRIX.csv); lệnh và kết quả thô: [`qa/evidence/tools/tool_tests.json`](../qa/evidence/tools/tool_tests.json).
+
+PASS nghĩa là công cụ chạy đúng, có bằng chứng; không có nghĩa phim hay chuyển động đã đạt.
+
+| Skill | Công cụ | Dùng để | Trạng thái |
+|---|---|---|---|
+| [cinematographer/camera-movement-cpu](../skills/cinematographer/camera-movement-cpu/TOOL.md) | `camera_path.py` | Thiết kế đường máy 3D có gia tốc êm | PASS |
+| [cinematographer/color-script](../skills/cinematographer/color-script/TOOL.md) | `color_script.py` | Kịch bản màu cho cả phim | PASS |
+| [cinematographer/lens-focal-choice](../skills/cinematographer/lens-focal-choice/TOOL.md) | `lens_calc.py` | Tính ống kính, khoảng cách đặt máy, vùng nét cho từng cỡ cảnh | PASS |
+| [cinematographer/lighting-design](../skills/cinematographer/lighting-design/TOOL.md) | `light_measure.py` | Thiết kế và đo ánh sáng | PASS |
+| [director/animatic-review](../skills/director/animatic-review/TOOL.md) | `animatic.py` | Dựng animatic 24 fps từ plate để thử nhịp, thứ tự và chỗ cắt trước khi tốn công render | PASS |
+| [director/continuity-direction](../skills/director/continuity-direction/TOOL.md) | `continuity_check.py` | Soát liên tục giữa các shot | PASS |
+| [director/director-qa](../skills/director/director-qa/TOOL.md) | `take_review.py` | Duyệt take có lý do | PASS |
+| [director/performance-direction](../skills/director/performance-direction/TOOL.md) | `acting_check.py` | Chỉ đạo diễn xuất bằng hành vi | PASS |
+| [director/shot-list](../skills/director/shot-list/TOOL.md) | `shot_check.py` | Chuyển cảnh thành shot list thi công được | PASS |
+| [distribution/analytics-review](../skills/distribution/analytics-review/TOOL.md) | `retention.py` | Đọc giữ chân người xem sau khi đăng, tìm giây rơi mạnh và cảnh gây rơi | HOLD: chưa có dữ liệu giữ chân thật vì phim chưa phát hành |
+| [distribution/shorts-trailer](../skills/distribution/shorts-trailer/TOOL.md) | `reframe.py` | Cắt phim ngang thành Shorts 9 | PASS |
+| [distribution/title-thumbnail](../skills/distribution/title-thumbnail/TOOL.md) | `thumbnail.py` | Dựng thumbnail 1280×720 từ khung phim thật, chữ Việt đủ dấu, tự kiểm đọc được ở cỡ điện thoại | PASS |
+| [distribution/youtube-seo](../skills/distribution/youtube-seo/TOOL.md) | `yt_meta.py` | Viết và kiểm tiêu đề, mô tả, chương, thẻ, nhãn AI cho YouTube | PASS |
+| [post-production/color-grade](../skills/post-production/color-grade/TOOL.md) | `grade.py` | Chỉnh màu bằng LUT  | PASS |
+| [post-production/edit-assembly](../skills/post-production/edit-assembly/TOOL.md) | `assemble.py` | Dựng phim từ EDL JSON có lý do cho từng chỗ cắt, xuất 24 fps | PASS |
+| [post-production/export-delivery-spec](../skills/post-production/export-delivery-spec/TOOL.md) | `film_qa.py` | QA máy trước khi giao | PASS |
+| [post-production/sound-design](../skills/post-production/sound-design/TOOL.md) | `sfx_synth.py` | Tổng hợp SFX/Foley nguyên bản | HOLD: 7 âm đúng dải phổ nhưng CHƯA có người nghe duyệt |
+| [post-production/subtitles-srt](../skills/post-production/subtitles-srt/TOOL.md) | `srt_tool.py` | Tạo và kiểm phụ đề tiếng Việt SRT | PASS |
+| [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `voice_check.py` | Làm và kiểm lời thoại, lời dẫn tiếng Việt | PASS |
+| [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `mix_master.py` | Trộn lời, nhạc, SFX, nền; tự hạ nhạc dưới lời; master −14 LUFS, đỉnh thật ≤ −1 dBTP | PASS |
+| [producer/asset-library-governance](../skills/producer/asset-library-governance/TOOL.md) | `asset_audit.py` | Kiểm toán kho tài sản | PASS |
+| [producer/checkpoint-manifest](../skills/producer/checkpoint-manifest/TOOL.md) | `checkpoint.py` | Giữ chỗ lô việc, bàn giao và tiếp tục giữa Claude, Codex, Muse mà không giẫm chân nhau | PASS |
+| [producer/production-planning](../skills/producer/production-planning/TOOL.md) | `plan_budget.py` | Lập kế hoạch sản xuất phim theo thời lượng | PASS |
+| [producer/qa-gate-review](../skills/producer/qa-gate-review/TOOL.md) | `gate.py` | Cổng quyết định GO/HOLD trước khi mở rộng | PASS |
+| [producer/rights-license-clearance](../skills/producer/rights-license-clearance/TOOL.md) | `rights_check.py` | Sổ quyền sử dụng | PASS |
+| [production-designer/alpha-cutout-spec](../skills/production-designer/alpha-cutout-spec/TOOL.md) | `image_qa.py` | Kiểm kỹ thuật ảnh tài sản hàng loạt | PASS |
+| [production-designer/character-identity-sheet](../skills/production-designer/character-identity-sheet/TOOL.md) | `identity_lock.py` | Khóa nhận diện nhân vật (mặt, tóc, da, dáng, trang phục, dấu riêng) bằng mã băm và so màu da/tóc giữa ảnh chuẩn và shot | PASS |
+| [production-designer/costume-design](../skills/production-designer/costume-design/TOOL.md) | `wardrobe_matrix.py` | Ma trận nhân vật × cảnh × trang phục/đạo cụ; phát hiện thiếu đồ, đổi đồ vô cớ | PASS |
+| [production-designer/layered-background](../skills/production-designer/layered-background/TOOL.md) | `parallax.py` | Biến plate tĩnh thành shot 2 | PASS |
+| [production-designer/set-environment-design](../skills/production-designer/set-environment-design/TOOL.md) | `set_coverage.py` | Quản lý bối cảnh | PASS |
+| [screenwriter/adaptation-folklore](../skills/screenwriter/adaptation-folklore/TOOL.md) | `legend_check.py` | Chuyển thể truyền thuyết Việt | PASS |
+| [screenwriter/dialogue-vietnamese](../skills/screenwriter/dialogue-vietnamese/TOOL.md) | `dialogue_check.py` | Viết và gọt lời thoại tiếng Việt cho phim cổ trang, thần thoại | PASS |
+| [screenwriter/scene-outline](../skills/screenwriter/scene-outline/TOOL.md) | `scene_check.py` | Viết và sửa từng cảnh sao cho có mục tiêu, trở lực và giá trị đổi chiều | PASS |
+| [screenwriter/script-format](../skills/screenwriter/script-format/TOOL.md) | `fountain_parse.py` | Viết và phân tích kịch bản tiếng Việt dạng Fountain (NỘI/NGOẠI, hành động, lời thoại) thành dữ liệu cảnh | PASS |
+| [screenwriter/structure-45min](../skills/screenwriter/structure-45min/TOOL.md) | `beats_check.py` | Dựng và soát cấu trúc ba hồi cho phim 10–60 phút | PASS |
+| [vfx-supervisor/compositing-layers](../skills/vfx-supervisor/compositing-layers/TOOL.md) | `composite.py` | Ghép nhân vật alpha vào bối cảnh | PASS |
+| [vfx-supervisor/keyframe-motion-package](../skills/vfx-supervisor/keyframe-motion-package/TOOL.md) | `compile_prompt.py` | Biên dịch shot đã duyệt thành yêu cầu ảnh→video trung lập cho Muse hoặc công cụ khác | HOLD: đúng định dạng nhưng CHƯA gửi thử Muse/công cụ video nào |
+| [vfx-supervisor/particle-effects-cpu](../skills/vfx-supervisor/particle-effects-cpu/TOOL.md) | `rockfall.py` | Đá lăn trên sườn dốc có vật lý, bụi và rung máy, vân đá lấy từ chính plate | HOLD: đã xem: vật lý đúng nhưng đá còn giả, chưa đạt 7 về chân thực |
+| [vfx-supervisor/vfx-shot-planning](../skills/vfx-supervisor/vfx-shot-planning/TOOL.md) | `vfx_check.py` | Bóc tách VFX | PASS |
+| [vfx-supervisor/water-flood-sim-spec](../skills/vfx-supervisor/water-flood-sim-spec/TOOL.md) | `flow_water.py` | Làm sông, biển, lũ trong ảnh chảy thật mà giữ nguyên chất ảnh (flow-map hai pha) | PASS |
+| [vfx-supervisor/weather-effects](../skills/vfx-supervisor/weather-effects/TOOL.md) | `atmosphere.py` | Phủ mưa nhiều lớp, sương trôi, chớp có giới hạn an toàn, hạt phim lên ảnh hoặc video | PASS |
+
+### Chạy lại kiểm thử công cụ
+
+```bash
+pip install numpy scipy opencv-python-headless pillow onnxruntime   # và cần ffmpeg
+# tải media theo qa/tool_fixtures/media.json vào một thư mục ngoài repo
+python3 qa/run_tool_tests.py --media /duong/dan/media --model /duong/dan/depth_s_int8.onnx
+```
+
+Thêm công cụ: đặt vào `scripts/` của skill phù hợp, thêm mục trong `TOOL.md`, thêm ca đúng và ca cố ý sai vào `qa/run_tool_tests.py`, mở kết quả rồi ghi `qa/tool_reviews.json`.

@@ -68,3 +68,6 @@ Biến beat kịch bản thành danh sách shot VFX khả thi trên CPU: mỗi s
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/vfx-supervisor--vfx-shot-planning.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill vfx-supervisor--vfx-shot-planning. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

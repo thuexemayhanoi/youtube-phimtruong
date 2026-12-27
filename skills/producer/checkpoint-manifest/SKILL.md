@@ -80,3 +80,6 @@ Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm; tổng < 7 thì sửa và c
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/producer--checkpoint-manifest.json).
 - Chạy python scripts/skill_qa.py --skill producer--checkpoint-manifest. PASS fixture không phải PASS media thực.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

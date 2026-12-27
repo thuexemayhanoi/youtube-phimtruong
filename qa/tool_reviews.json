@@ -1,0 +1,207 @@
+{
+ "plan_budget.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "tính tay khớp: 2700×24=64.800 khung"
+ },
+ "asset_audit.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "720 tài sản: phát hiện 5 PASS sai chuẩn ở KR, 16 thiếu trục, 2 điểm lệch Bible"
+ },
+ "checkpoint.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "thử 3 agent giả lập, chặn đúng ID trùng; chưa dùng thật nhiều agent"
+ },
+ "rights_check.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "600 tài sản US/CN/KR thiếu trường rights, đã đối chiếu manifest"
+ },
+ "gate.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "chấm đoạn thử 12s thật ra HOLD đúng ở trục chuyển động"
+ },
+ "beats_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đúng trên dàn cảnh nháp 24 cảnh; chưa có kịch bản được duyệt"
+ },
+ "scene_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đúng trên bản nháp; chất lượng kịch vẫn cần người đọc"
+ },
+ "fountain_parse.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đếm tay khớp: 2 cảnh, 6 lời thoại, 3 nhân vật"
+ },
+ "dialogue_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đúng trên trích đoạn nháp; giây nói lệch ~1s so với TTS thật"
+ },
+ "legend_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "10/10 mô-típ trên bản nháp; dò theo từ khoá"
+ },
+ "shot_check.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "5 shot nối tài sản thật; chặn đúng CH-012 đang HOLD"
+ },
+ "acting_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "chỉ kiểm chữ; chưa có footage diễn xuất để đối chiếu"
+ },
+ "continuity_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "bắt đúng nhảy trục và đổi bên sáng trên dữ liệu thử"
+ },
+ "animatic.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem khung: 26s 480p24, đủ nhãn; thiếu plate CL-008 trong bộ thử"
+ },
+ "take_review.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "chấm 2 take thử; chưa có take video thật từ Muse"
+ },
+ "camera_path.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "kiểm số độc lập: orbit bán kính 10,00 m, dolly zoom f/khoảng cách không đổi"
+ },
+ "lens_calc.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "khớp công thức chuẩn: 85mm cho góc 23,9 độ"
+ },
+ "light_measure.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã nhìn: CL-001 nắng trái, CL-004 nắng phải, đúng số đo"
+ },
+ "compile_prompt.py": {
+  "score": 0,
+  "by": "Claude 27/12/2026",
+  "note": "đúng định dạng nhưng CHƯA gửi thử Muse/công cụ video nào"
+ },
+ "identity_lock.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "da CL-004 lệch 1,0; phân biệt được Thủy Tinh 30,2; chỉ đo màu, không nhận mặt"
+ },
+ "wardrobe_matrix.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "bắt 7 lỗi thật trong dàn cảnh nháp, đã sửa"
+ },
+ "set_coverage.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "15/16 set dùng, 7 set cần plate thêm giờ sáng; đã đối chiếu"
+ },
+ "color_script.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem dải màu; EN-014 khớp SC16 (ΔE 14)"
+ },
+ "image_qa.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "6 ảnh thật đạt; không đếm được chi tiết như ngà, cựa"
+ },
+ "vfx_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "4 loại hiệu ứng báo đúng là chưa làm được; CPU là ước tính"
+ },
+ "parallax.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: thị sai thật, viền sạch; sau lưng nhân vật còn vùng nhoè nhẹ"
+ },
+ "flow_water.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: sóng chảy, bờ đứng yên; bọt sát bờ hơi nhoè"
+ },
+ "atmosphere.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: mưa, sương, chớp khớp tông, mặt không cháy"
+ },
+ "composite.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: khớp màu, viền sạch; hướng sáng trên người còn phụ thuộc dáng gốc"
+ },
+ "rockfall.py": {
+  "score": 0,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: vật lý đúng nhưng đá còn giả, chưa đạt 7 về chân thực"
+ },
+ "assemble.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem 12s: 3 shot, 1 hoà hình, đúng thời lượng"
+ },
+ "sfx_synth.py": {
+  "score": 0,
+  "by": "Claude 27/12/2026",
+  "note": "7 âm đúng dải phổ nhưng CHƯA có người nghe duyệt"
+ },
+ "voice_check.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "nhận dạng giọng độc lập sai 5% ký tự; cảm xúc chưa có người nghe"
+ },
+ "mix_master.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đo lại bằng ebur128 sau khi ghép: -13,7 LUFS, -1,5 dBTP"
+ },
+ "grade.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem khung trước/sau; khớp shot ΔE 11→3"
+ },
+ "film_qa.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "bắt đúng 2 lỗi của animatic cũ: yuvj444p và -21,6 LUFS"
+ },
+ "yt_meta.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "gói nháp hợp lệ; chưa kiểm nhu cầu tìm kiếm thật"
+ },
+ "thumbnail.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem ở 336px và 168px: đọc rõ, đủ dấu"
+ },
+ "srt_tool.py": {
+  "score": 2,
+  "by": "Claude 27/12/2026",
+  "note": "đã đọc SRT: ngắt đúng nghĩa, 14,4 ký tự/giây"
+ },
+ "reframe.py": {
+  "score": 1,
+  "by": "Claude 27/12/2026",
+  "note": "đã xem: bám mặt đúng; nguồn 480p phóng 2,7 lần nên mềm"
+ },
+ "retention.py": {
+  "score": 0,
+  "by": "Claude 27/12/2026",
+  "note": "chưa có dữ liệu giữ chân thật vì phim chưa phát hành"
+ }
+}

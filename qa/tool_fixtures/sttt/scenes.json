@@ -1,0 +1,750 @@
+{
+ "project": "VN-STTT",
+ "target_s": 2700,
+ "fps": 24,
+ "status": "BẢN NHÁP kiểm thử skill, chưa được chủ repo duyệt làm kịch bản",
+ "scenes": [
+  {
+   "id": "SC01",
+   "act": 1,
+   "title": "Bình minh Văn Lang",
+   "location": "VN-STTT-EN-001",
+   "time": "bình minh",
+   "dur_s": 90,
+   "cast": [
+    "VN-STTT-CH-009",
+    "VN-STTT-CH-010"
+   ],
+   "costumes": [
+    "VN-STTT-CO-011"
+   ],
+   "goal": "Dân làng ra đồng trước mùa nước",
+   "obstacle": "Mực sông cao bất thường",
+   "value_in": "yên bình",
+   "value_out": "bất an",
+   "origin": "legend",
+   "emotion": "thanh bình",
+   "palette": [
+    "#D8A25A",
+    "#6F8F8A",
+    "#2F4A3A"
+   ],
+   "vfx": [
+    "VN-STTT-FX-005"
+   ]
+  },
+  {
+   "id": "SC02",
+   "act": 1,
+   "title": "Sân cung đình",
+   "location": "VN-STTT-EN-003",
+   "time": "sáng",
+   "dur_s": 120,
+   "cast": [
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-005",
+    "VN-STTT-CH-003"
+   ],
+   "costumes": [
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-008",
+    "VN-STTT-CO-005"
+   ],
+   "goal": "Vua Hùng muốn chọn rể xứng đáng cho Mỵ Nương",
+   "obstacle": "Mỵ Nương muốn được tự lên tiếng",
+   "value_in": "quyền cha",
+   "value_out": "lời hứa",
+   "origin": "legend",
+   "emotion": "trang nghiêm",
+   "palette": [
+    "#A8743A",
+    "#5B3A22",
+    "#C9B48A"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC03",
+   "act": 1,
+   "title": "Sứ giả lên đường",
+   "location": "VN-STTT-EN-002",
+   "time": "trưa",
+   "dur_s": 70,
+   "cast": [
+    "VN-STTT-CH-006"
+   ],
+   "costumes": [
+    "VN-STTT-CO-009"
+   ],
+   "goal": "Truyền chiếu kén rể khắp nơi",
+   "obstacle": "Đường núi và đường sông đều hiểm",
+   "value_in": "mệnh lệnh",
+   "value_out": "hiểm nguy",
+   "origin": "invented",
+   "emotion": "khẩn trương",
+   "palette": [
+    "#B08A4A",
+    "#4E6B52",
+    "#2C3A33"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC04",
+   "act": 1,
+   "title": "Đỉnh Tản Viên",
+   "location": "VN-STTT-EN-012",
+   "time": "hoàng hôn",
+   "dur_s": 110,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-007"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002"
+   ],
+   "goal": "Sơn Tinh giữ núi cho dân ở",
+   "obstacle": "Tùy tướng muốn chàng đứng ngoài việc triều đình",
+   "value_in": "tách biệt",
+   "value_out": "nhập cuộc",
+   "origin": "legend",
+   "emotion": "uy nghi",
+   "palette": [
+    "#C98A3E",
+    "#2F5D3C",
+    "#7A6A55"
+   ],
+   "vfx": [
+    "VN-STTT-FX-005"
+   ]
+  },
+  {
+   "id": "SC05",
+   "act": 1,
+   "title": "Thủy cung",
+   "location": "VN-STTT-EN-013",
+   "time": "đêm",
+   "dur_s": 110,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004"
+   ],
+   "goal": "Thủy Tinh muốn được loài người thừa nhận",
+   "obstacle": "Tùy tướng nhắc nước chỉ được sợ chứ không được yêu",
+   "value_in": "kiêu hãnh",
+   "value_out": "khát khao",
+   "origin": "legend",
+   "emotion": "huyền ảo",
+   "palette": [
+    "#0F3B4C",
+    "#2E7F8F",
+    "#B7D3D6"
+   ],
+   "vfx": [
+    "VN-STTT-FX-008"
+   ]
+  },
+  {
+   "id": "SC06",
+   "act": 1,
+   "title": "Mỵ Nương và cha",
+   "location": "VN-STTT-EN-005",
+   "time": "đêm",
+   "dur_s": 100,
+   "cast": [
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-004"
+   ],
+   "costumes": [
+    "VN-STTT-CO-005",
+    "VN-STTT-CO-007"
+   ],
+   "goal": "Mỵ Nương xin cha đặt điều kiện công bằng",
+   "obstacle": "Vua sợ làm phật lòng hai thần",
+   "value_in": "bị định đoạt",
+   "value_out": "có tiếng nói",
+   "origin": "invented",
+   "emotion": "thân mật",
+   "palette": [
+    "#8A5A2E",
+    "#3B2A20",
+    "#D9B27C"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC07",
+   "act": 1,
+   "title": "Hai người cầu hôn",
+   "location": "VN-STTT-EN-004",
+   "time": "sáng",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-005"
+   ],
+   "costumes": [
+    "VN-STTT-CO-001",
+    "VN-STTT-CO-003",
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-005",
+    "VN-STTT-CO-008"
+   ],
+   "goal": "Hai thần cùng xin cưới",
+   "obstacle": "Chỉ có một Mỵ Nương",
+   "value_in": "hy vọng",
+   "value_out": "đối đầu",
+   "origin": "legend",
+   "emotion": "căng thẳng",
+   "palette": [
+    "#9C6B34",
+    "#1F5561",
+    "#D2B98C"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC08",
+   "act": 2,
+   "title": "Thử tài: dời núi",
+   "location": "VN-STTT-EN-012",
+   "time": "trưa",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-005"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002",
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-008"
+   ],
+   "goal": "Sơn Tinh chứng minh sức mạnh giữ đất",
+   "obstacle": "Đất chuyển làm dân sợ",
+   "value_in": "nghi ngờ",
+   "value_out": "thán phục",
+   "origin": "legend",
+   "emotion": "hùng tráng",
+   "palette": [
+    "#7C6A4A",
+    "#3F5B3A",
+    "#C7A062"
+   ],
+   "vfx": [
+    "VN-STTT-FX-015",
+    "VN-STTT-FX-016",
+    "VN-STTT-FX-017"
+   ]
+  },
+  {
+   "id": "SC09",
+   "act": 2,
+   "title": "Thử tài: gọi nước",
+   "location": "VN-STTT-EN-007",
+   "time": "chiều",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-009"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004",
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-011"
+   ],
+   "goal": "Thủy Tinh chứng minh sức mạnh gọi mưa",
+   "obstacle": "Sóng suýt cuốn thuyền dân",
+   "value_in": "thán phục",
+   "value_out": "sợ hãi",
+   "origin": "legend",
+   "emotion": "đe dọa",
+   "palette": [
+    "#17414F",
+    "#4C6F78",
+    "#9FB4B5"
+   ],
+   "vfx": [
+    "VN-STTT-FX-003",
+    "VN-STTT-FX-007",
+    "VN-STTT-FX-018"
+   ]
+  },
+  {
+   "id": "SC10",
+   "act": 2,
+   "title": "Sính lễ",
+   "location": "VN-STTT-EN-004",
+   "time": "tối",
+   "dur_s": 110,
+   "cast": [
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-003"
+   ],
+   "costumes": [
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-001",
+    "VN-STTT-CO-003",
+    "VN-STTT-CO-005"
+   ],
+   "goal": "Vua ra điều kiện sính lễ, ai đến trước thì cưới",
+   "obstacle": "Lễ vật đều là của rừng núi, Thủy Tinh thấy bất công",
+   "value_in": "ngang bằng",
+   "value_out": "lệch cán cân",
+   "origin": "legend",
+   "emotion": "dằn lòng",
+   "palette": [
+    "#7A4C26",
+    "#2A1E18",
+    "#C48F4F"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC11",
+   "act": 2,
+   "title": "Tìm voi, gà, ngựa",
+   "location": "VN-STTT-EN-010",
+   "time": "đêm",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-007",
+    "VN-STTT-CH-012",
+    "VN-STTT-CH-013",
+    "VN-STTT-CH-014"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002"
+   ],
+   "goal": "Sơn Tinh tìm đủ thần thú trước rạng đông",
+   "obstacle": "Thần thú không chịu theo người",
+   "value_in": "vội vã",
+   "value_out": "được tin cậy",
+   "origin": "legend",
+   "emotion": "kỳ diệu",
+   "palette": [
+    "#27402E",
+    "#6E7F4B",
+    "#D8C27A"
+   ],
+   "vfx": [
+    "VN-STTT-FX-006"
+   ]
+  },
+  {
+   "id": "SC12",
+   "act": 2,
+   "title": "Dưới đáy sông",
+   "location": "VN-STTT-EN-013",
+   "time": "đêm",
+   "dur_s": 90,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004"
+   ],
+   "goal": "Thủy Tinh tìm lễ vật không thuộc về mình",
+   "obstacle": "Nước không có voi, gà, ngựa",
+   "value_in": "tự tin",
+   "value_out": "bế tắc",
+   "origin": "invented",
+   "emotion": "cô độc",
+   "palette": [
+    "#0B2F3D",
+    "#1F6675",
+    "#7FA5A8"
+   ],
+   "vfx": [
+    "VN-STTT-FX-008"
+   ]
+  },
+  {
+   "id": "SC13",
+   "act": 2,
+   "title": "Rạng đông trước cổng",
+   "location": "VN-STTT-EN-002",
+   "time": "rạng đông",
+   "dur_s": 100,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-007",
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-012",
+    "VN-STTT-CH-013",
+    "VN-STTT-CH-014"
+   ],
+   "costumes": [
+    "VN-STTT-CO-001",
+    "VN-STTT-CO-007"
+   ],
+   "goal": "Sơn Tinh đến trước với đủ lễ vật",
+   "obstacle": "Cửa thành chưa mở, trời sắp sáng",
+   "value_in": "hồi hộp",
+   "value_out": "được chấp thuận",
+   "origin": "legend",
+   "emotion": "vỡ òa",
+   "palette": [
+    "#E0A458",
+    "#8C6B4A",
+    "#4B5C57"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC14",
+   "act": 2,
+   "title": "Lễ cưới",
+   "location": "VN-STTT-EN-006",
+   "time": "sáng",
+   "dur_s": 110,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-004",
+    "VN-STTT-CH-009",
+    "VN-STTT-CH-010"
+   ],
+   "costumes": [
+    "VN-STTT-CO-001",
+    "VN-STTT-CO-005",
+    "VN-STTT-CO-007",
+    "VN-STTT-CO-011"
+   ],
+   "goal": "Mỵ Nương bước đi theo lựa chọn của mình",
+   "obstacle": "Nàng thấy mực nước sau lưng dâng lên",
+   "value_in": "niềm vui",
+   "value_out": "linh cảm xấu",
+   "origin": "legend",
+   "emotion": "rộn ràng rồi lặng",
+   "palette": [
+    "#C4502E",
+    "#D9A441",
+    "#3C5A45"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC15",
+   "act": 2,
+   "title": "Đến sau",
+   "location": "VN-STTT-EN-007",
+   "time": "trưa",
+   "dur_s": 100,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-003"
+   ],
+   "goal": "Thủy Tinh mang lễ vật tới",
+   "obstacle": "Đoàn rước dâu đã đi",
+   "value_in": "hy vọng",
+   "value_out": "phẫn nộ",
+   "origin": "legend",
+   "emotion": "sụp đổ",
+   "palette": [
+    "#24505C",
+    "#6B7F82",
+    "#A9A08C"
+   ],
+   "vfx": [
+    "VN-STTT-FX-001"
+   ]
+  },
+  {
+   "id": "SC16",
+   "act": 3,
+   "title": "Mặt sông nổi giông",
+   "location": "VN-STTT-EN-014",
+   "time": "chiều",
+   "dur_s": 110,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004"
+   ],
+   "goal": "Thủy Tinh đòi lại Mỵ Nương",
+   "obstacle": "Tùy tướng cảnh báo dân sẽ chết",
+   "value_in": "đau",
+   "value_out": "tàn nhẫn",
+   "origin": "legend",
+   "emotion": "giông bão",
+   "palette": [
+    "#1B2C38",
+    "#4A4F63",
+    "#8C8FA0"
+   ],
+   "vfx": [
+    "VN-STTT-FX-001",
+    "VN-STTT-FX-002",
+    "VN-STTT-FX-004"
+   ]
+  },
+  {
+   "id": "SC17",
+   "act": 3,
+   "title": "Nước vào làng",
+   "location": "VN-STTT-EN-008",
+   "time": "tối",
+   "dur_s": 140,
+   "cast": [
+    "VN-STTT-CH-009",
+    "VN-STTT-CH-010",
+    "VN-STTT-CH-011"
+   ],
+   "costumes": [
+    "VN-STTT-CO-011",
+    "VN-STTT-CO-010"
+   ],
+   "goal": "Dân làng cứu người già và trẻ nhỏ",
+   "obstacle": "Nước dâng nhanh hơn chân người",
+   "value_in": "hoảng loạn",
+   "value_out": "nương tựa nhau",
+   "origin": "legend",
+   "emotion": "kinh hoàng",
+   "palette": [
+    "#1E2A2E",
+    "#46584F",
+    "#8A7352"
+   ],
+   "vfx": [
+    "VN-STTT-FX-004",
+    "VN-STTT-FX-011"
+   ]
+  },
+  {
+   "id": "SC18",
+   "act": 3,
+   "title": "Sơn Tinh nâng đất",
+   "location": "VN-STTT-EN-012",
+   "time": "đêm",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-007"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002"
+   ],
+   "goal": "Sơn Tinh dựng lũy đất chặn nước",
+   "obstacle": "Nước cao bao nhiêu đất phải cao bấy nhiêu",
+   "value_in": "bị động",
+   "value_out": "chống đỡ",
+   "origin": "legend",
+   "emotion": "quyết liệt",
+   "palette": [
+    "#4A3B2A",
+    "#7F6B45",
+    "#2B3A33"
+   ],
+   "vfx": [
+    "VN-STTT-FX-015",
+    "VN-STTT-FX-016",
+    "VN-STTT-FX-013"
+   ]
+  },
+  {
+   "id": "SC19",
+   "act": 3,
+   "title": "Mỵ Nương dẫn dân",
+   "location": "VN-STTT-EN-016",
+   "time": "đêm",
+   "dur_s": 130,
+   "cast": [
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-010",
+    "VN-STTT-CH-011"
+   ],
+   "costumes": [
+    "VN-STTT-CO-006",
+    "VN-STTT-CO-011",
+    "VN-STTT-CO-010"
+   ],
+   "goal": "Mỵ Nương đưa dân lên thành trên núi",
+   "obstacle": "Cầu gỗ sắp sập",
+   "value_in": "được bảo vệ",
+   "value_out": "người bảo vệ",
+   "origin": "invented",
+   "emotion": "can đảm",
+   "palette": [
+    "#2C3336",
+    "#6A5A45",
+    "#A58A5F"
+   ],
+   "vfx": [
+    "VN-STTT-FX-012"
+   ]
+  },
+  {
+   "id": "SC20",
+   "act": 3,
+   "title": "Đại chiến núi nước",
+   "location": "VN-STTT-EN-015",
+   "time": "đêm",
+   "dur_s": 200,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-007",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002",
+    "VN-STTT-CO-004"
+   ],
+   "goal": "Mỗi thần muốn bẻ gãy sức của người kia",
+   "obstacle": "Hai bên ngang sức nhiều tháng",
+   "value_in": "ngang sức",
+   "value_out": "kiệt sức",
+   "origin": "legend",
+   "emotion": "khốc liệt",
+   "palette": [
+    "#16222B",
+    "#5C4A35",
+    "#7FA0AC"
+   ],
+   "vfx": [
+    "VN-STTT-FX-010",
+    "VN-STTT-FX-014",
+    "VN-STTT-FX-019"
+   ]
+  },
+  {
+   "id": "SC21",
+   "act": 3,
+   "title": "Lời Mỵ Nương",
+   "location": "VN-STTT-EN-016",
+   "time": "rạng đông",
+   "dur_s": 100,
+   "cast": [
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-001"
+   ],
+   "costumes": [
+    "VN-STTT-CO-006",
+    "VN-STTT-CO-004",
+    "VN-STTT-CO-002"
+   ],
+   "goal": "Mỵ Nương buộc Thủy Tinh nhìn người chết đuối",
+   "obstacle": "Chàng tin mình mới là người bị cướp",
+   "value_in": "thù hận",
+   "value_out": "xấu hổ",
+   "origin": "invented",
+   "emotion": "lặng",
+   "palette": [
+    "#5F6B70",
+    "#A98F6B",
+    "#D8C9AE"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC22",
+   "act": 3,
+   "title": "Nước rút",
+   "location": "VN-STTT-EN-015",
+   "time": "sáng",
+   "dur_s": 90,
+   "cast": [
+    "VN-STTT-CH-002",
+    "VN-STTT-CH-008"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004"
+   ],
+   "goal": "Thủy Tinh rút quân",
+   "obstacle": "Chàng không tha thứ được",
+   "value_in": "giận dữ",
+   "value_out": "thất bại",
+   "origin": "legend",
+   "emotion": "cô quạnh",
+   "palette": [
+    "#4F6970",
+    "#93A09A",
+    "#C7BFA8"
+   ],
+   "vfx": [
+    "VN-STTT-FX-020"
+   ]
+  },
+  {
+   "id": "SC23",
+   "act": 3,
+   "title": "Đắp đê",
+   "location": "VN-STTT-EN-009",
+   "time": "trưa",
+   "dur_s": 100,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-009",
+    "VN-STTT-CH-010"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002",
+    "VN-STTT-CO-006",
+    "VN-STTT-CO-011"
+   ],
+   "goal": "Dân học cách giữ đất cho mình",
+   "obstacle": "Mất mát còn mới",
+   "value_in": "tang thương",
+   "value_out": "bền bỉ",
+   "origin": "invented",
+   "emotion": "ấm",
+   "palette": [
+    "#A9824B",
+    "#5E7A4B",
+    "#D9C08A"
+   ],
+   "vfx": []
+  },
+  {
+   "id": "SC24",
+   "act": 3,
+   "title": "Mỗi năm nước lại về",
+   "location": "VN-STTT-EN-001",
+   "time": "hoàng hôn",
+   "dur_s": 70,
+   "cast": [
+    "VN-STTT-CH-001",
+    "VN-STTT-CH-003",
+    "VN-STTT-CH-009"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002",
+    "VN-STTT-CO-006",
+    "VN-STTT-CO-011"
+   ],
+   "goal": "Giữ yên bờ cõi mùa sau",
+   "obstacle": "Chân trời lại nổi mây",
+   "value_in": "bình yên",
+   "value_out": "sẵn sàng",
+   "origin": "legend",
+   "emotion": "bâng khuâng",
+   "palette": [
+    "#C77F3B",
+    "#5A6F78",
+    "#2D4036"
+   ],
+   "vfx": [
+    "VN-STTT-FX-001"
+   ]
+  }
+ ]
+}

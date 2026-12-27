@@ -67,3 +67,6 @@ Quyết định giữ/cắt/gộp/tách shot trên animatic trước khi tốn c
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--animatic-review.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill director--animatic-review. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

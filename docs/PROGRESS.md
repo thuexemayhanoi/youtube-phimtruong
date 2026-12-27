@@ -26,3 +26,35 @@ Trong lúc 5 nhóm chuyên môn nghiên cứu độc lập, main đã thay đổ
 - Test CPU FFmpeg chart + silence 2 giây, 854×480 / 24 FPS / decode 48 frame / audio 48kHz. Kiểm ảnh xuất frame. Bằng chứng [JSON](../qa/evidence/skill-qa.json), [matrix](../qa/SKILL_CONTRACT_MATRIX.csv), [ảnh chart](../qa/evidence/cpu-test-frame.png).
 - Motion/rig/sim real footage vẫn HOLD; VN-STTT 118 PASS theo scope manifest, 2 HOLD CH-012/014; 120 pilot riêng ngoài 800 V1. Không render phim 45 phút.
 - Cách chạy: python scripts/skill_qa.py --media --write-report; python3 qa/check.py qa/pilot.json; python3 -B qa/test_skills.py | diff -u qa/SKILL_MATRIX.csv -.
+
+---
+
+## Lô công cụ chạy thật — 27/12/2026
+
+Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuyến do agent khác thêm. Lô này giữ nguyên toàn bộ, không thêm skill trùng, chỉ gắn 41 script vào 40 skill đó.
+
+| Hạng mục | Đạt | Tổng | Ghi chú |
+|---|---:|---:|---|
+| Tài sản V1 | 600 | 800 | US, CN, KR mỗi bên 200 theo manifest; UK chưa có. 5 mục KR đang ghi PASS sai chuẩn, xem dưới |
+| Tài sản pilot | 118 | 120 | HOLD: CH-012, CH-014 |
+| Công cụ | 37 | 41 | HOLD: `compile_prompt.py`, `rockfall.py`, `sfx_synth.py`, `retention.py` |
+| Chi phí phát sinh | 0 | – | |
+
+- Chạy cả chuỗi trên tài sản thật tải từ Drive: 12 giây, 854×480, 24 fps, có lời Việt, sấm, mưa, nước chảy, thị sai; −13,7 LUFS. [Ảnh tổng hợp](../qa/evidence/tools/chain_test_12s.jpg). Đây là thử công cụ, không phải bản test 20–30 giây của AGENTS.md mục 4.
+- `gate.py` trả **HOLD** cho đoạn này: nhân vật chưa cử động, chưa có người nghe âm thanh.
+- Tốc độ trên 2 vCPU: khoảng 0,03 giây/khung 480p cho mưa, nước, thị sai.
+
+### Phát hiện trong dữ liệu cũ, chưa sửa
+
+1. `vn-sttt-animatic-test-480p.mp4` dùng pixel `yuvj444p` (nhiều điện thoại không phát được) và chỉ −21,6 LUFS.
+2. CH-012 và CH-014: điểm trong Asset Bible (8,5 và 8,0) khác manifest (6,8 và 7,5).
+3. KR ghi PASS trái AGENTS.md mục 4: KR-MO-031…034 không có điểm; KR-FX-013 có một trục 6/10. Cần chấm lại hoặc chuyển HOLD.
+4. 16 tài sản PASS không có điểm từng trục: CN-MO-031…034, CN-FX-015…018, KR-PR-023…026, KR-FX-015…018.
+5. 600 tài sản US/CN/KR thiếu trường `rights`.
+
+### Bước tiếp theo
+
+1. Chủ repo duyệt dàn 24 cảnh nháp 45 phút (`qa/tool_fixtures/sttt/scenes.json`) hoặc giao viết lại.
+2. Gửi thử 1 shot qua Muse bằng `compile_prompt.py`, duyệt bằng `take_review.py`.
+3. Người nghe duyệt 7 SFX và giọng đọc.
+4. Có footage nhân vật cử động thì dựng bản test 20–30 giây.

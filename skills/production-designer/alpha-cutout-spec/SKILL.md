@@ -68,3 +68,6 @@ Chuẩn hóa cắt nền trong suốt cho nhân vật/đạo cụ/sinh vật đ�
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/production-designer--alpha-cutout-spec.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill production-designer--alpha-cutout-spec. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

@@ -29,3 +29,16 @@ Nguyên tắc: một đầu mối tích hợp; mỗi agent một nhóm file trá
 Producer khóa phạm vi và budget, Screenwriter khóa beat/scene, Director khóa shot/cut, Cinematographer khóa camera/ánh sáng, Production Designer khóa phiên bản asset, VFX Supervisor khóa layer/timing/motion test, Post-production khóa timeline/audio/SRT/encode, Distribution chuẩn bị gói phát hành. Lead hợp nhất đầu ra độc lập theo một Matrix và checkpoint, không chỉnh tài sản cùng lúc.
 
 **Định tuyến thực thi:** mỗi skill hiện có QA_CONTRACT.md; chạy fixture tương ứng trước khi dùng và kiểm handoff JSON với --input khi phù hợp. [Matrix QA mới](../qa/SKILL_CONTRACT_MATRIX.csv) chỉ kiểm hợp đồng dữ liệu/logic; không kết luận phim đạt nghệ thuật. QA asset thực và quyền phát hành là các gate riêng.
+
+## Cửa kiểm bằng công cụ (bổ sung 27/12/2026)
+
+| Trước khi bàn giao | Chạy |
+|---|---|
+| Dàn cảnh | `beats_check.py`, `scene_check.py`, `legend_check.py` |
+| Shot list | `shot_check.py`, `acting_check.py`, `continuity_check.py` |
+| Lô ảnh tài sản | `image_qa.py`, `asset_audit.py`, `rights_check.py` |
+| Shot kỹ xảo | mở xem từng shot, `light_measure.py` |
+| File phim | `film_qa.py`, rồi `gate.py` |
+| Gói đăng | `yt_meta.py`, để private, chủ kênh tự công khai |
+
+Nhiều agent cùng làm: trước khi nhận lô chạy `checkpoint.py claim` và push `qa/BOARD.json`, để hai agent không làm trùng một việc.

@@ -63,3 +63,9 @@ Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), ch�
 - Đọc qa/SKILL_CONTRACT_MATRIX.csv (64 skill; QA hợp đồng 8/10 với đối chứng lỗi) và qa/evidence/skill-qa.json, không đánh đồng với QA hình/chuyển động/nghe. Bảo lưu qa/SKILL_MATRIX.csv và qa/SKILL_MATRIX_64.csv cho checkpoint trước.
 - Phạm vi 800 ID V1 = bốn phim trường ×200, pilot VN-STTT có 120 ID RIÊNG, không cộng/gộp vào 800. Asset PASS tĩnh, 2 ID CH-012/014 HOLD và keyframe/animatic không phải real motion PASS.
 - [Audit 10 nguồn ghim commit](docs/skill-research/PINNED_SOURCE_AUDIT.md) xác định license và dependencies; không chạy installer hay script không tin cậy, không mua dịch vụ, không tự đăng YouTube.
+
+## 9. Công cụ chạy thật (bổ sung 27/12/2026)
+- 40 skill có thêm `TOOL.md` và `scripts/`: đọc `SKILL.md` để biết làm gì, đọc `TOOL.md` khi cần tạo hoặc đo đầu ra thật. Danh sách và trạng thái: cuối `docs/SKILL_REGISTRY.md`. Công cụ HOLD chỉ dùng thử, không lấy kết quả làm PASS.
+- Chạy từ gốc repo. Mã thoát: 0 đạt, 1 có lỗi phải sửa, 2 gọi sai. Dùng nhiều nhất: `asset_audit.py`, `shot_check.py`, `film_qa.py`, `gate.py`.
+- **Trước khi nhận việc:** `git fetch`, rồi `python3 skills/producer/checkpoint-manifest/scripts/checkpoint.py claim --agent <tên> --batch <lô> --ids <ID…>` và push `qa/BOARD.json`. Ngày 27/12 hai phiên đã làm trùng cả lô skill vì thiếu bước này.
+- Sửa công cụ: chạy `qa/run_tool_tests.py`. Không sửa `skills/_vendor/`. Phần dùng chung ở `skills/_shared/studio.py`.

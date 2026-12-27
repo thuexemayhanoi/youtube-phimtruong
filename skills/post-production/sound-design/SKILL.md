@@ -63,3 +63,6 @@ Không tự nới tiêu chí để qua cổng; trường hợp ngoại lệ ph�
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/post-production--sound-design.json).
 - Chạy python scripts/skill_qa.py --skill post-production--sound-design. PASS fixture không phải PASS media thực.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

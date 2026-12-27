@@ -63,3 +63,6 @@ Không tự nới tiêu chí để qua cổng; trường hợp ngoại lệ ph�
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/distribution--youtube-seo.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill distribution--youtube-seo. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

@@ -68,3 +68,6 @@ Dựng không gian cảnh có địa lý rõ ràng để khán giả luôn biế
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/production-designer--set-environment-design.json).
 - Chạy python scripts/skill_qa.py --skill production-designer--set-environment-design. PASS fixture không phải PASS media thực.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.
