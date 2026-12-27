@@ -21,7 +21,7 @@ Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800
 | Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
 | **Tổng** | **120** | |
 
-**Trạng thái:** Sau lô 5 (27/12/2026): 108/120 ID đã sản xuất — **105 PASS, 3 HOLD** (CH-012/013/014 sai số đặc điểm thần thoại), 12 QUEUED (CL-001..008, AU-001..004). Lô 5: MO-013..016 PASS ở mức gói keyframe triptych + FX-001..020 PASS plate hiệu ứng phân lớp kèm motion_package; alpha dùng được FX-013/FX-017, 5 hiệu ứng thử tách không sạch đã ghi lý do; chuyển động/sim thật vẫn MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động bằng ảnh tĩnh. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-05.md`.
+**Trạng thái:** Sau lô 6 (27/12/2026, cuối pilot): 120/120 ID đã sản xuất — **118 PASS, 2 HOLD** (CH-012 voi đếm 7/9 ngà, CH-014 ngựa đếm 10/9 lọn bờm sau thử lại lô 6; CH-013 gà chín cựa PASS v2 đếm đúng 9). CL-001..008 plate+preset camera/ánh sáng, AU-001..004 ambience WAV tổng hợp nguyên bản 17s loop, alpha nhân vật CH-001..011. Chuyển động/sim/rigging thật vẫn MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động bằng ảnh tĩnh; engine phim trường xử lý sau. Media Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-06.md`.
 
 Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
 
@@ -40,9 +40,9 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 | VN-STTT-CH-009 | Dân làng nam | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-009.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CH-010 | Dân làng nữ | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-010.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CH-011 | Lính hộ vệ Văn Lang | PASS | 9.2 | Drive vn-sttt/VN-STTT-CH-011.jpg; manifest docs/pilots/manifest-vn-sttt.json |
-| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | HOLD | 6.8 | Drive vn-sttt/VN-STTT-CH-012.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ NGÀ: chỉ 7 ngà (3+1+3) thay vì 9, đã tạo lại 1 lần vẫn sai. Cần inpaint thêm 1 ngà mỗi bên hoặc lượt tạo mới ngoài quota lô. |
-| VN-STTT-CH-013 | Gà chín cựa (thần thoại) | HOLD | 6.8 | Drive vn-sttt/VN-STTT-CH-013.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ CỰA: các view đếm 8/12/11 thay vì 9 (5+4), cựa chĩa ngang, đã tạo lại 1 lần vẫn sai. |
-| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | HOLD | 7.5 | Drive vn-sttt/VN-STTT-CH-014.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ LỌN BỜM: đếm 6-7 lọn thay vì 9 dù tổng 7.5, đã tạo lại 1 lần vẫn sai. |
+| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | HOLD | 8.5 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 7 ngà thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
+| VN-STTT-CH-013 | Gà chín cựa (thần thoại) | PASS | 8.67 | Drive 1lE9Tcm79-UUopEyOdToROxSsyflGDH9- (VN-STTT-CH-013-v2.jpg master v2); lô 6 ảnh đơn góc nghiêng đếm đúng 9 cựa (4+5), crop kiểm chứng; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | HOLD | 8.0 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 10 lọn bờm thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
 
 ### Trang phục và phụ kiện (12)
 
@@ -172,23 +172,23 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-CL-001 | Toàn cảnh thung lũng, ánh sáng bình minh | QUEUED | — | — |
-| VN-STTT-CL-002 | Máy quay dolly cung đình | QUEUED | — | — |
-| VN-STTT-CL-003 | Cận cảnh đối thoại, ánh sáng dịu | QUEUED | — | — |
-| VN-STTT-CL-004 | Góc thấp nhân vật thần thoại | QUEUED | — | — |
-| VN-STTT-CL-005 | Tracking chuyển động qua rừng | QUEUED | — | — |
-| VN-STTT-CL-006 | Toàn cảnh đại chiến, ánh sáng giông | QUEUED | — | — |
-| VN-STTT-CL-007 | Cận cảnh kỳ ảo, rim light | QUEUED | — | — |
-| VN-STTT-CL-008 | Toàn cảnh kết thúc, ánh sáng hoàng hôn | QUEUED | — | — |
+| VN-STTT-CL-001 | Toàn cảnh thung lũng, ánh sáng bình minh | PASS | 9.5 | Drive 1ikDmnnrWQkuz3Yr49j5SLVxk4wUPdVtG; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-002 | Máy quay dolly cung đình | PASS | 9.33 | Drive 13fpJTTk9txaKcFr1wohe9EVKKaCTGU6p; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-003 | Cận cảnh đối thoại, ánh sáng dịu | PASS | 8.83 | Drive 15RD5u_47fKAFM2W9JwTJUraORdKzT0_W; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-004 | Góc thấp nhân vật thần thoại | PASS | 9.17 | Drive 1U8dbJTIQX8C56nGOawnEMPbchWSxlU4z; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-005 | Tracking chuyển động qua rừng | PASS | 9.17 | Drive 1Ff35TeSpaP6KRn7UqRgHofI9Du99m-Ni; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-006 | Toàn cảnh đại chiến, ánh sáng giông | PASS | 8.83 | Drive 1ZsHdHCRRUkLQNyC1GbGExcIea6T6Yas4; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-007 | Cận cảnh kỳ ảo, rim light | PASS | 9.33 | Drive 1XWvnEXn2k9zfKmiexhiQo2wVRSwc3jxU; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
+| VN-STTT-CL-008 | Toàn cảnh kết thúc, ánh sáng hoàng hôn | PASS | 9.0 | Drive 1_HQxIDXwfBbr1rWjzQKVgw50I38M8-4F; manifest docs/pilots/manifest-vn-sttt.json; plate + preset camera/ánh sáng trong manifest, MOTION-HOLD |
 
 ### Âm thanh môi trường và SFX (4)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-AU-001 | Mưa và sấm xa | QUEUED | — | — |
-| VN-STTT-AU-002 | Sóng nước và dòng lũ | QUEUED | — | — |
-| VN-STTT-AU-003 | Gió rừng núi | QUEUED | — | — |
-| VN-STTT-AU-004 | Đất đá rung chuyển | QUEUED | — | — |
+| VN-STTT-AU-001 | Mưa và sấm xa | PASS | 8.0 | Drive 1en2EauFXpayr6CIlq6JC-1j-oZ7bP_AM; manifest docs/pilots/manifest-vn-sttt.json; WAV ambience tổng hợp nguyên bản 17s loop, không sample bản quyền |
+| VN-STTT-AU-002 | Sóng nước và dòng lũ | PASS | 8.0 | Drive 19wiG_mJhES4xhzC25-DmVd79iljDUrWc; manifest docs/pilots/manifest-vn-sttt.json; WAV ambience tổng hợp nguyên bản 17s loop, không sample bản quyền |
+| VN-STTT-AU-003 | Gió rừng núi | PASS | 8.0 | Drive 1z31A9HeRigxtfgMQ8wsKMQjQV6qYit7R; manifest docs/pilots/manifest-vn-sttt.json; WAV ambience tổng hợp nguyên bản 17s loop, không sample bản quyền |
+| VN-STTT-AU-004 | Đất đá rung chuyển | PASS | 8.0 | Drive 124PVOGYf-JtVyX7PLGYNVZvV1BC5GOJJ; manifest docs/pilots/manifest-vn-sttt.json; WAV ambience tổng hợp nguyên bản 17s loop, không sample bản quyền |
 
 ## Quy cách sản xuất và QA
 

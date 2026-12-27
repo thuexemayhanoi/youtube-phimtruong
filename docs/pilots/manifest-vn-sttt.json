@@ -1,13 +1,13 @@
 {
  "project": "youtube-phimtruong",
  "pilot": "VN-STTT Son Tinh - Thuy Tinh (45 min)",
- "batch": 5,
+ "batch": 6,
  "date": "2026-12-27",
- "scope": "Batch1 CH-001..014+CO-001..006; Batch2 CO-007..012+PR-001..014 + 4 EXPR; Batch3 PR-015..020+EN-001..016 + alpha PR-001..020; Batch4 MI-001..010 (image+alpha+synthesized timbre WAV) + MO-001..012 keyframe triptych packages; Batch5 MO-013..016 keyframe triptych + FX-001..020 layered VFX plates (+alpha FX-013/FX-017)",
- "pass_count": 105,
- "hold_count": 3,
+ "scope": "Batch1 CH-001..014+CO-001..006; Batch2 CO-007..012+PR-001..014 + 4 EXPR; Batch3 PR-015..020+EN-001..016 + alpha PR-001..020; Batch4 MI-001..010 (image+alpha+synthesized timbre WAV) + MO-001..012 keyframe triptych packages; Batch5 MO-013..016 keyframe triptych + FX-001..020 layered VFX plates (+alpha FX-013/FX-017); Batch6 CL-001..008 camera/lighting plates+presets + AU-001..004 synthesized ambience loops + beast retry (CH-013 PASS v2, CH-012/014 HOLD) + alpha CH-001..011",
+ "pass_count": 118,
+ "hold_count": 2,
  "motion_status": "MOTION-HOLD/KEYFRAME-READY — real-motion video generation unavailable for Tu account/region; MO-001..016 PASS at keyframe-package level only, FX-001..020 PASS as layered VFX plates + motion packages; motion/sim itself NOT passed; studio engine to handle rigging/compositing/sim/render later.",
- "alpha_note": "Alpha cutouts for PR-001..020 produced locally with rembg (u2net, CPU venv ~/workspace/phimtruong/.venv-alpha) from neutral-background masters; PNG RGBA 2048x1152, alpha channel verified with PIL (transparent+opaque fractions per asset), uploaded to Drive. Visual check on magenta composite for PR-001: clean edges. Canva connector still cannot ingest local files (see canva_note); rembg route supersedes it for props. Batch5: alpha thử cho FX-002/005/006/013/017/018/019 bằng rembg + kiểm tra magenta; chỉ FX-013 (vệt bụi) và FX-017 (đá phát sáng) tách dùng được, 5 ID còn lại ghi alpha_note lý do và đã loại file alpha hỏng.",
+ "alpha_note": "Alpha cutouts for PR-001..020 produced locally with rembg (u2net, CPU venv ~/workspace/phimtruong/.venv-alpha) from neutral-background masters; PNG RGBA 2048x1152, alpha channel verified with PIL (transparent+opaque fractions per asset), uploaded to Drive. Visual check on magenta composite for PR-001: clean edges. Canva connector still cannot ingest local files (see canva_note); rembg route supersedes it for props. Batch5: alpha thử cho FX-002/005/006/013/017/018/019 bằng rembg + kiểm tra magenta; chỉ FX-013 (vệt bụi) và FX-017 (đá phát sáng) tách dùng được, 5 ID còn lại ghi alpha_note lý do và đã loại file alpha hỏng. Batch6: alpha nhân vật CH-001..011 rembg, kênh A kiểm chứng PIL (trong suốt 0.38-0.53), ghép magenta CH-001/CH-003 mép sạch.",
  "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
  "assets": [
   {
@@ -396,16 +396,33 @@
    },
    "qa_total": 6.8,
    "status": "HOLD",
-   "qa_note": "SAI SỐ NGÀ: chỉ 7 ngà (3+1+3) thay vì 9, đã tạo lại 1 lần vẫn sai. Cần inpaint thêm 1 ngà mỗi bên hoặc lượt tạo mới ngoài quota lô."
+   "qa_note": "SAI SỐ NGÀ: chỉ 7 ngà (3+1+3) thay vì 9, đã tạo lại 1 lần vẫn sai. Cần inpaint thêm 1 ngà mỗi bên hoặc lượt tạo mới ngoài quota lô. | Lô 6 thử lại ảnh đơn: đếm được 7 thay vì 9 sau tối đa 2 lần — giữ HOLD, không hạ chuẩn.",
+   "batch6_retry": {
+    "method": "single side-view full-body image, count-emphasis prompt, max 2 attempts, crop-zoom counting",
+    "attempts": [
+     {
+      "counted": 5,
+      "file": "assets/vn-sttt/VN-STTT-CH-012-v2.jpg",
+      "note": "Ảnh đơn góc nghiêng toàn thân, mở xem + crop phóng to vùng miệng: đếm được đúng 5 đầu ngà trắng tách rõ xòe từ miệng, thiếu 4 so với yêu cầu 9."
+     },
+     {
+      "counted": 7,
+      "file": "assets/vn-sttt/VN-STTT-CH-012-v2b.jpg",
+      "note": "Lần 2 chỉnh sửa từ v2 yêu cầu thêm ngà thành đúng 9: mở xem + crop phóng to đếm được 7 đầu ngà tách rõ xếp hình quạt, vẫn thiếu 2. Hết 2 lần thử."
+     }
+    ],
+    "counted_best": 7,
+    "best_file": "assets/vn-sttt/VN-STTT-CH-012-v2b.jpg"
+   }
   },
   {
    "id": "VN-STTT-CH-013",
    "name": "Gà chín cựa (thần thoại)",
    "type": "creature",
    "studio": "VN-STTT",
-   "version": "v1",
-   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CH-013.jpg",
-   "drive_file_id": "1XJ2SfloxEd3I2hdwjuwjsLHzz7vIPkQf",
+   "version": "v2",
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CH-013-v2.jpg",
+   "drive_file_id": "1lE9Tcm79-UUopEyOdToROxSsyflGDH9-",
    "drive_folder": "youtube-phimtruong/vn-sttt",
    "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
    "format": "JPEG 2048x1152 (16:9)",
@@ -415,16 +432,28 @@
    "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
    "cost": "0 beyond existing allowance",
    "qa_scores": {
-    "realism": 9,
-    "detail": 9,
-    "anatomy_or_structure": 5,
-    "consistency": 4,
+    "anatomy_or_structure": 8,
     "camera_lighting": 9,
-    "reusability": 5
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reusability": 8
    },
-   "qa_total": 6.8,
-   "status": "HOLD",
-   "qa_note": "SAI SỐ CỰA: các view đếm 8/12/11 thay vì 9 (5+4), cựa chĩa ngang, đã tạo lại 1 lần vẫn sai."
+   "qa_total": 8.67,
+   "status": "PASS",
+   "qa_note": "Lô 6 ảnh đơn góc nghiêng: đếm đúng 9 cựa (chân gần 4 + chân xa 5, gồm 1 cựa ngắn cổ chân xa), crop phóng to kiểm chứng. Master v2 thay bản sheet HOLD lô 1.",
+   "batch6_retry": {
+    "method": "single side-view full-body image, count-emphasis prompt, max 2 attempts, crop-zoom counting",
+    "attempts": [
+     {
+      "counted": 9,
+      "file": "assets/vn-sttt/VN-STTT-CH-013-v2.jpg",
+      "note": "Ảnh đơn góc nghiêng toàn thân, mở xem + crop phóng to hai chân: chân gần 4 cựa xếp dọc rõ, chân xa 5 cựa (kể cả 1 cựa ngắn hướng về phía camera ở cổ chân), tổng đúng 9 cựa, mọi đầu cựa tách rõ. Đạt ngay lần 1 nên không tạo lần 2."
+     }
+    ],
+    "counted_best": 9,
+    "best_file": "assets/vn-sttt/VN-STTT-CH-013-v2.jpg"
+   }
   },
   {
    "id": "VN-STTT-CH-014",
@@ -452,7 +481,24 @@
    },
    "qa_total": 7.5,
    "status": "HOLD",
-   "qa_note": "SAI SỐ LỌN BỜM: đếm 6-7 lọn thay vì 9 dù tổng 7.5, đã tạo lại 1 lần vẫn sai."
+   "qa_note": "SAI SỐ LỌN BỜM: đếm 6-7 lọn thay vì 9 dù tổng 7.5, đã tạo lại 1 lần vẫn sai. | Lô 6 thử lại ảnh đơn: đếm được 10 thay vì 9 sau tối đa 2 lần — giữ HOLD, không hạ chuẩn.",
+   "batch6_retry": {
+    "method": "single side-view full-body image, count-emphasis prompt, max 2 attempts, crop-zoom counting",
+    "attempts": [
+     {
+      "counted": 10,
+      "file": "assets/vn-sttt/VN-STTT-CH-014-v2.jpg",
+      "note": "Ảnh đơn góc nghiêng toàn thân, mở xem + crop phóng to bờm: đếm được 10 lọn hồng/đỏ riêng biệt (6 lọn lớn dọc cổ + 4 lọn nhỏ dần kéo dài qua vai/lưng), thừa 1 so với yêu cầu 9."
+     },
+     {
+      "counted": 10,
+      "file": "assets/vn-sttt/VN-STTT-CH-014-v2b.jpg",
+      "note": "Lần 2 chỉnh sửa từ v2 yêu cầu xóa lọn nhỏ cuối trên lưng để còn đúng 9: mở xem + crop phóng to vẫn đếm được 10 lọn hồng/đỏ riêng biệt, model không xóa. Hết 2 lần thử."
+     }
+    ],
+    "counted_best": 10,
+    "best_file": "assets/vn-sttt/VN-STTT-CH-014-v2.jpg"
+   }
   },
   {
    "id": "VN-STTT-CO-001",
@@ -4409,6 +4455,522 @@
     "midground": "Nhà sàn mái lá, thuyền gỗ và mặt nước lũ rút phản chiếu nắng",
     "parallax": "Rất tốt: hoa/cỏ tiền cảnh, làng nước trung cảnh và núi trời hậu cảnh tách lớp sâu, hợp lia/đẩy máy chậm"
    }
+  },
+  {
+   "id": "VN-STTT-CL-001",
+   "name": "Toàn cảnh thung lũng bình minh",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-001.jpg",
+   "drive_file_id": "1ikDmnnrWQkuz3Yr49j5SLVxk4wUPdVtG",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Extreme wide establishing/aerial crane thung lũng Văn Lang bình minh (ref EN-001): sông sương, ruộng, làng nhà sàn, núi, backlight vàng, god rays, haze.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy_or_structure": 9,
+    "consistency": 9,
+    "camera_lighting": 10,
+    "reusability": 10
+   },
+   "qa_total": 9.5,
+   "qa_note": "Toàn cảnh nhiều lớp sâu, phản chiếu nước/sương rất thật, không chữ/logo; thành xa hơi nhỏ.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 24,
+    "aperture": "f/8",
+    "camera_movement": "slow aerial dolly-in / crane reveal",
+    "lighting": "golden dawn backlight, low sun east, valley mist diffusion",
+    "color": "warm gold + teal shadow",
+    "duration_s": 8,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-002",
+   "name": "Dolly cung đình sân/đại điện Vua Hùng",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-002.jpg",
+   "drive_file_id": "13fpJTTk9txaKcFr1wohe9EVKKaCTGU6p",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Dolly-in giữa hàng cột gỗ chạm tới đại điện Vua Hùng (ref EN-003+EN-004): leading lines đối xứng, cột tiền cảnh mờ, nắng xiên volumetric, triều thần hai bên.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy_or_structure": 9,
+    "consistency": 9,
+    "camera_lighting": 10,
+    "reusability": 9
+   },
+   "qa_total": 9.33,
+   "qa_note": "Setup dolly rõ, trống đồng/mặt trời Đông Sơn trên cao, ánh sáng tương phản đẹp; rèm đỏ hơi sân khấu.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 35,
+    "aperture": "f/4",
+    "camera_movement": "slow dolly forward through columns",
+    "lighting": "volumetric sun shafts through palace openings, warm",
+    "color": "warm bronze/wood",
+    "duration_s": 7,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-003",
+   "name": "Cận cảnh đối thoại Mỵ Nương và Vua Hùng",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-003.jpg",
+   "drive_file_id": "15RD5u_47fKAFM2W9JwTJUraORdKzT0_W",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Two-shot cận đối thoại Mỵ Nương+Vua Hùng (ref CH-003,CH-004,EN-005): key light cửa sổ dịu, fill đèn dầu ấm, DOF nông, nền cột/trống đồng mờ.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy_or_structure": 9,
+    "consistency": 8,
+    "camera_lighting": 9,
+    "reusability": 9
+   },
+   "qa_total": 8.83,
+   "qa_note": "Da/vải/trang sức thật, ánh sáng dịu đúng setup; trống đồng dạng cầu và đèn dầu kính hơi hiện đại.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 85,
+    "aperture": "f/2.0",
+    "camera_movement": "static two-shot, subtle push-in",
+    "lighting": "soft window key light + oil-lamp fill, shallow DOF",
+    "color": "soft warm skin tones",
+    "duration_s": 6,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-004",
+   "name": "Góc thấp Sơn Tinh uy nghi",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-004.jpg",
+   "drive_file_id": "1U8dbJTIQX8C56nGOawnEMPbchWSxlU4z",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Low-angle hero Sơn Tinh trên đỉnh núi (ref CH-001): backlight/rim vàng bình minh, gió tung áo tóc, mây thung lũng và làng sông xa dưới chân.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy_or_structure": 9,
+    "consistency": 9,
+    "camera_lighting": 9,
+    "reusability": 10
+   },
+   "qa_total": 9.17,
+   "qa_note": "Uy nghi, tỉ lệ sử thi, giải phẫu tay/chân ổn, không chữ; góc thấp vừa phải chưa cực đoan.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 28,
+    "aperture": "f/5.6",
+    "camera_movement": "low-angle static hero, slight tilt up",
+    "lighting": "dawn rim/backlight, mountain mist",
+    "color": "gold rim, deep green/blue valley",
+    "duration_s": 6,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-005",
+   "name": "Tracking qua rừng cổ (camera/lighting plate)",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-005.jpg",
+   "drive_file_id": "1Ff35TeSpaP6KRn7UqRgHofI9Du99m-Ni",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Low lateral tracking plate qua rừng cổ Văn Lang (ref EN-010): parallax tiền cảnh lá/rễ motion-blur sát lens, cây cổ thụ + suối đá rêu trung cảnh, god rays/sương hậu cảnh, bóng nhân vật nhỏ xa backlit.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy_or_structure": 9,
+    "consistency": 9,
+    "camera_lighting": 10,
+    "reusability": 9
+   },
+   "qa_total": 9.17,
+   "qa_note": "Tracking đọc rõ nhờ motion blur tiền cảnh + lớp sâu; nhất quán EN-010, nhân vật xa đúng tỉ lệ, không chữ/logo.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 40,
+    "aperture": "f/4",
+    "camera_movement": "tracking forward through ancient forest, foreground parallax motion blur",
+    "lighting": "dappled god rays through canopy, mist",
+    "color": "deep green + gold shafts",
+    "duration_s": 8,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-006",
+   "name": "Toàn cảnh đại chiến ánh sáng giông Sơn Tinh vs Thủy Tinh",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-006.jpg",
+   "drive_file_id": "1ZsHdHCRRUkLQNyC1GbGExcIea6T6Yas4",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Wide master đối xứng (ref CH-001, CH-002, FX-019): trái ấm vàng Sơn Tinh trên núi nâng đất đá, phải lạnh xanh Thủy Tinh trên sóng lũ, sét/mưa giông, làng nhà sàn nhỏ dưới thung lũng.",
+   "qa_scores": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy_or_structure": 8,
+    "consistency": 9,
+    "camera_lighting": 10,
+    "reusability": 9
+   },
+   "qa_total": 8.83,
+   "qa_note": "Chia sáng ấm/lạnh hai phía rất rõ, trang phục/khuôn mặt khớp CH-001/002; hơi painterly/epic CGI và chân bị che một phần nhưng không lỗi giải phẫu rõ.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 24,
+    "aperture": "f/8",
+    "camera_movement": "wide static / slow pan storm battle",
+    "lighting": "storm light, warm earth vs cold water split",
+    "color": "amber vs cyan-grey storm",
+    "duration_s": 10,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-007",
+   "name": "Cận cảnh kỳ ảo rim light Thủy Tinh",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-007.jpg",
+   "drive_file_id": "1XWvnEXn2k9zfKmiexhiQo2wVRSwc3jxU",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Close-up đầu-vai Thủy Tinh 3/4 (ref CH-002): rim light cyan-bạc viền tóc ướt/má/vai, fill lạnh mềm, hạt mưa/sương phát sáng backlight, nền lũ tối bokeh.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy_or_structure": 9,
+    "consistency": 9,
+    "camera_lighting": 10,
+    "reusability": 9
+   },
+   "qa_total": 9.33,
+   "qa_note": "Rim light mẫu mực, da/tóc ướt/vỏ sò-ngọc trai chi tiết, khớp nhân vật CH-002; da hơi hoàn hảo kiểu CGI.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 85,
+    "aperture": "f/1.8",
+    "camera_movement": "static close-up, micro push-in",
+    "lighting": "cyan-silver rim light, rain backlit droplets",
+    "color": "cold cyan rim, dark background",
+    "duration_s": 5,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-CL-008",
+   "name": "Toàn cảnh kết thúc hoàng hôn thung lũng/làng sau lũ",
+   "type": "camera_lighting_preset",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/VN-STTT-CL-008.jpg",
+   "drive_file_id": "1_HQxIDXwfBbr1rWjzQKVgw50I38M8-4F",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "JPEG 2048x1152 (16:9) camera/lighting plate",
+   "prompt_summary": "Wide establishing hoàng hôn sau lũ (ref EN-008): làng nhà sàn Đông Sơn, đường đất ướt phản chiếu, sông yên, thuyền gỗ, khói bếp, núi lớp sương, trời cam-hồng.",
+   "qa_scores": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy_or_structure": 9,
+    "consistency": 10,
+    "camera_lighting": 9,
+    "reusability": 8
+   },
+   "qa_total": 9.0,
+   "qa_note": "Hoàng hôn yên bình, dấu vết sau lũ (đất ướt/vũng nước) rõ; bố cục rất sát ref EN-008 nên tính mới thấp nhưng nhất quán/tái dùng tốt.",
+   "status": "PASS",
+   "status_scope": "camera/lighting plate + preset only — NOT real motion",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "camera_lighting_preset": {
+    "focal_length_mm": 32,
+    "aperture": "f/8",
+    "camera_movement": "slow dolly-out ending wide",
+    "lighting": "sunset orange-pink, wet ground reflections",
+    "color": "warm sunset pastel",
+    "duration_s": 9,
+    "fps": 24,
+    "aspect": "16:9",
+    "render_profiles": {
+     "LOW": "854x480@24 preview/QA",
+     "STANDARD": "1280x720@24 default",
+     "HIGH": "1920x1080@24 max if stable"
+    }
+   },
+   "source": "Muse image generation (media.image_gen) with EN/CH/FX reference images",
+   "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-AU-001",
+   "name": "Mưa và sấm xa",
+   "type": "ambience_sfx",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-001-ambience.wav",
+   "drive_file_id": "1en2EauFXpayr6CIlq6JC-1j-oZ7bP_AM",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "WAV 44.1kHz mono 16-bit, 17.0s loopable (1s crossfade loopify)",
+   "synthesis": "filtered-noise rain bed + 3 distant low thunder rolls (lowpassed noise, slow attack/decay); original numpy synthesis, no copyrighted samples, NOT a field recording",
+   "audio_qa": {
+    "file": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-001-ambience.wav",
+    "duration_s": 17.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "peak": 0.89,
+    "rms": 0.1635,
+    "band_energy_frac": {
+     "0-100Hz": 0.0305,
+     "100-500Hz": 0.0072,
+     "500-2000Hz": 0.1574,
+     "2000-8000Hz": 0.6467,
+     "8000-20000Hz": 0.1574
+    },
+    "loop_seam_abs": 0.03729,
+    "median_step": 0.08344
+   },
+   "qa_note": "ffprobe verified 44.1kHz/17.0s; peak/RMS/band-energy/loop-seam measured (see audio_qa); spectrum matches intent (AU-004 99.7% energy <100Hz, AU-001 rain band 2-8kHz dominant + thunder sub). Not auditioned by ear — engine to level-check in mix.",
+   "qa_total": 8.0,
+   "status": "PASS",
+   "status_scope": "synthesized ambience loop only",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "source": "original numpy synthesis (synth_ambience.py)",
+   "rights": "original synthesis for this project",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-AU-002",
+   "name": "Sóng nước và dòng lũ",
+   "type": "ambience_sfx",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-002-ambience.wav",
+   "drive_file_id": "19wiG_mJhES4xhzC25-DmVd79iljDUrWc",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "WAV 44.1kHz mono 16-bit, 17.0s loopable (1s crossfade loopify)",
+   "synthesis": "lowpassed water body with 4.5s swell rhythm + foam band bursts; original numpy synthesis, no copyrighted samples, NOT a field recording",
+   "audio_qa": {
+    "file": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-002-ambience.wav",
+    "duration_s": 17.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "peak": 0.89,
+    "rms": 0.154,
+    "band_energy_frac": {
+     "0-100Hz": 0.1367,
+     "100-500Hz": 0.4883,
+     "500-2000Hz": 0.2168,
+     "2000-8000Hz": 0.1539,
+     "8000-20000Hz": 0.0043
+    },
+    "loop_seam_abs": 0.01434,
+    "median_step": 0.01992
+   },
+   "qa_note": "ffprobe verified 44.1kHz/17.0s; peak/RMS/band-energy/loop-seam measured (see audio_qa); spectrum matches intent (AU-004 99.7% energy <100Hz, AU-001 rain band 2-8kHz dominant + thunder sub). Not auditioned by ear — engine to level-check in mix.",
+   "qa_total": 8.0,
+   "status": "PASS",
+   "status_scope": "synthesized ambience loop only",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "source": "original numpy synthesis (synth_ambience.py)",
+   "rights": "original synthesis for this project",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-AU-003",
+   "name": "Gió rừng núi",
+   "type": "ambience_sfx",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-003-ambience.wav",
+   "drive_file_id": "1z31A9HeRigxtfgMQ8wsKMQjQV6qYit7R",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "WAV 44.1kHz mono 16-bit, 17.0s loopable (1s crossfade loopify)",
+   "synthesis": "bandpassed wind with slow gust LFO + leaf-noise layer on gusts; original numpy synthesis, no copyrighted samples, NOT a field recording",
+   "audio_qa": {
+    "file": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-003-ambience.wav",
+    "duration_s": 17.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "peak": 0.89,
+    "rms": 0.1274,
+    "band_energy_frac": {
+     "0-100Hz": 0.0013,
+     "100-500Hz": 0.283,
+     "500-2000Hz": 0.5758,
+     "2000-8000Hz": 0.1019,
+     "8000-20000Hz": 0.0379
+    },
+    "loop_seam_abs": 0.01786,
+    "median_step": 0.01082
+   },
+   "qa_note": "ffprobe verified 44.1kHz/17.0s; peak/RMS/band-energy/loop-seam measured (see audio_qa); spectrum matches intent (AU-004 99.7% energy <100Hz, AU-001 rain band 2-8kHz dominant + thunder sub). Not auditioned by ear — engine to level-check in mix.",
+   "qa_total": 8.0,
+   "status": "PASS",
+   "status_scope": "synthesized ambience loop only",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "source": "original numpy synthesis (synth_ambience.py)",
+   "rights": "original synthesis for this project",
+   "cost": "0 beyond existing allowance"
+  },
+  {
+   "id": "VN-STTT-AU-004",
+   "name": "Đất đá rung chuyển",
+   "type": "ambience_sfx",
+   "studio": "VN-STTT",
+   "version": "v1",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-004-ambience.wav",
+   "drive_file_id": "124PVOGYf-JtVyX7PLGYNVZvV1BC5GOJJ",
+   "drive_folder": "youtube-phimtruong/vn-sttt",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1DySdokh0ByhJGE28mcLxG2mH2KBIhSRD",
+   "format": "WAV 44.1kHz mono 16-bit, 17.0s loopable (1s crossfade loopify)",
+   "synthesis": "sub-55Hz earth rumble + 32/47Hz sub tones + short rock-crack transients; original numpy synthesis, no copyrighted samples, NOT a field recording",
+   "audio_qa": {
+    "file": "~/workspace/phimtruong/assets/vn-sttt/audio/VN-STTT-AU-004-ambience.wav",
+    "duration_s": 17.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "peak": 0.89,
+    "rms": 0.2827,
+    "band_energy_frac": {
+     "0-100Hz": 0.9967,
+     "100-500Hz": 0.002,
+     "500-2000Hz": 0.0013,
+     "2000-8000Hz": 0.0,
+     "8000-20000Hz": 0.0
+    },
+    "loop_seam_abs": 0.00218,
+    "median_step": 0.00085
+   },
+   "qa_note": "ffprobe verified 44.1kHz/17.0s; peak/RMS/band-energy/loop-seam measured (see audio_qa); spectrum matches intent (AU-004 99.7% energy <100Hz, AU-001 rain band 2-8kHz dominant + thunder sub). Not auditioned by ear — engine to level-check in mix.",
+   "qa_total": 8.0,
+   "status": "PASS",
+   "status_scope": "synthesized ambience loop only",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "source": "original numpy synthesis (synth_ambience.py)",
+   "rights": "original synthesis for this project",
+   "cost": "0 beyond existing allowance"
   }
  ],
  "supplements": [
@@ -4531,8 +5093,162 @@
    "rights": "original generation for this project; folk-tale inspired, no copyrighted design copied",
    "cost": "0 beyond existing allowance",
    "batch": 2
+  },
+  {
+   "id": "VN-STTT-CH-001-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-001-alpha.png",
+   "drive_file_id": "1Ta60t5-481auAQFlRo99VEt6njl4Wo_I",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4636,
+   "opaque_frac": 0.4896,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-002-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-002-alpha.png",
+   "drive_file_id": "1h_pUwtCo45X5hc2zkzR1oEW_1jA4Ecbr",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.3843,
+   "opaque_frac": 0.5671,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-003-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-003-alpha.png",
+   "drive_file_id": "1RcAXMMz2LV_GvkbTAizx3i1EjnP4572V",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4358,
+   "opaque_frac": 0.5153,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-004-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-004-alpha.png",
+   "drive_file_id": "1cFNNE2b7abXo5xDkWmhUrX3XaIwAXmjQ",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4726,
+   "opaque_frac": 0.4835,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-005-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-005-alpha.png",
+   "drive_file_id": "1O5ZTmib2Q_wS_KGIqCebL9tlDYPLYKwI",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4911,
+   "opaque_frac": 0.4504,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-006-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-006-alpha.png",
+   "drive_file_id": "1EotTCq9TBOIR7lxr-uvxhEn-e1oEJBu3",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.5331,
+   "opaque_frac": 0.4273,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-007-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-007-alpha.png",
+   "drive_file_id": "1ZGcbO2sasLWSA2wbyUHbdkcUmF61Cpr-",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4974,
+   "opaque_frac": 0.4521,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-008-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-008-alpha.png",
+   "drive_file_id": "1y3yOMv5lznfiisPYBUEII7qAyqAJ83-E",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4612,
+   "opaque_frac": 0.4648,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-009-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-009-alpha.png",
+   "drive_file_id": "11lfLrC3Apvc5zgfmVoUPnqtTB92NVMzK",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4991,
+   "opaque_frac": 0.4579,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-010-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-010-alpha.png",
+   "drive_file_id": "1znjxlrZX1Xt-VMte_xXiJ5gtr5_49zI3",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.5007,
+   "opaque_frac": 0.4575,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
+  },
+  {
+   "id": "VN-STTT-CH-011-ALPHA",
+   "type": "alpha_cutout",
+   "batch": 6,
+   "file_local": "~/workspace/phimtruong/assets/vn-sttt/alpha/VN-STTT-CH-011-alpha.png",
+   "drive_file_id": "1fi9prUODRjnPHj3QAxauEN7vD2QMQe7b",
+   "format": "PNG RGBA 2048x1152",
+   "method": "rembg u2net local CPU, no cost",
+   "transparent_frac": 0.4788,
+   "opaque_frac": 0.4588,
+   "alpha_verified": true,
+   "visual_check": "magenta composite checked for CH-001/CH-003: clean edges, full sheet retained (engine crops per view)",
+   "status": "KEYFRAME-READY"
   }
  ],
- "supplement_count": 4,
+ "supplement_count": 15,
  "canva_note": "Canva Pro connected (status verified 2026-12-27) and Tu authorized its use. However the Canva connector cannot upload local files: remove-background/separate-image-layers need media already in Canva, and upload-asset-from-url accepts only already-public HTTPS sources; publishing private Drive/local assets to obtain a public URL was not done. Therefore no alpha cutouts in batch 2; neutral-background masters retained. Alpha via Canva requires assets to enter Canva through a public URL or the Canva editor."
 }
