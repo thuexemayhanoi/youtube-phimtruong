@@ -5250,5 +5250,27 @@
   }
  ],
  "supplement_count": 15,
- "canva_note": "Canva Pro connected (status verified 2026-12-27) and Tu authorized its use. However the Canva connector cannot upload local files: remove-background/separate-image-layers need media already in Canva, and upload-asset-from-url accepts only already-public HTTPS sources; publishing private Drive/local assets to obtain a public URL was not done. Therefore no alpha cutouts in batch 2; neutral-background masters retained. Alpha via Canva requires assets to enter Canva through a public URL or the Canva editor."
+ "canva_note": "Canva Pro connected (status verified 2026-12-27) and Tu authorized its use. However the Canva connector cannot upload local files: remove-background/separate-image-layers need media already in Canva, and upload-asset-from-url accepts only already-public HTTPS sources; publishing private Drive/local assets to obtain a public URL was not done. Therefore no alpha cutouts in batch 2; neutral-background masters retained. Alpha via Canva requires assets to enter Canva through a public URL or the Canva editor.",
+ "test_segment": {
+  "type": "ANIMATIC TEST - NOT REAL MOTION",
+  "file": "vn-sttt-animatic-test-480p.mp4",
+  "drive_file_id": "1n03gthghiCjFMK5BVteuVRSA2tIUWdlF",
+  "resolution": "854x480",
+  "fps": 24,
+  "duration_s": 26.0,
+  "render_cpu_seconds": 47.6,
+  "shots": [
+   "CL-001 5s + AU-003",
+   "CL-004 5s + MI-001 drum",
+   "CL-007 5s + AU-001",
+   "CL-006 8s + AU-002/AU-004",
+   "CL-008 5s"
+  ],
+  "xfade_s": 0.5,
+  "audio_max_db": -1.4,
+  "audio_mean_db": -17.6,
+  "qa": "frames extracted/viewed per shot; continuity warm dawn -> storm -> warm dusk OK; no clipping",
+  "motion_status": "MOTION-HOLD/KEYFRAME-READY - animatic only, no motion PASS",
+  "date": "2026-12-27"
+ }
 }
