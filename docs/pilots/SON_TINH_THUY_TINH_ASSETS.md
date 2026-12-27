@@ -1,0 +1,209 @@
+# SƠN TINH – THỦY TINH: ĐẠI CHIẾN NON SÔNG
+
+## Pilot điện ảnh Việt Nam – 45 phút
+
+**Mục tiêu trước tiên:** xây bộ tài sản dùng lại, chưa sản xuất phim hoàn chỉnh. Phim chuyển thể sáng tạo từ truyền thuyết dân gian Việt Nam; phong cách phim chưởng/sử thi người thật, CGI chân thực. Bối cảnh Văn Lang được diễn giải nghệ thuật, lấy cảm hứng từ mỹ thuật Việt cổ và Đông Sơn, không khẳng định mọi trang phục/nhạc cụ đều có chứng cứ lịch sử cùng thời.
+
+Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800 tài sản của bốn phim trường chính. Ưu tiên dùng lại engine, kỹ thuật và tài sản chung phù hợp; không đếm trùng tài sản khi tổng hợp toàn repo. Số lượng có thể điều chỉnh sau khi chủ repo duyệt.
+
+## Master Matrix (kế hoạch)
+
+| Nhóm | Số lượng | Đầu ra bắt buộc |
+|---|---:|---|
+| Nhân vật và sinh vật | 14 | Bộ ảnh tham chiếu nhất quán; nếu cần animation, model/rig hoặc kiểm thử chuyển động |
+| Trang phục và phụ kiện | 12 | Thiết kế chính diện/sau, màu và vật liệu; gắn đúng phiên bản nhân vật |
+| Đạo cụ và vật thể | 20 | Ảnh/mô hình có tỷ lệ, góc nhìn và vật liệu; kiểm tra đặt trong cảnh |
+| Bối cảnh và môi trường | 16 | Wide/medium/detail hoặc mô hình không gian; bố cục 16:9 và khả năng tái sử dụng |
+| Nhạc cụ (hình ảnh và âm sắc) | 10 | Đạo cụ + mẫu âm sắc nguyên bản/được phép sử dụng; ghi rõ nguồn và điều kiện dùng |
+| Chuyển động và biểu cảm | 16 | Clip thử hoặc animation có đầu/cuối, rig tương thích nếu áp dụng, không trượt chân/lỗi hình thể |
+| Hiệu ứng hình ảnh | 20 | Hiệu ứng riêng hoặc preset có tham số, alpha nếu hữu ích; render mẫu chứng minh |
+| Camera và ánh sáng | 8 | Preset có thông số, render đối chứng; không chỉ ghi mô tả |
+| Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
+| **Tổng** | **120** | |
+
+**Trạng thái ban đầu:** 120 QUEUED; 0 PASS; 0 HOLD. Đây là danh sách kế hoạch, không phải xác nhận đã render tài sản.
+
+Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
+
+### Nhân vật và sinh vật (14)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-CH-001 | Sơn Tinh – thần núi | QUEUED | — | — |
+| VN-STTT-CH-002 | Thủy Tinh – thần nước | QUEUED | — | — |
+| VN-STTT-CH-003 | Mỵ Nương | QUEUED | — | — |
+| VN-STTT-CH-004 | Vua Hùng | QUEUED | — | — |
+| VN-STTT-CH-005 | Lễ quan cung đình | QUEUED | — | — |
+| VN-STTT-CH-006 | Sứ giả triều đình | QUEUED | — | — |
+| VN-STTT-CH-007 | Tùy tướng Sơn Tinh (hư cấu) | QUEUED | — | — |
+| VN-STTT-CH-008 | Tùy tướng Thủy Tinh (hư cấu) | QUEUED | — | — |
+| VN-STTT-CH-009 | Dân làng nam | QUEUED | — | — |
+| VN-STTT-CH-010 | Dân làng nữ | QUEUED | — | — |
+| VN-STTT-CH-011 | Lính hộ vệ Văn Lang | QUEUED | — | — |
+| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | QUEUED | — | — |
+| VN-STTT-CH-013 | Gà chín cựa (thần thoại) | QUEUED | — | — |
+| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | QUEUED | — | — |
+
+### Trang phục và phụ kiện (12)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-CO-001 | Lễ phục Sơn Tinh | QUEUED | — | — |
+| VN-STTT-CO-002 | Chiến phục Sơn Tinh | QUEUED | — | — |
+| VN-STTT-CO-003 | Lễ phục Thủy Tinh | QUEUED | — | — |
+| VN-STTT-CO-004 | Chiến phục Thủy Tinh | QUEUED | — | — |
+| VN-STTT-CO-005 | Lễ phục Mỵ Nương | QUEUED | — | — |
+| VN-STTT-CO-006 | Trang phục Mỵ Nương khi di tản | QUEUED | — | — |
+| VN-STTT-CO-007 | Áo lễ Vua Hùng | QUEUED | — | — |
+| VN-STTT-CO-008 | Trang phục lễ quan | QUEUED | — | — |
+| VN-STTT-CO-009 | Trang phục sứ giả | QUEUED | — | — |
+| VN-STTT-CO-010 | Giáp lính hộ vệ | QUEUED | — | — |
+| VN-STTT-CO-011 | Trang phục dân làng | QUEUED | — | — |
+| VN-STTT-CO-012 | Bộ trang sức lấy cảm hứng hoa văn Đông Sơn | QUEUED | — | — |
+
+### Đạo cụ và vật thể (20)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-PR-001 | Quyền trượng Sơn Tinh | QUEUED | — | — |
+| VN-STTT-PR-002 | Quyền trượng Thủy Tinh | QUEUED | — | — |
+| VN-STTT-PR-003 | Kiếm nghi lễ | QUEUED | — | — |
+| VN-STTT-PR-004 | Khiên hoa văn đồng | QUEUED | — | — |
+| VN-STTT-PR-005 | Giáo của hộ vệ | QUEUED | — | — |
+| VN-STTT-PR-006 | Cờ hiệu Văn Lang hư cấu | QUEUED | — | — |
+| VN-STTT-PR-007 | Ngai vua | QUEUED | — | — |
+| VN-STTT-PR-008 | Chiếu lễ cưới | QUEUED | — | — |
+| VN-STTT-PR-009 | Khay sính lễ | QUEUED | — | — |
+| VN-STTT-PR-010 | Bình gốm | QUEUED | — | — |
+| VN-STTT-PR-011 | Bát và chén gốm | QUEUED | — | — |
+| VN-STTT-PR-012 | Vòng tay đồng | QUEUED | — | — |
+| VN-STTT-PR-013 | Mâm lễ vật | QUEUED | — | — |
+| VN-STTT-PR-014 | Đuốc | QUEUED | — | — |
+| VN-STTT-PR-015 | Lồng đèn dầu | QUEUED | — | — |
+| VN-STTT-PR-016 | Thuyền độc mộc | QUEUED | — | — |
+| VN-STTT-PR-017 | Mái chèo | QUEUED | — | — |
+| VN-STTT-PR-018 | Giỏ tre | QUEUED | — | — |
+| VN-STTT-PR-019 | Gùi và dây thừng | QUEUED | — | — |
+| VN-STTT-PR-020 | Cổng gỗ phòng thủ | QUEUED | — | — |
+
+### Bối cảnh và môi trường (16)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-EN-001 | Văn Lang – toàn cảnh thung lũng | QUEUED | — | — |
+| VN-STTT-EN-002 | Cổng thành gỗ | QUEUED | — | — |
+| VN-STTT-EN-003 | Sân cung đình Vua Hùng | QUEUED | — | — |
+| VN-STTT-EN-004 | Đại điện kén rể | QUEUED | — | — |
+| VN-STTT-EN-005 | Gian nghỉ Mỵ Nương | QUEUED | — | — |
+| VN-STTT-EN-006 | Sân lễ cưới | QUEUED | — | — |
+| VN-STTT-EN-007 | Bến sông | QUEUED | — | — |
+| VN-STTT-EN-008 | Làng nhà sàn | QUEUED | — | — |
+| VN-STTT-EN-009 | Ruộng ven sông | QUEUED | — | — |
+| VN-STTT-EN-010 | Rừng cổ | QUEUED | — | — |
+| VN-STTT-EN-011 | Hang đá thần núi | QUEUED | — | — |
+| VN-STTT-EN-012 | Đỉnh núi Tản Viên hư cấu | QUEUED | — | — |
+| VN-STTT-EN-013 | Thủy cung thần thoại | QUEUED | — | — |
+| VN-STTT-EN-014 | Mặt sông trước giông | QUEUED | — | — |
+| VN-STTT-EN-015 | Thung lũng ngập lụt | QUEUED | — | — |
+| VN-STTT-EN-016 | Thành trì trên núi giữa đại hồng thủy | QUEUED | — | — |
+
+### Nhạc cụ (hình ảnh và âm sắc) (10)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-MI-001 | Trống đồng | QUEUED | — | — |
+| VN-STTT-MI-002 | Trống da | QUEUED | — | — |
+| VN-STTT-MI-003 | Cồng | QUEUED | — | — |
+| VN-STTT-MI-004 | Chiêng | QUEUED | — | — |
+| VN-STTT-MI-005 | Chuông đồng | QUEUED | — | — |
+| VN-STTT-MI-006 | Mõ gỗ | QUEUED | — | — |
+| VN-STTT-MI-007 | Phách gỗ | QUEUED | — | — |
+| VN-STTT-MI-008 | Sáo tre | QUEUED | — | — |
+| VN-STTT-MI-009 | Đàn môi | QUEUED | — | — |
+| VN-STTT-MI-010 | Bộ gõ đá | QUEUED | — | — |
+
+### Chuyển động và biểu cảm (16)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-MO-001 | Đi bộ trang nghiêm | QUEUED | — | — |
+| VN-STTT-MO-002 | Chạy qua địa hình núi | QUEUED | — | — |
+| VN-STTT-MO-003 | Chạy trên đường làng | QUEUED | — | — |
+| VN-STTT-MO-004 | Cúi chào hành lễ | QUEUED | — | — |
+| VN-STTT-MO-005 | Nói chuyện cận mặt | QUEUED | — | — |
+| VN-STTT-MO-006 | Ngạc nhiên và sợ hãi | QUEUED | — | — |
+| VN-STTT-MO-007 | Giận dữ | QUEUED | — | — |
+| VN-STTT-MO-008 | Mỉm cười nhẹ | QUEUED | — | — |
+| VN-STTT-MO-009 | Ra hiệu bằng tay | QUEUED | — | — |
+| VN-STTT-MO-010 | Rút quyền trượng | QUEUED | — | — |
+| VN-STTT-MO-011 | Triệu hồi đất đá (diễn xuất) | QUEUED | — | — |
+| VN-STTT-MO-012 | Triệu hồi nước (diễn xuất) | QUEUED | — | — |
+| VN-STTT-MO-013 | Né đòn và phản ứng phòng thủ | QUEUED | — | — |
+| VN-STTT-MO-014 | Di chuyển qua nước nông | QUEUED | — | — |
+| VN-STTT-MO-015 | Cưỡi ngựa thần thoại | QUEUED | — | — |
+| VN-STTT-MO-016 | Bảo vệ dân làng và dìu người | QUEUED | — | — |
+
+### Hiệu ứng hình ảnh (20)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-FX-001 | Mây giông kéo đến | QUEUED | — | — |
+| VN-STTT-FX-002 | Sét trên bầu trời | QUEUED | — | — |
+| VN-STTT-FX-003 | Mưa nhẹ | QUEUED | — | — |
+| VN-STTT-FX-004 | Mưa xối xả | QUEUED | — | — |
+| VN-STTT-FX-005 | Sương núi | QUEUED | — | — |
+| VN-STTT-FX-006 | Gió cuốn lá | QUEUED | — | — |
+| VN-STTT-FX-007 | Sóng sông dâng | QUEUED | — | — |
+| VN-STTT-FX-008 | Nước cuộn xoáy | QUEUED | — | — |
+| VN-STTT-FX-009 | Bọt và tia nước | QUEUED | — | — |
+| VN-STTT-FX-010 | Sóng lớn đập bờ | QUEUED | — | — |
+| VN-STTT-FX-011 | Nước tràn qua làng (mô phỏng) | QUEUED | — | — |
+| VN-STTT-FX-012 | Dòng nước chảy quanh thành | QUEUED | — | — |
+| VN-STTT-FX-013 | Bụi đất | QUEUED | — | — |
+| VN-STTT-FX-014 | Đá vụn lăn | QUEUED | — | — |
+| VN-STTT-FX-015 | Đất đá trồi lên | QUEUED | — | — |
+| VN-STTT-FX-016 | Núi nâng cao (hiệu ứng thần thoại) | QUEUED | — | — |
+| VN-STTT-FX-017 | Ánh sáng thần lực Sơn Tinh | QUEUED | — | — |
+| VN-STTT-FX-018 | Ánh sáng thần lực Thủy Tinh | QUEUED | — | — |
+| VN-STTT-FX-019 | Va chạm thần lực núi–nước | QUEUED | — | — |
+| VN-STTT-FX-020 | Mây tan và ánh bình minh sau lũ | QUEUED | — | — |
+
+### Camera và ánh sáng (8)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-CL-001 | Toàn cảnh thung lũng, ánh sáng bình minh | QUEUED | — | — |
+| VN-STTT-CL-002 | Máy quay dolly cung đình | QUEUED | — | — |
+| VN-STTT-CL-003 | Cận cảnh đối thoại, ánh sáng dịu | QUEUED | — | — |
+| VN-STTT-CL-004 | Góc thấp nhân vật thần thoại | QUEUED | — | — |
+| VN-STTT-CL-005 | Tracking chuyển động qua rừng | QUEUED | — | — |
+| VN-STTT-CL-006 | Toàn cảnh đại chiến, ánh sáng giông | QUEUED | — | — |
+| VN-STTT-CL-007 | Cận cảnh kỳ ảo, rim light | QUEUED | — | — |
+| VN-STTT-CL-008 | Toàn cảnh kết thúc, ánh sáng hoàng hôn | QUEUED | — | — |
+
+### Âm thanh môi trường và SFX (4)
+
+| ID | Tài sản | Trạng thái | QA | Bằng chứng |
+|---|---|---|---|---|
+| VN-STTT-AU-001 | Mưa và sấm xa | QUEUED | — | — |
+| VN-STTT-AU-002 | Sóng nước và dòng lũ | QUEUED | — | — |
+| VN-STTT-AU-003 | Gió rừng núi | QUEUED | — | — |
+| VN-STTT-AU-004 | Đất đá rung chuyển | QUEUED | — | — |
+
+## Quy cách sản xuất và QA
+
+- QA 7–10/10, dưới 7 hoặc chưa kiểm thử phải HOLD. Với ảnh, chấm độ chân thực, giải phẫu, thiết kế, ánh sáng và nhất quán; với chuyển động, kiểm tra chuyển động thật và tính ổn định; với âm thanh, nghe kiểm tra; với preset kỹ thuật, chạy và so sánh mẫu.
+- Không lấy ảnh tĩnh có chất lượng cao để giả định rằng rig, chuyển động hoặc hiệu ứng đã hoàn thành. Nếu chỉ mới có concept, ghi rõ CONCEPT trong phiên bản/ghi chú, không PASS tài sản cần animation.
+- Thiết kế ba nhân vật trung tâm (Sơn Tinh, Thủy Tinh, Mỵ Nương) và Vua Hùng trước: ảnh chuẩn toàn thân, cận mặt, chính diện, góc 3/4, bảng màu/trang phục. Dùng lại ảnh chuẩn mỗi lần tạo cảnh để giảm đổi mặt.
+- Pilot phong cách: thử ảnh chân thực bằng Muse nếu tài khoản hỗ trợ, không tự mua tín dụng. Kiểm tra kỹ hình dạng tay, khuôn mặt, trang phục, đạo cụ và thẩm mỹ Việt cổ; không sao chép thiết kế phim hiện đại hoặc nhân vật độc quyền.
+- Kích thước đích tham chiếu 1920×1080 (16:9) hoặc cao hơn nếu có; ghi độ phân giải thực, không báo 4K khi chỉ upscale.
+- Với nhạc cụ, tách phần hình ảnh/đạo cụ và âm sắc. Các giai điệu, nhạc nền sau này phải nguyên bản hoặc có quyền sử dụng; không tái tạo nhạc phim có bản quyền.
+- Lưu mã nguồn, cấu hình, metadata, manifest và checkpoint trên GitHub; file nặng có thể lưu Drive nếu kết nối và quyền đã xác minh, giữ đường dẫn thực trong manifest.
+- Làm theo lô 20–30 ID, kiểm tra và cập nhật Matrix sau mỗi lô. Không render phim dài hàng loạt trước khi có tài sản đạt yêu cầu và đoạn test chuyển động/âm thanh.
+- Chuẩn bị kịch bản và shot list riêng sau khi chốt thiết kế; đánh giá khả năng dựng thử 20–30 giây trước khi sản xuất phim 45 phút.
+
+## Checkpoint
+
+- Kế hoạch tài sản: 120/120 ID đã định danh.
+- Tài sản đạt QA: 0/120 (chưa sản xuất).
+- Pilot: chưa render.
