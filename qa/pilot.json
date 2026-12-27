@@ -1,0 +1,10 @@
+{
+  "producer": {"minutes":45,"fps":24,"frames":64800,"studios":{"US":200,"CN":200,"KR":200,"UK":200},"cost":0,"device":"cpu"},
+  "screenwriter": {"acts":[8,12,16,9],"goal":"Sơn Tinh mở lối cho dân lên cao","obstacle":"Sóng chặn chân dốc","turn":"Chàng dựng bậc đá thay vì chặn dòng","line":"Theo dấu trượng, lên cao!"},
+  "director": {"shots":["S01","S02","S03"],"sizes":["wide","medium","close"],"axis":["right","right","right"],"actions":["Sóng lấn bờ trái","Sơn Tinh bước tới và hạ trượng","Mắt chàng dõi theo người cuối qua dốc"]},
+  "cinematographer": {"size":[854,480],"lens_mm":[24,40,85],"key":["left","left","left"],"moves":["static","track","static"]},
+  "production-designer": {"locks":{"CH-001":"v1","CO-001":"v1","PR-001":"v1","EN-001":"v1"},"hand":["right","right"],"fabric":"vải thô sẫm, gấu áo ướt"},
+  "vfx-supervisor": {"layers":["FX-007","FX-015","MO-001"],"contact":296,"debris":300,"motion":"HOLD","cache":"S02-v1"},
+  "post-production": {"cuts":[0,144,408,624],"audio":["AU-002","AU-004"],"dub":[318,390],"impact":296,"grade":"giữ da ấm dưới trời giông xanh"},
+  "distribution": {"title":"Sơn Tinh – Thủy Tinh | Lối lên núi (bản thử)","query":"Sơn Tinh – Thủy Tinh","description":"Trích đoạn dự kiến về cuộc sơ tán ở Văn Lang. Chuyển thể truyền thuyết.","teaser":"Một nhát trượng có mở đường qua lũ?","visibility":"draft","rights":"pending"}
+}

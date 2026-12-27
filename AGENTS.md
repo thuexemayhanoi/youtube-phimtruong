@@ -47,3 +47,6 @@
 - **Độ phân giải:** ưu tiên 720p, chấp nhận 480p cho phim hoàn chỉnh khi tài nguyên hạn chế; tối đa 1080p, không yêu cầu 4K. Ảnh master có thể giữ chất lượng gốc phù hợp, tạo proxy nhẹ phục vụ render CPU.
 - Lưu đầu ra thực (PNG/JPG, MP4 hoặc định dạng phù hợp), prompt/thông số, mã phiên bản, nguồn/quyền, thời lượng/FPS/độ phân giải thật (nếu là video), đường dẫn và điểm QA. Nếu có Drive và quyền đã xác minh, lưu media nặng tại Drive, repo giữ manifest/checkpoint để agent khác tiếp tục. Không commit video mẫu của bên thứ ba làm tài sản.
 - Làm lô nhỏ, kiểm tra nhất quán và chuyển động trước khi tạo thêm. Ghép thử một đoạn 20–30 giây từ nhiều shot khác nhau, QA từng shot và continuity toàn đoạn; dưới 7/10 thì HOLD. Không tự mua quota, không phát sinh phí ngoài hạn mức đã duyệt.
+
+## 7. Định tuyến skill
+Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), chọn theo đầu ra rồi đọc skills/<tên>/SKILL.md và [quy trình](docs/STUDIO_ORGANIZATION.md). Kiểm tra qa/SKILL_MATRIX.csv trước khi dùng. Skill HOLD chỉ dùng để sửa và thử lại. Các quy định trên luôn áp dụng.
