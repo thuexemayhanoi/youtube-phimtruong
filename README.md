@@ -2,6 +2,8 @@
 
 Kho tài sản và đạo cụ cho 4 phim trường AI, phục vụ sản xuất phim YouTube nguyên bản. Giai đoạn V1 ưu tiên tài sản thực sự sử dụng được, có kiểm thử và tái sử dụng; chưa mở rộng lên 8.000 tài sản.
 
+**Hướng dẫn bắt buộc cho agent:** [AGENTS.md](AGENTS.md).
+
 ## Phim trường và mục tiêu V1
 
 | Mã | Phim trường | Phong cách chủ lực | Mục tiêu |
@@ -35,7 +37,7 @@ Phim thử nghiệm **45 phút**, phong cách phim chưởng/sử thi Việt Nam
 
 - [Asset Bible và Master Matrix riêng của pilot](docs/pilots/SON_TINH_THUY_TINH_ASSETS.md).
 - Dùng chung engine; đây là bộ pilot riêng, không làm thay đổi mục tiêu 800 tài sản của bốn phim trường chính. Không đếm trùng khi dùng lại tài sản.
-- Thử tạo ảnh chân thực bằng Muse nếu có quyền và hạn mức miễn phí; cần kiểm thử chuyển động và âm thanh riêng.
+- Ưu tiên thẩm mỹ điện ảnh người thật/CGI chân thực: môi trường có chiều sâu, vật liệu tự nhiên, diễn xuất nhất quán, camera, ánh sáng và VFX sống động. Thử ảnh/footage bằng công cụ AI nếu có quyền và hạn mức đã duyệt; phải kiểm thử chuyển động và âm thanh riêng.
 - Chưa tạo tài sản hoặc render phim 45 phút.
 
 ## Master Matrix tài sản
@@ -66,8 +68,9 @@ Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh tr
 ## Quy chuẩn kỹ thuật (CPU-first)
 
 - Môi trường render hiện không có GPU. Không bắt buộc CUDA/GPU, không dùng cấu hình 4K.
-- **720p (1280×720, 16:9):** mặc định cho tài sản hình ảnh, preview, thử chuyển động và QA.
-- **1080p (1920×1080, 16:9):** mức tối đa cho bản phim hoàn chỉnh nếu CPU/RAM đáp ứng; nếu nặng, giữ 720p.
+- **480p (854×480, 16:9):** preview/QA hoặc bản phim hoàn chỉnh nếu máy không đáp ứng 720p; ưu tiên chất lượng hình ảnh và chuyển động hơn độ phân giải.
+- **720p (1280×720, 16:9):** mục tiêu mặc định khi CPU/RAM/thời gian đáp ứng.
+- **1080p (1920×1080, 16:9):** mức tối đa, chỉ dùng khi đã kiểm thử ổn định. FPS mục tiêu 24; không upscale giả.
 - Render theo cảnh/lô nhỏ, dùng cache/proxy và mã hóa FFmpeg bằng CPU. Không tự mua GPU hoặc dịch vụ trả phí.
 
 ## Quy trình sản xuất
