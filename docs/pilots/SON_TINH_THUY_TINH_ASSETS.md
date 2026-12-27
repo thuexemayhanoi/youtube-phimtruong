@@ -21,7 +21,7 @@ Bộ pilot dự kiến **120 ID riêng (VN-STTT)**, tách khỏi mục tiêu 800
 | Âm thanh môi trường và SFX | 4 | WAV riêng, nghe QA, nguồn/quyền rõ ràng, không chứa giai điệu có bản quyền |
 | **Tổng** | **120** | |
 
-**Trạng thái ban đầu:** 120 QUEUED; 0 PASS; 0 HOLD. Đây là danh sách kế hoạch, không phải xác nhận đã render tài sản.
+**Trạng thái:** Lô 1 (27/12/2026) CH-001..014 + CO-001..006: 17 PASS, 3 HOLD (CH-012/013/014 sai số đặc điểm thần thoại), còn lại 100 QUEUED. Media trên Drive `youtube-phimtruong/vn-sttt`, manifest `docs/pilots/manifest-vn-sttt.json`, checkpoint `docs/checkpoints/vn-sttt-batch-01.md`. Chuyển động: MOTION-HOLD/KEYFRAME-READY.
 
 Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, điểm QA, bằng chứng kiểm thử, nguồn/quyền, chi phí thực tế và trạng thái. Chỉ PASS khi có tài sản thực và bằng chứng. Điểm chưa kiểm thử ghi "—", không tự gán điểm.
 
@@ -29,31 +29,31 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-CH-001 | Sơn Tinh – thần núi | QUEUED | — | — |
-| VN-STTT-CH-002 | Thủy Tinh – thần nước | QUEUED | — | — |
-| VN-STTT-CH-003 | Mỵ Nương | QUEUED | — | — |
-| VN-STTT-CH-004 | Vua Hùng | QUEUED | — | — |
-| VN-STTT-CH-005 | Lễ quan cung đình | QUEUED | — | — |
-| VN-STTT-CH-006 | Sứ giả triều đình | QUEUED | — | — |
-| VN-STTT-CH-007 | Tùy tướng Sơn Tinh (hư cấu) | QUEUED | — | — |
-| VN-STTT-CH-008 | Tùy tướng Thủy Tinh (hư cấu) | QUEUED | — | — |
-| VN-STTT-CH-009 | Dân làng nam | QUEUED | — | — |
-| VN-STTT-CH-010 | Dân làng nữ | QUEUED | — | — |
-| VN-STTT-CH-011 | Lính hộ vệ Văn Lang | QUEUED | — | — |
-| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | QUEUED | — | — |
-| VN-STTT-CH-013 | Gà chín cựa (thần thoại) | QUEUED | — | — |
-| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | QUEUED | — | — |
+| VN-STTT-CH-001 | Sơn Tinh – thần núi | PASS | 8.8 | Drive vn-sttt/VN-STTT-CH-001.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-002 | Thủy Tinh – thần nước | PASS | 8.5 | Drive vn-sttt/VN-STTT-CH-002.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-003 | Mỵ Nương | PASS | 8.8 | Drive vn-sttt/VN-STTT-CH-003.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-004 | Vua Hùng | PASS | 8.8 | Drive vn-sttt/VN-STTT-CH-004.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-005 | Lễ quan cung đình | PASS | 8.8 | Drive vn-sttt/VN-STTT-CH-005.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-006 | Sứ giả triều đình | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-006.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-007 | Tùy tướng Sơn Tinh (hư cấu) | PASS | 8.8 | Drive vn-sttt/VN-STTT-CH-007.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-008 | Tùy tướng Thủy Tinh (hư cấu) | PASS | 8.7 | Drive vn-sttt/VN-STTT-CH-008.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-009 | Dân làng nam | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-009.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-010 | Dân làng nữ | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-010.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-011 | Lính hộ vệ Văn Lang | PASS | 9.2 | Drive vn-sttt/VN-STTT-CH-011.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | HOLD | 6.8 | Drive vn-sttt/VN-STTT-CH-012.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ NGÀ: chỉ 7 ngà (3+1+3) thay vì 9, đã tạo lại 1 lần vẫn sai. Cần inpaint thêm 1 ngà mỗi bên hoặc lượt tạo mới ngoài quota lô. |
+| VN-STTT-CH-013 | Gà chín cựa (thần thoại) | HOLD | 6.8 | Drive vn-sttt/VN-STTT-CH-013.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ CỰA: các view đếm 8/12/11 thay vì 9 (5+4), cựa chĩa ngang, đã tạo lại 1 lần vẫn sai. |
+| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | HOLD | 7.5 | Drive vn-sttt/VN-STTT-CH-014.jpg; manifest docs/pilots/manifest-vn-sttt.json; SAI SỐ LỌN BỜM: đếm 6-7 lọn thay vì 9 dù tổng 7.5, đã tạo lại 1 lần vẫn sai. |
 
 ### Trang phục và phụ kiện (12)
 
 | ID | Tài sản | Trạng thái | QA | Bằng chứng |
 |---|---|---|---|---|
-| VN-STTT-CO-001 | Lễ phục Sơn Tinh | QUEUED | — | — |
-| VN-STTT-CO-002 | Chiến phục Sơn Tinh | QUEUED | — | — |
-| VN-STTT-CO-003 | Lễ phục Thủy Tinh | QUEUED | — | — |
-| VN-STTT-CO-004 | Chiến phục Thủy Tinh | QUEUED | — | — |
-| VN-STTT-CO-005 | Lễ phục Mỵ Nương | QUEUED | — | — |
-| VN-STTT-CO-006 | Trang phục Mỵ Nương khi di tản | QUEUED | — | — |
+| VN-STTT-CO-001 | Lễ phục Sơn Tinh | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-001.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CO-002 | Chiến phục Sơn Tinh | PASS | 9.3 | Drive vn-sttt/VN-STTT-CO-002.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CO-003 | Lễ phục Thủy Tinh | PASS | 8.8 | Drive vn-sttt/VN-STTT-CO-003.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CO-004 | Chiến phục Thủy Tinh | PASS | 8.5 | Drive vn-sttt/VN-STTT-CO-004.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CO-005 | Lễ phục Mỵ Nương | PASS | 9.2 | Drive vn-sttt/VN-STTT-CO-005.jpg; manifest docs/pilots/manifest-vn-sttt.json |
+| VN-STTT-CO-006 | Trang phục Mỵ Nương khi di tản | PASS | 8.3 | Drive vn-sttt/VN-STTT-CO-006.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CO-007 | Áo lễ Vua Hùng | QUEUED | — | — |
 | VN-STTT-CO-008 | Trang phục lễ quan | QUEUED | — | — |
 | VN-STTT-CO-009 | Trang phục sứ giả | QUEUED | — | — |
@@ -209,5 +209,6 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 ## Checkpoint
 
 - Kế hoạch tài sản: 120/120 ID đã định danh.
-- Tài sản đạt QA: 0/120 (chưa sản xuất).
+- Tài sản đạt QA: 17/120 PASS, 3 HOLD, 100 QUEUED (Lô 1, 27/12/2026).
+- Chuyển động: MOTION-HOLD/KEYFRAME-READY (chưa có video chuyển động thật; keyframe/prompt/camera trong manifest).
 - Pilot: chưa render.
