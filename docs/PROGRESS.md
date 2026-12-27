@@ -58,3 +58,13 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 2. Gửi thử 1 shot qua Muse bằng `compile_prompt.py`, duyệt bằng `take_review.py`.
 3. Người nghe duyệt 7 SFX và giọng đọc.
 4. Có footage nhân vật cử động thì dựng bản test 20–30 giây.
+
+---
+
+# PROGRESS — thư viện tài sản 920 ID (kiểm toán cuối 27/12/2026)
+
+- Tổng 920 ID: **918 PASS / 2 HOLD / 0 QUEUED**; Drive ID đủ 920/920.
+- VN-STTT pilot 118/120 PASS (HOLD: voi 7/9 ngà, ngựa 10/9 lọn bờm); US/CN/KR/UK mỗi studio 200/200 PASS.
+- Alpha tách nền verified: 100/studio US/CN/KR/UK (CH/CO/PR) + supplements pilot.
+- Motion/rigging/compositing/render: MOTION-HOLD/KEYFRAME-READY; keyframe + motion_package + plate phân lớp sẵn cho engine.
+- Chi tiết: `docs/checkpoints/final-920-audit.md`.
