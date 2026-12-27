@@ -1,0 +1,56 @@
+{
+ "folder": "Drive youtube-phimtruong/vn-sttt",
+ "files": [
+  {
+   "save_as": "CL-001.jpg",
+   "drive_file_id": "1ikDmnnrWQkuz3Yr49j5SLVxk4wUPdVtG"
+  },
+  {
+   "save_as": "CL-004.jpg",
+   "drive_file_id": "1U8dbJTIQX8C56nGOawnEMPbchWSxlU4z"
+  },
+  {
+   "save_as": "CL-007.jpg",
+   "drive_file_id": "1XWvnEXn2k9zfKmiexhiQo2wVRSwc3jxU"
+  },
+  {
+   "save_as": "EN-014.jpg",
+   "drive_file_id": "1DPHA4D3jhxZ76Fl_tStnHehhUVv17ZDP"
+  },
+  {
+   "save_as": "CH-001.jpg",
+   "drive_file_id": "134-rMLn2IH0J4tHmpCMjeVu-NTfyzVgi"
+  },
+  {
+   "save_as": "CH-001-alpha.png",
+   "drive_file_id": "1Ta60t5-481auAQFlRo99VEt6njl4Wo_I"
+  },
+  {
+   "save_as": "AU-001.wav",
+   "drive_file_id": "1en2EauFXpayr6CIlq6JC-1j-oZ7bP_AM"
+  },
+  {
+   "save_as": "animatic.mp4",
+   "drive_file_id": "1n03gthghiCjFMK5BVteuVRSA2tIUWdlF"
+  }
+ ],
+ "generate": [
+  {
+   "save_as": "voice1.wav",
+   "tool": "VieNeu-TTS v3 Turbo",
+   "voice": "Hải Đăng",
+   "text": "Vậy thì cho nước dâng. Đến khi nào núi biết cúi đầu."
+  },
+  {
+   "save_as": "voice2.wav",
+   "tool": "VieNeu-TTS v3 Turbo",
+   "voice": "Ngọc Huyền",
+   "text": "Mỗi năm, khi mây đen kéo về, người Văn Lang lại nhớ kẻ đã đến muộn một nén hương."
+  }
+ ],
+ "model": {
+  "save_as": "depth_s_int8.onnx",
+  "url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx",
+  "license": "Apache-2.0"
+ }
+}

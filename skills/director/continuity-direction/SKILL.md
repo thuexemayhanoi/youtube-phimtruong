@@ -67,3 +67,6 @@ Phát hiện lỗi nhảy hình trước khi sản xuất/dựng, với báo cá
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/director--continuity-direction.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill director--continuity-direction. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

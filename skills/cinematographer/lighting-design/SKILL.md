@@ -67,3 +67,6 @@ Khóa sơ đồ sáng để asset vẽ/ghép nhiều đợt vẫn cùng một th
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - [QA_CONTRACT.md](QA_CONTRACT.md) và [fixture](../../../qa/fixtures/cinematographer--lighting-design.json).
 - Chạy python scripts/skill_qa.py --skill cinematographer--lighting-design. PASS fixture không phải PASS media thực.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

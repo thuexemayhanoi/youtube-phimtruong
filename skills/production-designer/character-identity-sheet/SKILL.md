@@ -68,3 +68,6 @@ Khóa ngoại hình nhân vật thành một hồ sơ duy nhất để mọi c�
 ## Kiểm thử hợp đồng thực thi (bổ sung)
 - Xem [QA_CONTRACT.md](QA_CONTRACT.md), [fixture](../../../qa/fixtures/production-designer--character-identity-sheet.json).
 - Chạy từ gốc repo: python scripts/skill_qa.py --skill production-designer--character-identity-sheet. Điểm contract khác QA nghệ thuật; không nâng trạng thái asset/motion.
+
+## Công cụ chạy thật (bổ sung)
+- Có script CPU và cách dùng ở [TOOL.md](TOOL.md); đọc khi cần tạo hoặc đo đầu ra thật.

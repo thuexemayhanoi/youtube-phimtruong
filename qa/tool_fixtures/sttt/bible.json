@@ -1,0 +1,36 @@
+{
+ "characters": [
+  {
+   "id": "VN-STTT-CH-001",
+   "age": 30,
+   "face": "hàm vuông, râu ngắn quanh cằm, lông mày đậm ngang",
+   "hair": "đen dài, búi nửa đầu, trâm đồng ngang",
+   "skin": "nâu đồng",
+   "height_m": 1.82,
+   "build": "vai rộng, cơ bắp lao động",
+   "costume_ids": [
+    "VN-STTT-CO-001",
+    "VN-STTT-CO-002"
+   ],
+   "marks": "vòng da bắp tay phải, giáp ngực mặt trời lệch vai trái",
+   "voice": "trầm, chậm, ít lời",
+   "lock": "3c7d7f4905631e65"
+  },
+  {
+   "id": "VN-STTT-CH-002",
+   "age": 28,
+   "face": "cằm thon, sống mũi cao, mắt dài",
+   "hair": "đen dài ướt, chuỗi ngọc trai và vỏ ốc bên trái",
+   "skin": "sáng lạnh",
+   "height_m": 1.84,
+   "build": "cao mảnh, săn",
+   "costume_ids": [
+    "VN-STTT-CO-003",
+    "VN-STTT-CO-004"
+   ],
+   "marks": "dây chuyền vỏ sò, viền vảy bạc cổ áo",
+   "voice": "cao hơn Sơn Tinh, mượt, lạnh",
+   "lock": "fee1e51d41683b69"
+  }
+ ]
+}

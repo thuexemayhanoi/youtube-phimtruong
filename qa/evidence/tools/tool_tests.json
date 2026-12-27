@@ -1,0 +1,834 @@
+{
+ "producer/production-planning|plan_budget.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "plan_budget.py",
+    "exit": 0,
+    "result": "{\"tool\": \"plan_budget\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"total_s\": 2700, \"frames\": 64800, \"shots_est\": 540, \"act_pct\": {\"1\": 27.0, \"2\": 33.3, \"3\": 39.6}, \"cpu_hours\": 0.8, \"days\": 0.0}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "plan_budget.py",
+    "exit": 1,
+    "result": "{\"tool\": \"plan_budget\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"total_s\": 1380, \"frames\": 33120, \"shots_est\": 276, \"act_pct\": {\"2\": 22.5, \"3\": 77.5}, \"cpu_hours\": 0.4, \"days\": 0.0}"
+   }
+  ]
+ },
+ "producer/asset-library-governance|asset_audit.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "asset_audit.py",
+    "exit": 0,
+    "result": "{\"tool\": \"asset_audit\", \"ok\": true, \"errors\": 0, \"warnings\": 10, \"assets\": 520, \"PASS\": 518, \"HOLD\": 2, \"KHÁC\": 0, \"motion_hold\": 454}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "asset_audit.py",
+    "exit": 1,
+    "result": "{\"tool\": \"asset_audit\", \"ok\": false, \"errors\": 4, \"warnings\": 2, \"assets\": 1, \"PASS\": 2, \"HOLD\": 0, \"KHÁC\": 0, \"motion_hold\": 0}"
+   }
+  ]
+ },
+ "producer/checkpoint-manifest|checkpoint.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "checkpoint.py",
+    "exit": 0,
+    "result": "{\"tool\": \"checkpoint\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"open\": {\"claude/L1\": 2}, \"done\": 0}"
+   },
+   {
+    "cmd": "checkpoint.py",
+    "exit": 0,
+    "result": "{\"tool\": \"checkpoint\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"open\": {\"claude/L1\": 2}, \"done\": 0}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "checkpoint.py",
+    "exit": 1,
+    "result": "{\"tool\": \"checkpoint\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"open\": {\"claude/L1\": 2}, \"done\": 0}"
+   },
+   {
+    "cmd": "checkpoint.py",
+    "exit": 1,
+    "result": "{\"tool\": \"checkpoint\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"open\": {\"claude/L1\": 2}, \"done\": 0}"
+   }
+  ]
+ },
+ "producer/rights-license-clearance|rights_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "rights_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"rights_check\", \"ok\": true, \"errors\": 0, \"warnings\": 2, \"sources\": 5, \"paid\": 0, \"vendored\": 3}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "rights_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"rights_check\", \"ok\": false, \"errors\": 3, \"warnings\": 1, \"sources\": 2, \"paid\": 1, \"vendored\": 3}"
+   }
+  ]
+ },
+ "producer/qa-gate-review|gate.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "gate.py",
+    "exit": 0,
+    "result": "{\"tool\": \"gate\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"stage\": \"test-30s\", \"decision\": \"GO\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "gate.py",
+    "exit": 1,
+    "result": "{\"tool\": \"gate\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"stage\": \"test-30s\", \"decision\": \"HOLD\"}"
+   }
+  ]
+ },
+ "screenwriter/structure-45min|beats_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "beats_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"beats_check\", \"ok\": true, \"errors\": 0, \"warnings\": 1, \"scenes\": 24, \"total_s\": 2700, \"act2_pct\": 27.0, \"act3_pct\": 60.4, \"climax\": \"SC20@79%\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "beats_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"beats_check\", \"ok\": false, \"errors\": 3, \"warnings\": 2, \"scenes\": 12, \"total_s\": 1380, \"act2_pct\": 0.0, \"act3_pct\": 22.5, \"climax\": \"SC20@59%\"}"
+   }
+  ]
+ },
+ "screenwriter/scene-outline|scene_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "scene_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"scene_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"scenes\": 24, \"turns\": 24}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "scene_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"scene_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"scenes\": 24, \"turns\": 23}"
+   }
+  ]
+ },
+ "screenwriter/script-format|fountain_parse.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "fountain_parse.py",
+    "exit": 0,
+    "result": "{\"tool\": \"fountain_parse\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"scenes\": 2, \"lines\": 6, \"chars\": [\"MỴ NƯƠNG\", \"THỦY TINH\", \"TÙY TƯỚNG\"]}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "fountain_parse.py",
+    "exit": 1,
+    "result": "{\"tool\": \"fountain_parse\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"scenes\": 1, \"lines\": 1, \"chars\": [\"AN\"]}"
+   }
+  ]
+ },
+ "screenwriter/dialogue-vietnamese|dialogue_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "dialogue_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"dialogue_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"lines\": 6, \"syllables\": 41, \"speech_s\": 9.8, \"avg_syl\": {\"TÙY TƯỚNG\": 5.7, \"THỦY TINH\": 8.5, \"MỴ NƯƠNG\": 7.0}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "dialogue_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"dialogue_check\", \"ok\": false, \"errors\": 3, \"warnings\": 0, \"lines\": 1, \"syllables\": 54, \"speech_s\": 12.9, \"avg_syl\": {\"AN\": 54.0}}"
+   }
+  ]
+ },
+ "screenwriter/adaptation-folklore|legend_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "legend_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"legend_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"motifs\": \"10/10\", \"invented_pct\": 21.9, \"map\": {\"kén rể\": [\"SC07\", \"SC10\", \"SC14\"], \"tài dời núi\": [\"SC08\", \"SC18\"], \"tài gọi nước\": [\"SC09\"], \"sính lễ\": [\"SC10\"], \"voi, gà, ngựa\": [\"SC11\", \"SC13\"], \"đến trước/đến sau\": [\"SC10\", \"SC13\", \"SC15\"], \"dâng nước đánh\": [\"SC16\", \"SC17\"], \"nước cao đất cao\": [\"SC18\"], \"rút quân\": [\"SC22\"], \"lũ hằng năm\": [\"SC24\"]}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "legend_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"legend_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"motifs\": \"9/10\", \"invented_pct\": 22.8, \"map\": {\"kén rể\": [\"SC07\", \"SC14\"], \"tài dời núi\": [\"SC08\", \"SC18\"], \"tài gọi nước\": [\"SC09\"], \"sính lễ\": [], \"voi, gà, ngựa\": [\"SC11\", \"SC13\"], \"đến trước/đến sau\": [\"SC13\", \"SC15\"], \"dâng nước đánh\": [\"SC16\", \"SC17\"], \"nước cao đất cao\": [\"SC18\"], \"rút quân\": [\"SC22\"], \"lũ hằng năm\": [\"SC24\"]}}"
+   }
+  ]
+ },
+ "director/shot-list|shot_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "shot_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"shot_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"dolly_in\": 2, \"static\": 1, \"crane\": 1, \"tilt\": 1}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "shot_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"tilt\": 1, \"dolly_in\": 1, \"crane\": 1, \"static\": 1, \"dolly_in + orbit\": 1}}"
+   },
+   {
+    "cmd": "shot_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"dolly_in\": 2, \"tilt\": 1, \"static\": 1, \"crane\": 1}}"
+   }
+  ]
+ },
+ "director/performance-direction|acting_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "acting_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"acting_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"acted_shots\": 2}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "acting_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"acting_check\", \"ok\": false, \"errors\": 3, \"warnings\": 0, \"acted_shots\": 2}"
+   }
+  ]
+ },
+ "director/continuity-direction|continuity_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "continuity_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"continuity_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"pairs_same_scene\": 1}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "continuity_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"continuity_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"pairs_same_scene\": 1}"
+   }
+  ]
+ },
+ "director/animatic-review|animatic.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "animatic.py",
+    "exit": 0,
+    "result": "{\"tool\": \"animatic\", \"ok\": true, \"errors\": 0, \"warnings\": 1, \"frames\": 624, \"dur_s\": 26.0, \"size\": \"854x480\", \"missing_plates\": 1, \"note\": \"ANIMATIC, không tính là chuyển động đạt\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "animatic.py",
+    "exit": 1,
+    "result": "{\"tool\": \"animatic\", \"ok\": false, \"errors\": 5, \"warnings\": 0}"
+   }
+  ]
+ },
+ "director/director-qa|take_review.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "take_review.py",
+    "exit": 0,
+    "result": "{\"tool\": \"take_review\", \"ok\": true, \"errors\": 0, \"warnings\": 4, \"reviews\": 2, \"selected\": 1, \"open_shots\": 4}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "take_review.py",
+    "exit": 1,
+    "result": "{\"tool\": \"take_review\", \"ok\": false, \"errors\": 3, \"warnings\": 0, \"reviews\": 2, \"selected\": 1, \"open_shots\": 0}"
+   }
+  ]
+ },
+ "cinematographer/camera-movement-cpu|camera_path.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "camera_path.py",
+    "exit": 0,
+    "result": "{\"tool\": \"camera_path\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"move\": \"dolly_in\", \"frames\": 145, \"peak_speed\": 0.937, \"max_jerk\": 0.78, \"start_v\": 0.00024, \"end_v\": 0.00024, \"lens\": [35.0, 35.0]}"
+   },
+   {
+    "cmd": "camera_path.py",
+    "exit": 0,
+    "result": "{\"tool\": \"camera_path\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"move\": \"orbit\", \"frames\": 145, \"peak_speed\": 12.5, \"max_jerk\": 1.82, \"start_v\": 0.00056, \"end_v\": 0.00056, \"lens\": [35.0, 35.0]}"
+   },
+   {
+    "cmd": "camera_path.py",
+    "exit": 0,
+    "result": "{\"tool\": \"camera_path\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"move\": \"dolly_zoom\", \"frames\": 145, \"peak_speed\": 1.25, \"max_jerk\": 1.04, \"start_v\": 0.00032, \"end_v\": 0.00032, \"lens\": [35.0, 21.0]}"
+   },
+   {
+    "cmd": "camera_path.py",
+    "exit": 0,
+    "result": "{\"tool\": \"camera_path\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"move\": \"crane\", \"frames\": 145, \"peak_speed\": 0.937, \"max_jerk\": 0.78, \"start_v\": 0.00024, \"end_v\": 0.00024, \"lens\": [35.0, 35.0]}"
+   },
+   {
+    "cmd": "camera_path.py",
+    "exit": 0,
+    "result": "{\"tool\": \"camera_path\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"move\": \"handheld\", \"frames\": 145, \"peak_speed\": 0.316, \"max_jerk\": 11.03, \"start_v\": 0.10485, \"end_v\": 0.1315, \"lens\": [35.0, 35.0]}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "camera_path.py",
+    "exit": 1,
+    "result": "{\"tool\": \"camera_path\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"move\": \"orbit\", \"frames\": 25, \"peak_speed\": 168.75, \"max_jerk\": 702.09, \"start_v\": 0.25595, \"end_v\": 0.25595, \"lens\": [35.0, 35.0]}"
+   }
+  ]
+ },
+ "cinematographer/lens-focal-choice|lens_calc.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "lens_calc.py",
+    "exit": 0,
+    "result": "{\"tool\": \"lens_calc\", \"ok\": true, \"errors\": 0, \"warnings\": 1, \"hfov_deg\": 23.9, \"distance_m\": 1.6, \"frame_h_m\": 0.38, \"dof_m\": [1.57, 1.62]}"
+   },
+   {
+    "cmd": "lens_calc.py",
+    "exit": 0,
+    "result": "{\"tool\": \"lens_calc\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"hfov_deg\": 73.7, \"distance_m\": 14.22, \"frame_h_m\": 12.0, \"dof_m\": [4.22, \"vô cực\"]}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "lens_calc.py",
+    "exit": 1,
+    "result": "{\"tool\": \"lens_calc\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"hfov_deg\": 15.2, \"distance_m\": 16.0, \"frame_h_m\": 2.4, \"dof_m\": [14.77, 17.46]}"
+   }
+  ]
+ },
+ "cinematographer/lighting-design|light_measure.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "light_measure.py",
+    "exit": 0,
+    "result": "{\"tool\": \"light_measure\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": {\"CL-001.jpg\": {\"side\": \"trái\", \"lr\": -0.28, \"top\": 0.68, \"contrast_stops\": 5.2, \"mean\": 147.9, \"clip_pct\": 0.0, \"crush_pct\": 0.01, \"warm\": 0.72, \"hi_warm\": 0.94, \"lo_warm\": 0.88}, \"CL-007.jpg\": {\"side\": \"trái\", \"lr\": -0.96, \"top\": -0.31, \"contrast_stops\": 7.5, \"mean\": 80.9, \"clip_pct\": 0.0, \"crush_pct\": 0.06, \"warm\": -1.17, \"hi_warm\": -0.99, \"lo_warm\": -2.26}}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "light_measure.py",
+    "exit": 1,
+    "result": "{\"tool\": \"light_measure\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"frames\": {\"CL-001.jpg\": {\"side\": \"trái\", \"lr\": -0.28, \"top\": 0.68, \"contrast_stops\": 5.2, \"mean\": 147.9, \"clip_pct\": 0.0, \"crush_pct\": 0.01, \"warm\": 0.72, \"hi_warm\": 0.94, \"lo_warm\": 0.88}, \"CL-004.jpg\": {\"side\": \"phải\", \"lr\": 0.68, \"top\": 0.97, \"contrast_stops\": 7.1, \"mean\": 147.1, \"clip_pct\": 0.0, \"crush_pct\": 0.0, \"warm\": 0.94, \"hi_warm\": 0.92, \"lo_warm\": 1.34}}}"
+   },
+   {
+    "cmd": "light_measure.py",
+    "exit": 1,
+    "result": "{\"tool\": \"light_measure\", \"ok\": false, \"errors\": 1, \"warnings\": 1, \"frames\": {\"white.jpg\": {\"side\": \"giữa\", \"lr\": 0.0, \"top\": 0.0, \"contrast_stops\": 0.0, \"mean\": 255.0, \"clip_pct\": 100.0, \"crush_pct\": 0.0, \"warm\": 0.0, \"hi_warm\": NaN, \"lo_warm\": NaN}}}"
+   }
+  ]
+ },
+ "vfx-supervisor/keyframe-motion-package|compile_prompt.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "compile_prompt.py",
+    "exit": 0,
+    "result": "{\"tool\": \"compile_prompt\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"requests\": 5}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "compile_prompt.py",
+    "exit": 1,
+    "result": "{\"tool\": \"compile_prompt\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"requests\": 5}"
+   }
+  ]
+ },
+ "production-designer/character-identity-sheet|identity_lock.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "identity_lock.py",
+    "exit": 0,
+    "result": "{\"tool\": \"identity_lock\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"characters\": 2}"
+   },
+   {
+    "cmd": "identity_lock.py",
+    "exit": 0,
+    "result": "{\"tool\": \"identity_lock\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"chroma_delta\": {\"tóc\": 2.0, \"da mặt\": 1.0}, \"note\": \"chỉ đo màu; danh tính gương mặt vẫn phải do người xem xác nhận\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "identity_lock.py",
+    "exit": 1,
+    "result": "{\"tool\": \"identity_lock\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"characters\": 2}"
+   },
+   {
+    "cmd": "identity_lock.py",
+    "exit": 1,
+    "result": "{\"tool\": \"identity_lock\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"chroma_delta\": {\"tóc\": 4.0, \"da mặt\": 30.2}, \"note\": \"chỉ đo màu; danh tính gương mặt vẫn phải do người xem xác nhận\"}"
+   }
+  ]
+ },
+ "production-designer/costume-design|wardrobe_matrix.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "wardrobe_matrix.py",
+    "exit": 0,
+    "result": "{\"tool\": \"wardrobe_matrix\", \"ok\": true, \"errors\": 0, \"warnings\": 2, \"rows\": 56, \"changes\": 13, \"unused_costumes\": []}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "wardrobe_matrix.py",
+    "exit": 1,
+    "result": "{\"tool\": \"wardrobe_matrix\", \"ok\": false, \"errors\": 3, \"warnings\": 2, \"rows\": 53, \"changes\": 13, \"unused_costumes\": []}"
+   }
+  ]
+ },
+ "production-designer/set-environment-design|set_coverage.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "set_coverage.py",
+    "exit": 0,
+    "result": "{\"tool\": \"set_coverage\", \"ok\": true, \"errors\": 0, \"warnings\": 7, \"sets_used\": 15, \"sets_available\": 16, \"unused\": [\"VN-STTT-EN-011\"], \"reused\": {\"VN-STTT-EN-001\": 2, \"VN-STTT-EN-002\": 2, \"VN-STTT-EN-012\": 3, \"VN-STTT-EN-013\": 2, \"VN-STTT-EN-004\": 2, \"VN-STTT-EN-007\": 2, \"VN-STTT-EN-016\": 2, \"VN-STTT-EN-015\": 2}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "set_coverage.py",
+    "exit": 1,
+    "result": "{\"tool\": \"set_coverage\", \"ok\": false, \"errors\": 1, \"warnings\": 7, \"sets_used\": 15, \"sets_available\": 16, \"unused\": [\"VN-STTT-EN-003\", \"VN-STTT-EN-011\"], \"reused\": {\"VN-STTT-EN-001\": 2, \"VN-STTT-EN-002\": 2, \"VN-STTT-EN-012\": 3, \"VN-STTT-EN-013\": 2, \"VN-STTT-EN-004\": 2, \"VN-STTT-EN-007\": 2, \"VN-STTT-EN-016\": 2, \"VN-STTT-EN-015\": 2}}"
+   }
+  ]
+ },
+ "cinematographer/color-script|color_script.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "color_script.py",
+    "exit": 0,
+    "result": "{\"tool\": \"color_script\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"scenes\": 24, \"mean_dE\": 14.1}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "color_script.py",
+    "exit": 1,
+    "result": "{\"tool\": \"color_script\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"scenes\": 24}"
+   },
+   {
+    "cmd": "color_script.py",
+    "exit": 1,
+    "result": "{\"tool\": \"color_script\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"scenes\": 24, \"mean_dE\": 29.0}"
+   }
+  ]
+ },
+ "production-designer/alpha-cutout-spec|image_qa.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "image_qa.py",
+    "exit": 0,
+    "result": "{\"tool\": \"image_qa\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"images\": {\"CH-001.jpg\": {\"size\": \"2048x1152\", \"sharp\": 1592, \"clip\": 0.0, \"crush\": 0.64}, \"CL-001.jpg\": {\"size\": \"2048x1152\", \"sharp\": 6592, \"clip\": 0.0, \"crush\": 0.04}, \"CL-004.jpg\": {\"size\": \"2048x1152\", \"sharp\": 2824, \"clip\": 0.0, \"crush\": 0.01}, \"CL-007.jpg\": {\"size\": \"2048x1152\", \"sharp\": 4402, \"clip\": 0.0, \"crush\": 0.07}, \"EN-014.jpg\": {\"size\": \"2048x1152\", \"sharp\": 3338, \"clip\": 0.0, \"crush\": 0.11}, \"CH-001-alpha.png\": {\"size\": \"2048x1152\", \"sharp\": 1323, \"clip\": 0.0, \"crush\": 46.58, \"opaque\": 48.9, \"soft_edge\": 4.8}}, \"note\": \"đạt kỹ thuật chưa phải đạt thẩm mỹ; vẫn phải mở ảnh xem\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "image_qa.py",
+    "exit": 1,
+    "result": "{\"tool\": \"image_qa\", \"ok\": false, \"errors\": 3, \"warnings\": 0, \"images\": {\"small.png\": {\"size\": \"320x240\", \"sharp\": 0, \"clip\": 0.0, \"crush\": 0.0}}, \"note\": \"đạt kỹ thuật chưa phải đạt thẩm mỹ; vẫn phải mở ảnh xem\"}"
+   }
+  ]
+ },
+ "vfx-supervisor/vfx-shot-planning|vfx_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "vfx_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"vfx_check\", \"ok\": true, \"errors\": 0, \"warnings\": 4, \"vfx_items\": 27, \"cpu_min_480p\": 32.3, \"blocked\": 4}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "vfx_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"vfx_check\", \"ok\": false, \"errors\": 1, \"warnings\": 4, \"vfx_items\": 27, \"cpu_min_480p\": 32.3, \"blocked\": 4}"
+   }
+  ]
+ },
+ "production-designer/layered-background|parallax.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "parallax.py",
+    "exit": 0,
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"size\": \"854x480\", \"s_per_frame\": 0.03, \"depth_std\": 0.345, \"edge\": 0.853, \"layers\": 2, \"motion_mean\": 1.09}"
+   },
+   {
+    "cmd": "parallax.py",
+    "exit": 0,
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"size\": \"854x480\", \"s_per_frame\": 0.03, \"depth_std\": 0.313, \"edge\": 0.309, \"layers\": 2, \"motion_mean\": 0.39}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "parallax.py",
+    "exit": 1,
+    "result": "{\"tool\": \"parallax\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "vfx-supervisor/water-flood-sim-spec|flow_water.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "flow_water.py",
+    "exit": 0,
+    "result": "{\"tool\": \"flow_water\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.012, \"water_motion\": 2.93, \"pulse_cv\": 0.048}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "flow_water.py",
+    "exit": 2,
+    "result": "LỖI GỌI: mặt nạ nước rỗng"
+   }
+  ]
+ },
+ "vfx-supervisor/weather-effects|atmosphere.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "atmosphere.py",
+    "exit": 0,
+    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.037, \"flashes\": 2, \"luma_peak_jump\": 23.0}"
+   },
+   {
+    "cmd": "atmosphere.py",
+    "exit": 0,
+    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"s_per_frame\": 0.033, \"flashes\": 1, \"luma_peak_jump\": 18.0}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "atmosphere.py",
+    "exit": 1,
+    "result": "{\"tool\": \"atmosphere\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "vfx-supervisor/compositing-layers|composite.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "composite.py",
+    "exit": 0,
+    "result": "{\"tool\": \"composite\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"dE_before\": 39.7, \"dE_after\": 17.8, \"light_from\": \"trái\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "composite.py",
+    "exit": 1,
+    "result": "{\"tool\": \"composite\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "vfx-supervisor/particle-effects-cpu|rockfall.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "rockfall.py",
+    "exit": 0,
+    "result": "{\"tool\": \"rockfall\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.011, \"impacts\": 27, \"max_penetration_px\": 0.0}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "rockfall.py",
+    "exit": 1,
+    "result": "{\"tool\": \"rockfall\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "post-production/sound-design|sfx_synth.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"drum\", \"dur_s\": 4, \"rms_db\": -20.4, \"band_energy\": 1.0, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"thunder\", \"dur_s\": 4, \"rms_db\": -15.5, \"band_energy\": 0.81, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"step\", \"dur_s\": 4, \"rms_db\": -25.0, \"band_energy\": 0.93, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"river\", \"dur_s\": 4, \"rms_db\": -21.5, \"band_energy\": 0.82, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"wind\", \"dur_s\": 4, \"rms_db\": -18.6, \"band_energy\": 0.99, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"bronze\", \"dur_s\": 4, \"rms_db\": -24.8, \"band_energy\": 1.0, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   },
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 0,
+    "result": "{\"tool\": \"sfx_synth\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"kind\": \"quake\", \"dur_s\": 4, \"rms_db\": -18.0, \"band_energy\": 0.85, \"note\": \"đo phổ; vẫn phải nghe bằng tai trước khi dùng\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "sfx_synth.py",
+    "exit": 2,
+    "result": "usage: sfx_synth.py [-h] --out OUT [--dur DUR] [--seed SEED]\n                    [--peak-db PEAK_DB]\n                    {drum,thunder,step,river,wind,bronze,quake}\nsfx_synth.py: error: argument kind: invalid choice: 'laser' (choose from 'drum', 'thunder', 'step', 'river', 'wind', 'bronze', 'quake')"
+   }
+  ]
+ },
+ "post-production/voice-dialogue-mix|voice_check.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "voice_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 2.68, \"syl_per_s\": 4.89, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.38, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+   },
+   {
+    "cmd": "voice_check.py",
+    "exit": 0,
+    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 4.19, \"syl_per_s\": 5.12, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.31, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "voice_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"voice_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   },
+   {
+    "cmd": "voice_check.py",
+    "exit": 1,
+    "result": "{\"tool\": \"voice_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"speech_s\": 4.19, \"syl_per_s\": 0.54, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.31, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+   }
+  ]
+ },
+ "post-production/voice-dialogue-mix|mix_master.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "mix_master.py",
+    "exit": 0,
+    "result": "{\"tool\": \"mix_master\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"lufs\": -14.08, \"true_peak\": -1.6, \"lra\": 8.8, \"gain_db\": 8.7, \"buses\": {\"amb\": 1, \"sfx\": 1, \"voice\": 1}}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "mix_master.py",
+    "exit": 1,
+    "result": "{\"tool\": \"mix_master\", \"ok\": false, \"errors\": 2, \"warnings\": 0}"
+   }
+  ]
+ },
+ "post-production/color-grade|grade.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "grade.py",
+    "exit": 0,
+    "result": "{\"tool\": \"grade\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"look\": \"storm\", \"cube\": \"storm_g.cube\", \"clip_pct\": 0.0, \"crush_pct\": 0.71}"
+   },
+   {
+    "cmd": "grade.py",
+    "exit": 0,
+    "result": "{\"tool\": \"grade\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"dE_before\": 11.0, \"dE_after\": 3.0, \"cube\": \"m.cube\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "grade.py",
+    "exit": 1,
+    "result": "{\"tool\": \"grade\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "post-production/edit-assembly|assemble.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "assemble.py",
+    "exit": 0,
+    "result": "{\"tool\": \"assemble\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"clips\": 3, \"dur_s\": 12.0, \"size\": \"854x480\", \"fps\": 24.0, \"audio\": true}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "assemble.py",
+    "exit": 1,
+    "result": "{\"tool\": \"assemble\", \"ok\": false, \"errors\": 3, \"warnings\": 0, \"clips\": 2, \"dur_s\": 99}"
+   }
+  ]
+ },
+ "post-production/export-delivery-spec|film_qa.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "film_qa.py",
+    "exit": 0,
+    "result": "{\"tool\": \"film_qa\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"dur_s\": 12.0, \"size\": \"854x480\", \"black\": 0, \"freeze\": 0, \"lufs\": -13.5, \"true_peak\": -1.5, \"flashes\": 0, \"note\": \"đạt máy chưa phải PASS: phải mở phim xem và nghe\"}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "film_qa.py",
+    "exit": 1,
+    "result": "{\"tool\": \"film_qa\", \"ok\": false, \"errors\": 2, \"warnings\": 3, \"dur_s\": 26.0, \"size\": \"854x480\", \"black\": 1, \"freeze\": 0, \"lufs\": -21.6, \"true_peak\": -1.4, \"flashes\": 0, \"note\": \"đạt máy chưa phải PASS: phải mở phim xem và nghe\"}"
+   },
+   {
+    "cmd": "film_qa.py",
+    "exit": 1,
+    "result": "{\"tool\": \"film_qa\", \"ok\": false, \"errors\": 4, \"warnings\": 0, \"dur_s\": 4.0, \"size\": \"640x360\", \"black\": 0, \"freeze\": 1, \"lufs\": -21.8, \"true_peak\": -12.8, \"flashes\": 0, \"note\": \"đạt máy chưa phải PASS: phải mở phim xem và nghe\"}"
+   }
+  ]
+ },
+ "distribution/youtube-seo|yt_meta.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "yt_meta.py",
+    "exit": 0,
+    "result": "{\"tool\": \"yt_meta\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"title_len\": 47, \"desc_bytes\": 644, \"tags_chars\": 88, \"chapters\": 6}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "yt_meta.py",
+    "exit": 1,
+    "result": "{\"tool\": \"yt_meta\", \"ok\": false, \"errors\": 2, \"warnings\": 1, \"title_len\": 120, \"desc_bytes\": 644, \"tags_chars\": 88, \"chapters\": 6}"
+   },
+   {
+    "cmd": "yt_meta.py",
+    "exit": 1,
+    "result": "{\"tool\": \"yt_meta\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"title_len\": 47, \"desc_bytes\": 644, \"tags_chars\": 88, \"chapters\": 6}"
+   },
+   {
+    "cmd": "yt_meta.py",
+    "exit": 1,
+    "result": "{\"tool\": \"yt_meta\", \"ok\": false, \"errors\": 4, \"warnings\": 0, \"title_len\": 47, \"desc_bytes\": 432, \"tags_chars\": 88, \"chapters\": 2}"
+   }
+  ]
+ },
+ "distribution/title-thumbnail|thumbnail.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "thumbnail.py",
+    "exit": 0,
+    "result": "{\"tool\": \"thumbnail\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"size\": \"1280x720\", \"bytes\": 267329, \"font_px\": 190, \"cap_px_on_phone\": 18.0, \"contrast\": 6.1}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "thumbnail.py",
+    "exit": 1,
+    "result": "{\"tool\": \"thumbnail\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "post-production/subtitles-srt|srt_tool.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "srt_tool.py",
+    "exit": 0,
+    "result": "{\"tool\": \"srt_tool\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"cues\": 3, \"max_cps\": 14.4}"
+   },
+   {
+    "cmd": "srt_tool.py",
+    "exit": 0,
+    "result": "{\"tool\": \"srt_tool\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"cues\": 3, \"max_cps\": 14.4}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "srt_tool.py",
+    "exit": 1,
+    "result": "{\"tool\": \"srt_tool\", \"ok\": false, \"errors\": 3, \"warnings\": 1, \"cues\": 2, \"max_cps\": 148.0}"
+   }
+  ]
+ },
+ "distribution/shorts-trailer|reframe.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "reframe.py",
+    "exit": 0,
+    "result": "{\"tool\": \"reframe\", \"ok\": true, \"errors\": 0, \"warnings\": 1, \"dur_s\": 11.0, \"size\": \"720x1280\", \"upscale\": 2.67}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "reframe.py",
+    "exit": 1,
+    "result": "{\"tool\": \"reframe\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ },
+ "distribution/analytics-review|retention.py": {
+  "doc_errors": [],
+  "positive": [
+   {
+    "cmd": "retention.py",
+    "exit": 0,
+    "result": "{\"tool\": \"retention\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"at_30s\": 99.4, \"avg_pct\": 65.4, \"drops\": [{\"at_s\": 1620, \"drop\": 18.7, \"scene\": \"SC15 Đến sau\"}]}"
+   }
+  ],
+  "negative": [
+   {
+    "cmd": "retention.py",
+    "exit": 1,
+    "result": "{\"tool\": \"retention\", \"ok\": false, \"errors\": 1, \"warnings\": 0}"
+   }
+  ]
+ }
+}

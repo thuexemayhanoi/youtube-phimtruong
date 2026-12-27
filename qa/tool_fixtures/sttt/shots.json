@@ -1,0 +1,155 @@
+{
+ "project": "VN-STTT",
+ "fps": 24,
+ "aspect": "16:9",
+ "status": "đoạn thử 26 giây",
+ "shots": [
+  {
+   "id": "SC01_SH001",
+   "scene": "SC01",
+   "dur_s": 5,
+   "size": "EWS",
+   "angle": "eye",
+   "lens_mm": 28,
+   "move": "dolly_in",
+   "move_dir": "forward",
+   "action": "Thuyền độc mộc lướt ngang sông, khói bếp bay lên",
+   "start": "Toàn thung lũng, núi ở phải khung",
+   "end": "Thuyền ở 1/3 phải, núi vẫn trọn khung",
+   "purpose": "Cho thấy đất nước yên bình và dòng sông sẽ đe dọa nó",
+   "cut_cue": "tiếng chim dứt",
+   "plate": "VN-STTT-CL-001",
+   "cast": [],
+   "costumes": [],
+   "screen_dir": "right",
+   "key_light": "left",
+   "axis": "A",
+   "vfx": [
+    "VN-STTT-FX-005"
+   ],
+   "audio": [
+    "VN-STTT-AU-003"
+   ],
+   "holds": "đường chân trời, vị trí núi, hướng nắng"
+  },
+  {
+   "id": "SC04_SH001",
+   "scene": "SC04",
+   "dur_s": 5,
+   "size": "WS",
+   "angle": "low",
+   "lens_mm": 28,
+   "move": "tilt",
+   "move_dir": "up",
+   "action": "Sơn Tinh đứng trên mỏm đá, siết bàn tay phải, hít sâu, mắt nhìn xuống làng",
+   "start": "Chân trên đá",
+   "end": "Dừng ở gương mặt",
+   "purpose": "Đo tầm vóc thần núi với thung lũng chàng bảo vệ",
+   "cut_cue": "gió nổi",
+   "plate": "VN-STTT-CL-004",
+   "cast": [
+    "VN-STTT-CH-001"
+   ],
+   "costumes": [
+    "VN-STTT-CO-002"
+   ],
+   "screen_dir": "right",
+   "key_light": "right",
+   "axis": "A",
+   "vfx": [],
+   "audio": [
+    "VN-STTT-AU-003"
+   ],
+   "holds": "đường chân trời, vị trí núi, hướng nắng"
+  },
+  {
+   "id": "SC16_SH001",
+   "scene": "SC16",
+   "dur_s": 5,
+   "size": "EWS",
+   "angle": "eye",
+   "lens_mm": 24,
+   "move": "static",
+   "move_dir": "none",
+   "action": "Sóng dồn vào bờ, lau sậy rạp theo gió, mây kéo từ trái sang phải",
+   "start": "Mặt sông nổi sóng",
+   "end": "Sóng bạc đầu đập bờ",
+   "purpose": "Thiên nhiên đổi mặt trước khi Thủy Tinh xuất hiện",
+   "cut_cue": "sấm",
+   "plate": "VN-STTT-EN-014",
+   "cast": [],
+   "costumes": [],
+   "screen_dir": "right",
+   "key_light": "back",
+   "axis": "B",
+   "vfx": [
+    "VN-STTT-FX-001",
+    "VN-STTT-FX-004"
+   ],
+   "audio": [
+    "VN-STTT-AU-001"
+   ],
+   "holds": "đường chân trời, vị trí núi, hướng nắng"
+  },
+  {
+   "id": "SC16_SH002",
+   "scene": "SC16",
+   "dur_s": 6,
+   "size": "CU",
+   "angle": "eye",
+   "lens_mm": 85,
+   "move": "dolly_in",
+   "move_dir": "forward",
+   "action": "Thủy Tinh mở mắt chậm, hơi thở dồn, nước mưa chảy dọc hàm",
+   "start": "Nghiêng mặt, mắt cụp",
+   "end": "Mắt ngước nhìn qua trái ống kính",
+   "purpose": "Khán giả thấy nỗi đau trước khi thấy cơn giận",
+   "cut_cue": "sét xa",
+   "plate": "VN-STTT-CL-007",
+   "cast": [
+    "VN-STTT-CH-002"
+   ],
+   "costumes": [
+    "VN-STTT-CO-004"
+   ],
+   "screen_dir": "left",
+   "key_light": "back",
+   "axis": "B",
+   "vfx": [
+    "VN-STTT-FX-018"
+   ],
+   "audio": [
+    "VN-STTT-AU-001"
+   ],
+   "holds": "đường chân trời, vị trí núi, hướng nắng"
+  },
+  {
+   "id": "SC24_SH001",
+   "scene": "SC24",
+   "dur_s": 5,
+   "size": "EWS",
+   "angle": "high",
+   "lens_mm": 24,
+   "move": "crane",
+   "move_dir": "up",
+   "action": "Dân làng dắt trâu về, khói bếp lên lại",
+   "start": "Con đê mới ở tiền cảnh",
+   "end": "Thung lũng và chân trời có mây xám",
+   "purpose": "Bình yên đã đổi giá, và nước sẽ trở lại",
+   "cut_cue": "trống đồng một tiếng",
+   "plate": "VN-STTT-CL-008",
+   "cast": [],
+   "costumes": [],
+   "screen_dir": "left",
+   "key_light": "left",
+   "axis": "A",
+   "vfx": [
+    "VN-STTT-FX-020"
+   ],
+   "audio": [
+    "VN-STTT-AU-003"
+   ],
+   "holds": "đường chân trời, vị trí núi, hướng nắng"
+  }
+ ]
+}

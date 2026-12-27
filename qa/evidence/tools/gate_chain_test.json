@@ -1,0 +1,55 @@
+{
+ "stage": "test-30s",
+ "cost": 0,
+ "note": "đoạn thử kỹ thuật 12s 480p dựng từ 3 plate thật để kiểm chuỗi skill; không phải bản test 20-30s theo AGENTS.md mục 4",
+ "checks": [
+  {
+   "axis": "realism",
+   "score": 8,
+   "evidence": "qa/evidence/tools/chain_test_12s.jpg",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "camera",
+   "score": 7,
+   "evidence": "qa/evidence/tools/chain_test_12s.jpg",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "lighting",
+   "score": 8,
+   "evidence": "qa/evidence/tools/chain_test_12s.jpg",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "motion",
+   "score": 3,
+   "evidence": "nhân vật không cử động, chỉ có máy quay, nước, mưa",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "vfx",
+   "score": 7,
+   "evidence": "qa/evidence/tools/chain_test_12s.jpg",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "continuity",
+   "score": 7,
+   "evidence": "qa/evidence/tools/chain_test_12s.jpg",
+   "viewed_by": "Claude"
+  },
+  {
+   "axis": "audio",
+   "score": null,
+   "evidence": "đo máy -13,7 LUFS",
+   "viewed_by": ""
+  },
+  {
+   "axis": "cpu",
+   "score": 9,
+   "evidence": "0,03 giây/khung 480p trên 2 vCPU",
+   "viewed_by": "Claude"
+  }
+ ]
+}
