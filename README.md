@@ -12,6 +12,23 @@ Kho tài sản và đạo cụ cho 4 phim trường AI, phục vụ sản xuất
 | UK | 🇬🇧 Anh | Lịch sử, trinh thám, tài liệu điện ảnh | 200 |
 | | **Tổng V1** | | **800** |
 
+## Chủ đề điện ảnh chủ lực (đã chốt)
+
+Mỗi phim trường phát triển một vũ trụ nguyên bản, ưu tiên tài sản phục vụ các kịch bản sau:
+
+| Mã | Vũ trụ | Hướng nội dung |
+|---|---|---|
+| US | **Kỷ nguyên hậu Trái Đất** | Khai phá hành tinh, nền văn minh ngoài hành tinh, thành phố tương lai, robot và bí ẩn vũ trụ. |
+| CN | **Thiên Hạ Kỳ Đàm** | Giang hồ và môn phái hư cấu, kiếm hiệp, bí cảnh, thần thú và hành trình tu luyện. |
+| KR | **Thành phố lúc nửa đêm** | Kinh dị đô thị, chung cư bí ẩn, tình yêu, tâm lý và hiện tượng siêu nhiên. |
+| UK | **Hồ sơ London bí ẩn** | Trinh thám, lâu đài cổ, vụ án hư cấu, kho báu thất lạc và bí mật thời Victoria. |
+
+### Định hướng thử nghiệm sau V1
+
+- Dự kiến 10 phim dài 8–12 phút cho mỗi vũ trụ (40 phim tổng cộng).
+- Ưu tiên kịch bản nguyên bản, nhiều bối cảnh và nhân vật tái sử dụng từ 800 tài sản V1.
+- Chỉ mở rộng lên nhiều tập khi có dữ liệu đánh giá chất lượng và tín hiệu khán giả. Chưa sản xuất hoặc render hàng loạt ở giai đoạn chốt chủ đề.
+
 ## Master Matrix tài sản
 
 Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh trong cùng phim trường theo nhu cầu kịch bản, nhưng phải giữ tổng 800 tài sản V1.
