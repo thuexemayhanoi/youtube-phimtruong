@@ -1,0 +1,9 @@
+skill,scope,score_10,status,rejected_mutations,failed_checks
+producer,pilot-plan,10,PASS,fps frames cost device studios,
+screenwriter,pilot-plan,10,PASS,acts goal obstacle turn line,
+director,pilot-plan,10,PASS,shots sizes axis actions extra_missing_axis,
+cinematographer,pilot-plan,10,PASS,size lens_mm key moves extra_missing_size,
+production-designer,pilot-plan,10,PASS,locks hand fabric extra_missing_hand extra_missing_locks,
+vfx-supervisor,pilot-plan,10,PASS,contact debris motion layers cache,
+post-production,pilot-plan,10,PASS,cuts impact dub audio grade,
+distribution,pilot-plan,10,PASS,query title visibility rights teaser,
