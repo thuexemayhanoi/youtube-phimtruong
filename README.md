@@ -63,6 +63,13 @@ Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh tr
 - Âm thanh: nghe kiểm tra nội dung, mức âm, nhiễu và lỗi lặp; dùng âm thanh nguyên bản hoặc có quyền sử dụng.
 - Mỗi tài sản phải có mã ID duy nhất, đường dẫn, loại, phim trường, phiên bản, điểm QA và bằng chứng kiểm thử phù hợp. Không tính bản sao, placeholder hoặc mô tả chưa có tài sản thực.
 
+## Quy chuẩn kỹ thuật (CPU-first)
+
+- Môi trường render hiện không có GPU. Không bắt buộc CUDA/GPU, không dùng cấu hình 4K.
+- **720p (1280×720, 16:9):** mặc định cho tài sản hình ảnh, preview, thử chuyển động và QA.
+- **1080p (1920×1080, 16:9):** mức tối đa cho bản phim hoàn chỉnh nếu CPU/RAM đáp ứng; nếu nặng, giữ 720p.
+- Render theo cảnh/lô nhỏ, dùng cache/proxy và mã hóa FFmpeg bằng CPU. Không tự mua GPU hoặc dịch vụ trả phí.
+
 ## Quy trình sản xuất
 
 1. Xây engine và chuẩn metadata dùng chung; mỗi phim trường có thư viện riêng.
