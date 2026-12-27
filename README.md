@@ -29,6 +29,15 @@ Mỗi phim trường phát triển một vũ trụ nguyên bản, ưu tiên tài
 - Ưu tiên kịch bản nguyên bản, nhiều bối cảnh và nhân vật tái sử dụng từ 800 tài sản V1.
 - Chỉ mở rộng lên nhiều tập khi có dữ liệu đánh giá chất lượng và tín hiệu khán giả. Chưa sản xuất hoặc render hàng loạt ở giai đoạn chốt chủ đề.
 
+## Pilot điện ảnh Việt Nam – Sơn Tinh – Thủy Tinh
+
+Phim thử nghiệm **45 phút**, phong cách phim chưởng/sử thi Việt Nam chân thực. Ưu tiên xây tài sản trước: **120 ID kế hoạch** (nhân vật, trang phục, đạo cụ, bối cảnh, nhạc cụ, chuyển động, VFX, camera/ánh sáng, âm thanh). QA mục tiêu 7–10/10.
+
+- [Asset Bible và Master Matrix riêng của pilot](docs/pilots/SON_TINH_THUY_TINH_ASSETS.md).
+- Dùng chung engine; đây là bộ pilot riêng, không làm thay đổi mục tiêu 800 tài sản của bốn phim trường chính. Không đếm trùng khi dùng lại tài sản.
+- Thử tạo ảnh chân thực bằng Muse nếu có quyền và hạn mức miễn phí; cần kiểm thử chuyển động và âm thanh riêng.
+- Chưa tạo tài sản hoặc render phim 45 phút.
+
 ## Master Matrix tài sản
 
 Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh trong cùng phim trường theo nhu cầu kịch bản, nhưng phải giữ tổng 800 tài sản V1.
