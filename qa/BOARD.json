@@ -1,5 +1,15 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex-v31",
+   "batch": "profiles",
+   "ids": [
+    "V31-CH-001",
+    "V31-CH-002"
+   ],
+   "at": 1798475832.1749523
+  }
+ ],
  "log": [
   {
    "agent": "codex",
