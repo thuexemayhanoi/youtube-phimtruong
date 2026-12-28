@@ -23,7 +23,7 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 |17|MV2-401 – MV2-425|425|[25 track](batches/17/manifest.json)|[24 fps](batches/17/motion.mp4) · [lưới cũ](batches/17/index.mp4)|[KT ≥10 · HOLD](batches/17/QA.md)|
 |18|MV2-426 – MV2-450|450|[25 track](batches/18/manifest.json)|[24 fps](batches/18/motion.mp4) · [lưới cũ](batches/18/index.mp4)|[KT ≥8 · HOLD](batches/18/QA.md)|
 |19|MV2-451 – MV2-475|475|[25 track](batches/19/manifest.json)|[24 fps](batches/19/motion.mp4) · [lưới cũ](batches/19/index.mp4)|[KT ≥10 · HOLD](batches/19/QA.md)|
-|20|MV2-476 – MV2-500|500|[25 track](batches/20/manifest.json)|[MP4](batches/20/index.mp4)|[HOLD](batches/20/QA.md)|
+|20|MV2-476 – MV2-500|500|[25 track](batches/20/manifest.json)|[24 fps](batches/20/motion.mp4) · [lưới cũ](batches/20/index.mp4)|[KT ≥9 · HOLD](batches/20/QA.md)|
 
 ## Cảnh kiểm chứng ngoài 500 ID
 
