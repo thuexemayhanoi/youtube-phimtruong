@@ -42,3 +42,4 @@
 - [V2.1 · lô 13](../../motion_v2/batches/13/QA.md) • 25/25 ID có video tốc độ gốc, 1495 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
 - [V2.1 · lô 14](../../motion_v2/batches/14/QA.md) • 25/25 ID có video tốc độ gốc, 1575 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
 - [V2.1 · lô 15](../../motion_v2/batches/15/QA.md) • 25/25 ID có video tốc độ gốc, 1925 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 16](../../motion_v2/batches/16/QA.md) • 25/25 ID có video tốc độ gốc, 1925 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
