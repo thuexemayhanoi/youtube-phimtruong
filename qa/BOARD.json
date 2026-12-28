@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex",
+   "batch": "sttt-screenplay-45m",
+   "ids": [
+    "VN-STTT-SCREENPLAY-45M"
+   ],
+   "at": 1798438980.23
+  }
+ ],
  "log": [
   {
    "agent": "codex",
