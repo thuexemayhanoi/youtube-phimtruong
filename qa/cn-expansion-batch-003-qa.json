@@ -1,0 +1,643 @@
+{
+ "batch": 3,
+ "ids": [
+  "CN-CH-081",
+  "CN-CH-082",
+  "CN-CH-083",
+  "CN-CH-084",
+  "CN-CH-085",
+  "CN-CH-086",
+  "CN-CH-087",
+  "CN-CH-088",
+  "CN-CH-089",
+  "CN-CH-090",
+  "CN-CH-091",
+  "CN-CH-092",
+  "CN-CH-093",
+  "CN-CH-094",
+  "CN-CH-095",
+  "CN-CH-096",
+  "CN-CH-097",
+  "CN-CH-098",
+  "CN-CH-099",
+  "CN-CH-100",
+  "CN-CH-101",
+  "CN-CH-102",
+  "CN-CH-103",
+  "CN-CH-104",
+  "CN-CH-105"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-003.zip",
+   "bytes": 6060208,
+   "sha256": "e33045a50980ece3ffbbeb615ea708a75d88b754d36103da4f594f33697305cb",
+   "drive_id": "1LgwAloRHcULJQcDhKLcRK6y81RSwUmAm",
+   "webViewLink": "https://drive.google.com/file/d/1LgwAloRHcULJQcDhKLcRK6y81RSwUmAm/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "CN-CH-081": {
+   "transparent": 0.475,
+   "opaque": 0.455,
+   "bytes": 150730,
+   "ok": true
+  },
+  "CN-CH-082": {
+   "transparent": 0.394,
+   "opaque": 0.534,
+   "bytes": 174902,
+   "ok": true
+  },
+  "CN-CH-083": {
+   "transparent": 0.483,
+   "opaque": 0.471,
+   "bytes": 104580,
+   "ok": true
+  },
+  "CN-CH-084": {
+   "transparent": 0.42,
+   "opaque": 0.513,
+   "bytes": 172686,
+   "ok": true
+  },
+  "CN-CH-085": {
+   "transparent": 0.464,
+   "opaque": 0.468,
+   "bytes": 140622,
+   "ok": true
+  },
+  "CN-CH-086": {
+   "transparent": 0.313,
+   "opaque": 0.579,
+   "bytes": 150070,
+   "ok": true
+  },
+  "CN-CH-087": {
+   "transparent": 0.491,
+   "opaque": 0.473,
+   "bytes": 127020,
+   "ok": true
+  },
+  "CN-CH-088": {
+   "transparent": 0.515,
+   "opaque": 0.418,
+   "bytes": 113926,
+   "ok": true
+  },
+  "CN-CH-089": {
+   "transparent": 0.423,
+   "opaque": 0.519,
+   "bytes": 184396,
+   "ok": true
+  },
+  "CN-CH-090": {
+   "transparent": 0.452,
+   "opaque": 0.479,
+   "bytes": 155670,
+   "ok": true
+  },
+  "CN-CH-091": {
+   "transparent": 0.433,
+   "opaque": 0.519,
+   "bytes": 112910,
+   "ok": true
+  },
+  "CN-CH-092": {
+   "transparent": 0.453,
+   "opaque": 0.485,
+   "bytes": 121162,
+   "ok": true
+  },
+  "CN-CH-093": {
+   "transparent": 0.477,
+   "opaque": 0.459,
+   "bytes": 143866,
+   "ok": true
+  },
+  "CN-CH-094": {
+   "transparent": 0.458,
+   "opaque": 0.498,
+   "bytes": 132756,
+   "ok": true
+  },
+  "CN-CH-095": {
+   "transparent": 0.515,
+   "opaque": 0.428,
+   "bytes": 123458,
+   "ok": true
+  },
+  "CN-CH-096": {
+   "transparent": 0.464,
+   "opaque": 0.483,
+   "bytes": 142848,
+   "ok": true
+  },
+  "CN-CH-097": {
+   "transparent": 0.44,
+   "opaque": 0.504,
+   "bytes": 157494,
+   "ok": true
+  },
+  "CN-CH-098": {
+   "transparent": 0.438,
+   "opaque": 0.516,
+   "bytes": 160900,
+   "ok": true
+  },
+  "CN-CH-099": {
+   "transparent": 0.443,
+   "opaque": 0.499,
+   "bytes": 127912,
+   "ok": true
+  },
+  "CN-CH-100": {
+   "transparent": 0.475,
+   "opaque": 0.465,
+   "bytes": 138516,
+   "ok": true
+  },
+  "CN-CH-101": {
+   "transparent": 0.509,
+   "opaque": 0.443,
+   "bytes": 121798,
+   "ok": true
+  },
+  "CN-CH-102": {
+   "transparent": 0.427,
+   "opaque": 0.524,
+   "bytes": 169050,
+   "ok": true
+  },
+  "CN-CH-103": {
+   "transparent": 0.521,
+   "opaque": 0.432,
+   "bytes": 113672,
+   "ok": true
+  },
+  "CN-CH-104": {
+   "transparent": 0.49,
+   "opaque": 0.473,
+   "bytes": 104084,
+   "ok": true
+  },
+  "CN-CH-105": {
+   "transparent": 0.41,
+   "opaque": 0.542,
+   "bytes": 169274,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "CN-CH-081",
+   "name": "Diêu Anh — đệ tử luyện đan",
+   "qa_axes": {
+    "realism": 8.5,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9.5,
+    "camera_light": 9,
+    "reuse": 9.5
+   },
+   "qa_total": 9.08,
+   "status": "PASS",
+   "prompt_summary": "Young alchemy apprentice character sheet, celadon robes, pill bottles, herb satchel, glowing elixir, three panels",
+   "notes": "Consistent identity/costume; skin slightly smooth in close-up but fabric, props and hands convincing.",
+   "file": "assets/cn-expansion/CN-CH-081.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-082",
+   "name": "Hàn Anh — nữ tướng quân trẻ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9.5,
+    "camera_light": 9,
+    "reuse": 9.5
+   },
+   "qa_total": 9.25,
+   "status": "PASS",
+   "prompt_summary": "Young female general character sheet, dark lamellar armor, crimson fur cloak, red-tassel spear, three panels",
+   "notes": "Consistent identity/armor across panels; detailed metal, fur and fabric; anatomy and grip correct.",
+   "file": "assets/cn-expansion/CN-CH-082.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-083",
+   "name": "Diệp Bạch — kỳ thủ vô danh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet of an original nameless Go master in off-white scholar robes holding black and white Go stones, neutral studio background.",
+   "notes": "Consistent identity/costume across front, 3/4 and close-up panels; correct hands; Go stones slightly oversized but readable; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-083.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-084",
+   "name": "Tần Hiên — thợ săn thần thú",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet of an original mythical-beast hunter in fur-trimmed leather armor with spear, snare rope and fang pendants, neutral studio background.",
+   "notes": "Excellent material detail (fur/leather/rope), consistent identity and scar, correct anatomy/hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-084.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-085",
+   "name": "Diêu Sơn — nữ đạo tặc nghĩa hiệp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet of an original righteous female thief heroine in teal night-traveler outfit with grappling hook, coin pouch and twin daggers, neutral studio background.",
+   "notes": "Consistent identity/costume, expressive wink close-up, correct hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-085.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-086",
+   "name": "Ninh Vãn — nhạc sư cổ cầm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet of an original guqin musician in indigo and ivory silk robes carrying a dark lacquered guqin, neutral studio background.",
+   "notes": "Consistent identity/costume, fine silk/embroidery detail; guqin tuning pegs and translucent finger guards slightly stylized; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-086.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-087",
+   "name": "Tạ Lạc — pháp sư phong thủy",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of an original feng shui geomancer master in teal/charcoal robes holding a brass luopan compass and scroll, neutral studio background.",
+   "notes": "Consistent face/costume/props across panels; correct hands; detailed compass embroidery; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-087.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-088",
+   "name": "Tô Hiên — thiếu niên luyện kiếm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of an original teenage sword apprentice in white/pale-blue wuxia robes with dark blue sash, leather wrist guards and practice sword, neutral studio background.",
+   "notes": "Consistent youthful face and costume; correct hands; middle panel shows drawn sword with scabbard at hip; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-088.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-089",
+   "name": "Sở Phong — bà chủ tửu lâu",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of an original elegant tavern proprietress in crimson/gold embroidered robes holding a ceramic wine flask, neutral studio background.",
+   "notes": "Consistent face/costume/flask; rich gold floral embroidery and jade bracelet; correct hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-089.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-090",
+   "name": "Cố Mãn — kiếm khách lưu lạc",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of an original weathered wandering swordsman in patched dusty grey-brown robes with frayed cloak, back sword, gourd flask and cloth bundle, neutral studio background.",
+   "notes": "Consistent weathered face/costume/props; realistic worn fabric; correct hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-090.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-091",
+   "name": "Vệ Hàn — nữ y tiên",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a serene immortal female physician in pale celadon and ivory silk robes with herb embroidery, medicine pouch, bamboo scroll case and porcelain bottle, neutral studio background.",
+   "notes": "Consistent face/costume across panels; realistic silk and skin; correct hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-091.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-092",
+   "name": "Lục Lưu — thiếu chủ ma giáo",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a young demonic-sect heir in black and crimson flame-embroidered robes with silver crown ornament, leather bracers and curved saber, dark studio background.",
+   "notes": "Consistent identity/costume; dramatic rim light; saber unsheathed rather than sheathed but readable; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-092.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-093",
+   "name": "Tạ Minh — thiếu nữ giang hồ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8.5,
+    "anatomy": 9,
+    "consistency": 8.5,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a spirited young jianghu swordswoman with red-ribbon high ponytail, teal travel outfit, leg wraps, boots and back-carried sword, neutral studio background.",
+   "notes": "Consistent face/costume; lively expression; sword hilt wrap reads slightly katana-like; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-093.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-094",
+   "name": "Tống Lưu — chưởng môn chính phái",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a dignified orthodox sect leader in his late 50s with grey-streaked beard, indigo and white cloud-embroidered robes, jade pendant and sheathed jian, neutral studio background.",
+   "notes": "Consistent identity/costume; realistic aged skin and silk; correct hands; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-094.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-095",
+   "name": "Tần Lộ — đệ tử ngoại môn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 10,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Young outer-sect disciple character sheet, slate-blue training robe, wooden practice sword, three panels",
+   "notes": "Consistent face/costume across panels, correct hands, no text.",
+   "file": "assets/cn-expansion/CN-CH-095.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-096",
+   "name": "Lạc Vô — thợ rèn binh khí",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Burly weapons blacksmith character sheet, leather forge apron and tools, three panels",
+   "notes": "Weathered skin and leather detail strong, consistent identity, no text.",
+   "file": "assets/cn-expansion/CN-CH-096.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-097",
+   "name": "Lục Thù — ca kỹ lầu xanh hư cấu",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Elegant fictional songstress character sheet, emerald embroidered silk gown and fan, three panels",
+   "notes": "Tasteful fully-clothed design, consistent face/costume, no text.",
+   "file": "assets/cn-expansion/CN-CH-097.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-098",
+   "name": "Tần Phi — thầy thuốc lang thang",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Wandering physician character sheet, bamboo medicine chest, herbs and gourd, three panels",
+   "notes": "Consistent identity, rich prop detail, correct anatomy, no text.",
+   "file": "assets/cn-expansion/CN-CH-098.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-099",
+   "name": "Hoa Tuyết — sát thủ hoàn lương",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a reformed female assassin in off-white linen robes with plum sash, braid and lowered sheathed blade, neutral studio.",
+   "notes": "Consistent identity/costume across front, 3/4 and close-up; scar visible in close-up; hands correct; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-099.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-100",
+   "name": "Khương Lộ — nữ hiệp hộ tiêu",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a female escort guard in teal/rust travel robes with leather gear and upright spear, neutral studio.",
+   "notes": "Consistent identity/costume; strong detail; waist token bears abstract non-readable mark only; hands correct.",
+   "file": "assets/cn-expansion/CN-CH-100.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-101",
+   "name": "Hàn Nhi — đạo sĩ vân du",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a young wandering Taoist priestess in indigo hemp robes with topknot, whisk, gourd and satchel, neutral studio.",
+   "notes": "Consistent identity/costume across panels; serene expression; hands/feet correct; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CH-101.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-102",
+   "name": "Diêu Minh — thương nhân trà mã",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Three-panel character sheet of a tea-horse merchant in brown/ochre robes and fur vest holding rope and blank tea brick, abacus at belt, neutral studio.",
+   "notes": "Consistent identity/costume; weathered realistic skin; hands correct; tea brick blank, no readable text.",
+   "file": "assets/cn-expansion/CN-CH-102.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-103",
+   "name": "Địch Anh — nghệ nhân gốm sứ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Original porcelain artisan woman, indigo work robes, clay-dusted linen apron, holding unglazed vase, 3-panel character sheet.",
+   "notes": "Photorealistic, consistent identity; minor apron strap difference in close-up.",
+   "file": "assets/cn-expansion/CN-CH-103.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-104",
+   "name": "Hạ Trường — quan huyện thanh liêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Original upright county magistrate, dark teal official robe, winged gauze hat, holding dossier, 3-panel character sheet.",
+   "notes": "Strong consistency, realistic skin/fabric, correct hands.",
+   "file": "assets/cn-expansion/CN-CH-104.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CH-105",
+   "name": "Lâm Dạ — tướng quân biên ải",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Original frontier general, iron lamellar armor, crimson robe, fur cloak, sheathed sword, 3-panel character sheet.",
+   "notes": "Detailed armor/fur, weathered face consistent across panels.",
+   "file": "assets/cn-expansion/CN-CH-105.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}
