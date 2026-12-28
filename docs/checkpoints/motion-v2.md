@@ -20,3 +20,4 @@
 - [16 · MV2-376 – MV2-400](../../motion_v2/batches/16/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 45 pixel. HOLD. Soát cận độ mở hàm.
 - [17 · MV2-401 – MV2-425](../../motion_v2/batches/17/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 42 pixel. HOLD. Kiểm rõ mắt khi nhìn ngang.
 - [18 · MV2-426 – MV2-450](../../motion_v2/batches/18/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 1482 pixel. HOLD. Kiểm chuyển tải trọng sau nhảy.
+- [19 · MV2-451 – MV2-475](../../motion_v2/batches/19/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 494 pixel. HOLD. Đồng bộ hiệu ứng theo nhịp tay.
