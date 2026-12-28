@@ -4,3 +4,4 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 
 |Lô|ID|Số tích lũy|Manifest|Video|QA|
 |---|---|---:|---|---|---|
+|01|MV2-001 – MV2-025|25|[25 track](batches/01/manifest.json)|[MP4](batches/01/index.mp4)|[HOLD](batches/01/QA.md)|
