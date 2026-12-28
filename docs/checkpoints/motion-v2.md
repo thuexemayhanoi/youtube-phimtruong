@@ -1,0 +1,4 @@
+# V2 • checkpoint nhánh upgrade-cinematic-motion-v2
+
+- Nền d8f3101, BOARD codex-v2. Giữ nguyên V1 798/800 PASS tĩnh và pilot 118/120. Đọc 8 router, 64 skill & hợp đồng, chạy python scripts/skill_qa.py — 64/64 fixture đạt.
+- Engine 01 • Python checks.py 4/4, Mesa EGL chạy CPU. Sửa hở mắt lúc blink và khoang miệng sáng sau xem render tĩnh. QA video HOLD chờ lô clip. Không cấp điểm từ fixture.

@@ -42,6 +42,8 @@ Phim thử nghiệm **45 phút**, phong cách phim chưởng/sử thi Việt Nam
 
 ## Master Matrix tài sản
 
+**V2 độc lập** · [Động cơ diễn xuất](motion_v2/README.md) · [Checkpoint](docs/checkpoints/motion-v2.md). Mục tiêu riêng 100 sinh hoạt, 150 chiến đấu, 100 giao tiếp, 80 nét mặt, 70 đặc biệt. Không cộng các mục này vào 800 hoặc 120 ID bên dưới.
+
 Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh trong cùng phim trường theo nhu cầu kịch bản, nhưng phải giữ tổng 800 tài sản V1.
 
 | Nhóm tài sản | Mỗi phim trường | Tổng 4 phim trường |
