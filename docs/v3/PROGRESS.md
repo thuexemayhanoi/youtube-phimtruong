@@ -4,3 +4,4 @@
 - P02 đã khóa nguồn 11 vai người, kiểm EXPR bốn vai và hai trượng. Thiếu cặp ảnh nghiêng chuẩn và số đo cơ thể.
 - P3 Nâng cấp da, mắt, tóc và phục trang hai vai chính trên rig 46 xương
 - P4 So sánh cùng góc, cùng rig giữa hai cách dựng và chọn hybrid cục bộ
+- P5 Khóa bước chân, diễn xuất, viseme và hình học trượng núi, thủy long
