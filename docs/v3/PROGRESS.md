@@ -2,3 +2,4 @@
 
 - P01 đã kiểm 1.991 đường dẫn, 500 track, video V1/V2 và 10 clip thử. Khóa nguồn V2.1.
 - P02 đã khóa nguồn 11 vai người, kiểm EXPR bốn vai và hai trượng. Thiếu cặp ảnh nghiêng chuẩn và số đo cơ thể.
+- P3 Nâng cấp da, mắt, tóc và phục trang hai vai chính trên rig 46 xương

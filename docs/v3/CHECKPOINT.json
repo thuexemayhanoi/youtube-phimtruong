@@ -1,6 +1,6 @@
 {
-  "phase": 2,
+  "phase": 3,
   "status": "HOLD",
   "source": "e0dad56",
-  "next": "Actor stages A/C, CPU framing"
+  "next": "Đối chiếu A/C cùng tư thế"
 }
