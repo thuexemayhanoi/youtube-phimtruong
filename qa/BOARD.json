@@ -1,5 +1,16 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude-28-12",
+   "batch": "kiem-chung-skill",
+   "ids": [
+    "AGENTS-MD",
+    "DATA-KR-CN",
+    "TOOL-HOLD-4"
+   ],
+   "at": 1798438231.6774342
+  }
+ ],
  "log": [
   {
    "agent": "codex",
