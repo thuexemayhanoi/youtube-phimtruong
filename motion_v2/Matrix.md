@@ -24,3 +24,8 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 |18|MV2-426 – MV2-450|450|[25 track](batches/18/manifest.json)|[MP4](batches/18/index.mp4)|[HOLD](batches/18/QA.md)|
 |19|MV2-451 – MV2-475|475|[25 track](batches/19/manifest.json)|[MP4](batches/19/index.mp4)|[HOLD](batches/19/QA.md)|
 |20|MV2-476 – MV2-500|500|[25 track](batches/20/manifest.json)|[MP4](batches/20/index.mp4)|[HOLD](batches/20/QA.md)|
+
+## Cảnh kiểm chứng ngoài 500 ID
+
+- [10 clip 10s, kết quả 8 trục và giới hạn](QA.md) · [Số liệu và SHA256](evidence/videos.json).
+- [V2 15s](evidence/STTT-V2.mp4) · [So sánh trực tiếp](evidence/compare.mp4) · HOLD chân thực, vật liệu, ánh sáng và VFX.

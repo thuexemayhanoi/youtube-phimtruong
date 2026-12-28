@@ -1,36 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex-v2",
-   "batch": "motion-v2",
-   "ids": [
-    "ENGINE-V2",
-    "MOTION-V2-01",
-    "MOTION-V2-02",
-    "MOTION-V2-03",
-    "MOTION-V2-04",
-    "MOTION-V2-05",
-    "MOTION-V2-06",
-    "MOTION-V2-07",
-    "MOTION-V2-08",
-    "MOTION-V2-09",
-    "MOTION-V2-10",
-    "MOTION-V2-11",
-    "MOTION-V2-12",
-    "MOTION-V2-13",
-    "MOTION-V2-14",
-    "MOTION-V2-15",
-    "MOTION-V2-16",
-    "MOTION-V2-17",
-    "MOTION-V2-18",
-    "MOTION-V2-19",
-    "MOTION-V2-20",
-    "STTT-V2",
-    "TEST-V2"
-   ],
-   "at": 1798442143.4845214
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -73,6 +42,37 @@
    ],
    "note": "Đã dựng MP4 15 giây 720p24 từ ảnh/âm thanh repo. Technical PASS; cinematic motion HOLD (2.5D keyframe mesh, chưa có diễn xuất rig/AI thật). Chỉ là preview, không đổi manifest tài sản.",
    "done": "2026-12-28 13:37"
+  },
+  {
+   "agent": "codex-v2",
+   "batch": "motion-v2",
+   "ids": [
+    "ENGINE-V2",
+    "MOTION-V2-01",
+    "MOTION-V2-02",
+    "MOTION-V2-03",
+    "MOTION-V2-04",
+    "MOTION-V2-05",
+    "MOTION-V2-06",
+    "MOTION-V2-07",
+    "MOTION-V2-08",
+    "MOTION-V2-09",
+    "MOTION-V2-10",
+    "MOTION-V2-11",
+    "MOTION-V2-12",
+    "MOTION-V2-13",
+    "MOTION-V2-14",
+    "MOTION-V2-15",
+    "MOTION-V2-16",
+    "MOTION-V2-17",
+    "MOTION-V2-18",
+    "MOTION-V2-19",
+    "MOTION-V2-20",
+    "STTT-V2",
+    "TEST-V2"
+   ],
+   "note": "docs/checkpoints/motion-v2.md — 20 lô/500 track, 10 clip và STTT V2. HOLD QA điện ảnh, chưa merge.",
+   "done": "2026-12-28 07:43"
   }
  ]
 }

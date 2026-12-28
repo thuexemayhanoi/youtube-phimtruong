@@ -108,3 +108,7 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 - Đã sản xuất thử [MP4 720p/24 FPS](../assets/vn-sttt/previews/SON-TINH-THUY-TINH-TEST-15S.mp4) từ tài sản repo, 8 shot, 360 frame khác nhau và SFX stereo. Technical PASS, **MOTION-HOLD**: dùng mesh biến dạng 2.5D và VFX, chưa đạt diễn xuất/chuyển động cơ thể thực. Không nhạc, không thoại; không render hàng loạt.
 - [QA và cách tái dựng](pilots/STTT-TEST-15S-QA.md). Bản thử không thay đổi manifest hoặc trạng thái PASS/HOLD tài sản.
+
+## Motion V2 • nhánh upgrade-cinematic-motion-v2
+
+[Matrix độc lập](../motion_v2/Matrix.md) · [QA 8 trục](../motion_v2/QA.md) · [Checkpoint](checkpoints/motion-v2.md) · [V1/V2 đối chiếu](../motion_v2/evidence/compare.mp4). 500 track ở 24 Hz, 20 lô, 10 clip thử và 1 cảnh pilot 15s. Có exporter Blender và 2 tệp .blend. Chưa duyệt sản xuất từng ID, pilot HOLD mức chân thực. Chưa đổi số liệu 920 tài sản gốc.

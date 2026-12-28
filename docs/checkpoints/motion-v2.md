@@ -24,3 +24,5 @@
 - [20 · MV2-476 – MV2-500](../../motion_v2/batches/20/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 728 pixel. HOLD. Kiểm va chạm phục trang.
 - Blender 4.3.2 • export.py đã ghi và kiểm tra walk.blend, surprise.blend. Giới hạn retarget xem motion_v2/README.md. Tách stage.py và plates.py. Lượt đầu thấy hở mắt, áo bật, gãy nhịp nhảy, âm thoại −17,5 LUFS. Đã sửa và dựng lại để soát.
 - Test V2 • 10/10 MP4 10s 480p24 đã giải mã. Đã sửa âm lượng, khung giáo, lớp nền, nhịp nhảy và áo, thêm bạn diễn. [Điểm và giới hạn](../../motion_v2/QA.md). Chưa cấp PASS sản xuất.
+- STTT-V2 • [V1/V2](../../motion_v2/evidence/compare.mp4) và [QA](../../motion_v2/QA.md). 15,000s, 360 frame mỗi bản, sửa thiếu trượng và áo cuối cảnh. QA máy đạt, chân thực 5/10, HOLD tích hợp.
+- Bàn giao • 20 lô, 500 NPZ, chưa duyệt riêng 500/500 trong cảnh. Giữ nguyên main. Duyệt cận theo Matrix, ưu tiên diễn viên, ánh sáng, vải và nước. Chạy lại python checks.py, diagnostics.py, verify.py trong motion_v2.

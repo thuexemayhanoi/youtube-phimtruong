@@ -1,0 +1,143 @@
+[
+  {
+    "path": "evidence/STTT-V2.mp4",
+    "frames": 360,
+    "distinct": 360,
+    "sha256": "a236d1e866a70a877a9718c115ce96b7602befb7a5d5dc747f72a05eb16a1cb0",
+    "fps": 24,
+    "seconds": 15,
+    "audio": true,
+    "wall_s": 38.5,
+    "peak_MiB": 190,
+    "qa": "evidence/STTT-V2.qa.json"
+  },
+  {
+    "path": "evidence/compare.mp4",
+    "frames": 360,
+    "distinct": 360,
+    "sha256": "de2fafa9c5bae68557e6c24ee03216270d6516745df89ecc6acbc30a017bd6d8",
+    "fps": 24,
+    "seconds": 15.0,
+    "audio": true
+  },
+  {
+    "path": "evidence/test-01.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "1730e8110d1c77c310ea368a9bec90e247067e418b04c26de33f9ba10e21a45d",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 16.72,
+    "peak_MiB": 273,
+    "qa": "evidence/test-01.qa.json"
+  },
+  {
+    "path": "evidence/test-02.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "c5a05f6f458cbebbda9004f391623735344f026215b4b7709fdcb67aa9341973",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 15.56,
+    "peak_MiB": 323,
+    "qa": "evidence/test-02.qa.json"
+  },
+  {
+    "path": "evidence/test-03.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "afa17f3c30572b6f0c5eb1b6c0be61a2f41d0d45b64b4a8deae59ef881ef6a2c",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 10.92,
+    "peak_MiB": 372,
+    "qa": "evidence/test-03.qa.json"
+  },
+  {
+    "path": "evidence/test-04.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "72a67ea27f886bea6d53e179735141b15fe484812d830e3da0e1d8f39fa73902",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 25.1,
+    "peak_MiB": 275,
+    "qa": "evidence/test-04.qa.json"
+  },
+  {
+    "path": "evidence/test-05.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "e6367d32bf45d8809dc7e87a66e8471b2ec7a4b75f567230ffe082c9f43ecc21",
+    "fps": 24,
+    "seconds": 10,
+    "audio": true,
+    "wall_s": 18.6,
+    "peak_MiB": 329,
+    "qa": "evidence/test-05.qa.json"
+  },
+  {
+    "path": "evidence/test-06.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "efa1c0ca8f9e502ff7fe297bc5f030c1dfee860ce95bdb35b6ec3a979d23908a",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 18.99,
+    "peak_MiB": 173,
+    "qa": "evidence/test-06.qa.json"
+  },
+  {
+    "path": "evidence/test-07.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "337d307abf05f94b57be86cb2f7dc033b4d409f71d461070ca86f2882caabe0a",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 28.56,
+    "peak_MiB": 579,
+    "qa": "evidence/test-07.qa.json"
+  },
+  {
+    "path": "evidence/test-08.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "61e768f7518c25bcc069efbd2ff91213b65ef378e6fda18fda784d8b0e060c4f",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 20.46,
+    "peak_MiB": 630,
+    "qa": "evidence/test-08.qa.json"
+  },
+  {
+    "path": "evidence/test-09.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "28cb77bdfda0606c5813f0d98588dbf5bb388b22358d9bf0b106836ead3514b9",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 19.26,
+    "peak_MiB": 222,
+    "qa": "evidence/test-09.qa.json"
+  },
+  {
+    "path": "evidence/test-10.mp4",
+    "frames": 240,
+    "distinct": 240,
+    "sha256": "6bfc07f552ddc6a6b4ee5c2f6af1aa06619721cf063499bd5ca32f103ea2f24e",
+    "fps": 24,
+    "seconds": 10,
+    "audio": false,
+    "wall_s": 39.75,
+    "peak_MiB": 224,
+    "qa": "evidence/test-10.qa.json"
+  }
+]
