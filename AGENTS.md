@@ -67,3 +67,7 @@
 - Chạy từ gốc repo. Mã thoát: 0 đạt, 1 có lỗi phải sửa, 2 gọi sai. Dùng nhiều nhất: `asset_audit.py`, `shot_check.py`, `film_qa.py`, `gate.py`.
 - **Trước khi nhận việc:** `git fetch`, rồi `python3 skills/producer/checkpoint-manifest/scripts/checkpoint.py claim --agent <tên> --batch <lô> --ids <ID…>` và push `qa/BOARD.json`. Ngày 27/12 hai phiên đã làm trùng cả lô skill vì thiếu bước này.
 - Sửa công cụ: `python3 qa/prepare_media.py -h` để dựng thư mục media thử từ `assets/`, rồi chạy `qa/run_tool_tests.py --media <thư mục>`. Không sửa `skills/_vendor/`. Phần dùng chung ở `skills/_shared/studio.py`.
+
+## 10. Pilot photoreal V3 trên nhánh upgrade-photoreal-cinematic-v3
+
+Đọc docs/v3/CHECKPOINT.json, MASTER_MATRIX.csv, QA_REPORT.csv và RENDER_GUIDE.md trước khi tiếp tục, nếu đã có. Nhánh thử kế thừa V2.1. Giữ nguyên V1/V2, phân biệt ảnh gốc, mô hình diễn xuất, điểm kỹ thuật và duyệt sản xuất. Ưu tiên sửa diễn viên, xem lại MP4 theo shot và ghi bằng chứng trước/sau. Không chuyển HOLD thành PASS chỉ bằng chỉ số tự động. Không can thiệp lô Muse, mua credit, merge main hay dựng bản 45 phút.

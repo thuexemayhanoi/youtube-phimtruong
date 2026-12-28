@@ -1,0 +1,501 @@
+id,group,label,technical,acting,production,rotation_deg,wrist_mm,anchor_mm,v2_video,first,end_exclusive,v2_qa
+MV2-001,daily,Đứng thở,10,,HOLD,0.32,0.74,0.0,batches/01/motion.mp4,0,100,batches/01/QA.md
+MV2-002,daily,Đi thường,10,,HOLD,8.95,98.1,0.0,batches/01/motion.mp4,100,200,batches/01/QA.md
+MV2-003,daily,Lên thang,10,,HOLD,8.95,89.4,0.0,batches/01/motion.mp4,200,300,batches/01/QA.md
+MV2-004,daily,Xuống thang,10,,HOLD,8.95,89.22,0.0,batches/01/motion.mp4,300,400,batches/01/QA.md
+MV2-005,daily,Lùi bước,10,,HOLD,8.95,89.77,0.0,batches/01/motion.mp4,400,500,batches/01/QA.md
+MV2-006,daily,Chạy,9,,HOLD,13.81,166.36,0.0,batches/01/motion.mp4,500,561,batches/01/QA.md
+MV2-007,daily,Xoay phải,10,,HOLD,7.08,14.69,0.0,batches/01/motion.mp4,561,602,batches/01/QA.md
+MV2-008,daily,Quay lại trái,10,,HOLD,12.16,25.38,0.0,batches/01/motion.mp4,602,643,batches/01/QA.md
+MV2-009,daily,Ngồi ghế,10,,HOLD,5.82,18.35,0.0,batches/01/motion.mp4,643,684,batches/01/QA.md
+MV2-010,daily,Đứng khỏi ghế,10,,HOLD,5.82,18.35,0.0,batches/01/motion.mp4,684,725,batches/01/QA.md
+MV2-011,daily,Múc nước lên rửa mặt,10,,HOLD,29.11,85.73,0.0,batches/01/motion.mp4,725,792,batches/01/QA.md
+MV2-012,daily,Vắt khăn,10,,HOLD,14.96,73.22,0.0,batches/01/motion.mp4,792,859,batches/01/QA.md
+MV2-013,daily,Lau trán,10,,HOLD,28.71,96.48,0.0,batches/01/motion.mp4,859,926,batches/01/QA.md
+MV2-014,daily,Chải tóc,10,,HOLD,30.03,90.84,0.0,batches/01/motion.mp4,926,993,batches/01/QA.md
+MV2-015,daily,Buộc búi,10,,HOLD,30.03,90.84,0.0,batches/01/motion.mp4,993,1060,batches/01/QA.md
+MV2-016,daily,Kéo mũ trùm,10,,HOLD,27.72,78.95,0.0,batches/01/motion.mp4,1060,1127,batches/01/QA.md
+MV2-017,daily,Xỏ tay áo trái,10,,HOLD,14.7,74.99,0.0,batches/01/motion.mp4,1127,1194,batches/01/QA.md
+MV2-018,daily,Chỉnh đai,10,,HOLD,8.47,38.86,0.0,batches/01/motion.mp4,1194,1261,batches/01/QA.md
+MV2-019,daily,Đeo túi chéo,10,,HOLD,22.26,90.56,0.0,batches/01/motion.mp4,1261,1328,batches/01/QA.md
+MV2-020,daily,Phủi vai,10,,HOLD,13.63,58.0,0.0,batches/01/motion.mp4,1328,1395,batches/01/QA.md
+MV2-021,daily,Phủi hai ống quần,10,,HOLD,5.6,37.34,0.0,batches/01/motion.mp4,1395,1462,batches/01/QA.md
+MV2-022,daily,Kiểm tra giày,10,,HOLD,6.64,36.91,0.0,batches/01/motion.mp4,1462,1529,batches/01/QA.md
+MV2-023,daily,Quấn cổ tay,10,,HOLD,15.93,82.09,0.0,batches/01/motion.mp4,1529,1596,batches/01/QA.md
+MV2-024,daily,Siết găng,10,,HOLD,15.93,77.81,0.0,batches/01/motion.mp4,1596,1663,batches/01/QA.md
+MV2-025,daily,Vươn vai,10,,HOLD,15.44,74.99,0.0,batches/01/motion.mp4,1663,1730,batches/01/QA.md
+MV2-026,daily,Xoay vai,10,,HOLD,17.6,69.88,0.0,batches/02/motion.mp4,0,67,batches/02/QA.md
+MV2-027,daily,Duỗi lưng,10,,HOLD,5.16,46.93,0.0,batches/02/motion.mp4,67,134,batches/02/QA.md
+MV2-028,daily,Gãi gáy,10,,HOLD,27.72,78.95,0.0,batches/02/motion.mp4,134,201,batches/02/QA.md
+MV2-029,daily,Che miệng ngáp,10,,HOLD,23.76,88.24,0.0,batches/02/motion.mp4,201,268,batches/02/QA.md
+MV2-030,daily,Dụi hai mắt,10,,HOLD,30.03,90.84,0.0,batches/02/motion.mp4,268,335,batches/02/QA.md
+MV2-031,daily,Uống bát nước,10,,HOLD,21.03,77.11,0.0,batches/02/motion.mp4,335,407,batches/02/QA.md
+MV2-032,daily,Ăn bằng đũa,10,,HOLD,19.81,72.87,0.0,batches/02/motion.mp4,407,479,batches/02/QA.md
+MV2-033,daily,Đưa quả lên cắn,10,,HOLD,11.63,59.34,0.0,batches/02/motion.mp4,479,551,batches/02/QA.md
+MV2-034,daily,Thổi nguội,10,,HOLD,14.78,72.34,0.0,batches/02/motion.mp4,551,623,batches/02/QA.md
+MV2-035,daily,Rót trà,10,,HOLD,14.78,72.34,0.0,batches/02/motion.mp4,623,695,batches/02/QA.md
+MV2-036,daily,Khuấy nồi,10,,HOLD,6.31,41.63,0.0,batches/02/motion.mp4,695,767,batches/02/QA.md
+MV2-037,daily,Bưng mâm,10,,HOLD,12.6,64.37,0.0,batches/02/motion.mp4,767,839,batches/02/QA.md
+MV2-038,daily,Nhấc vại,10,,HOLD,12.48,51.72,0.0,batches/02/motion.mp4,839,911,batches/02/QA.md
+MV2-039,daily,Tát nước,10,,HOLD,15.32,83.81,0.0,batches/02/motion.mp4,911,983,batches/02/QA.md
+MV2-040,daily,Kéo gầu,10,,HOLD,17.57,69.41,0.0,batches/02/motion.mp4,983,1055,batches/02/QA.md
+MV2-041,daily,Rửa tay,10,,HOLD,11.15,58.14,0.0,batches/02/motion.mp4,1055,1127,batches/02/QA.md
+MV2-042,daily,Chà sàn,10,,HOLD,8.99,57.26,0.0,batches/02/motion.mp4,1127,1199,batches/02/QA.md
+MV2-043,daily,Lau cửa,10,,HOLD,21.04,86.45,0.0,batches/02/motion.mp4,1199,1271,batches/02/QA.md
+MV2-044,daily,Quét sân,10,,HOLD,13.12,70.99,0.0,batches/02/motion.mp4,1271,1343,batches/02/QA.md
+MV2-045,daily,Vỗ đệm,10,,HOLD,7.35,59.04,0.0,batches/02/motion.mp4,1343,1415,batches/02/QA.md
+MV2-046,daily,Gấp chăn,10,,HOLD,7.39,36.89,0.0,batches/02/motion.mp4,1415,1487,batches/02/QA.md
+MV2-047,daily,Phơi áo,10,,HOLD,25.75,96.32,0.0,batches/02/motion.mp4,1487,1559,batches/02/QA.md
+MV2-048,daily,Tháo móc cao,10,,HOLD,42.58,110.89,0.0,batches/02/motion.mp4,1559,1631,batches/02/QA.md
+MV2-049,daily,Đóng then,10,,HOLD,12.77,59.76,0.0,batches/02/motion.mp4,1631,1703,batches/02/QA.md
+MV2-050,daily,Mở cửa hai cánh,10,,HOLD,14.53,72.69,0.0,batches/02/motion.mp4,1703,1775,batches/02/QA.md
+MV2-051,daily,Bẻ cành,10,,HOLD,29.08,112.3,0.0,batches/03/motion.mp4,0,65,batches/03/QA.md
+MV2-052,daily,Hái quả,10,,HOLD,30.23,113.32,0.0,batches/03/motion.mp4,65,130,batches/03/QA.md
+MV2-053,daily,Gieo hạt,10,,HOLD,9.92,56.5,0.0,batches/03/motion.mp4,130,195,batches/03/QA.md
+MV2-054,daily,Xới luống,10,,HOLD,12.36,61.46,0.0,batches/03/motion.mp4,195,260,batches/03/QA.md
+MV2-055,daily,Cấy lúa,10,,HOLD,5.5,48.77,0.0,batches/03/motion.mp4,260,325,batches/03/QA.md
+MV2-056,daily,Gánh đòn,10,,HOLD,20.91,72.1,0.0,batches/03/motion.mp4,325,390,batches/03/QA.md
+MV2-057,daily,Chặt củi,10,,HOLD,14.67,72.75,0.0,batches/03/motion.mp4,390,455,batches/03/QA.md
+MV2-058,daily,Nện cọc,10,,HOLD,19.07,76.33,0.0,batches/03/motion.mp4,455,520,batches/03/QA.md
+MV2-059,daily,Kéo cưa,10,,HOLD,14.09,66.61,0.0,batches/03/motion.mp4,520,585,batches/03/QA.md
+MV2-060,daily,Mài dao,10,,HOLD,16.39,79.98,0.0,batches/03/motion.mp4,585,650,batches/03/QA.md
+MV2-061,daily,Nâng khúc gỗ,10,,HOLD,19.44,77.11,0.0,batches/03/motion.mp4,650,715,batches/03/QA.md
+MV2-062,daily,Kéo lưới,10,,HOLD,12.15,72.22,0.0,batches/03/motion.mp4,715,780,batches/03/QA.md
+MV2-063,daily,Thả lưới,10,,HOLD,13.59,88.12,0.0,batches/03/motion.mp4,780,845,batches/03/QA.md
+MV2-064,daily,Chèo thuyền,10,,HOLD,16.31,98.57,0.0,batches/03/motion.mp4,845,910,batches/03/QA.md
+MV2-065,daily,Ném dây,10,,HOLD,29.85,84.84,0.0,batches/03/motion.mp4,910,975,batches/03/QA.md
+MV2-066,daily,Khâu áo,10,,HOLD,16.39,79.98,0.0,batches/03/motion.mp4,975,1040,batches/03/QA.md
+MV2-067,daily,Luồn kim,10,,HOLD,16.39,79.98,0.0,batches/03/motion.mp4,1040,1105,batches/03/QA.md
+MV2-068,daily,Đan giỏ,10,,HOLD,13.86,57.48,0.0,batches/03/motion.mp4,1105,1170,batches/03/QA.md
+MV2-069,daily,Vặn chốt,10,,HOLD,13.33,70.9,0.0,batches/03/motion.mp4,1170,1235,batches/03/QA.md
+MV2-070,daily,Thử dây cung,10,,HOLD,20.12,83.9,0.0,batches/03/motion.mp4,1235,1300,batches/03/QA.md
+MV2-071,daily,Soi gương,10,,HOLD,26.14,77.43,0.0,batches/03/motion.mp4,1300,1374,batches/03/QA.md
+MV2-072,daily,Sờ má,10,,HOLD,20.51,75.23,0.0,batches/03/motion.mp4,1374,1448,batches/03/QA.md
+MV2-073,daily,Thắt vòng cổ,10,,HOLD,14.33,70.18,0.0,batches/03/motion.mp4,1448,1522,batches/03/QA.md
+MV2-074,daily,Đeo nhẫn,10,,HOLD,14.33,70.18,0.0,batches/03/motion.mp4,1522,1596,batches/03/QA.md
+MV2-075,daily,Xem giờ,10,,HOLD,13.56,66.33,0.0,batches/03/motion.mp4,1596,1670,batches/03/QA.md
+MV2-076,daily,Bật đèn,10,,HOLD,26.14,77.43,0.0,batches/04/motion.mp4,0,74,batches/04/QA.md
+MV2-077,daily,Thắp nến,10,,HOLD,19.14,71.1,0.0,batches/04/motion.mp4,74,148,batches/04/QA.md
+MV2-078,daily,Quạt bếp,10,,HOLD,9.37,56.12,0.0,batches/04/motion.mp4,148,222,batches/04/QA.md
+MV2-079,daily,Hong tay,10,,HOLD,13.56,66.33,0.0,batches/04/motion.mp4,222,296,batches/04/QA.md
+MV2-080,daily,Che khói,10,,HOLD,27.81,64.83,0.0,batches/04/motion.mp4,296,370,batches/04/QA.md
+MV2-081,daily,Trải bản đồ,10,,HOLD,7.54,39.78,0.0,batches/04/motion.mp4,370,444,batches/04/QA.md
+MV2-082,daily,Đọc thư,10,,HOLD,13.56,66.33,0.0,batches/04/motion.mp4,444,518,batches/04/QA.md
+MV2-083,daily,Lật trang,10,,HOLD,14.33,70.18,0.0,batches/04/motion.mp4,518,592,batches/04/QA.md
+MV2-084,daily,Viết chữ,10,,HOLD,10.82,56.61,0.0,batches/04/motion.mp4,592,666,batches/04/QA.md
+MV2-085,daily,Đóng dấu,10,,HOLD,12.95,53.39,0.0,batches/04/motion.mp4,666,740,batches/04/QA.md
+MV2-086,daily,Cuộn giấy,10,,HOLD,13.0,66.45,0.0,batches/04/motion.mp4,740,814,batches/04/QA.md
+MV2-087,daily,Rút đồ trong túi,10,,HOLD,7.31,33.78,0.0,batches/04/motion.mp4,814,888,batches/04/QA.md
+MV2-088,daily,Kiểm hàng,10,,HOLD,16.33,78.84,0.0,batches/04/motion.mp4,888,962,batches/04/QA.md
+MV2-089,daily,Nhặt đồng xu,10,,HOLD,13.56,66.33,0.0,batches/04/motion.mp4,962,1036,batches/04/QA.md
+MV2-090,daily,Khiêng sọt,10,,HOLD,12.28,51.16,0.0,batches/04/motion.mp4,1036,1110,batches/04/QA.md
+MV2-091,daily,Đỡ đau vai,10,,HOLD,16.81,78.35,0.0,batches/04/motion.mp4,1110,1180,batches/04/QA.md
+MV2-092,daily,Xoa bụng,10,,HOLD,8.11,37.22,0.0,batches/04/motion.mp4,1180,1250,batches/04/QA.md
+MV2-093,daily,Chống hông nghỉ,10,,HOLD,3.73,17.45,0.0,batches/04/motion.mp4,1250,1320,batches/04/QA.md
+MV2-094,daily,Nghe tiếng động,10,,HOLD,27.9,75.62,0.0,batches/04/motion.mp4,1320,1390,batches/04/QA.md
+MV2-095,daily,Nhòm xa,10,,HOLD,26.88,92.4,0.0,batches/04/motion.mp4,1390,1460,batches/04/QA.md
+MV2-096,daily,Cúi tránh cành,10,,HOLD,29.55,92.4,0.0,batches/04/motion.mp4,1460,1530,batches/04/QA.md
+MV2-097,daily,Vén rèm,10,,HOLD,15.24,74.52,0.0,batches/04/motion.mp4,1530,1600,batches/04/QA.md
+MV2-098,daily,Kéo chăn ngang ngực,10,,HOLD,13.4,56.1,0.0,batches/04/motion.mp4,1600,1670,batches/04/QA.md
+MV2-099,daily,Chắp tay cầu an,10,,HOLD,17.5,65.61,0.0,batches/04/motion.mp4,1670,1740,batches/04/QA.md
+MV2-100,daily,Vái tạ,10,,HOLD,15.24,74.52,0.0,batches/04/motion.mp4,1740,1810,batches/04/QA.md
+MV2-101,combat,Thọc thẳng,10,,HOLD,7.81,45.81,0.0,batches/05/motion.mp4,0,40,batches/05/QA.md
+MV2-102,combat,Đấm móc ngoài,10,,HOLD,20.35,95.97,0.0,batches/05/motion.mp4,40,80,batches/05/QA.md
+MV2-103,combat,Móc cằm,10,,HOLD,20.77,109.02,0.0,batches/05/motion.mp4,80,120,batches/05/QA.md
+MV2-104,combat,Đấm liên hoàn,10,,HOLD,11.64,71.09,0.0,batches/05/motion.mp4,120,160,batches/05/QA.md
+MV2-105,combat,Đấm bụng,10,,HOLD,20.18,96.07,0.0,batches/05/motion.mp4,160,200,batches/05/QA.md
+MV2-106,combat,Quật mu tay,10,,HOLD,22.02,110.16,0.0,batches/05/motion.mp4,200,240,batches/05/QA.md
+MV2-107,combat,Chỏ ngang,10,,HOLD,21.17,108.51,0.0,batches/05/motion.mp4,240,280,batches/05/QA.md
+MV2-108,combat,Chỏ bổ,10,,HOLD,21.65,92.97,0.0,batches/05/motion.mp4,280,320,batches/05/QA.md
+MV2-109,combat,Đấm song quyền,10,,HOLD,16.45,90.56,0.0,batches/05/motion.mp4,320,360,batches/05/QA.md
+MV2-110,combat,Gạt tay phản công,10,,HOLD,17.21,118.68,0.0,batches/05/motion.mp4,360,400,batches/05/QA.md
+MV2-111,combat,Đỡ cao thọc thấp,10,,HOLD,19.61,102.75,0.0,batches/05/motion.mp4,400,440,batches/05/QA.md
+MV2-112,combat,Đấm chéo vai,10,,HOLD,15.19,75.51,0.0,batches/05/motion.mp4,440,480,batches/05/QA.md
+MV2-113,combat,Đập hai tay,9,,HOLD,26.03,164.5,0.0,batches/05/motion.mp4,480,520,batches/05/QA.md
+MV2-114,combat,Chặn trong,10,,HOLD,12.04,69.89,0.0,batches/05/motion.mp4,520,560,batches/05/QA.md
+MV2-115,combat,Mở thủ,10,,HOLD,20.28,74.16,0.0,batches/05/motion.mp4,560,600,batches/05/QA.md
+MV2-116,combat,Che sườn,10,,HOLD,13.52,86.4,0.0,batches/05/motion.mp4,600,640,batches/05/QA.md
+MV2-117,combat,Bắt cổ tay,10,,HOLD,14.26,81.96,0.0,batches/05/motion.mp4,640,680,batches/05/QA.md
+MV2-118,combat,Khóa và kéo,10,,HOLD,20.0,106.96,0.0,batches/05/motion.mp4,680,720,batches/05/QA.md
+MV2-119,combat,Đỡ trán,10,,HOLD,12.33,47.61,0.0,batches/05/motion.mp4,720,760,batches/05/QA.md
+MV2-120,combat,Chắn chéo,10,,HOLD,18.82,73.91,0.0,batches/05/motion.mp4,760,800,batches/05/QA.md
+MV2-121,combat,Ép hai bên,10,,HOLD,22.79,99.74,0.0,batches/05/motion.mp4,800,840,batches/05/QA.md
+MV2-122,combat,Giả đòn cao,10,,HOLD,13.89,109.02,0.0,batches/05/motion.mp4,840,880,batches/05/QA.md
+MV2-123,combat,Giả đòn thấp,10,,HOLD,17.54,107.69,0.0,batches/05/motion.mp4,880,920,batches/05/QA.md
+MV2-124,combat,Đổi trụ phản đấm,10,,HOLD,14.29,84.69,0.0,batches/05/motion.mp4,920,960,batches/05/QA.md
+MV2-125,combat,Phá kẹp,10,,HOLD,21.84,90.25,0.0,batches/05/motion.mp4,960,1000,batches/05/QA.md
+MV2-126,combat,Gạt từ dưới,9,,HOLD,28.05,180.76,0.0,batches/06/motion.mp4,0,40,batches/06/QA.md
+MV2-127,combat,Kéo xuống gối,9,,HOLD,23.33,152.21,0.0,batches/06/motion.mp4,40,80,batches/06/QA.md
+MV2-128,combat,Đấm bồi ngang,10,,HOLD,19.23,96.11,0.0,batches/06/motion.mp4,80,120,batches/06/QA.md
+MV2-129,combat,Đấm xoáy,10,,HOLD,21.03,99.88,0.0,batches/06/motion.mp4,120,160,batches/06/QA.md
+MV2-130,combat,Giằng tay thoát,10,,HOLD,39.12,101.57,0.0,batches/06/motion.mp4,160,200,batches/06/QA.md
+MV2-131,combat,Kiếm bổ dọc,10,,HOLD,18.13,91.26,0.0,batches/06/motion.mp4,200,248,batches/06/QA.md
+MV2-132,combat,Kiếm phạt phải,10,,HOLD,18.32,92.94,0.0,batches/06/motion.mp4,248,296,batches/06/QA.md
+MV2-133,combat,Kiếm phạt trái,10,,HOLD,19.13,98.25,0.0,batches/06/motion.mp4,296,344,batches/06/QA.md
+MV2-134,combat,Kiếm đâm tim,10,,HOLD,9.74,65.51,0.0,batches/06/motion.mp4,344,392,batches/06/QA.md
+MV2-135,combat,Kiếm đâm hạ bộ,10,,HOLD,17.23,106.01,0.0,batches/06/motion.mp4,392,440,batches/06/QA.md
+MV2-136,combat,Kiếm đâm lên,9,,HOLD,23.16,151.02,0.0,batches/06/motion.mp4,440,488,batches/06/QA.md
+MV2-137,combat,Kiếm cắt cổ tay,10,,HOLD,19.34,109.13,0.0,batches/06/motion.mp4,488,536,batches/06/QA.md
+MV2-138,combat,Kiếm chém trả,10,,HOLD,17.7,81.87,0.0,batches/06/motion.mp4,536,584,batches/06/QA.md
+MV2-139,combat,Kiếm vòng trên đầu,10,,HOLD,17.7,91.14,0.0,batches/06/motion.mp4,584,632,batches/06/QA.md
+MV2-140,combat,Kiếm đỡ ngang,10,,HOLD,14.57,60.29,0.0,batches/06/motion.mp4,632,680,batches/06/QA.md
+MV2-141,combat,Kiếm đỡ mé trái,10,,HOLD,14.78,39.82,0.0,batches/06/motion.mp4,680,728,batches/06/QA.md
+MV2-142,combat,Kiếm đỡ mé phải,10,,HOLD,13.11,55.49,0.0,batches/06/motion.mp4,728,776,batches/06/QA.md
+MV2-143,combat,Kiếm đỡ thấp,10,,HOLD,21.08,110.36,0.0,batches/06/motion.mp4,776,824,batches/06/QA.md
+MV2-144,combat,Kiếm gạt mũi,10,,HOLD,13.89,84.4,0.0,batches/06/motion.mp4,824,872,batches/06/QA.md
+MV2-145,combat,Kiếm chém chữ X,9,,HOLD,32.91,161.66,0.0,batches/06/motion.mp4,872,920,batches/06/QA.md
+MV2-146,combat,Kiếm quét gối,10,,HOLD,22.08,116.6,0.0,batches/06/motion.mp4,920,968,batches/06/QA.md
+MV2-147,combat,Kiếm rút vỏ,10,,HOLD,20.37,71.85,0.0,batches/06/motion.mp4,968,1016,batches/06/QA.md
+MV2-148,combat,Kiếm tra vỏ,10,,HOLD,19.4,68.2,0.0,batches/06/motion.mp4,1016,1064,batches/06/QA.md
+MV2-149,combat,Kiếm truy kích,10,,HOLD,13.76,76.08,0.0,batches/06/motion.mp4,1064,1112,batches/06/QA.md
+MV2-150,combat,Kiếm bạt lên,9,,HOLD,20.57,150.46,0.0,batches/06/motion.mp4,1112,1160,batches/06/QA.md
+MV2-151,combat,Kiếm lừa bổ,10,,HOLD,9.74,63.07,0.0,batches/07/motion.mp4,0,48,batches/07/QA.md
+MV2-152,combat,Kiếm gài đòn,10,,HOLD,14.77,57.4,0.0,batches/07/motion.mp4,48,96,batches/07/QA.md
+MV2-153,combat,Kiếm đánh chuôi,10,,HOLD,10.81,54.59,0.0,batches/07/motion.mp4,96,144,batches/07/QA.md
+MV2-154,combat,Kiếm chắn đỉnh,10,,HOLD,11.01,79.51,0.0,batches/07/motion.mp4,144,192,batches/07/QA.md
+MV2-155,combat,Kiếm bẻ thế,10,,HOLD,11.82,69.82,0.0,batches/07/motion.mp4,192,240,batches/07/QA.md
+MV2-156,combat,Kiếm thăm dò,10,,HOLD,9.3,64.45,0.0,batches/07/motion.mp4,240,288,batches/07/QA.md
+MV2-157,combat,Kiếm hồi mã,10,,HOLD,20.61,96.44,0.0,batches/07/motion.mp4,288,336,batches/07/QA.md
+MV2-158,combat,Kiếm thủ sườn,10,,HOLD,19.4,77.69,0.0,batches/07/motion.mp4,336,384,batches/07/QA.md
+MV2-159,combat,Kiếm phá vây,10,,HOLD,24.88,103.69,0.0,batches/07/motion.mp4,384,432,batches/07/QA.md
+MV2-160,combat,Kiếm kết thức,10,,HOLD,19.4,77.51,0.0,batches/07/motion.mp4,432,480,batches/07/QA.md
+MV2-161,combat,Giáo lao thẳng,10,,HOLD,22.22,86.77,0.0,batches/07/motion.mp4,480,526,batches/07/QA.md
+MV2-162,combat,Giáo đâm chéo,10,,HOLD,40.77,110.12,0.0,batches/07/motion.mp4,526,572,batches/07/QA.md
+MV2-163,combat,Giáo xuyên cao,10,,HOLD,17.74,94.33,0.0,batches/07/motion.mp4,572,618,batches/07/QA.md
+MV2-164,combat,Giáo ghim thấp,10,,HOLD,25.28,137.45,0.0,batches/07/motion.mp4,618,664,batches/07/QA.md
+MV2-165,combat,Giáo thọc đôi,10,,HOLD,15.06,79.76,0.0,batches/07/motion.mp4,664,710,batches/07/QA.md
+MV2-166,combat,Giáo quét chân,10,,HOLD,22.91,121.21,0.0,batches/07/motion.mp4,710,756,batches/07/QA.md
+MV2-167,combat,Giáo quét ngực,10,,HOLD,20.08,102.2,0.0,batches/07/motion.mp4,756,802,batches/07/QA.md
+MV2-168,combat,Giáo chặn cửa,10,,HOLD,13.78,78.51,0.0,batches/07/motion.mp4,802,848,batches/07/QA.md
+MV2-169,combat,Giáo gạt cổ,10,,HOLD,18.6,84.84,0.0,batches/07/motion.mp4,848,894,batches/07/QA.md
+MV2-170,combat,Giáo hất cằm,9,,HOLD,21.34,156.49,0.0,batches/07/motion.mp4,894,940,batches/07/QA.md
+MV2-171,combat,Giáo móc về,10,,HOLD,10.57,70.75,0.0,batches/07/motion.mp4,940,986,batches/07/QA.md
+MV2-172,combat,Giáo khều thấp,10,,HOLD,18.98,138.09,0.0,batches/07/motion.mp4,986,1032,batches/07/QA.md
+MV2-173,combat,Giáo giương cờ,10,,HOLD,20.93,74.5,0.0,batches/07/motion.mp4,1032,1078,batches/07/QA.md
+MV2-174,combat,Giáo giáng cán,10,,HOLD,20.36,148.76,0.0,batches/07/motion.mp4,1078,1124,batches/07/QA.md
+MV2-175,combat,Giáo giả thoái,10,,HOLD,22.04,100.03,0.0,batches/07/motion.mp4,1124,1170,batches/07/QA.md
+MV2-176,combat,Giáo chuyển hướng,10,,HOLD,11.98,95.67,0.0,batches/08/motion.mp4,0,46,batches/08/QA.md
+MV2-177,combat,Giáo khóa chéo,10,,HOLD,10.57,68.56,0.0,batches/08/motion.mp4,46,92,batches/08/QA.md
+MV2-178,combat,Giáo đỡ bổ,10,,HOLD,22.69,74.5,0.0,batches/08/motion.mp4,92,138,batches/08/QA.md
+MV2-179,combat,Giáo đỡ sườn,10,,HOLD,17.76,82.46,0.0,batches/08/motion.mp4,138,184,batches/08/QA.md
+MV2-180,combat,Giáo vờ hở,10,,HOLD,37.6,88.83,0.0,batches/08/motion.mp4,184,230,batches/08/QA.md
+MV2-181,combat,Giáo chắn chân,10,,HOLD,21.88,115.3,0.0,batches/08/motion.mp4,230,276,batches/08/QA.md
+MV2-182,combat,Giáo xiên vai,10,,HOLD,11.35,65.46,0.0,batches/08/motion.mp4,276,322,batches/08/QA.md
+MV2-183,combat,Giáo tiến ép,10,,HOLD,10.89,90.14,0.0,batches/08/motion.mp4,322,368,batches/08/QA.md
+MV2-184,combat,Giáo đánh tạt,10,,HOLD,20.42,95.37,0.0,batches/08/motion.mp4,368,414,batches/08/QA.md
+MV2-185,combat,Giáo đổi tầng,10,,HOLD,12.7,100.36,0.0,batches/08/motion.mp4,414,460,batches/08/QA.md
+MV2-186,combat,Giáo quét ngược,10,,HOLD,21.88,118.56,0.0,batches/08/motion.mp4,460,506,batches/08/QA.md
+MV2-187,combat,Giáo vòng lưng,10,,HOLD,18.92,86.41,0.0,batches/08/motion.mp4,506,552,batches/08/QA.md
+MV2-188,combat,Giáo bật mũi,10,,HOLD,15.37,71.79,0.0,batches/08/motion.mp4,552,598,batches/08/QA.md
+MV2-189,combat,Giáo thu trụ,10,,HOLD,20.18,75.68,0.0,batches/08/motion.mp4,598,644,batches/08/QA.md
+MV2-190,combat,Giáo dằn đất,10,,HOLD,26.04,134.33,0.0,batches/08/motion.mp4,644,690,batches/08/QA.md
+MV2-191,combat,Gậy quét rộng,10,,HOLD,18.52,94.26,0.0,batches/08/motion.mp4,690,740,batches/08/QA.md
+MV2-192,combat,Gậy vụt chéo,10,,HOLD,18.73,104.75,0.0,batches/08/motion.mp4,740,790,batches/08/QA.md
+MV2-193,combat,Gậy bổ giữa,10,,HOLD,20.9,132.34,0.0,batches/08/motion.mp4,790,840,batches/08/QA.md
+MV2-194,combat,Gậy gạt trái,10,,HOLD,14.11,55.09,0.0,batches/08/motion.mp4,840,890,batches/08/QA.md
+MV2-195,combat,Gậy quật lưng,10,,HOLD,41.19,107.46,0.0,batches/08/motion.mp4,890,940,batches/08/QA.md
+MV2-196,combat,Gậy kê vai,10,,HOLD,16.56,69.22,0.0,batches/08/motion.mp4,940,990,batches/08/QA.md
+MV2-197,combat,Gậy vớt ngược,10,,HOLD,22.06,139.78,0.0,batches/08/motion.mp4,990,1040,batches/08/QA.md
+MV2-198,combat,Gậy tạt cổ,10,,HOLD,9.86,63.66,0.0,batches/08/motion.mp4,1040,1090,batches/08/QA.md
+MV2-199,combat,Gậy đánh gối,10,,HOLD,20.89,104.75,0.0,batches/08/motion.mp4,1090,1140,batches/08/QA.md
+MV2-200,combat,Gậy thu đỡ,10,,HOLD,7.78,46.04,0.0,batches/08/motion.mp4,1140,1190,batches/08/QA.md
+MV2-201,combat,Gậy phá thế,10,,HOLD,20.28,105.48,0.0,batches/09/motion.mp4,0,50,batches/09/QA.md
+MV2-202,combat,Gậy thọc bụng,10,,HOLD,39.58,102.2,0.0,batches/09/motion.mp4,50,100,batches/09/QA.md
+MV2-203,combat,Gậy đâm vai,10,,HOLD,19.66,69.12,0.0,batches/09/motion.mp4,100,150,batches/09/QA.md
+MV2-204,combat,Gậy xoay tám,10,,HOLD,23.72,134.65,0.0,batches/09/motion.mp4,150,200,batches/09/QA.md
+MV2-205,combat,Gậy mở cổng,10,,HOLD,17.65,88.79,0.0,batches/09/motion.mp4,200,250,batches/09/QA.md
+MV2-206,combat,Gậy trấn thủ,10,,HOLD,7.93,52.03,0.0,batches/09/motion.mp4,250,300,batches/09/QA.md
+MV2-207,combat,Gậy vỗ đất,10,,HOLD,18.77,135.88,0.0,batches/09/motion.mp4,300,350,batches/09/QA.md
+MV2-208,combat,Gậy gài chân,10,,HOLD,19.57,110.51,0.0,batches/09/motion.mp4,350,400,batches/09/QA.md
+MV2-209,combat,Gậy câu tay,10,,HOLD,11.42,65.78,0.0,batches/09/motion.mp4,400,450,batches/09/QA.md
+MV2-210,combat,Gậy vờ đánh,10,,HOLD,13.29,80.6,0.0,batches/09/motion.mp4,450,500,batches/09/QA.md
+MV2-211,combat,Gậy truy đuổi,10,,HOLD,16.31,74.56,0.0,batches/09/motion.mp4,500,550,batches/09/QA.md
+MV2-212,combat,Gậy chắn ngang,10,,HOLD,8.08,44.06,0.0,batches/09/motion.mp4,550,600,batches/09/QA.md
+MV2-213,combat,Gậy ép xuống,10,,HOLD,21.41,137.09,0.0,batches/09/motion.mp4,600,650,batches/09/QA.md
+MV2-214,combat,Gậy phản kích,10,,HOLD,11.53,84.83,0.0,batches/09/motion.mp4,650,700,batches/09/QA.md
+MV2-215,combat,Gậy rút sau,10,,HOLD,38.41,101.78,0.0,batches/09/motion.mp4,700,750,batches/09/QA.md
+MV2-216,combat,Gậy đảo cổ tay,10,,HOLD,10.5,51.69,0.0,batches/09/motion.mp4,750,800,batches/09/QA.md
+MV2-217,combat,Gậy chắn thấp,10,,HOLD,18.52,77.1,0.0,batches/09/motion.mp4,800,850,batches/09/QA.md
+MV2-218,combat,Gậy đánh đôi,9,,HOLD,31.89,154.08,0.0,batches/09/motion.mp4,850,900,batches/09/QA.md
+MV2-219,combat,Gậy xoay đầu,10,,HOLD,9.74,60.21,0.0,batches/09/motion.mp4,900,950,batches/09/QA.md
+MV2-220,combat,Gậy thu cuối,10,,HOLD,18.52,94.26,0.0,batches/09/motion.mp4,950,1000,batches/09/QA.md
+MV2-221,combat,Né nghiêng trái,10,,HOLD,8.7,31.7,0.0,batches/09/motion.mp4,1000,1044,batches/09/QA.md
+MV2-222,combat,Né nghiêng phải,10,,HOLD,8.7,30.14,0.0,batches/09/motion.mp4,1044,1088,batches/09/QA.md
+MV2-223,combat,Né lùi đầu,10,,HOLD,7.21,28.12,0.0,batches/09/motion.mp4,1088,1132,batches/09/QA.md
+MV2-224,combat,Hụp né ngang,10,,HOLD,9.17,56.5,0.0,batches/09/motion.mp4,1132,1176,batches/09/QA.md
+MV2-225,combat,Lách dưới kiếm,10,,HOLD,9.58,61.39,0.0,batches/09/motion.mp4,1176,1220,batches/09/QA.md
+MV2-226,combat,Né đòn đâm,10,,HOLD,18.73,92.96,0.0,batches/10/motion.mp4,0,44,batches/10/QA.md
+MV2-227,combat,Thu bụng,10,,HOLD,13.25,45.37,0.0,batches/10/motion.mp4,44,88,batches/10/QA.md
+MV2-228,combat,Xoay vai tránh,10,,HOLD,10.56,33.18,0.0,batches/10/motion.mp4,88,132,batches/10/QA.md
+MV2-229,combat,Tránh mũi giáo,10,,HOLD,11.94,70.6,0.0,batches/10/motion.mp4,132,176,batches/10/QA.md
+MV2-230,combat,Tránh đá cao,10,,HOLD,11.88,60.92,0.0,batches/10/motion.mp4,176,220,batches/10/QA.md
+MV2-231,combat,Đỡ và rạp,10,,HOLD,23.44,103.79,0.0,batches/10/motion.mp4,220,264,batches/10/QA.md
+MV2-232,combat,Nhử rồi lùi,10,,HOLD,18.92,70.17,0.0,batches/10/motion.mp4,264,308,batches/10/QA.md
+MV2-233,combat,Lách phản tay,10,,HOLD,10.58,62.96,0.0,batches/10/motion.mp4,308,352,batches/10/QA.md
+MV2-234,combat,Né từ thấp lên,10,,HOLD,22.26,144.92,0.0,batches/10/motion.mp4,352,396,batches/10/QA.md
+MV2-235,combat,Lăn vai trái,10,,HOLD,13.09,49.24,0.0,batches/10/motion.mp4,396,440,batches/10/QA.md
+MV2-236,combat,Lăn vai phải,10,,HOLD,18.53,49.14,0.0,batches/10/motion.mp4,440,484,batches/10/QA.md
+MV2-237,combat,Né kép ngang,10,,HOLD,6.7,44.6,0.0,batches/10/motion.mp4,484,528,batches/10/QA.md
+MV2-238,combat,Né chữ U,10,,HOLD,9.6,62.89,0.0,batches/10/motion.mp4,528,572,batches/10/QA.md
+MV2-239,combat,Né chữ V,10,,HOLD,9.09,44.52,0.0,batches/10/motion.mp4,572,616,batches/10/QA.md
+MV2-240,combat,Co người phòng thủ,10,,HOLD,29.39,121.44,0.0,batches/10/motion.mp4,616,660,batches/10/QA.md
+MV2-241,combat,Né tầm chân,10,,HOLD,18.92,120.52,0.0,batches/10/motion.mp4,660,704,batches/10/QA.md
+MV2-242,combat,Tránh chém dọc,10,,HOLD,40.82,109.27,0.0,batches/10/motion.mp4,704,748,batches/10/QA.md
+MV2-243,combat,Né giật tay,10,,HOLD,35.7,122.8,0.0,batches/10/motion.mp4,748,792,batches/10/QA.md
+MV2-244,combat,Lách tạt sườn,10,,HOLD,19.77,89.76,0.0,batches/10/motion.mp4,792,836,batches/10/QA.md
+MV2-245,combat,Hạ trọng tâm,10,,HOLD,20.88,139.03,0.0,batches/10/motion.mp4,836,880,batches/10/QA.md
+MV2-246,combat,Ngửa né chỏ,10,,HOLD,9.11,46.01,0.0,batches/10/motion.mp4,880,924,batches/10/QA.md
+MV2-247,combat,Che gáy,10,,HOLD,7.21,76.65,0.0,batches/10/motion.mp4,924,968,batches/10/QA.md
+MV2-248,combat,Né rồi khóa,10,,HOLD,10.76,72.23,0.0,batches/10/motion.mp4,968,1012,batches/10/QA.md
+MV2-249,combat,Rút tay tránh chém,10,,HOLD,22.1,86.11,0.0,batches/10/motion.mp4,1012,1056,batches/10/QA.md
+MV2-250,combat,Thoát vòng vây,10,,HOLD,20.31,85.6,0.0,batches/10/motion.mp4,1056,1100,batches/10/QA.md
+MV2-251,social,Chào từ xa,10,,HOLD,30.24,115.2,0.0,batches/11/motion.mp4,0,60,batches/11/QA.md
+MV2-252,social,Chào sát ngực,10,,HOLD,15.1,64.51,0.0,batches/11/motion.mp4,60,120,batches/11/QA.md
+MV2-253,social,Chào hai tay,10,,HOLD,24.96,103.43,0.0,batches/11/motion.mp4,120,180,batches/11/QA.md
+MV2-254,social,Chào nghiêm,10,,HOLD,30.24,100.81,0.0,batches/11/motion.mp4,180,240,batches/11/QA.md
+MV2-255,social,Cúi chào khách,10,,HOLD,9.38,43.22,0.0,batches/11/motion.mp4,240,300,batches/11/QA.md
+MV2-256,social,Chào bạn thân,10,,HOLD,19.64,100.02,0.0,batches/11/motion.mp4,300,360,batches/11/QA.md
+MV2-257,social,Mời bắt tay,10,,HOLD,15.97,65.84,0.0,batches/11/motion.mp4,360,420,batches/11/QA.md
+MV2-258,social,Mời ôm,10,,HOLD,15.98,81.95,0.0,batches/11/motion.mp4,420,480,batches/11/QA.md
+MV2-259,social,Chạm tay ăn mừng,10,,HOLD,20.82,85.78,0.0,batches/11/motion.mp4,480,540,batches/11/QA.md
+MV2-260,social,Tiễn biệt,10,,HOLD,16.15,83.27,0.0,batches/11/motion.mp4,540,600,batches/11/QA.md
+MV2-261,social,Gọi lại gần,10,,HOLD,19.54,77.59,0.0,batches/11/motion.mp4,600,660,batches/11/QA.md
+MV2-262,social,Gọi cả nhóm,10,,HOLD,17.37,88.63,0.0,batches/11/motion.mp4,660,720,batches/11/QA.md
+MV2-263,social,Mời vào nhà,10,,HOLD,18.23,94.8,0.0,batches/11/motion.mp4,720,780,batches/11/QA.md
+MV2-264,social,Mời ngồi,10,,HOLD,15.97,65.84,0.0,batches/11/motion.mp4,780,840,batches/11/QA.md
+MV2-265,social,Mời đi trước,10,,HOLD,17.52,86.55,0.0,batches/11/motion.mp4,840,900,batches/11/QA.md
+MV2-266,social,Mời thưởng trà,10,,HOLD,16.67,81.31,0.0,batches/11/motion.mp4,900,960,batches/11/QA.md
+MV2-267,social,Nhường đường,10,,HOLD,15.1,64.51,0.0,batches/11/motion.mp4,960,1020,batches/11/QA.md
+MV2-268,social,Đưa quà,10,,HOLD,15.1,69.62,0.0,batches/11/motion.mp4,1020,1080,batches/11/QA.md
+MV2-269,social,Nhận quà,10,,HOLD,14.33,73.37,0.0,batches/11/motion.mp4,1080,1140,batches/11/QA.md
+MV2-270,social,Trao thư,10,,HOLD,16.67,81.31,0.0,batches/11/motion.mp4,1140,1200,batches/11/QA.md
+MV2-271,social,Chỉ chân trời,10,,HOLD,23.34,107.34,0.0,batches/11/motion.mp4,1200,1253,batches/11/QA.md
+MV2-272,social,Chỉ trên cao,9,,HOLD,54.37,141.84,0.0,batches/11/motion.mp4,1253,1306,batches/11/QA.md
+MV2-273,social,Chỉ dưới đất,10,,HOLD,6.3,24.48,0.0,batches/11/motion.mp4,1306,1359,batches/11/QA.md
+MV2-274,social,Chỉ về sau,10,,HOLD,23.34,93.42,0.0,batches/11/motion.mp4,1359,1412,batches/11/QA.md
+MV2-275,social,Chỉ bản thân,10,,HOLD,18.78,103.27,0.0,batches/11/motion.mp4,1412,1465,batches/11/QA.md
+MV2-276,social,Chỉ người bên trái,10,,HOLD,21.59,107.34,0.0,batches/12/motion.mp4,0,53,batches/12/QA.md
+MV2-277,social,Chỉ lối rẽ,10,,HOLD,18.78,103.27,0.0,batches/12/motion.mp4,53,106,batches/12/QA.md
+MV2-278,social,Chỉ hai hướng,10,,HOLD,18.78,103.27,0.0,batches/12/motion.mp4,106,159,batches/12/QA.md
+MV2-279,social,Vạch ranh giới,10,,HOLD,12.84,73.72,0.0,batches/12/motion.mp4,159,212,batches/12/QA.md
+MV2-280,social,Khoanh vùng,10,,HOLD,20.29,108.18,0.0,batches/12/motion.mp4,212,265,batches/12/QA.md
+MV2-281,social,Đếm từng chỗ,10,,HOLD,18.78,103.27,0.0,batches/12/motion.mp4,265,318,batches/12/QA.md
+MV2-282,social,Nhấn điểm giữa,10,,HOLD,17.99,92.69,0.0,batches/12/motion.mp4,318,371,batches/12/QA.md
+MV2-283,social,Mô tả chiều cao,9,,HOLD,54.37,141.84,0.0,batches/12/motion.mp4,371,424,batches/12/QA.md
+MV2-284,social,Mô tả khoảng rộng,10,,HOLD,20.09,97.89,0.0,batches/12/motion.mp4,424,477,batches/12/QA.md
+MV2-285,social,Mô tả kích thước nhỏ,10,,HOLD,18.84,92.53,0.0,batches/12/motion.mp4,477,530,batches/12/QA.md
+MV2-286,social,Mô tả đường dốc,10,,HOLD,35.59,131.1,0.0,batches/12/motion.mp4,530,583,batches/12/QA.md
+MV2-287,social,Ra hiệu vòng lên,10,,HOLD,15.09,91.95,0.0,batches/12/motion.mp4,583,636,batches/12/QA.md
+MV2-288,social,Hỏi hướng,10,,HOLD,18.42,94.76,0.0,batches/12/motion.mp4,636,689,batches/12/QA.md
+MV2-289,social,Nhắc nhìn lên,10,,HOLD,37.07,131.1,0.0,batches/12/motion.mp4,689,742,batches/12/QA.md
+MV2-290,social,Nhắc nhìn xuống,10,,HOLD,37.07,114.28,0.0,batches/12/motion.mp4,742,795,batches/12/QA.md
+MV2-291,social,Ra lệnh dừng,10,,HOLD,25.36,104.83,0.0,batches/12/motion.mp4,795,844,batches/12/QA.md
+MV2-292,social,Chặn cả hai,10,,HOLD,19.51,104.83,0.0,batches/12/motion.mp4,844,893,batches/12/QA.md
+MV2-293,social,Yêu cầu im lặng,10,,HOLD,28.92,106.51,0.0,batches/12/motion.mp4,893,942,batches/12/QA.md
+MV2-294,social,Cảnh báo bờ sông,10,,HOLD,37.08,106.51,0.0,batches/12/motion.mp4,942,991,batches/12/QA.md
+MV2-295,social,Ra lệnh hạ thấp,10,,HOLD,20.19,110.75,0.0,batches/12/motion.mp4,991,1040,batches/12/QA.md
+MV2-296,social,Ra lệnh đứng dậy,10,,HOLD,36.53,140.79,0.0,batches/12/motion.mp4,1040,1089,batches/12/QA.md
+MV2-297,social,Ra lệnh tiến,10,,HOLD,37.08,106.51,0.0,batches/12/motion.mp4,1089,1138,batches/12/QA.md
+MV2-298,social,Ra lệnh lui,10,,HOLD,37.68,105.41,0.0,batches/12/motion.mp4,1138,1187,batches/12/QA.md
+MV2-299,social,Ra lệnh tản,10,,HOLD,19.32,101.76,0.0,batches/12/motion.mp4,1187,1236,batches/12/QA.md
+MV2-300,social,Ra lệnh tập trung,10,,HOLD,20.97,107.51,0.0,batches/12/motion.mp4,1236,1285,batches/12/QA.md
+MV2-301,social,Từ chối bằng tay,10,,HOLD,23.33,122.49,0.0,batches/13/motion.mp4,0,49,batches/13/QA.md
+MV2-302,social,Từ chối dứt khoát,10,,HOLD,24.47,127.86,0.0,batches/13/motion.mp4,49,98,batches/13/QA.md
+MV2-303,social,Phủ nhận,10,,HOLD,6.58,1.63,0.0,batches/13/motion.mp4,98,147,batches/13/QA.md
+MV2-304,social,Không chắc,10,,HOLD,18.36,94.09,0.0,batches/13/motion.mp4,147,196,batches/13/QA.md
+MV2-305,social,Đồng ý,10,,HOLD,3.38,1.63,0.0,batches/13/motion.mp4,196,245,batches/13/QA.md
+MV2-306,social,Xác nhận nhận lệnh,10,,HOLD,37.12,130.16,0.0,batches/13/motion.mp4,245,294,batches/13/QA.md
+MV2-307,social,Trấn an,10,,HOLD,19.56,99.4,0.0,batches/13/motion.mp4,294,343,batches/13/QA.md
+MV2-308,social,Xoa dịu tranh cãi,10,,HOLD,20.97,107.51,0.0,batches/13/motion.mp4,343,392,batches/13/QA.md
+MV2-309,social,Can ngăn,10,,HOLD,20.97,107.51,0.0,batches/13/motion.mp4,392,441,batches/13/QA.md
+MV2-310,social,Nài nỉ,10,,HOLD,21.55,104.97,0.0,batches/13/motion.mp4,441,490,batches/13/QA.md
+MV2-311,social,Cảm ơn chân thành,10,,HOLD,13.63,58.0,0.0,batches/13/motion.mp4,490,557,batches/13/QA.md
+MV2-312,social,Xin lỗi,10,,HOLD,10.31,44.99,0.0,batches/13/motion.mp4,557,624,batches/13/QA.md
+MV2-313,social,Xin phép,10,,HOLD,13.63,58.0,0.0,batches/13/motion.mp4,624,691,batches/13/QA.md
+MV2-314,social,Xin giúp đỡ,10,,HOLD,11.93,64.36,0.0,batches/13/motion.mp4,691,758,batches/13/QA.md
+MV2-315,social,Hứa danh dự,10,,HOLD,13.92,58.87,0.0,batches/13/motion.mp4,758,825,batches/13/QA.md
+MV2-316,social,Thề trước trời,10,,HOLD,43.54,112.24,0.0,batches/13/motion.mp4,825,892,batches/13/QA.md
+MV2-317,social,Bối rối,10,,HOLD,14.36,60.01,0.0,batches/13/motion.mp4,892,959,batches/13/QA.md
+MV2-318,social,Thất vọng,10,,HOLD,14.36,60.01,0.0,batches/13/motion.mp4,959,1026,batches/13/QA.md
+MV2-319,social,Đau buồn,10,,HOLD,29.08,85.48,0.0,batches/13/motion.mp4,1026,1093,batches/13/QA.md
+MV2-320,social,Khóc che mặt,10,,HOLD,29.08,85.48,0.0,batches/13/motion.mp4,1093,1160,batches/13/QA.md
+MV2-321,social,Sửng sốt,10,,HOLD,15.85,60.4,0.0,batches/13/motion.mp4,1160,1227,batches/13/QA.md
+MV2-322,social,Nghi ngờ,10,,HOLD,21.11,78.49,0.0,batches/13/motion.mp4,1227,1294,batches/13/QA.md
+MV2-323,social,Suy nghĩ,10,,HOLD,21.11,78.49,0.0,batches/13/motion.mp4,1294,1361,batches/13/QA.md
+MV2-324,social,Lắng nghe,10,,HOLD,27.72,78.95,0.0,batches/13/motion.mp4,1361,1428,batches/13/QA.md
+MV2-325,social,Kể bí mật,10,,HOLD,22.37,83.41,0.0,batches/13/motion.mp4,1428,1495,batches/13/QA.md
+MV2-326,social,Thì thầm gần,10,,HOLD,22.37,83.41,0.0,batches/14/motion.mp4,0,67,batches/14/QA.md
+MV2-327,social,Gọi lớn,10,,HOLD,22.37,83.41,0.0,batches/14/motion.mp4,67,134,batches/14/QA.md
+MV2-328,social,Hô đồng thanh,10,,HOLD,14.2,59.2,0.0,batches/14/motion.mp4,134,201,batches/14/QA.md
+MV2-329,social,Phản đối,10,,HOLD,15.36,64.36,0.0,batches/14/motion.mp4,201,268,batches/14/QA.md
+MV2-330,social,Trách móc,10,,HOLD,13.48,55.71,0.0,batches/14/motion.mp4,268,335,batches/14/QA.md
+MV2-331,social,Tán thưởng,10,,HOLD,16.19,79.04,0.0,batches/14/motion.mp4,335,397,batches/14/QA.md
+MV2-332,social,Ăn mừng chiến thắng,9,,HOLD,45.67,121.15,0.0,batches/14/motion.mp4,397,459,batches/14/QA.md
+MV2-333,social,Khích lệ,10,,HOLD,20.16,79.57,0.0,batches/14/motion.mp4,459,521,batches/14/QA.md
+MV2-334,social,Chúc may mắn,10,,HOLD,30.14,111.98,0.0,batches/14/motion.mp4,521,583,batches/14/QA.md
+MV2-335,social,Chia vui,10,,HOLD,15.56,80.94,0.0,batches/14/motion.mp4,583,645,batches/14/QA.md
+MV2-336,social,Tự hào,10,,HOLD,14.7,62.15,0.0,batches/14/motion.mp4,645,707,batches/14/QA.md
+MV2-337,social,Mỉa mai,10,,HOLD,6.52,31.36,0.0,batches/14/motion.mp4,707,769,batches/14/QA.md
+MV2-338,social,Lúng túng xua tay,10,,HOLD,25.99,94.46,0.0,batches/14/motion.mp4,769,831,batches/14/QA.md
+MV2-339,social,Trình bày lý lẽ,10,,HOLD,15.45,82.24,0.0,batches/14/motion.mp4,831,893,batches/14/QA.md
+MV2-340,social,Đưa hai phương án,10,,HOLD,16.14,80.92,0.0,batches/14/motion.mp4,893,955,batches/14/QA.md
+MV2-341,social,Giải thích từng bước,10,,HOLD,17.04,83.38,0.0,batches/14/motion.mp4,955,1017,batches/14/QA.md
+MV2-342,social,Nhắc thời gian,10,,HOLD,13.93,69.97,0.0,batches/14/motion.mp4,1017,1079,batches/14/QA.md
+MV2-343,social,Hối thúc,10,,HOLD,12.74,75.42,0.0,batches/14/motion.mp4,1079,1141,batches/14/QA.md
+MV2-344,social,Ra dấu chờ,10,,HOLD,16.25,87.96,0.0,batches/14/motion.mp4,1141,1203,batches/14/QA.md
+MV2-345,social,Đề nghị hòa giải,10,,HOLD,16.73,85.39,0.0,batches/14/motion.mp4,1203,1265,batches/14/QA.md
+MV2-346,social,Thừa nhận lỗi,10,,HOLD,14.7,62.15,0.0,batches/14/motion.mp4,1265,1327,batches/14/QA.md
+MV2-347,social,Tặng lời chúc,10,,HOLD,30.14,111.98,0.0,batches/14/motion.mp4,1327,1389,batches/14/QA.md
+MV2-348,social,Báo tin vui,10,,HOLD,16.62,84.5,0.0,batches/14/motion.mp4,1389,1451,batches/14/QA.md
+MV2-349,social,Báo nguy,9,,HOLD,45.22,127.81,0.0,batches/14/motion.mp4,1451,1513,batches/14/QA.md
+MV2-350,social,Cúi chào kết màn,10,,HOLD,17.92,89.12,0.0,batches/14/motion.mp4,1513,1575,batches/14/QA.md
+MV2-351,face,Mừng thầm,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,0,77,batches/15/QA.md
+MV2-352,face,Cười rộng,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,77,154,batches/15/QA.md
+MV2-353,face,Cười nhắm mắt,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,154,231,batches/15/QA.md
+MV2-354,face,Cười ngạc nhiên,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,231,308,batches/15/QA.md
+MV2-355,face,Cười xã giao,10,,HOLD,2.26,0.0,0.0,batches/15/motion.mp4,308,385,batches/15/QA.md
+MV2-356,face,Cười gượng,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,385,462,batches/15/QA.md
+MV2-357,face,Cười chế giễu,10,,HOLD,1.45,0.0,0.0,batches/15/motion.mp4,462,539,batches/15/QA.md
+MV2-358,face,Hân hoan,10,,HOLD,1.45,0.0,0.0,batches/15/motion.mp4,539,616,batches/15/QA.md
+MV2-359,face,Dịu dàng,10,,HOLD,1.94,0.0,0.0,batches/15/motion.mp4,616,693,batches/15/QA.md
+MV2-360,face,Nhẹ nhõm,10,,HOLD,1.29,0.0,0.0,batches/15/motion.mp4,693,770,batches/15/QA.md
+MV2-361,face,Tò mò,10,,HOLD,2.59,0.0,0.0,batches/15/motion.mp4,770,847,batches/15/QA.md
+MV2-362,face,Ngờ vực,10,,HOLD,2.1,0.0,0.0,batches/15/motion.mp4,847,924,batches/15/QA.md
+MV2-363,face,Bất ngờ,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,924,1001,batches/15/QA.md
+MV2-364,face,Bàng hoàng,10,,HOLD,1.29,0.0,0.0,batches/15/motion.mp4,1001,1078,batches/15/QA.md
+MV2-365,face,Kinh hãi,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1078,1155,batches/15/QA.md
+MV2-366,face,Giật mình nhắm mắt,10,,HOLD,1.94,0.0,0.0,batches/15/motion.mp4,1155,1232,batches/15/QA.md
+MV2-367,face,Hoang mang,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1232,1309,batches/15/QA.md
+MV2-368,face,Chờ đợi,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1309,1386,batches/15/QA.md
+MV2-369,face,Tập trung,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1386,1463,batches/15/QA.md
+MV2-370,face,Soi xét,10,,HOLD,3.23,0.0,0.0,batches/15/motion.mp4,1463,1540,batches/15/QA.md
+MV2-371,face,Bực bội,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1540,1617,batches/15/QA.md
+MV2-372,face,Giận dữ,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1617,1694,batches/15/QA.md
+MV2-373,face,Nghiến răng,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1694,1771,batches/15/QA.md
+MV2-374,face,Quát,10,,HOLD,0.0,0.0,0.0,batches/15/motion.mp4,1771,1848,batches/15/QA.md
+MV2-375,face,Khinh bỉ,10,,HOLD,1.29,0.0,0.0,batches/15/motion.mp4,1848,1925,batches/15/QA.md
+MV2-376,face,Mím môi,10,,HOLD,1.13,0.0,0.0,batches/16/motion.mp4,0,77,batches/16/QA.md
+MV2-377,face,Kiềm chế,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,77,154,batches/16/QA.md
+MV2-378,face,Thách thức,10,,HOLD,2.26,0.0,0.0,batches/16/motion.mp4,154,231,batches/16/QA.md
+MV2-379,face,Phẫn uất,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,231,308,batches/16/QA.md
+MV2-380,face,Đe dọa,10,,HOLD,1.94,0.0,0.0,batches/16/motion.mp4,308,385,batches/16/QA.md
+MV2-381,face,Buồn,10,,HOLD,1.29,0.0,0.0,batches/16/motion.mp4,385,462,batches/16/QA.md
+MV2-382,face,Tủi thân,10,,HOLD,1.78,0.0,0.0,batches/16/motion.mp4,462,539,batches/16/QA.md
+MV2-383,face,Đau thắt,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,539,616,batches/16/QA.md
+MV2-384,face,Rưng rưng,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,616,693,batches/16/QA.md
+MV2-385,face,Thất thần,10,,HOLD,0.97,0.0,0.0,batches/16/motion.mp4,693,770,batches/16/QA.md
+MV2-386,face,Nức nở,10,,HOLD,2.26,0.0,0.0,batches/16/motion.mp4,770,847,batches/16/QA.md
+MV2-387,face,Xin lỗi bằng mắt,10,,HOLD,2.42,0.0,0.0,batches/16/motion.mp4,847,924,batches/16/QA.md
+MV2-388,face,Cúi mặt xấu hổ,10,,HOLD,3.72,0.0,0.0,batches/16/motion.mp4,924,1001,batches/16/QA.md
+MV2-389,face,Tiếc nuối,10,,HOLD,3.72,0.0,0.0,batches/16/motion.mp4,1001,1078,batches/16/QA.md
+MV2-390,face,Cô độc,10,,HOLD,4.04,0.0,0.0,batches/16/motion.mp4,1078,1155,batches/16/QA.md
+MV2-391,face,Đau nhói,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,1155,1232,batches/16/QA.md
+MV2-392,face,Dè chừng,10,,HOLD,2.75,0.0,0.0,batches/16/motion.mp4,1232,1309,batches/16/QA.md
+MV2-393,face,Sợ lộ bí mật,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,1309,1386,batches/16/QA.md
+MV2-394,face,Bị dồn ép,10,,HOLD,2.26,0.0,0.0,batches/16/motion.mp4,1386,1463,batches/16/QA.md
+MV2-395,face,Choáng váng,10,,HOLD,3.39,0.0,0.0,batches/16/motion.mp4,1463,1540,batches/16/QA.md
+MV2-396,face,Nín thở,10,,HOLD,0.0,0.0,0.0,batches/16/motion.mp4,1540,1617,batches/16/QA.md
+MV2-397,face,Thở phào,10,,HOLD,1.78,0.0,0.0,batches/16/motion.mp4,1617,1694,batches/16/QA.md
+MV2-398,face,Thở dốc,10,,HOLD,0.97,0.0,0.0,batches/16/motion.mp4,1694,1771,batches/16/QA.md
+MV2-399,face,Mệt mỏi,10,,HOLD,2.75,0.0,0.0,batches/16/motion.mp4,1771,1848,batches/16/QA.md
+MV2-400,face,Buồn ngủ,10,,HOLD,3.39,0.0,0.0,batches/16/motion.mp4,1848,1925,batches/16/QA.md
+MV2-401,face,Ngáp,10,,HOLD,3.07,0.0,0.0,batches/17/motion.mp4,0,77,batches/17/QA.md
+MV2-402,face,Tỉnh giấc,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,77,154,batches/17/QA.md
+MV2-403,face,Nhíu mắt tránh nắng,10,,HOLD,1.94,0.0,0.0,batches/17/motion.mp4,154,231,batches/17/QA.md
+MV2-404,face,Nháy mắt trái,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,231,308,batches/17/QA.md
+MV2-405,face,Nháy mắt phải tinh nghịch,10,,HOLD,2.1,0.0,0.0,batches/17/motion.mp4,308,385,batches/17/QA.md
+MV2-406,face,Hôn gió,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,385,462,batches/17/QA.md
+MV2-407,face,Huýt sáo,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,462,539,batches/17/QA.md
+MV2-408,face,Thổi lửa,10,,HOLD,3.07,0.0,0.0,batches/17/motion.mp4,539,616,batches/17/QA.md
+MV2-409,face,Nếm chua,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,616,693,batches/17/QA.md
+MV2-410,face,Ghê sợ,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,693,770,batches/17/QA.md
+MV2-411,face,Chán nản,10,,HOLD,2.59,0.0,0.0,batches/17/motion.mp4,770,847,batches/17/QA.md
+MV2-412,face,Mơ màng,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,847,924,batches/17/QA.md
+MV2-413,face,Nhớ quê,10,,HOLD,3.07,0.0,0.0,batches/17/motion.mp4,924,1001,batches/17/QA.md
+MV2-414,face,Tin tưởng,10,,HOLD,1.29,0.0,0.0,batches/17/motion.mp4,1001,1078,batches/17/QA.md
+MV2-415,face,Thấu hiểu,10,,HOLD,2.1,0.0,0.0,batches/17/motion.mp4,1078,1155,batches/17/QA.md
+MV2-416,face,Biết ơn,10,,HOLD,2.59,0.0,0.0,batches/17/motion.mp4,1155,1232,batches/17/QA.md
+MV2-417,face,Tự hào,10,,HOLD,2.75,0.0,0.0,batches/17/motion.mp4,1232,1309,batches/17/QA.md
+MV2-418,face,Hài lòng,10,,HOLD,1.13,0.0,0.0,batches/17/motion.mp4,1309,1386,batches/17/QA.md
+MV2-419,face,Mưu tính,10,,HOLD,2.75,0.0,0.0,batches/17/motion.mp4,1386,1463,batches/17/QA.md
+MV2-420,face,Sững lại,10,,HOLD,0.0,0.0,0.0,batches/17/motion.mp4,1463,1540,batches/17/QA.md
+MV2-421,face,Nửa tin nửa ngờ,10,,HOLD,2.42,0.0,0.0,batches/17/motion.mp4,1540,1617,batches/17/QA.md
+MV2-422,face,Chăm chú nghe,10,,HOLD,4.12,0.0,0.0,batches/17/motion.mp4,1617,1694,batches/17/QA.md
+MV2-423,face,Lảng tránh,10,,HOLD,4.36,0.0,0.0,batches/17/motion.mp4,1694,1771,batches/17/QA.md
+MV2-424,face,Ra hiệu kín,10,,HOLD,0.97,0.0,0.0,batches/17/motion.mp4,1771,1848,batches/17/QA.md
+MV2-425,face,Quyết tâm,10,,HOLD,1.62,0.0,0.0,batches/17/motion.mp4,1848,1925,batches/17/QA.md
+MV2-426,face,Thất vọng cay đắng,10,,HOLD,1.78,0.0,0.0,batches/18/motion.mp4,0,77,batches/18/QA.md
+MV2-427,face,Kiêu ngạo,10,,HOLD,4.37,0.0,0.0,batches/18/motion.mp4,77,154,batches/18/QA.md
+MV2-428,face,Bất lực,10,,HOLD,2.75,0.0,0.0,batches/18/motion.mp4,154,231,batches/18/QA.md
+MV2-429,face,Van nài,10,,HOLD,1.94,0.0,0.0,batches/18/motion.mp4,231,308,batches/18/QA.md
+MV2-430,face,Bình tâm,10,,HOLD,0.97,0.0,0.0,batches/18/motion.mp4,308,385,batches/18/QA.md
+MV2-431,special,Nhảy chạm cao,9,,HOLD,44.73,211.44,0.0,batches/18/motion.mp4,385,421,batches/18/QA.md
+MV2-432,special,Nhảy dang tay,9,,HOLD,33.41,190.79,0.0,batches/18/motion.mp4,421,457,batches/18/QA.md
+MV2-433,special,Nhảy thu tay,10,,HOLD,20.0,144.97,0.0,batches/18/motion.mp4,457,493,batches/18/QA.md
+MV2-434,special,Nhảy đón vật,9,,HOLD,25.72,216.04,0.0,batches/18/motion.mp4,493,529,batches/18/QA.md
+MV2-435,special,Nhảy ném,9,,HOLD,44.31,186.24,0.0,batches/18/motion.mp4,529,565,batches/18/QA.md
+MV2-436,special,Nhảy chặn,9,,HOLD,22.72,169.13,0.0,batches/18/motion.mp4,565,601,batches/18/QA.md
+MV2-437,special,Nhảy tránh sóng,8,,HOLD,46.61,167.81,0.0,batches/18/motion.mp4,601,637,batches/18/QA.md
+MV2-438,special,Nhảy thăm dò,9,,HOLD,22.73,157.58,0.0,batches/18/motion.mp4,637,673,batches/18/QA.md
+MV2-439,special,Nhảy xoay vai,9,,HOLD,22.75,164.48,0.0,batches/18/motion.mp4,673,709,batches/18/QA.md
+MV2-440,special,Nhảy hoan hô,9,,HOLD,32.75,192.01,0.0,batches/18/motion.mp4,709,745,batches/18/QA.md
+MV2-441,special,Nhảy kéo dây,9,,HOLD,27.33,185.41,0.0,batches/18/motion.mp4,745,781,batches/18/QA.md
+MV2-442,special,Nhảy đánh trống,9,,HOLD,21.47,210.91,0.0,batches/18/motion.mp4,781,817,batches/18/QA.md
+MV2-443,special,Nhảy né lửa,10,,HOLD,26.29,137.47,0.0,batches/18/motion.mp4,817,853,batches/18/QA.md
+MV2-444,special,Nhảy vượt hố,9,,HOLD,33.77,155.86,0.0,batches/18/motion.mp4,853,889,batches/18/QA.md
+MV2-445,special,Nhảy đáp tấn,9,,HOLD,22.85,195.27,0.0,batches/18/motion.mp4,889,925,batches/18/QA.md
+MV2-446,special,Nhảy giơ cờ,8,,HOLD,45.79,211.53,0.0,batches/18/motion.mp4,925,961,batches/18/QA.md
+MV2-447,special,Nhảy giữ mũ,10,,HOLD,44.33,143.66,0.0,batches/18/motion.mp4,961,997,batches/18/QA.md
+MV2-448,special,Nhảy đỡ đòn,9,,HOLD,21.42,215.23,0.0,batches/18/motion.mp4,997,1033,batches/18/QA.md
+MV2-449,special,Nhảy thúc tay,9,,HOLD,23.46,155.75,0.0,batches/18/motion.mp4,1033,1069,batches/18/QA.md
+MV2-450,special,Nhảy vươn chéo,9,,HOLD,32.23,197.16,0.0,batches/18/motion.mp4,1069,1105,batches/18/QA.md
+MV2-451,special,Dâng núi,10,,HOLD,39.38,100.1,0.0,batches/19/motion.mp4,0,78,batches/19/QA.md
+MV2-452,special,Chặn lũ,10,,HOLD,11.72,56.49,0.0,batches/19/motion.mp4,78,156,batches/19/QA.md
+MV2-453,special,Dẫn nước,10,,HOLD,11.33,66.69,0.0,batches/19/motion.mp4,156,234,batches/19/QA.md
+MV2-454,special,Gọi mưa,10,,HOLD,20.2,79.19,0.0,batches/19/motion.mp4,234,312,batches/19/QA.md
+MV2-455,special,Tạo xoáy,10,,HOLD,17.0,108.49,0.0,batches/19/motion.mp4,312,390,batches/19/QA.md
+MV2-456,special,Xé mây,10,,HOLD,12.63,64.51,0.0,batches/19/motion.mp4,390,468,batches/19/QA.md
+MV2-457,special,Gọi sét,10,,HOLD,15.88,63.77,0.0,batches/19/motion.mp4,468,546,batches/19/QA.md
+MV2-458,special,Đẩy đá,10,,HOLD,11.44,49.54,0.0,batches/19/motion.mp4,546,624,batches/19/QA.md
+MV2-459,special,Khai sơn,10,,HOLD,25.84,71.25,0.0,batches/19/motion.mp4,624,702,batches/19/QA.md
+MV2-460,special,Ép đất,10,,HOLD,26.76,98.44,0.0,batches/19/motion.mp4,702,780,batches/19/QA.md
+MV2-461,special,Vẽ bùa,10,,HOLD,17.0,78.8,0.0,batches/19/motion.mp4,780,858,batches/19/QA.md
+MV2-462,special,Dựng khiên,10,,HOLD,12.13,66.45,0.0,batches/19/motion.mp4,858,936,batches/19/QA.md
+MV2-463,special,Hút khí,10,,HOLD,13.23,68.43,0.0,batches/19/motion.mp4,936,1014,batches/19/QA.md
+MV2-464,special,Hóa giải,10,,HOLD,14.21,74.78,0.0,batches/19/motion.mp4,1014,1092,batches/19/QA.md
+MV2-465,special,Tỏa hào quang,10,,HOLD,13.5,67.34,0.0,batches/19/motion.mp4,1092,1170,batches/19/QA.md
+MV2-466,special,Dập lửa,10,,HOLD,19.73,79.86,0.0,batches/19/motion.mp4,1170,1248,batches/19/QA.md
+MV2-467,special,Nâng cầu,10,,HOLD,24.49,89.25,0.0,batches/19/motion.mp4,1248,1326,batches/19/QA.md
+MV2-468,special,Đẩy thuyền,10,,HOLD,15.3,58.28,0.0,batches/19/motion.mp4,1326,1404,batches/19/QA.md
+MV2-469,special,Cầu đảo,10,,HOLD,15.63,59.04,0.0,batches/19/motion.mp4,1404,1482,batches/19/QA.md
+MV2-470,special,Bạt gió,10,,HOLD,14.3,73.0,0.0,batches/19/motion.mp4,1482,1560,batches/19/QA.md
+MV2-471,special,Giữ thăng bằng,10,,HOLD,19.92,100.34,0.0,batches/19/motion.mp4,1560,1619,batches/19/QA.md
+MV2-472,special,Chao đảo,10,,HOLD,11.45,73.39,0.0,batches/19/motion.mp4,1619,1678,batches/19/QA.md
+MV2-473,special,Trượt hụt,10,,HOLD,17.37,88.55,0.0,batches/19/motion.mp4,1678,1737,batches/19/QA.md
+MV2-474,special,Chống ngã,10,,HOLD,18.45,72.61,0.0,batches/19/motion.mp4,1737,1796,batches/19/QA.md
+MV2-475,special,Dò hang,10,,HOLD,30.56,102.18,0.0,batches/19/motion.mp4,1796,1855,batches/19/QA.md
+MV2-476,special,Che vụ nổ,10,,HOLD,27.39,84.13,0.0,batches/20/motion.mp4,0,59,batches/20/QA.md
+MV2-477,special,Rung chấn,10,,HOLD,15.92,92.98,0.0,batches/20/motion.mp4,59,118,batches/20/QA.md
+MV2-478,special,Nhấc đá nặng,10,,HOLD,16.9,83.86,0.0,batches/20/motion.mp4,118,177,batches/20/QA.md
+MV2-479,special,Kéo người khỏi nước,10,,HOLD,17.36,77.59,0.0,batches/20/motion.mp4,177,236,batches/20/QA.md
+MV2-480,special,Bám vách,9,,HOLD,50.94,136.18,0.0,batches/20/motion.mp4,236,295,batches/20/QA.md
+MV2-481,special,Leo dây,9,,HOLD,51.06,135.13,0.0,batches/20/motion.mp4,295,354,batches/20/QA.md
+MV2-482,special,Đu mình,9,,HOLD,51.06,135.13,0.0,batches/20/motion.mp4,354,413,batches/20/QA.md
+MV2-483,special,Bơi ếch đứng,10,,HOLD,17.87,88.16,0.0,batches/20/motion.mp4,413,472,batches/20/QA.md
+MV2-484,special,Bơi sải đứng,9,,HOLD,56.15,136.18,0.0,batches/20/motion.mp4,472,531,batches/20/QA.md
+MV2-485,special,Cản gió,10,,HOLD,31.77,113.01,0.0,batches/20/motion.mp4,531,590,batches/20/QA.md
+MV2-486,special,Chống sào,10,,HOLD,22.23,92.34,0.0,batches/20/motion.mp4,590,649,batches/20/QA.md
+MV2-487,special,Chống mái sập,10,,HOLD,43.77,126.32,0.0,batches/20/motion.mp4,649,708,batches/20/QA.md
+MV2-488,special,Tránh đá lăn,10,,HOLD,33.36,101.19,0.0,batches/20/motion.mp4,708,767,batches/20/QA.md
+MV2-489,special,Tìm đường trong tối,10,,HOLD,17.1,93.0,0.0,batches/20/motion.mp4,767,826,batches/20/QA.md
+MV2-490,special,Hứng mưa,10,,HOLD,17.68,88.12,0.0,batches/20/motion.mp4,826,885,batches/20/QA.md
+MV2-491,special,Múa mở hội,10,,HOLD,23.07,84.16,0.0,batches/20/motion.mp4,885,971,batches/20/QA.md
+MV2-492,special,Múa quạt,10,,HOLD,21.76,82.04,0.0,batches/20/motion.mp4,971,1057,batches/20/QA.md
+MV2-493,special,Múa dải lụa,10,,HOLD,16.9,68.28,0.0,batches/20/motion.mp4,1057,1143,batches/20/QA.md
+MV2-494,special,Múa chim bay,10,,HOLD,11.34,58.51,0.0,batches/20/motion.mp4,1143,1229,batches/20/QA.md
+MV2-495,special,Múa gặt,10,,HOLD,11.63,58.11,0.0,batches/20/motion.mp4,1229,1315,batches/20/QA.md
+MV2-496,special,Múa vòng tay,10,,HOLD,13.06,44.06,0.0,batches/20/motion.mp4,1315,1401,batches/20/QA.md
+MV2-497,special,Tế trống,10,,HOLD,19.45,79.25,0.0,batches/20/motion.mp4,1401,1487,batches/20/QA.md
+MV2-498,special,Lễ rước,10,,HOLD,11.65,57.13,0.0,batches/20/motion.mp4,1487,1573,batches/20/QA.md
+MV2-499,special,Lời thề núi sông,10,,HOLD,13.03,57.02,0.0,batches/20/motion.mp4,1573,1659,batches/20/QA.md
+MV2-500,special,Tạ trời đất,10,,HOLD,36.58,96.2,0.0,batches/20/motion.mp4,1659,1745,batches/20/QA.md
