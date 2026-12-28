@@ -57,3 +57,28 @@ python verify.py
 - [QA](QA.md) · [Số đo từng file](evidence/videos.json) · [Sai số neo và thời gian thoại](evidence/timing.json). Không kết luận PASS nghệ thuật từ QA máy.
 
 Xem một ID riêng ở tốc độ gốc, không cần plate hoặc Blender, bằng `python play.py batches/15/MV2-363.npz /tmp/surprise.mp4`. File đích phải mới. Chạy lệnh từ motion_v2. Trình xem dùng NPZ, còn bộ dựng cảnh film.py lấy trực tiếp score liên tục để lấy mẫu dưới khung hình.
+
+## Lượt kiểm tra chuyển động 24 Hz
+
+Đường dẫn trong manifest và lệnh dưới đây tính từ motion_v2. Bộ kiểm tra giải trực tiếp mọi mẫu NPZ, không đo từ thông số chuyển động mong muốn. Ảnh lưới 12 Hz cũ là lịch sử trước sửa. Để dựng lại lô 01 và rà từng khung, chạy lần lượt:
+
+```sh
+python probe_tracks.py 1
+python reels.py 1
+python screen.py 1
+```
+
+Mỗi video motion.mp4 ghép 25 ID tuần tự ở tốc độ gốc. cuts.json dùng số khung từ 0, mốc cuối loại trừ key biên. screening.json ghi điểm kỹ thuật cho từng ID. Điều kiện bắt buộc gồm khớp SHA của NPZ, số mẫu, vị trí mốc, giải mã trọn MP4 854×480/24 fps yuv420p. Mỗi mục sau được 1 điểm, tổng 10. Ngưỡng do nhóm dựng chọn cho rig cao 1,63 m, chưa hiệu chuẩn với mocap.
+
+1. Xoay cổ tay hoặc đầu tối đa dưới 45°/khung.
+2. Dịch cổ tay dưới 150 mm/khung.
+3. Hơn 12 pixel đổi biên độ kênh xanh lục trên 18 trong vùng giữa hình thu về 320×180. Đã loại nhãn số.
+4. Ít nhất 4 khoảng khung liên tiếp có pixel đổi trên 9.
+5. Sai số neo cổ chân ≤2 mm.
+6. Không có bước xoay từ 65° trở lên.
+7. Không có bước cổ tay từ 230 mm trở lên.
+8. Tâm hai cổ tay cách nhau trên 55 mm.
+9. Mỗi bước đổi dưới 9.000 pixel có chênh lệch trên 22.
+10. Vùng giữa hình luôn có pixel sáng trên 75.
+
+Hai mức giới hạn tốc độ để tách dấu hiệu cần soi chậm khỏi giật rõ rệt. Kiểm tra này không loại trừ xuyên ngón tay, chuyển trọng tâm sai hoặc thiếu đạo cụ. Không dùng điểm kỹ thuật để cấp PASS nghệ thuật.

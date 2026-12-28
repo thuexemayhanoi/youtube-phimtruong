@@ -26,3 +26,4 @@
 - Test V2 • 10/10 MP4 10s 480p24 đã giải mã. Đã sửa âm lượng, khung giáo, lớp nền, nhịp nhảy và áo, thêm bạn diễn. [Điểm và giới hạn](../../motion_v2/QA.md). Chưa cấp PASS sản xuất.
 - STTT-V2 • [V1/V2](../../motion_v2/evidence/compare.mp4) và [QA](../../motion_v2/QA.md). 15,000s, 360 frame mỗi bản, sửa thiếu trượng và áo cuối cảnh. QA máy đạt, chân thực 5/10, HOLD tích hợp.
 - Bàn giao • 20 lô, 500 NPZ, chưa duyệt riêng 500/500 trong cảnh. Giữ nguyên main. Duyệt cận theo Matrix, ưu tiên diễn viên, ánh sáng, vải và nước. Chạy lại python checks.py, diagnostics.py, verify.py trong motion_v2.
+- V2.1 • phát hiện bước xoay đầu/cổ tay trên 150° ở 286 ID. Đã sửa hệ trục cẳng tay, hướng khuỷu khi đưa tay cao và khoảng hở khi bắt chéo. Đo trên toàn bộ NPZ, bước xoay lớn nhất 56,15°, khoảng cách hai cổ tay tối thiểu 62,58 mm. 9/9 bài checks.py đạt. Bản trước lưu ở motion_v2/evidence/rig-before.json.

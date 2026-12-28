@@ -109,6 +109,17 @@ def solve(c):
             c.get("nod", 0) * 0.65, c.get("look", 0) * 0.65, c.get("tilt", 0) * 0.65
         ),
     )
+    # Separate crossing wrists along depth, without changing the shoulder span.
+    # The offset is symmetric, continuous and confined to a close pass.
+    left = np.asarray(c.get("l-wrist", [0.065, -0.445, 0.115]))
+    right = np.asarray(c.get("r-wrist", [0.065, -0.445, 0.115]))
+    dx = J["l-shoulder"][0] - J["r-shoulder"][0] + left[0] + right[0]
+    proximity = dx * dx + (left[1] - right[1]) ** 2
+    clearance = (
+        0.046
+        * max(0, 1 - proximity / 0.0144) ** 2
+        * max(0, 1 - ((left[2] - right[2]) / 0.075) ** 2) ** 2
+    )
     for side, s in [("l", 1), ("r", -1)]:
         k = side + "-"
         for leg in [True, False]:
@@ -133,7 +144,13 @@ def solve(c):
                 target = start + r @ (
                     np.asarray(c.get(k + "wrist", [0.065, -0.445, 0.115])) * [s, 1, 1]
                 )
-                pole = r @ np.array([s * c.get(k + "flare", 0.76), -1, -0.92])
+                target += s * clearance * r[:, 2]
+                # A raised hand passes close to the negative of a fixed pole.
+                # Relax the backward component as the arm rises.
+                lift = 0.5 + 0.5 * np.tanh(9 * (c.get(k + "wrist", [0, 0])[1] - 0.02))
+                pole = r @ np.array(
+                    [s * c.get(k + "flare", 0.76), -1, -0.92 + lift * 0.89]
+                )
             mid, end = ik(start, target, pole, np.linalg.norm(u), np.linalg.norm(v))
             if leg:
                 upper = align(r @ u, mid - start) @ r
@@ -144,8 +161,10 @@ def solve(c):
             else:
                 # Match the flexion plane of the bind elbow to that of the posed arm.
                 bindpole = -v
-                upper = frame(mid - start, pole) @ frame(u, bindpole).T
-                lower = frame(end - mid, pole) @ frame(v, u).T
+                upper = frame(mid - start, mid - end) @ frame(u, bindpole).T
+                # Use the same bend plane for both segments. Reprojecting
+                # the pole onto each segment flips roll when it passes the pole.
+                lower = frame(end - mid, mid - start) @ frame(v, u).T
                 distal = lower @ angles(
                     0, c.get(k + "roll", 0) * s, c.get(k + "flex", 0) * s
                 )
@@ -199,15 +218,14 @@ def expression(c):
     return np.array([blend[q] for q in SHAPES], dtype="f")
 
 
-def skin(transforms, c):
+def skin(transforms, c, vertices=V):
     # Vectorized linear blend skinning. Keep only the nonzero influences.
     matrices = np.array([np.column_stack(transforms[b]) for b in BONES], dtype="f")
-    bind = V.copy()
+    bind = vertices.copy()
     expr = expression(c)
     for i in np.nonzero(expr)[0]:
         idx, delta = morphs[i]
         bind[idx] += expr[i] * delta
-    result = np.empty_like(V)
     m = weight_matrix @ matrices.reshape(len(BONES), 12)
     return np.einsum("ijk,ik->ij", m.reshape(-1, 3, 4)[:, :, :3], bind) + m[:, 3::4]
 

@@ -139,12 +139,14 @@ void main(){
 
 
 class Stage:
+    fragment_shader = FRAG
+
     def __init__(self, w=854, h=480, samples=4):
         ctx = self.ctx = gl.create_standalone_context(backend="egl")
         self.size = w, h
         self.fb = ctx.simple_framebuffer((w, h), samples=samples)
         self.out = ctx.simple_framebuffer((w, h))
-        self.p = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
+        self.p = ctx.program(vertex_shader=VERT, fragment_shader=self.fragment_shader)
         self.vbo = ctx.buffer(reserve=120000 * 48)
         self.ibo = ctx.buffer(reserve=4000000)
         self.vao = ctx.vertex_array(
@@ -193,7 +195,7 @@ class Stage:
     def actor(self, c, blue=False):
         t = solve(c)
         self.pose = t
-        v = skin(t, c)
+        v = skin(t, c, self.bind_vertices(blue))
         self.mesh(v, TRI, [-1, float(blue), 0], normals(v, TRI), V)
         h = t["head"]
         rot = h[0]
@@ -231,6 +233,20 @@ class Stage:
             head([s * 0.076, 1.477, 0.046], [0.004, 0.009, 0.005], gold)
         head([0, 1.443, 0.112], [0.025, 0.016, 0.013], [0.115, 0.036, 0.029])
         head([0, 1.448, 0.125], [0.019, 0.005, 0.008], [0.75, 0.68, 0.57])
+        self.wardrobe(t, head, dark, gold, blue, c)
+        p = self.p
+        for label, key in [
+            ("root", "pelvis"),
+            ("footL", "l-ankle"),
+            ("footR", "r-ankle"),
+        ]:
+            p[label].value = tuple(point(t[key], J[key]))
+        return t
+
+    def bind_vertices(self, blue):
+        return V
+
+    def wardrobe(self, t, head, dark, gold, blue, c):
         head([0, 1.568, 0.031], [0.088, 0.073, 0.106], dark, 18)
         head([0, 1.589, 0.026], [0.092, 0.011, 0.111], gold)
         head([0, 1.652, 0.008], [0.045, 0.047, 0.048], dark)
@@ -248,14 +264,9 @@ class Stage:
                 gold,
                 spine[0],
             )
-        p = self.p
-        for label, key in [
-            ("root", "pelvis"),
-            ("footL", "l-ankle"),
-            ("footR", "r-ankle"),
-        ]:
-            p[label].value = tuple(point(t[key], J[key]))
-        return t
+
+    def shadow_pass(self, count, target):
+        pass
 
     def draw(self, eye, target, lens=55, bg=None, aperture=0):
         w, h = self.size
@@ -282,6 +293,7 @@ class Stage:
         self.vbo.write(np.concatenate(self.v).tobytes())
         idx = np.concatenate(self.f).astype("i")
         self.ibo.write(idx.tobytes())
+        self.shadow_pass(idx.size, np.asarray(target))
         self.vao.render(vertices=idx.size)
         self.ctx.copy_framebuffer(self.out, self.fb)
         im = Image.frombytes("RGBA", self.size, self.out.read(components=4)).transpose(

@@ -67,6 +67,17 @@ class Engine(unittest.TestCase):
             float(np.diff(heights, 2)[0]) / (0.1 * p.seconds) ** 2, -9.81, delta=0.03
         )
 
+    def test_roll_and_wrist_crossings(self):
+        from probe_tracks import audit
+        import json
+
+        for i in [13, 19, 32, 115, 205, 272, 283, 293, 302, 322, 464, 470, 484]:
+            batch = Path("batches") / f"{(i-1)//25+1:02}"
+            record = json.loads((batch / "manifest.json").read_text())[(i - 1) % 25]
+            m = audit(record)
+            self.assertLess(m["rotation_deg"], 65, record["id"])
+            self.assertGreater(m["separation_mm"], 55, record["id"])
+
     def test_sole(self):
         self.assertLess(abs(float(skin(solve(REST), REST)[:, 1].min())), 0.003)
 
