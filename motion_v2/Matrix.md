@@ -19,3 +19,4 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 |13|MV2-301 – MV2-325|325|[25 track](batches/13/manifest.json)|[MP4](batches/13/index.mp4)|[HOLD](batches/13/QA.md)|
 |14|MV2-326 – MV2-350|350|[25 track](batches/14/manifest.json)|[MP4](batches/14/index.mp4)|[HOLD](batches/14/QA.md)|
 |15|MV2-351 – MV2-375|375|[25 track](batches/15/manifest.json)|[MP4](batches/15/index.mp4)|[HOLD](batches/15/QA.md)|
+|16|MV2-376 – MV2-400|400|[25 track](batches/16/manifest.json)|[MP4](batches/16/index.mp4)|[HOLD](batches/16/QA.md)|
