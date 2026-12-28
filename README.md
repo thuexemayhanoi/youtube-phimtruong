@@ -1,6 +1,6 @@
 # youtube-phimtruong
 
-Kho tài sản và đạo cụ cho 4 phim trường AI, phục vụ sản xuất phim YouTube nguyên bản. Giai đoạn V1 ưu tiên tài sản thực sự sử dụng được, có kiểm thử và tái sử dụng; chưa mở rộng lên 8.000 tài sản.
+Kho tài sản và đạo cụ cho 4 phim trường AI, phục vụ sản xuất phim YouTube nguyên bản. V1 800 tài sản đã hoàn thành; từ 2026-12-28 mở rộng lên **8.000 tài sản** (mỗi phim trường +1.800, tổng 2.000/phim trường) theo [kế hoạch mở rộng](docs/EXPANSION_8000.md). Pilot VN 120 ID giữ riêng.
 
 **Hướng dẫn bắt buộc cho agent:** [AGENTS.md](AGENTS.md).
 
@@ -42,7 +42,7 @@ Phim thử nghiệm **45 phút**, phong cách phim chưởng/sử thi Việt Nam
 
 ## Master Matrix tài sản
 
-Phân bổ khởi điểm cho mỗi phim trường; có thể điều chỉnh trong cùng phim trường theo nhu cầu kịch bản, nhưng phải giữ tổng 800 tài sản V1.
+Phân bổ V1 cho mỗi phim trường (đã hoàn thành 800).
 
 | Nhóm tài sản | Mỗi phim trường | Tổng 4 phim trường |
 |---|---:|---:|
@@ -89,3 +89,21 @@ Giữ nguyên sáng tạo riêng của từng phim trường; không sao chép n
 ## Agent Skills chuyên ngành điện ảnh
 - 64 skill thuộc 8 bộ phận và 8 bộ định tuyến; [danh mục](docs/SKILL_REGISTRY.md), [tổ chức](docs/STUDIO_ORGANIZATION.md), [QA hợp đồng](qa/SKILL_CONTRACT_MATRIX.csv), [audit nguồn](docs/skill-research/PINNED_SOURCE_AUDIT.md).
 - Không cần cài plugin; đọc AGENTS.md. QA contract offline, riêng media test CPU nhỏ; không render hàng loạt hoặc thay đổi tài sản sẵn có.
+
+## Master Matrix mở rộng 8.000 (2026-12-28)
+
+Mỗi phim trường thêm đúng 1.800 ID nối tiếp số V1, tổng 2.000/phim trường, 8.000 toàn hệ; pilot Sơn Tinh – Thủy Tinh 120 ID giữ riêng.
+
+| Nhóm | Thêm mỗi phim trường | Dải ID |
+|---|---:|---|
+| Nhân vật (CH) | 260 | CH-031..290 |
+| Trang phục/phụ kiện (CO) | 260 | CO-031..290 |
+| Bối cảnh (EN) | 260 | EN-031..290 |
+| Đạo cụ/phương tiện (PR) | 340 | PR-041..380 |
+| Chuyển động/diễn xuất (MO) | 340 | MO-041..380 |
+| Hiệu ứng hình ảnh (FX) | 160 | FX-021..180 |
+| Camera/ánh sáng (CL) | 80 | CL-001..080 |
+| Âm thanh/ambience (AU) | 100 | AU-011..110 |
+| **Tổng thêm** | **1.800** | |
+
+Tài sản mới lưu trực tiếp `assets/<studio>/` trên GitHub (WebP 1280×720, alpha nén, audio ngắn), không Google Drive. Chi tiết: [docs/EXPANSION_8000.md](docs/EXPANSION_8000.md).

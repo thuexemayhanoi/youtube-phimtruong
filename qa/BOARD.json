@@ -1,14 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex",
-   "batch": "vn-wc-matrix-7000",
-   "ids": [
-    "VN-WC-MASTER-MATRIX-7000"
-   ],
-   "at": 1798444801.174
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -51,6 +42,22 @@
    ],
    "note": "Đã dựng MP4 15 giây 720p24 từ ảnh/âm thanh repo. Technical PASS; cinematic motion HOLD (2.5D keyframe mesh, chưa có diễn xuất rig/AI thật). Chỉ là preview, không đổi manifest tài sản.",
    "done": "2026-12-28 13:37"
+  },
+  {
+   "agent": "muse-expansion8000",
+   "batch": "expansion-plan+us-first-200",
+   "ids": [
+    "US-CH-031..055",
+    "US-CO-031..055",
+    "US-EN-031..055",
+    "US-PR-041..065",
+    "US-MO-041..065",
+    "US-FX-021..045",
+    "US-CL-001..025",
+    "US-AU-011..035"
+   ],
+   "note": "Phase1: plan 7200 IDs + 200 US PASS QA avg 8.96; binary staged assets/us-expansion pending GitHub binary push approval",
+   "done": "2026-12-28"
   }
  ]
 }

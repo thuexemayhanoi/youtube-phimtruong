@@ -2,7 +2,7 @@
 
 ## 1. Phạm vi và mục tiêu
 - Đọc README.md, Asset Bible/Master Matrix và checkpoint mới nhất trước khi làm. Tiếp tục từ ID chưa đạt; không khởi động lại, không làm trùng tài sản.
-- Giữ mục tiêu V1: 800 tài sản, 4 phim trường (US/CN/KR/UK), 200 mỗi phim trường; QA 7–10/10. Pilot Việt Nam **Sơn Tinh – Thủy Tinh, 45 phút**, có 120 ID riêng theo `docs/pilots/SON_TINH_THUY_TINH_ASSETS.md`, không tính trùng vào 800.
+- Mục tiêu hiện tại (cập nhật 2026-12-28, chủ repo duyệt): mở rộng từ 800 V1 lên **8.000 tài sản** — US/CN/KR/UK mỗi phim trường thêm đúng 1.800 ID (tổng 2.000/phim trường); QA 7–10/10. Kế hoạch: `docs/EXPANSION_8000.md`. Pilot Việt Nam **Sơn Tinh – Thủy Tinh, 45 phút**, có 120 ID riêng theo `docs/pilots/SON_TINH_THUY_TINH_ASSETS.md`, không tính trùng vào 800.
 - Hiện ưu tiên xây tài sản và thử nghiệm engine, chưa tự render phim dài hàng loạt.
 
 ## 2. Chuẩn điện ảnh chân thực (Photorealistic Cinematic)
@@ -31,8 +31,8 @@
 - Mỗi ID có manifest: mã, phim trường, loại, phiên bản, nguồn/quyền, đường dẫn thực, chi phí, trạng thái, điểm và bằng chứng QA. Chỉ tính tài sản thực được kiểm thử. CONCEPT không đồng nghĩa tài sản animation hoàn chỉnh.
 - Kiểm tra riêng các trục: chân thực/giải phẫu, vật liệu/bối cảnh, camera, ánh sáng, chuyển động/diễn xuất, VFX, nhất quán, âm thanh nếu có và khả năng chạy CPU. Mục tiêu từ 7/10, ưu tiên 8–9; lỗi nghiêm trọng (đổi mặt, lỗi tay/chân, nhấp nháy, trượt chân, sai continuity, mất âm thanh) hoặc trục áp dụng dưới 7 đều HOLD cho đến khi sửa và kiểm lại. Không tự gán điểm khi chưa có bằng chứng.
 - Trước khi sản xuất phim 45 phút, dựng bản test nguyên bản 20–30 giây gồm vài shot: toàn cảnh môi trường, nhân vật chuyển động/cận mặt và hiệu ứng nước/đất; có chuyển cảnh, âm thanh, continuity. Kiểm thử 480p trước để xác minh pipeline nếu tài nguyên hạn chế, thử 720p khi khả thi; chỉ mở rộng sau QA.
-- Làm theo lô 20–30 ID; kiểm tra và cập nhật Matrix/checkpoint sau mỗi lô. Giữ nguyên PASS đã có, commit theo lô, không phân loại tài sản chưa có thành PASS. Không tự mở rộng 8.000 tài sản hay triển khai render hàng loạt phim dài trước khi được duyệt.
-- Lưu mã nguồn, metadata, cấu hình, QA và checkpoint trên repo; media nặng lưu Drive khi có quyền/kết nối, ghi đường dẫn thật trong manifest. Không tự mua thêm quota.
+- Làm theo lô 20–30 ID; kiểm tra và cập nhật Matrix/checkpoint sau mỗi lô. Giữ nguyên PASS đã có, commit theo lô, không phân loại tài sản chưa có thành PASS. Không triển khai render hàng loạt phim dài; mở rộng 8.000 đã được chủ repo duyệt 2026-12-28 theo `docs/EXPANSION_8000.md`.
+- Lưu mã nguồn, metadata, cấu hình, QA và checkpoint trên repo. **Tài sản mở rộng mới lưu trực tiếp `assets/<studio>/` trên GitHub, không lưu Google Drive** (tối ưu WebP 1280×720/alpha nén/audio ngắn). Media V1 cũ giữ nguyên. Không tự mua thêm quota.
 
 ## 5. Nguyên tắc báo cáo
 - Nêu rõ kết quả thực tế, PASS/HOLD, phần còn thiếu, cấu hình render và lỗi cần sửa. Không báo cáo đã render, đã tạo đủ tài sản hay đạt điểm nếu chưa kiểm tra.
@@ -67,3 +67,12 @@
 - Chạy từ gốc repo. Mã thoát: 0 đạt, 1 có lỗi phải sửa, 2 gọi sai. Dùng nhiều nhất: `asset_audit.py`, `shot_check.py`, `film_qa.py`, `gate.py`.
 - **Trước khi nhận việc:** `git fetch`, rồi `python3 skills/producer/checkpoint-manifest/scripts/checkpoint.py claim --agent <tên> --batch <lô> --ids <ID…>` và push `qa/BOARD.json`. Ngày 27/12 hai phiên đã làm trùng cả lô skill vì thiếu bước này.
 - Sửa công cụ: `python3 qa/prepare_media.py -h` để dựng thư mục media thử từ `assets/`, rồi chạy `qa/run_tool_tests.py --media <thư mục>`. Không sửa `skills/_vendor/`. Phần dùng chung ở `skills/_shared/studio.py`.
+
+## 10. Mở rộng 8.000 tài sản (2026-12-28)
+- Thêm đúng 7.200 ID: US/CN/KR/UK mỗi studio +1.800; pilot VN-STTT 120 ID giữ riêng, không tính vào 8.000.
+- Hệ ID nối tiếp số V1, chống trùng: CH-031..290, CO-031..290, EN-031..290, PR-041..380, MO-041..380, FX-021..180, CL-001..080, AU-011..110 (tiền tố studio tương ứng).
+- Phân bổ mỗi studio: CH 260, CO 260, EN 260, PR 340, MO 340, FX 160, CL 80, AU 100 = 1.800.
+- Manifest kế hoạch: `docs/studios/manifest-<studio>-expansion.json` (7.200 tên nguyên bản, kiểm tra tự động 0 trùng ID/tên với 800 V1).
+- Sản xuất lô 20–30, QA ảnh tĩnh riêng với QA chuyển động; keyframe không phải real-motion PASS (MOTION-HOLD/KEYFRAME-READY). QA ≥7, ưu tiên 8–9, dưới 7 sửa 1 lần hoặc HOLD.
+- File thực tài sản mới vào `assets/<studio>/` trên GitHub kèm manifest + bằng chứng QA, commit/push sau mỗi lô đạt QA; đồng bộ trước push, không force-push. Không lưu tài sản mới trên Google Drive. Không mua API/credit, không render phim dài hàng loạt.
+- Trước khi nhận lô: claim `qa/BOARD.json` theo mục 9 để tránh trùng phiên.
