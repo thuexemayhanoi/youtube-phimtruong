@@ -26,3 +26,5 @@ Mỗi mã mở sheet gốc có hình toàn thân chính diện, hướng chếch
 ## Dữ liệu thiếu
 
 Không có chiều cao đo thực hoặc cặp nghiêng chuẩn ±90° cho từng vai. Sheet cho phép đối chiếu trước và 3/4, không đủ để khẳng định sau gáy. Lưới V2 cỡ 1,63 m là đơn vị thử chung cho hai vai chính. Góc quay bổ sung từ lưới phải ghi rõ là giả thuyết 3D, không nâng thành ảnh chuẩn. Chưa dựng các vai 003–011 trong năm bài thử. Đối chiếu MO-011/012 khi hành động, ưu tiên CH nếu xung đột. Giữ nguyên CH-012 và CH-014 HOLD.
+
+[Turntable hai vai](../../cinematic_v3/evidence/geometry.jpg) bổ sung hai góc nghiêng bằng lưới 3D. Hàng ActorStage là giả thuyết V3 dùng để kiểm hình khối. Đối chiếu lại với ảnh gốc nếu sau này có ảnh nghiêng thật.
