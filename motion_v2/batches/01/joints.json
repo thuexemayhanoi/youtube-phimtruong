@@ -1,0 +1,177 @@
+{
+ "MV2-001": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 0.32,
+  "hand_step_mm": 0.74,
+  "separation_mm": 482.1,
+  "face_span": 0.9
+ },
+ "MV2-002": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 8.95,
+  "hand_step_mm": 98.1,
+  "separation_mm": 492.1,
+  "face_span": 0.0
+ },
+ "MV2-003": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 8.95,
+  "hand_step_mm": 89.4,
+  "separation_mm": 492.1,
+  "face_span": 0.0
+ },
+ "MV2-004": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 8.95,
+  "hand_step_mm": 89.22,
+  "separation_mm": 492.1,
+  "face_span": 0.0
+ },
+ "MV2-005": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 8.95,
+  "hand_step_mm": 89.77,
+  "separation_mm": 492.1,
+  "face_span": 0.0
+ },
+ "MV2-006": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 13.81,
+  "hand_step_mm": 166.36,
+  "separation_mm": 466.1,
+  "face_span": 0.0
+ },
+ "MV2-007": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 7.08,
+  "hand_step_mm": 14.69,
+  "separation_mm": 482.1,
+  "face_span": 0.0
+ },
+ "MV2-008": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 12.16,
+  "hand_step_mm": 25.38,
+  "separation_mm": 482.1,
+  "face_span": 0.0
+ },
+ "MV2-009": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 5.82,
+  "hand_step_mm": 18.35,
+  "separation_mm": 465.54,
+  "face_span": 0.0
+ },
+ "MV2-010": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 5.82,
+  "hand_step_mm": 18.35,
+  "separation_mm": 465.54,
+  "face_span": 0.0
+ },
+ "MV2-011": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 29.11,
+  "hand_step_mm": 85.73,
+  "separation_mm": 112.15,
+  "face_span": 0.0
+ },
+ "MV2-012": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 14.96,
+  "hand_step_mm": 73.22,
+  "separation_mm": 112.17,
+  "face_span": 0.0
+ },
+ "MV2-013": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 28.71,
+  "hand_step_mm": 96.48,
+  "separation_mm": 473.14,
+  "face_span": 0.63
+ },
+ "MV2-014": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 30.03,
+  "hand_step_mm": 90.84,
+  "separation_mm": 474.69,
+  "face_span": 0.63
+ },
+ "MV2-015": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 30.03,
+  "hand_step_mm": 90.84,
+  "separation_mm": 232.2,
+  "face_span": 0.0
+ },
+ "MV2-016": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 27.72,
+  "hand_step_mm": 78.95,
+  "separation_mm": 192.53,
+  "face_span": 0.0
+ },
+ "MV2-017": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 14.7,
+  "hand_step_mm": 74.99,
+  "separation_mm": 207.92,
+  "face_span": 0.0
+ },
+ "MV2-018": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 8.47,
+  "hand_step_mm": 38.86,
+  "separation_mm": 172.24,
+  "face_span": 0.0
+ },
+ "MV2-019": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 22.26,
+  "hand_step_mm": 90.56,
+  "separation_mm": 108.96,
+  "face_span": 0.63
+ },
+ "MV2-020": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 13.63,
+  "hand_step_mm": 58.0,
+  "separation_mm": 427.8,
+  "face_span": 0.0
+ },
+ "MV2-021": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 5.6,
+  "hand_step_mm": 37.34,
+  "separation_mm": 232.23,
+  "face_span": 0.0
+ },
+ "MV2-022": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 6.64,
+  "hand_step_mm": 36.91,
+  "separation_mm": 225.77,
+  "face_span": 0.0
+ },
+ "MV2-023": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 15.93,
+  "hand_step_mm": 82.09,
+  "separation_mm": 227.34,
+  "face_span": 0.0
+ },
+ "MV2-024": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 15.93,
+  "hand_step_mm": 77.81,
+  "separation_mm": 73.81,
+  "face_span": 0.0
+ },
+ "MV2-025": {
+  "ankle_mm": 0.0,
+  "rotation_deg": 15.44,
+  "hand_step_mm": 74.99,
+  "separation_mm": 453.29,
+  "face_span": 0.0
+ }
+}
