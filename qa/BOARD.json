@@ -1,5 +1,22 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex-v3",
+   "batch": "STTT-V3",
+   "ids": [
+    "STTT-V3-AUDIO",
+    "STTT-V3-AUDIT",
+    "STTT-V3-CAST",
+    "STTT-V3-MOTION",
+    "STTT-V3-TEST-01",
+    "STTT-V3-TEST-02",
+    "STTT-V3-TEST-03",
+    "STTT-V3-TEST-04",
+    "STTT-V3-TEST-05"
+   ],
+   "at": 1798449512.6617858
+  }
+ ],
  "log": [
   {
    "agent": "codex",
