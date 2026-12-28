@@ -15,3 +15,4 @@
 - [11 · MV2-251 – MV2-275](../../motion_v2/batches/11/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 454 pixel. HOLD. Kiểm hình dáng bàn tay.
 - [12 · MV2-276 – MV2-300](../../motion_v2/batches/12/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 569 pixel. HOLD. Duyệt hướng ngón trỏ trong cảnh.
 - [13 · MV2-301 – MV2-325](../../motion_v2/batches/13/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 141 pixel. HOLD. Duyệt cả nhịp mắt và đầu.
+- [14 · MV2-326 – MV2-350](../../motion_v2/batches/14/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 534 pixel. HOLD. Gắn bối cảnh trò chuyện.
