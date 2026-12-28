@@ -22,3 +22,4 @@
 - [18 · MV2-426 – MV2-450](../../motion_v2/batches/18/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 1482 pixel. HOLD. Kiểm chuyển tải trọng sau nhảy.
 - [19 · MV2-451 – MV2-475](../../motion_v2/batches/19/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 494 pixel. HOLD. Đồng bộ hiệu ứng theo nhịp tay.
 - [20 · MV2-476 – MV2-500](../../motion_v2/batches/20/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 728 pixel. HOLD. Kiểm va chạm phục trang.
+- Blender 4.3.2 • export.py đã ghi và kiểm tra walk.blend, surprise.blend. Giới hạn retarget xem motion_v2/README.md. Tách stage.py và plates.py. Lượt đầu thấy hở mắt, áo bật, gãy nhịp nhảy, âm thoại −17,5 LUFS. Đã sửa và dựng lại để soát.

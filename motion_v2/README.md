@@ -28,3 +28,30 @@ python review.py 1 20
 ```
 
 Audit so khớp từng đôi trên 17 mốc thời gian chuẩn hóa bằng 1 − cosine của dịch chuyển khớp, hướng đầu, biến dạng mặt, ánh mắt và vũ khí. Chặn <0,002. Sau khi chỉnh 7 cặp, cặp duy nhất dưới 0,01 là đi và chạy (002/006, khác pha bay và quỹ đạo tay). Không dùng tốc độ hay tên để phân biệt. Lưới MP4 kiểm nhanh nén mỗi score về 2 giây ở 12 mẫu/s, 5 hàng × 5 cột theo ID. Đây là chỉ mục chẩn đoán. Clip chứng minh 24 fps nằm riêng. pixels.json đếm pixel có biên độ thay đổi >22 trong ô sau giải mã. Phép thử này phát hiện ô tĩnh, không xác định ý nghĩa động tác hay gán điểm diễn xuất.
+
+## Blender 4.3
+
+Mở [walk.blend](evidence/walk.blend) hoặc [surprise.blend](evidence/surprise.blend), chọn Performer và chạy timeline. Tạo file mới từ bất kỳ ID nào:
+
+```sh
+python export.py batches/01/MV2-002.npz /tmp/my-walk.blend
+```
+
+Exporter gọi Blender ở chế độ nền, tạo hệ 46 xương cha con, nhóm đỉnh, modifier Armature, action FK sau khi giải IK, 17 shape key và action mặt. Chuyển Y lên thành Z lên, +Z trước thành −Y. Kiểm đầu xương ở khung cuối với ma trận Python (sai số <0,1 mm). Bản Blender phục vụ retarget và sửa đường cong. Vật liệu là màu nháp. Mắt rời, hướng con ngươi, vũ khí, tóc, vạt áo, ánh sáng và môi trường của stage.py chưa chuyển sang Blender. Không phải rig IK tương tác trong Blender.
+
+## Cảnh thử
+
+Từ thư mục motion_v2 với assets/vn-sttt đã checkout đầy đủ. Cần FFmpeg kèm drawtext, libx264, Mesa EGL OpenGL 3.3. Trên máy nhiều nhân có thể giới hạn LP_NUM_THREADS=3 và OPENBLAS_NUM_THREADS=1. Gói espeakng-loader chỉ cần khi dựng thoại. Các lệnh render ghi lại evidence, hãy dùng bản sao nếu muốn giữ nguyên bằng chứng.
+
+```sh
+python film.py 1 2 3 4 5 6 7 8 9 10
+python film.py 11
+sh compare.sh
+python diagnostics.py
+python verify.py
+```
+
+- 3D chạy bằng Python, NumPy, SciPy và ModernGL, renderer thử Mesa llvmpipe. Không gọi API. Rig 3D dùng dữ liệu riêng. physics.py giải chuỗi Verlet cho tóc và vải, mặt nước dạng hàm sóng, hạt bắn và đá va chạm mặt nước/sàn. Không mô phỏng chất lỏng thể tích hay va chạm toàn thân. Điều khiển vũ khí theo tay phải.
+- 2.5D dùng plates.py để cắt cảnh nền, làm mờ và dịch lớp sau. Bộ dựng 2.5D V1 giữ nguyên tại docs/pilots/render_sttt_test15.py. Chỉ ghép hình khi dựng, không suy xương từ ảnh. Nguồn nội bộ CL-001/002, FX-002/005/008/016/019, âm thanh V1 (AU-001/002/004 và SFX), không thêm nhạc.
+- Quay 854×480 gốc, không upscale. Camera 3D, DOF xấp xỉ bằng độ sâu với 04/05/10 và cận pilot, blur chuyển động bằng 2 mẫu cách 1/96 giây ở 07/08/10. Scene 03 cắt sang bộ bậc xuống ở giây 5, scene 08 đổi vũ khí ở giây 5. 09 clip không tiếng dành để kiểm hình. Thoại thử 05 và pilot có âm thanh.
+- [QA](QA.md) · [Số đo từng file](evidence/videos.json) · [Sai số neo và thời gian thoại](evidence/timing.json). Không kết luận PASS nghệ thuật từ QA máy.

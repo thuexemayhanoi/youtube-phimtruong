@@ -3,7 +3,7 @@ from math import pi
 
 
 def weapon(s, t, c, kind):
-    if kind not in ["sword", "spear", "staff"]:
+    if kind not in ["sword", "spear", "staff", "river", "mountain"]:
         return
     h = t["r-hand"]
     center = point(h, J["r-hand"] * 0.25 + J["r-finger-3-1"] * 0.75)
@@ -26,6 +26,19 @@ def weapon(s, t, c, kind):
         part(0.225, 0.021, 0.74, wood)
         for d in [-0.45, 0.18, 0.79, 0.9]:
             part(d, 0.024, 0.029, gold)
+        if kind in ("mountain", "river"):
+            tip = center + axis * 0.965
+            s.ell(tip, [0.093, 0.122, 0.093], gold, orientation, 12)
+            s.ell(
+                tip + axis * 0.073,
+                [0.076, 0.087, 0.076],
+                [0.06, 0.72, 0.89] if kind == "river" else [0.99, 0.41, 0.09],
+                orientation,
+                12,
+            )
+            for a in range(0, 360, 45):
+                ray = orientation @ angles(0, a)[:, 0]
+                s.rod(tip + ray * 0.076, tip + axis * 0.141 + ray * 0.116, 0.017, gold)
         if kind == "spear":
             s.ell(center + axis * 1.03, [0.047, 0.14, 0.016], steel, orientation)
     s.ell(center - axis * 0.198, 0.028, gold)

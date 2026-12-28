@@ -106,6 +106,19 @@ void main(){
     gloss=.05;
   }
   c+=grain*.026;
+ }else if(C.b<-.5){
+  // River surface. Flow the short waves on the long-wave displacement mesh.
+  vec2 uv=P.xz;
+  float t=Q.y;
+  vec2 shift=vec2(uv.x+.12*sin(9.*uv.y+t*3.),uv.y-.37*t);
+  float a=sin(dot(shift,vec2(26.,37.))+sin(26.*uv.y-t*8.));
+  float b=cos(dot(shift,vec2(-57.,63.))+a*2.5);
+  n=normalize(n+vec3(.105*a+.06*b,0.,.11*b+.05*a));
+  float fres=pow(1.-clamp(dot(v,n),0.,1.),3.);
+  c=mix(vec3(.053,.202,.21),vec3(.57,.68,.735),.06+.84*fres);
+  float crest=smoothstep(.037,.095,C.r+.013*a+.009*b);
+  c=mix(c,vec3(.82,.865,.866),crest*(.5+.45*a));
+  gloss=.52;
  }else if(C.g<-.5){
   vec2 u=P.xz;
   float grid=sin(u.x*3.14159)*sin(u.y*3.14159);
@@ -244,7 +257,7 @@ class Stage:
             p[label].value = tuple(point(t[key], J[key]))
         return t
 
-    def draw(self, eye, target, lens=55, bg=None):
+    def draw(self, eye, target, lens=55, bg=None, aperture=0):
         w, h = self.size
         eye = np.array(eye)
         z = unit(eye - target)
@@ -274,8 +287,19 @@ class Stage:
         im = Image.frombytes("RGBA", self.size, self.out.read(components=4)).transpose(
             Image.Transpose.FLIP_TOP_BOTTOM
         )
+        if aperture:
+            # Reconstruct view distance from the resolved depth attachment.
+            depth = np.frombuffer(
+                self.out.read(attachment=-1, components=1, dtype="f4"), dtype="f"
+            ).reshape(h, w)[::-1]
+            diopter = (1.002 - (depth * 2 - 1)) / 0.06006
+            focus = 1 / np.linalg.norm(eye - target)
+            amount = np.clip(abs(diopter - focus) * aperture, 0, 1)
+            mask = Image.fromarray((amount * 255).astype("uint8")).filter(
+                ImageFilter.GaussianBlur(1)
+            )
+            im = Image.composite(im.filter(ImageFilter.GaussianBlur(2.4)), im, mask)
         self.clear()
         if bg is not None:
             im = Image.composite(im, bg, im)
         return im.convert("RGB")
-
