@@ -9,3 +9,4 @@
 - P7 Tạo địa hình có chiều sâu, sóng vỡ, đá, bụi tiếp đất và đèn chớp đồng bộ
 - P8 Trộn 55 giây stereo theo 38 mốc chân, 4 mốc va trượng và 70 sự kiện thoại
 - P9 Dựng 5 cảnh 720p, sửa tóc và trâm, dựng lại thoại 1080p
+- P9 Xuất cuộn 55 giây và bản V1/V2.1/V3 cùng mốc 360 khung
