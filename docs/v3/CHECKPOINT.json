@@ -1,6 +1,27 @@
 {
-  "phase": 11,
+  "branch": "upgrade-photoreal-cinematic-v3",
+  "base_v2": "e0dad5644d25e4bd88cc0e4b343ace60be3155eb",
+  "main_at_audit": "de74d021ce8a82019834c3a42be31e8b6044a2b3",
+  "main_last_observed": "09e5fd43b07461879b59de7ed3251143e4640079",
+  "phase": 12,
   "status": "HOLD",
-  "source": "e0dad56",
-  "next": "Xác nhận tệp trên nhánh và lưu giới hạn"
+  "scope": "V3 prototype review only",
+  "motion_production": {"PASS": 0, "HOLD": 500, "FAIL": 0},
+  "inspected_files": {"content": 757, "git_metadata_only": 1234},
+  "upgraded_prototypes": ["VN-STTT-CH-001", "VN-STTT-CH-002", "VN-STTT-PR-001", "VN-STTT-PR-002"],
+  "clips": {"PASS": 0, "HOLD": 5, "frames": 1320, "fps": 24, "seconds": 55},
+  "evidence": "cinematic_v3/evidence/qa/movies.json",
+  "review": "docs/v3/QA.md",
+  "gate": "docs/v3/QA_REPORT.csv",
+  "render": "docs/v3/RENDER_GUIDE.md",
+  "reviewed_delivery_commit": "2e84c1f",
+  "paid_api_spend": 0,
+  "merge_authorized": false,
+  "long_film_authorized": false,
+  "next": [
+    "Prioritize CH-001 dialogue and CH-002 summoning close-up. Keep 03-before.mp4 and 1080p reference. Obtain verified profiles or an approved photoreal asset with independent facial shapes.",
+    "Fix collar, hair inertia, eyelid contour, articulated fingers, cloth contacts, strike recoil and water crest. Test selected shots before replacing reviewed outputs.",
+    "Record expressive Vietnamese speech with appropriate rights. Re-align events to that take and listen in stereo. No voice cloning or paid generation assumed.",
+    "Review every applicable threshold including identity >= 8 and realism >= 7.5. Rebuild only affected shots and aggregates. Do not declare any of the 500 motion IDs approved solely from technical metrics."
+  ]
 }

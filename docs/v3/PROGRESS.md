@@ -12,3 +12,4 @@
 - P9 Xuất cuộn 55 giây và bản V1/V2.1/V3 cùng mốc 360 khung
 - P10 Kiểm 1.320 khung, sửa thời lượng MP4 và đầu gối xuyên sàn, giữ HOLD 5 cảnh
 - P11 Kiểm cache theo SHA-256, 4 kiểm thử và một đoạn thử tỷ lệ 2,39 trên CPU
+- P12 Đối chiếu SHA-256 và thời lượng. Đã đẩy phim thử, bản ghép, chỉ số và hướng dẫn. Chưa đạt điều kiện nghiệm thu diễn viên. Không sửa tài sản V1 hoặc V2, không merge. [Checkpoint](CHECKPOINT.json) lưu thứ tự việc còn lại.

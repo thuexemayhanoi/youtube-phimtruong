@@ -1,22 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex-v3",
-   "batch": "STTT-V3",
-   "ids": [
-    "STTT-V3-AUDIO",
-    "STTT-V3-AUDIT",
-    "STTT-V3-CAST",
-    "STTT-V3-MOTION",
-    "STTT-V3-TEST-01",
-    "STTT-V3-TEST-02",
-    "STTT-V3-TEST-03",
-    "STTT-V3-TEST-04",
-    "STTT-V3-TEST-05"
-   ],
-   "at": 1798449512.6617858
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -120,6 +103,23 @@
    ],
    "note": "docs/checkpoints/motion-v2.md — V2.1 đã giải mã 500 ID, 10 test và pilot, HOLD tạo hình.",
    "done": "2026-12-28 09:17"
+  },
+  {
+   "agent": "codex-v3",
+   "batch": "STTT-V3",
+   "ids": [
+    "STTT-V3-AUDIO",
+    "STTT-V3-AUDIT",
+    "STTT-V3-CAST",
+    "STTT-V3-MOTION",
+    "STTT-V3-TEST-01",
+    "STTT-V3-TEST-02",
+    "STTT-V3-TEST-03",
+    "STTT-V3-TEST-04",
+    "STTT-V3-TEST-05"
+   ],
+   "note": "docs/v3/CHECKPOINT.json — 5 MP4, 55s, A/B/C, thoại 1080p. HOLD diễn viên, không merge.",
+   "done": "2026-12-28 14:32"
   }
  ]
 }
