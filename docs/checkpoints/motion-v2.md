@@ -8,3 +8,4 @@
 - [04 · MV2-076 – MV2-100](../../motion_v2/batches/04/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 498 pixel. HOLD. Kiểm nét ngón tay và hướng nhìn.
 - [05 · MV2-101 – MV2-125](../../motion_v2/batches/05/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 544 pixel. HOLD. Kiểm điểm chạm khi có đối thủ.
 - [06 · MV2-126 – MV2-150](../../motion_v2/batches/06/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 812 pixel. HOLD. Kiểm chỏ và cổ tay khi vung kiếm.
+- [07 · MV2-151 – MV2-175](../../motion_v2/batches/07/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 656 pixel. HOLD. Soát biên hình, tay cầm giáo.
