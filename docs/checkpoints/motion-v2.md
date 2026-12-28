@@ -5,3 +5,4 @@
 - [01 · MV2-001 – MV2-025](../../motion_v2/batches/01/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 186 pixel. HOLD. Kiểm thêm chân trụ và đạo cụ cầm nắm.
 - [02 · MV2-026 – MV2-050](../../motion_v2/batches/02/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 544 pixel. HOLD. Gắn vật thật để duyệt tiếp xúc.
 - [03 · MV2-051 – MV2-075](../../motion_v2/batches/03/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 497 pixel. HOLD. Kiểm hướng lực và khối lượng vật.
+- [04 · MV2-076 – MV2-100](../../motion_v2/batches/04/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 498 pixel. HOLD. Kiểm nét ngón tay và hướng nhìn.
