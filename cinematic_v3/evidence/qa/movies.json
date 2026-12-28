@@ -1,0 +1,196 @@
+[
+  {
+    "file": "evidence/test-01.mp4",
+    "frames": 240,
+    "fps": 24,
+    "seconds": 10.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "3183dcaf6767328d2a71bd3680277de7b7268ed8c205aa636c1f4ed85f65499b",
+    "max_pts_error_us": 0.33,
+    "wall_s": 90.813,
+    "python_peak_MiB": 327.0,
+    "unique_frames": 240,
+    "sampled": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      239
+    ],
+    "lowest_mean_luma": 62.784,
+    "largest_change": 68
+  },
+  {
+    "file": "evidence/test-02.mp4",
+    "frames": 240,
+    "fps": 24,
+    "seconds": 10.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "767dab79ca3cee0facd3ecdb5412de66ccffbbb23fdf4160a6e6e28c0139b784",
+    "max_pts_error_us": 0.33,
+    "wall_s": 262.057,
+    "python_peak_MiB": 647.4,
+    "unique_frames": 240,
+    "sampled": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      239
+    ],
+    "lowest_mean_luma": 91.795,
+    "largest_change": 150
+  },
+  {
+    "file": "evidence/test-03.mp4",
+    "frames": 240,
+    "fps": 24,
+    "seconds": 10.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "20285bce185baa2c05baee8f7ee7f95a4b8cde92c1b555e128770e6055eebb96",
+    "max_pts_error_us": 0.33,
+    "wall_s": 284.46,
+    "python_peak_MiB": 434.4,
+    "unique_frames": 240,
+    "sampled": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      239
+    ],
+    "lowest_mean_luma": 84.442,
+    "largest_change": 72
+  },
+  {
+    "file": "evidence/test-04.mp4",
+    "frames": 240,
+    "fps": 24,
+    "seconds": 10.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "8344a150292d26c34d2a6ad800e177b02fffc51b738b0e9cbe10f881925410bb",
+    "max_pts_error_us": 0.33,
+    "wall_s": 210.266,
+    "python_peak_MiB": 561.0,
+    "unique_frames": 240,
+    "sampled": [
+      0,
+      36,
+      71,
+      72,
+      106,
+      140,
+      141,
+      174,
+      206,
+      207,
+      223,
+      239
+    ],
+    "lowest_mean_luma": 72.295,
+    "largest_change": 51
+  },
+  {
+    "file": "evidence/test-05.mp4",
+    "frames": 360,
+    "fps": 24,
+    "seconds": 15.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "b2d7ff75b0bc53b036d09de6ec7a6c73b9d82b62c9d2597facb76dee1685308c",
+    "max_pts_error_us": 0.33,
+    "wall_s": 362.293,
+    "python_peak_MiB": 406.2,
+    "unique_frames": 360,
+    "sampled": [
+      0,
+      18,
+      35,
+      36,
+      59,
+      81,
+      82,
+      101,
+      119,
+      120,
+      139,
+      157,
+      158,
+      167,
+      175,
+      176,
+      208,
+      239,
+      240,
+      259,
+      277,
+      278,
+      319,
+      359
+    ],
+    "lowest_mean_luma": 47.478,
+    "largest_change": 101
+  },
+  {
+    "file": "evidence/five-tests.mp4",
+    "frames": 1320,
+    "fps": 24,
+    "seconds": 55.0,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "sha256": "fe36d1d0a7a206acea952c52764bbebc464ccc924025d8ebce79d674debec06c",
+    "max_pts_error_us": 0.33
+  },
+  {
+    "file": "evidence/compare-v1-v2-v3.mp4",
+    "frames": 360,
+    "fps": 24,
+    "seconds": 15.0,
+    "dimensions": [
+      1920,
+      416
+    ],
+    "sha256": "ddfe261f2d0d741ed3f2f0e6fc09a2253c1089887ff79ab117ab08311119a75b",
+    "max_pts_error_us": 0.33
+  },
+  {
+    "file": "evidence/final/test-03.mp4",
+    "frames": 240,
+    "fps": 24,
+    "seconds": 10.0,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "d6ac08c933d67f9cf8fff33f3971fb498a962717ba771ca750dcbfecc2408f55",
+    "max_pts_error_us": 0.33
+  }
+]

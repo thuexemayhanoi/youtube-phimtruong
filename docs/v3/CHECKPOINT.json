@@ -1,6 +1,6 @@
 {
-  "phase": 9,
+  "phase": 10,
   "status": "HOLD",
   "source": "e0dad56",
-  "next": "Đánh giá hình và âm từng shot"
+  "next": "Kiểm cache, thời gian và hướng dẫn render"
 }

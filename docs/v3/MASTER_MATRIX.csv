@@ -1,0 +1,14 @@
+id,unit,source,actual_change,production,proof,blocker
+V3-CH-001,actor,VN-STTT-CH-001,Khối mặt tóc da nâu vai trần và áo xanh,HOLD,cinematic_v3/evidence/final/test-03.mp4,Mí mắt tóc và cổ áo
+V3-CH-002,actor,VN-STTT-CH-002,Gò má áo lam sợi ướt và hạt sáng,HOLD,cinematic_v3/evidence/test-05.mp4,Ánh sáng da và tóc
+V3-PR-001,prop,VN-STTT-PR-001,Phù điêu trượng núi 3D,HOLD,cinematic_v3/characters/evidence/regalia.jpg,Chưa khóa va chạm cứng
+V3-PR-002,prop,VN-STTT-PR-002,Phù điêu thủy long 3D,HOLD,cinematic_v3/characters/evidence/regalia.jpg,Chưa khóa va chạm cứng
+V3-01,film,EN-010,Tracking 50 mm và 14 bước chân,HOLD,cinematic_v3/evidence/test-01.mp4,Vải và sương
+V3-02,film,EN-012,Tracking 35 mm và 24 lần tiếp đất,HOLD,cinematic_v3/evidence/test-02.mp4,Dáng chạy và tiếng bước chân
+V3-03,film,FX-005,Thoại 85 mm và 70 mốc âm vị,HOLD,cinematic_v3/evidence/test-03.mp4,Giọng tổng hợp và mắt
+V3-04,film,EN-014,Bốn shot và ba va trượng,HOLD,cinematic_v3/evidence/test-04.mp4,Phản lực và dáng né
+V3-05,film,FX-002,Tám shot và sóng gặp núi,HOLD,cinematic_v3/evidence/test-05.mp4,Đỉnh sóng và tỷ lệ địa hình
+V3-LIB,motion,500 V2 tracks,Kiểm định không cấp ID mới,HOLD,docs/v3/MOTION_AUDIT.csv,500 chờ duyệt diễn xuất
+V3-GAIT,controller,15 profiles,Độ cao chân và đường ngã,HOLD,cinematic_v3/motion/variants.json,Chỉ một số tình huống đã có hình
+V3-55S,edit,01-05,Ghép 1320 hình,HOLD,cinematic_v3/evidence/five-tests.mp4,Theo cảnh thành phần
+V3-CMP,edit,V1 và V2.1 và V3,So sánh 360 hình,HOLD,cinematic_v3/evidence/compare-v1-v2-v3.mp4,Tạo hình thua V1

@@ -10,3 +10,4 @@
 - P8 Trộn 55 giây stereo theo 38 mốc chân, 4 mốc va trượng và 70 sự kiện thoại
 - P9 Dựng 5 cảnh 720p, sửa tóc và trâm, dựng lại thoại 1080p
 - P9 Xuất cuộn 55 giây và bản V1/V2.1/V3 cùng mốc 360 khung
+- P10 Kiểm 1.320 khung, sửa thời lượng MP4 và đầu gối xuyên sàn, giữ HOLD 5 cảnh

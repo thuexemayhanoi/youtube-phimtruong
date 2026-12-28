@@ -1,0 +1,16 @@
+{
+ "tool": "film_qa",
+ "ok": true,
+ "errors": 0,
+ "warnings": 0,
+ "dur_s": 15.0,
+ "size": "1280x720",
+ "black": 0,
+ "freeze": 0,
+ "lufs": -14.5,
+ "true_peak": -2.7,
+ "flashes": 0,
+ "note": "đạt máy chưa phải PASS: phải mở phim xem và nghe",
+ "error_list": [],
+ "warning_list": []
+}
