@@ -1,5 +1,36 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex-v2",
+   "batch": "motion-v2",
+   "ids": [
+    "ENGINE-V2",
+    "MOTION-V2-01",
+    "MOTION-V2-02",
+    "MOTION-V2-03",
+    "MOTION-V2-04",
+    "MOTION-V2-05",
+    "MOTION-V2-06",
+    "MOTION-V2-07",
+    "MOTION-V2-08",
+    "MOTION-V2-09",
+    "MOTION-V2-10",
+    "MOTION-V2-11",
+    "MOTION-V2-12",
+    "MOTION-V2-13",
+    "MOTION-V2-14",
+    "MOTION-V2-15",
+    "MOTION-V2-16",
+    "MOTION-V2-17",
+    "MOTION-V2-18",
+    "MOTION-V2-19",
+    "MOTION-V2-20",
+    "STTT-V2",
+    "TEST-V2"
+   ],
+   "at": 1798442143.4845214
+  }
+ ],
  "log": [
   {
    "agent": "codex",
