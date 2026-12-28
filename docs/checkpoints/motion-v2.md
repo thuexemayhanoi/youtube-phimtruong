@@ -11,3 +11,4 @@
 - [07 · MV2-151 – MV2-175](../../motion_v2/batches/07/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 656 pixel. HOLD. Soát biên hình, tay cầm giáo.
 - [08 · MV2-176 – MV2-200](../../motion_v2/batches/08/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 1061 pixel. HOLD. Căn hai tay theo cán dài.
 - [09 · MV2-201 – MV2-225](../../motion_v2/batches/09/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 752 pixel. HOLD. Soát biên vũ khí và vận tốc.
+- [10 · MV2-226 – MV2-250](../../motion_v2/batches/10/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 560 pixel. HOLD. Thêm đối thủ để so đồng bộ né.
