@@ -28,13 +28,15 @@ def source_key(n, profile, scope):
         "../motion_v2/cast.py",
         "../motion_v2/actor.npz",
         "../motion_v2/speech.py",
+        "../motion_v2/movement.py",
+        "../motion_v2/plates.py",
     ]
     if n == 3:
         files.extend(["audio/vi.json", "characters/portrait.py"])
     if n >= 4:
         files.append("characters/regalia.py")
     if n == 5:
-        files.append("vfx/tempest.py")
+        files.extend(["vfx/tempest.py", "../assets/vn-sttt/VN-STTT-FX-016.jpg"])
     bg = {1: "EN-010", 2: "EN-012", 3: "FX-005", 4: "EN-014", 5: "FX-002"}[n]
     files.append(f"../assets/vn-sttt/VN-STTT-{bg}.jpg")
     for file in files:
@@ -108,10 +110,42 @@ def encode(stage, n, path, start, stop, scope):
     tmp.replace(path)
 
 
+def sha(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def cache_ok(movie, expected):
+    """A partial log, stale cut or altered MP4 is a miss, not a reason to stop."""
+    try:
+        record = json.loads(movie.with_suffix(".json").read_text())
+        return all(record.get(k) == v for k, v in expected.items()) and record[
+            "sha256"
+        ] == sha(movie)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def save_record(movie, record):
+    tmp = movie.with_suffix(".json.part")
+    tmp.write_text(json.dumps(record, indent=2) + "\n")
+    tmp.replace(movie.with_suffix(".json"))
+
+
 def movie(n, profile, scope):
     check()
     label = f"test-{n:02}" + ("-scope" if scope else "")
     key = source_key(n, profile, scope)
+    out = OUT if profile == "preview" and not scope else OUT / profile
+    out.mkdir(exist_ok=True, parents=True)
+    target = out / (label + ".mp4")
+    audio = Path(f"audio/test-{n:02}.wav")
+    # Only reuse a verified export. Remux audio from cached segments on sound changes.
+    if cache_ok(
+        target,
+        dict(profile=profile, scope=scope, source_key=key, audio_sha256=sha(audio)),
+    ):
+        print(label, "verified existing export", flush=True)
+        return
     folder = Path(".cache") / label / key
     folder.mkdir(exist_ok=True, parents=True)
     stage = None
@@ -122,7 +156,7 @@ def movie(n, profile, scope):
             stop = min(b, start + 72)
             path = folder / f"{start:04}.mp4"
             log = path.with_suffix(".json")
-            if not (log.exists() and checked(path, stop - start)):
+            if not cache_ok(path, dict(shot=shot, start=start, end_exclusive=stop)):
                 tic = time.monotonic()
                 if stage is None:
                     if n == 3:
@@ -142,15 +176,12 @@ def movie(n, profile, scope):
                     ),
                 )
                 print(label, record, flush=True)
-                log.write_text(json.dumps(record))
+                record["sha256"] = sha(path)
+                save_record(path, record)
             timing.append(json.loads(log.read_text()))
             clips.append(f"file '{path.name}'\n")
     playlist = folder / "join.txt"
     playlist.write_text("".join(clips))
-    out = OUT if profile == "preview" and not scope else OUT / profile
-    out.mkdir(exist_ok=True, parents=True)
-    target = out / (label + ".mp4")
-    audio = Path(f"audio/test-{n:02}.wav")
     tmp = folder / "mux.mp4"
     sp.run(
         FF
@@ -192,7 +223,7 @@ def movie(n, profile, scope):
         audio_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),
         sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
     )
-    target.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
+    save_record(target, report)
     print(label, "wall_s", round(sum(r["wall_s"] for r in timing), 2), flush=True)
 
 
