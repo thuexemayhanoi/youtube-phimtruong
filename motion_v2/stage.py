@@ -139,6 +139,7 @@ void main(){
 
 
 class Stage:
+    triangles = TRI
     fragment_shader = FRAG
 
     def __init__(self, w=854, h=480, samples=4):
@@ -196,7 +197,7 @@ class Stage:
         t = solve(c)
         self.pose = t
         v = skin(t, c, self.bind_vertices(blue))
-        self.mesh(v, TRI, [-1, float(blue), 0], normals(v, TRI), V)
+        self.mesh(v, self.triangles, [-1, float(blue), 0], normals(v, TRI), V)
         h = t["head"]
         rot = h[0]
 

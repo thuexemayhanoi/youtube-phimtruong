@@ -82,3 +82,7 @@ Mỗi video motion.mp4 ghép 25 ID tuần tự ở tốc độ gốc. cuts.json 
 10. Vùng giữa hình luôn có pixel sáng trên 75.
 
 Hai mức giới hạn tốc độ để tách dấu hiệu cần soi chậm khỏi giật rõ rệt. Kiểm tra này không loại trừ xuyên ngón tay, chuyển trọng tâm sai hoặc thiếu đạo cụ. Không dùng điểm kỹ thuật để cấp PASS nghệ thuật.
+
+## Phòng duyệt 500 đoạn
+
+Chạy `python -m http.server 8080 --bind 127.0.0.1` từ motion_v2 rồi mở [phòng duyệt](http://127.0.0.1:8080/#MV2-002) với trình duyệt hỗ trợ H.264. Gõ tên không dấu hoặc ID, chọn nhóm, bật **Soát tốc độ** để lọc 34 ID, đổi tốc độ, lặp hoặc bước từng hình. Mỗi lần đổi lô, trang nạp một MP4 vào bộ nhớ để tua cả trên máy chủ không hỗ trợ byte ranges. Chạy `python catalog.py` sau khi cập nhật bằng chứng và manifest. Nếu thay đổi biên đạo, audit sẽ bỏ điểm cũ của lô đó để chờ kiểm lại.

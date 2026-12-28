@@ -1,35 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex-v2",
-   "batch": "review-v2",
-   "ids": [
-    "V2-FX",
-    "V2-LOOKDEV",
-    "V2-QA-01",
-    "V2-QA-02",
-    "V2-QA-03",
-    "V2-QA-04",
-    "V2-QA-05",
-    "V2-QA-06",
-    "V2-QA-07",
-    "V2-QA-08",
-    "V2-QA-09",
-    "V2-QA-10",
-    "V2-QA-11",
-    "V2-QA-12",
-    "V2-QA-13",
-    "V2-QA-14",
-    "V2-QA-15",
-    "V2-QA-16",
-    "V2-QA-17",
-    "V2-QA-18",
-    "V2-QA-19",
-    "V2-QA-20"
-   ],
-   "at": 1798448499.876062
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -103,6 +73,36 @@
    ],
    "note": "docs/checkpoints/motion-v2.md — 20 lô/500 track, 10 clip và STTT V2. HOLD QA điện ảnh, chưa merge.",
    "done": "2026-12-28 07:43"
+  },
+  {
+   "agent": "codex-v2",
+   "batch": "review-v2",
+   "ids": [
+    "V2-FX",
+    "V2-LOOKDEV",
+    "V2-QA-01",
+    "V2-QA-02",
+    "V2-QA-03",
+    "V2-QA-04",
+    "V2-QA-05",
+    "V2-QA-06",
+    "V2-QA-07",
+    "V2-QA-08",
+    "V2-QA-09",
+    "V2-QA-10",
+    "V2-QA-11",
+    "V2-QA-12",
+    "V2-QA-13",
+    "V2-QA-14",
+    "V2-QA-15",
+    "V2-QA-16",
+    "V2-QA-17",
+    "V2-QA-18",
+    "V2-QA-19",
+    "V2-QA-20"
+   ],
+   "note": "docs/checkpoints/motion-v2.md — V2.1 đã giải mã 500 ID, 10 test và pilot, HOLD tạo hình.",
+   "done": "2026-12-28 09:17"
   }
  ]
 }

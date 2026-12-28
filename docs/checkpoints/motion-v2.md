@@ -47,3 +47,5 @@
 - [V2.1 · lô 18](../../motion_v2/batches/18/QA.md) • 25/25 ID có video tốc độ gốc, 1105 hình. KT thấp nhất 8/10. HOLD duyệt cảnh.
 - [V2.1 · lô 19](../../motion_v2/batches/19/QA.md) • 25/25 ID có video tốc độ gốc, 1855 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
 - [V2.1 · lô 20](../../motion_v2/batches/20/QA.md) • 25/25 ID có video tốc độ gốc, 1745 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+
+V2.1 khóa mốc đối chiếu. 30.125 khung cho 500 ID, điểm kỹ thuật 8–10, HOLD diễn xuất 500. Dựng lại 10 bài thử, pilot 15s, bản ghép và hai tệp Blender sau sửa IK. [QA và phạm vi](../../motion_v2/QA.md). Hình người và vật liệu 6/10. Không merge.

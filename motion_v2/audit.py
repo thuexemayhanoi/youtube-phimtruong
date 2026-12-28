@@ -39,6 +39,8 @@ def check(clips):
 def bake(batch):
     folder = Path("batches") / f"{batch:02}"
     folder.mkdir(parents=True, exist_ok=True)
+    manifest = folder / "manifest.json"
+    old = json.loads(manifest.read_text()) if manifest.exists() else []
     rows = []
     for clip in CLIPS[(batch - 1) * 25 : batch * 25]:
         n = round(24 * clip.seconds)
@@ -72,7 +74,13 @@ def bake(batch):
                 qa="numeric only; pending individual film review",
             )
         )
-    (folder / "manifest.json").write_text(
+    # Preserve batch evidence only if the entire cut list is unchanged.
+    keys = ("id", "name", "kind", "group", "frames", "sha256", "path", "fps")
+    if len(old) == len(rows) and all(
+        a[k] == b[k] for a, b in zip(old, rows) for k in keys
+    ):
+        return
+    manifest.write_text(
         json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
     )
 

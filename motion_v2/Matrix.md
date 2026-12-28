@@ -28,4 +28,4 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 ## Cảnh kiểm chứng ngoài 500 ID
 
 - [10 clip 10s, kết quả 8 trục và giới hạn](QA.md) · [Số liệu và SHA256](evidence/videos.json).
-- [V2 15s](evidence/STTT-V2.mp4) · [So sánh trực tiếp](evidence/compare.mp4) · HOLD chân thực, vật liệu, ánh sáng và VFX.
+- [V2 15s](evidence/STTT-V2.mp4) · [So sánh trực tiếp](evidence/compare.mp4) · V2.1 HOLD chân thực và vật liệu. [Phòng duyệt](README.md#phòng-duyệt-500-đoạn) · 500/500 kiểm kỹ thuật, 0 PASS sản xuất.

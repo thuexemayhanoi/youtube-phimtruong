@@ -168,6 +168,10 @@ def solve(c):
                 distal = lower @ angles(
                     0, c.get(k + "roll", 0) * s, c.get(k + "flex", 0) * s
                 )
+                if k + "shaft" in c:
+                    across = J[k + "finger-2-1"] - J[k + "finger-5-1"]
+                    palm = J[k + "finger-3-1"] - J[k + "hand"]
+                    distal = frame(c[k + "shaft"], end - mid) @ frame(across, palm).T
             add(a, start, upper)
             add(b, mid, lower)
             add(d, end, distal)
@@ -179,6 +183,12 @@ def solve(c):
             for segment in range(1, 4):
                 key = k + f"finger-{digit}-{segment}"
                 axis = [-0.75, s * 0.35, -s * 0.5] if digit == 1 else [0, s * 0.36, -s]
+                if k + "shaft" in c:
+                    if digit > 1:
+                        axis = -s * (J[k + "finger-2-1"] - J[k + "finger-5-1"])
+                    else:
+                        axis = [-0.92, -s * 0.25, s * 0.15]
+                        curl *= 0.69
                 chain = fk(
                     chain,
                     J[key],

@@ -2,6 +2,7 @@
 
 import sys, subprocess, resource, time, json
 from stage import *
+from cast import CastStage, funnel
 from physics import Dynamics
 from props import weapon
 from library import CLIPS, pose
@@ -115,6 +116,8 @@ def shoot(stage, dyn, n, t, events):
     lens = 48
     bg = backdrop("CL-001", sin(t * 0.23), 5)
     if pilot:
+        stage.time = t
+        stage.storm = 1.0 if blue or shot in (0, 7) else 0.21
         local = (t * 24 - CUTS[shot]) / (CUTS[shot + 1] - CUTS[shot])
         name = [
             "FX-008",
@@ -126,7 +129,27 @@ def shoot(stage, dyn, n, t, events):
             "FX-016",
             "FX-019",
         ][shot]
-        bg = backdrop(name, 2 * local - 1, 1 if shot in [0, 6, 7] else 5)
+        bg = backdrop(name, 2 * local - 1, 1 if shot in [0, 6, 7] else 3)
+        if shot == 6:
+            # Foreground fracture and ballistic debris in front of FX-016.
+            for j in range(66):
+                age = local * 1.62 - 0.55 * ((j * 0.37) % 1)
+                if age <= 0:
+                    continue
+                side = 1 if j % 2 else -1
+                p = [
+                    0.22 + side * (0.15 + age * (0.75 + 0.84 * sin(j) ** 2)),
+                    0.64 + age * (1.41 + 1.8 * cos(j * 3) ** 2) - 2.44 * age**2,
+                    -0.82 + 0.68 * cos(j),
+                ]
+                r = 0.012 + 0.057 * ((j * 0.338) % 1) ** 3
+                stage.ell(
+                    p,
+                    [r, r * 0.78, r * 1.4],
+                    [0.236, 0.175, 0.126],
+                    angles(age * 243, j * 88, age * 125),
+                    3,
+                )
         if shot == 7:
             # Both opponents share one depth buffer. Face each other across the river.
             if not hasattr(dyn, "partner"):
@@ -160,37 +183,34 @@ def shoot(stage, dyn, n, t, events):
             return stage.draw([0.28, 0.76, 5.28 - local * 0.72], [0, 1.09, 0], 39, bg)
         if shot in [0, 6]:
             if shot == 0:
-                # Orbiting foam sinks towards the funnel, over the river plate.
-                for i in range(98):
-                    r = 0.08 + 1.49 * ((i * 0.137 - t * 0.41) % 1)
-                    a = i * 2.4 + t * 4 / (r + 0.52)
-                    stage.ell(
-                        [
-                            r * cos(a),
-                            0.81 + 0.07 * r - 0.24 * np.exp(-3 * r),
-                            r * sin(a),
-                        ],
-                        [0.053, 0.008, 0.011],
-                        [0.76, 0.69, 0.57],
-                        angles(0, -a * 57.3 + 90),
-                        3,
-                    )
-                return stage.draw([0, 2.24, 3.48 - 0.72 * local], [0, 0.82, 0], 41, bg)
+                funnel(stage, t)
+                return stage.draw(
+                    [0.04, 2.26, 4.36 - 0.68 * local], [0, 0.77, 0], 38, bg
+                )
             dyn.storm(stage, t, False)
             if not stage.v:
                 return bg
             return stage.draw([0.3, 0.715, 3.8 - local], [0, 0.94, 0], 42, bg)
-        target = np.array([0, [0, 1.31, 1, 1.45, 1.17, 0.97][shot], 0])
+        target = np.array([0, [0, 1.433, 1.081, 1.454, 1.23, 1.091][shot], 0])
         offset = np.array(
             [
                 [0, 0, 0],
-                [0.69, 0.09, 2.56],
-                [-0.85, -0.44, 4.75],
-                [-0.42, 0.03, 1.49],
+                [0.24, 0.056, 1.60],
+                [-0.74, -0.42, 3.60],
+                [-0.2, 0.054, 1.29],
                 [0.98, -0.05, 2.8],
-                [1.34, -0.36, 4.74],
+                [1.24, -0.37, 3.96],
             ][shot]
         ) * (1.04 - 0.12 * local)
+        if shot in [1, 3]:
+            # Aim at the animated head, leaving room for the eyeline.
+            c["look"] = -9 + local * 16 if blue else 12 - local * 18
+            c["nod"] = 10 - 18 * local
+            c["jaw"] = 0.08 + 0.09 * local
+            c["bend"] = 6 - 9 * local
+            c["gaze"] = 10 if not blue else -8
+            c["l-wrist"] = [0.265, -0.31, 0.214]
+            target = point(solve(c)["head"], [0.008, 1.46, 0.069])
         if blue:
             dyn.storm(stage, t)
         else:
@@ -294,7 +314,7 @@ def render(n):
     start = time.monotonic()
     seconds = 15 if n == 11 else 10
     events = synth(TEXT, OUT / "vi") if n == 5 else []
-    stage = Stage()
+    stage = CastStage() if n == 11 else Stage()
     dyn = Dynamics()
     file = OUT / ("STTT-V2.mp4" if n == 11 else f"test-{n:02}.mp4")
     sound = []
