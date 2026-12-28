@@ -1,0 +1,112 @@
+{
+ "file": "test-03.wav",
+ "seconds": 10,
+ "rate_hz": 48000,
+ "channels": 2,
+ "sha256": "3de6ca885516dc33ceb206545623de564225e4bed70dd2bb38e3980efc094b9e",
+ "integrated_lufs": -14.2,
+ "true_peak_dbtp": -2.49,
+ "clipped_samples": 0,
+ "stereo_correlation": 0.951,
+ "cues": [
+  {
+   "bus": "ambience",
+   "cue": "VN-STTT-AU-003-ambience",
+   "start_s": 0,
+   "sample": 0,
+   "frame": 0,
+   "duration_s": 10.0,
+   "pan": -0.73,
+   "metres": 1.0,
+   "trim_db": -39.0
+  },
+  {
+   "bus": "ambience",
+   "cue": "VN-STTT-AU-003-ambience",
+   "start_s": 0,
+   "sample": 0,
+   "frame": 0,
+   "duration_s": 10.0,
+   "pan": 0.73,
+   "metres": 1.0,
+   "trim_db": -39.0
+  },
+  {
+   "bus": "body",
+   "cue": "cloth",
+   "start_s": 0.06,
+   "sample": 2880,
+   "frame": 1,
+   "duration_s": 0.23642,
+   "pan": -0.21,
+   "metres": 1.0,
+   "trim_db": -39.0
+  },
+  {
+   "bus": "body",
+   "cue": "breathing",
+   "start_s": 0.83,
+   "sample": 39840,
+   "frame": 20,
+   "duration_s": 0.88,
+   "pan": 0.04,
+   "metres": 1.0,
+   "trim_db": -39.0
+  },
+  {
+   "bus": "dialogue",
+   "cue": "Son_Tinh_vi",
+   "start_s": 1.9,
+   "sample": 91200,
+   "frame": 46,
+   "duration_s": 6.12523,
+   "pan": 0.0,
+   "metres": 1.0,
+   "trim_db": -3.0
+  },
+  {
+   "bus": "body",
+   "cue": "breathing",
+   "start_s": 4.59,
+   "sample": 220320,
+   "frame": 110,
+   "duration_s": 0.74,
+   "pan": 0.02,
+   "metres": 1.0,
+   "trim_db": -39.0
+  },
+  {
+   "bus": "body",
+   "cue": "breathing",
+   "start_s": 8.18,
+   "sample": 392640,
+   "frame": 196,
+   "duration_s": 1.26,
+   "pan": 0.03,
+   "metres": 1.0,
+   "trim_db": -40.0
+  },
+  {
+   "bus": "body",
+   "cue": "cloth",
+   "start_s": 8.39,
+   "sample": 402720,
+   "frame": 201,
+   "duration_s": 0.23846,
+   "pan": -0.19,
+   "metres": 1.0,
+   "trim_db": -37.0
+  },
+  {
+   "bus": "wildlife",
+   "cue": "canopy",
+   "start_s": 8.83,
+   "sample": 423840,
+   "frame": 212,
+   "duration_s": 0.49,
+   "pan": -0.6,
+   "metres": 3.7,
+   "trim_db": -32.0
+  }
+ ]
+}

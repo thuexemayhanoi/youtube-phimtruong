@@ -1,6 +1,6 @@
 {
-  "phase": 7,
+  "phase": 8,
   "status": "HOLD",
   "source": "e0dad56",
-  "next": "Xác minh âm lượng và đồng bộ mốc âm"
+  "next": "Render năm phim ngắn và giải mã từng khung"
 }
