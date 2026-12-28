@@ -9,6 +9,12 @@ def weapon(s, t, c, kind):
     center = point(h, J["r-hand"] * 0.25 + J["r-finger-3-1"] * 0.75)
     pitch, yaw = c["blade"]
     orientation = t["spine-3"][0] @ angles(pitch, yaw)
+    if kind in ("mountain", "river") and abs(c.get("yaw", 0)) > 65:
+        # Bring the two finials to opposite sides of a common impact point.
+        hit = np.array([0.069 * np.sign(c["x"]), 1.51, 0])
+        w = (pitch - 24) / 48
+        direction = unit((1 - w) * orientation[:, 1] + w * unit(hit - center))
+        orientation = frame(direction, I[2])
     axis = orientation[:, 1]
     gold = [0.76, 0.47, 0.17]
     steel = [0.68, 0.79, 0.85]

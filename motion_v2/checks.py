@@ -35,6 +35,38 @@ class Engine(unittest.TestCase):
             a, b = ik(np.zeros(3), p, I[1], 0.24, 0.28)
             self.assertAlmostEqual(np.linalg.norm(b - a), 0.28)
 
+    def test_reject_rename(self):
+        from library import CLIPS
+        from dataclasses import replace
+        from audit import check
+
+        with self.assertRaises(AssertionError):
+            check([CLIPS[10], replace(CLIPS[10], id="other", seconds=5, name="other")])
+
+    def test_library(self):
+        from verify import verify_library
+
+        verify_library()
+
+    def test_crossfade_contact(self):
+        from film import chain
+
+        for i in range(100):
+            c = chain([101, 107, 118, 221], i / 10)
+            for side in "lr":
+                k = side + "-ankle"
+                anchor = point(solve(c)[k], J[k])
+                np.testing.assert_allclose(anchor, c[side + "-foot"], atol=0.001)
+
+    def test_ballistic(self):
+        from library import CLIPS
+
+        p = CLIPS[430]
+        heights = [p.sample(u)["y"] for u in (0.4, 0.5, 0.6)]
+        self.assertAlmostEqual(
+            float(np.diff(heights, 2)[0]) / (0.1 * p.seconds) ** 2, -9.81, delta=0.03
+        )
+
     def test_sole(self):
         self.assertLess(abs(float(skin(solve(REST), REST)[:, 1].min())), 0.003)
 

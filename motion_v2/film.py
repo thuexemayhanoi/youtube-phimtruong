@@ -129,16 +129,33 @@ def shoot(stage, dyn, n, t, events):
         bg = backdrop(name, 2 * local - 1, 1 if shot in [0, 6, 7] else 5)
         if shot == 7:
             # Both opponents share one depth buffer. Face each other across the river.
+            if not hasattr(dyn, "partner"):
+                dyn.partner = Dynamics()
+            strike = ease(local / 0.38) * (1 - 0.6 * ease((local - 0.64) / 0.36))
             for side, move in [(-1, 452), (1, 453)]:
                 a = alive(CLIPS[move - 1].sample(local), t)
-                a.update(yaw=-side * 73, x=side * 1.32, brow=-0.7)
+                a.update(yaw=-side * 73, x=side * 1.40, brow=-0.7)
                 for hand in "lr":
                     key = hand + "-foot"
                     a[key] = angles(0, a["yaw"]) @ a[key] + [a["x"], 0, 0]
                     a[hand + "-turn"] += a["yaw"]
+                a["r-grip"] = 0.94
+                a["r-wrist"] = [-0.08, -0.08, 0.24 + 0.16 * strike]
+                a["twist"] = side * (1 - strike) * 18
+                a["bend"] = 7 * strike
+                a["blade"] = [24 + 48 * strike, 0]
                 tr = stage.actor(a, side > 0)
-                if side < 0:
-                    dyn.costume(stage, tr, t, 10)
+                (dyn if side < 0 else dyn.partner).costume(stage, tr, t, 10, side > 0)
+                weapon(stage, tr, a, "mountain" if side < 0 else "river")
+            if 0.38 < local < 0.75:
+                for i in range(44):
+                    age = (local - 0.38) * 3
+                    p = [
+                        0.81 * cos(i * 4) * age,
+                        1.51 + age * (1.42 * sin(i * 4) - age),
+                        0.39 * sin(3 * i) * age,
+                    ]
+                    stage.ell(p, 0.013 * (1 - 0.65 * age), [1, 0.78, 0.35], n=3)
             dyn.storm(stage, t)
             return stage.draw([0.28, 0.76, 5.28 - local * 0.72], [0, 1.09, 0], 39, bg)
         if shot in [0, 6]:
@@ -230,6 +247,21 @@ def shoot(stage, dyn, n, t, events):
         target += np.array(
             [0.016 * sin(t * 7), 0.015 * cos(t * 9) + (0.31 if n != 6 else 0), 0.22]
         )
+        if n == 6:
+            # Reverse partner across the action axis. Attack/counter at beat four.
+            other = alive(chain([222, 224, 227, 101, 229, 223], t), t + 0.37)
+            other.update(yaw=180, z=1.04 + other.get("z", 0) * (-1))
+            for side in "lr":
+                other[side + "-foot"] = angles(0, 180) @ other[side + "-foot"] + [
+                    0,
+                    0,
+                    1.04,
+                ]
+                other[side + "-turn"] += 180
+            stage.actor(other)
+            offset[0] = -4.68 + 0.14 * cos(t)
+            offset[2] = 1.15 + 0.86 * cos(t * 0.59)
+            target[2] = 0.52
     elif n == 9:
         bg = backdrop("FX-002", sin(t * 0.27), 2)
         dyn.storm(stage, t)
@@ -241,7 +273,7 @@ def shoot(stage, dyn, n, t, events):
         )
         lens = 32 + 7 * sin(t * 0.32)
         target[1] += 0.27 * max(0, y)
-    if n != 3 and not pilot:
+    if n not in [3, 4, 5, 9] and not pilot:
         stage.box([0, -0.051, z], [19, 0.05, 19], [0, -1, 0])
     if n in [4, 5]:
         target = point(solve(c)["head"], [0, 1.506, 0.09])

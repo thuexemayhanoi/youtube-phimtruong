@@ -55,3 +55,5 @@ python verify.py
 - 2.5D dùng plates.py để cắt cảnh nền, làm mờ và dịch lớp sau. Bộ dựng 2.5D V1 giữ nguyên tại docs/pilots/render_sttt_test15.py. Chỉ ghép hình khi dựng, không suy xương từ ảnh. Nguồn nội bộ CL-001/002, FX-002/005/008/016/019, âm thanh V1 (AU-001/002/004 và SFX), không thêm nhạc.
 - Quay 854×480 gốc, không upscale. Camera 3D, DOF xấp xỉ bằng độ sâu với 04/05/10 và cận pilot, blur chuyển động bằng 2 mẫu cách 1/96 giây ở 07/08/10. Scene 03 cắt sang bộ bậc xuống ở giây 5, scene 08 đổi vũ khí ở giây 5. 09 clip không tiếng dành để kiểm hình. Thoại thử 05 và pilot có âm thanh.
 - [QA](QA.md) · [Số đo từng file](evidence/videos.json) · [Sai số neo và thời gian thoại](evidence/timing.json). Không kết luận PASS nghệ thuật từ QA máy.
+
+Xem một ID riêng ở tốc độ gốc, không cần plate hoặc Blender, bằng `python play.py batches/15/MV2-363.npz /tmp/surprise.mp4`. File đích phải mới. Chạy lệnh từ motion_v2. Trình xem dùng NPZ, còn bộ dựng cảnh film.py lấy trực tiếp score liên tục để lấy mẫu dưới khung hình.
