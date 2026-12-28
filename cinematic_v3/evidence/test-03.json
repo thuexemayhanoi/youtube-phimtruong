@@ -1,0 +1,38 @@
+{
+  "profile": "preview from final",
+  "scope": false,
+  "source_key": "cb256ef39582fd35caa3a56f136c10c73a50d95609d7e632989ec70857511666",
+  "segments": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end_exclusive": 72,
+      "wall_s": 96.417,
+      "python_peak_MiB": 434.4
+    },
+    {
+      "shot": 1,
+      "start": 72,
+      "end_exclusive": 144,
+      "wall_s": 93.238,
+      "python_peak_MiB": 434.4
+    },
+    {
+      "shot": 1,
+      "start": 144,
+      "end_exclusive": 216,
+      "wall_s": 73.561,
+      "python_peak_MiB": 434.4
+    },
+    {
+      "shot": 1,
+      "start": 216,
+      "end_exclusive": 240,
+      "wall_s": 21.244,
+      "python_peak_MiB": 434.4
+    }
+  ],
+  "audio_sha256": "3de6ca885516dc33ceb206545623de564225e4bed70dd2bb38e3980efc094b9e",
+  "sha256": "20285bce185baa2c05baee8f7ee7f95a4b8cde92c1b555e128770e6055eebb96",
+  "parent_sha256": "d6ac08c933d67f9cf8fff33f3971fb498a962717ba771ca750dcbfecc2408f55"
+}

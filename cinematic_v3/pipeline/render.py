@@ -30,7 +30,7 @@ def source_key(n, profile, scope):
         "../motion_v2/speech.py",
     ]
     if n == 3:
-        files.append("audio/vi.json")
+        files.extend(["audio/vi.json", "characters/portrait.py"])
     if n >= 4:
         files.append("characters/regalia.py")
     if n == 5:
@@ -125,7 +125,12 @@ def movie(n, profile, scope):
             if not (log.exists() and checked(path, stop - start)):
                 tic = time.monotonic()
                 if stage is None:
-                    stage = World(*PROFILE[profile], samples=2)
+                    if n == 3:
+                        from characters.portrait import Dialogue
+
+                        stage = Dialogue(*PROFILE[profile], samples=2)
+                    else:
+                        stage = World(*PROFILE[profile], samples=2)
                 encode(stage, n, path, start, stop, scope)
                 record = dict(
                     shot=shot,

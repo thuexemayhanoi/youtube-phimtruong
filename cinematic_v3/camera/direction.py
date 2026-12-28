@@ -54,11 +54,11 @@ def camera(n, t, c, tr):
             1.3,
         )
     if n == 3:
-        head = point(tr["head"], [0, 1.494, 0.115])
+        head = point(tr["head"], [0, 1.511, 0.115])
         # Resist body sway; the eye follows a point close to the listening partner.
         target = 0.66 * head + 0.34 * np.array([0, 1.49, 0.122])
         return Camera(
-            np.array([0.246 - 0.31 * u, 1.513, 2.129 - 0.441 * u]),
+            np.array([0.246 - 0.31 * u, 1.513, 2.19 - 0.285 * u]),
             target,
             85,
             8.0,

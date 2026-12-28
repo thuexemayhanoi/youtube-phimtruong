@@ -1,0 +1,533 @@
+{
+  "1": {
+    "son_tinh": {
+      "frames": 240,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        72,
+        "l"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        16,
+        "r"
+      ],
+      "rotation_per_frame_deg": [
+        10.852,
+        128,
+        "r-ankle"
+      ],
+      "displacement_per_frame_mm": [
+        144.864,
+        133,
+        "r-ankle"
+      ],
+      "mass_y_range_m": [
+        0.9048,
+        0.9587
+      ],
+      "mass_peak_forward_mps": 1.105
+    },
+    "footfalls": [
+      {
+        "frame": 23,
+        "x_m": 0.118,
+        "z_m": 0.337
+      },
+      {
+        "frame": 37,
+        "x_m": -0.089,
+        "z_m": 0.776
+      },
+      {
+        "frame": 50,
+        "x_m": 0.089,
+        "z_m": 1.24
+      },
+      {
+        "frame": 63,
+        "x_m": -0.089,
+        "z_m": 1.721
+      },
+      {
+        "frame": 75,
+        "x_m": 0.089,
+        "z_m": 2.209
+      },
+      {
+        "frame": 88,
+        "x_m": -0.089,
+        "z_m": 2.703
+      },
+      {
+        "frame": 100,
+        "x_m": 0.089,
+        "z_m": 3.181
+      },
+      {
+        "frame": 112,
+        "x_m": -0.089,
+        "z_m": 3.654
+      },
+      {
+        "frame": 125,
+        "x_m": 0.089,
+        "z_m": 4.136
+      },
+      {
+        "frame": 137,
+        "x_m": -0.089,
+        "z_m": 4.626
+      },
+      {
+        "frame": 150,
+        "x_m": 0.089,
+        "z_m": 5.092
+      },
+      {
+        "frame": 163,
+        "x_m": -0.089,
+        "z_m": 5.541
+      },
+      {
+        "frame": 177,
+        "x_m": 0.118,
+        "z_m": 5.871
+      },
+      {
+        "frame": 193,
+        "x_m": -0.118,
+        "z_m": 5.924
+      }
+    ]
+  },
+  "2": {
+    "son_tinh": {
+      "frames": 240,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        206,
+        "r"
+      ],
+      "planted_drift_mm": [
+        0.052,
+        32,
+        "l"
+      ],
+      "rotation_per_frame_deg": [
+        30.598,
+        71,
+        "l-hand"
+      ],
+      "displacement_per_frame_mm": [
+        274.436,
+        126,
+        "l-ankle"
+      ],
+      "mass_y_range_m": [
+        0.8905,
+        0.9539
+      ],
+      "mass_peak_forward_mps": 2.858
+    },
+    "footfalls": [
+      {
+        "frame": 20,
+        "x_m": 0.118,
+        "z_m": 0.28
+      },
+      {
+        "frame": 31,
+        "x_m": -0.071,
+        "z_m": 0.7
+      },
+      {
+        "frame": 41,
+        "x_m": 0.071,
+        "z_m": 1.23
+      },
+      {
+        "frame": 50,
+        "x_m": -0.071,
+        "z_m": 1.806
+      },
+      {
+        "frame": 58,
+        "x_m": 0.071,
+        "z_m": 2.457
+      },
+      {
+        "frame": 66,
+        "x_m": -0.071,
+        "z_m": 3.171
+      },
+      {
+        "frame": 73,
+        "x_m": 0.071,
+        "z_m": 3.913
+      },
+      {
+        "frame": 80,
+        "x_m": -0.071,
+        "z_m": 4.675
+      },
+      {
+        "frame": 87,
+        "x_m": 0.071,
+        "z_m": 5.451
+      },
+      {
+        "frame": 94,
+        "x_m": -0.071,
+        "z_m": 6.227
+      },
+      {
+        "frame": 101,
+        "x_m": 0.071,
+        "z_m": 7.019
+      },
+      {
+        "frame": 108,
+        "x_m": -0.071,
+        "z_m": 7.803
+      },
+      {
+        "frame": 115,
+        "x_m": 0.071,
+        "z_m": 8.584
+      },
+      {
+        "frame": 122,
+        "x_m": -0.071,
+        "z_m": 9.384
+      },
+      {
+        "frame": 129,
+        "x_m": 0.071,
+        "z_m": 10.165
+      },
+      {
+        "frame": 136,
+        "x_m": -0.071,
+        "z_m": 10.961
+      },
+      {
+        "frame": 143,
+        "x_m": 0.071,
+        "z_m": 11.74
+      },
+      {
+        "frame": 150,
+        "x_m": -0.071,
+        "z_m": 12.504
+      },
+      {
+        "frame": 158,
+        "x_m": 0.071,
+        "z_m": 13.219
+      },
+      {
+        "frame": 166,
+        "x_m": -0.071,
+        "z_m": 13.886
+      },
+      {
+        "frame": 175,
+        "x_m": 0.071,
+        "z_m": 14.496
+      },
+      {
+        "frame": 185,
+        "x_m": -0.071,
+        "z_m": 14.945
+      },
+      {
+        "frame": 196,
+        "x_m": 0.118,
+        "z_m": 15.256
+      },
+      {
+        "frame": 209,
+        "x_m": -0.118,
+        "z_m": 15.338
+      }
+    ]
+  },
+  "3": {
+    "son_tinh": {
+      "frames": 240,
+      "lowest_sole_mm": [
+        0.54,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        213,
+        "r"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        212,
+        "l"
+      ],
+      "rotation_per_frame_deg": [
+        4.035,
+        131,
+        "r-hand"
+      ],
+      "displacement_per_frame_mm": [
+        22.792,
+        133,
+        "r-hand"
+      ],
+      "mass_y_range_m": [
+        0.9277,
+        0.938
+      ],
+      "mass_peak_forward_mps": 0.042
+    },
+    "bilabials": [
+      {
+        "phone": "b",
+        "frame": 159,
+        "jaw": 0.0,
+        "press": 0.616,
+        "abs_error_ms": 8.37
+      },
+      {
+        "phone": "m",
+        "frame": 177,
+        "jaw": 0.0,
+        "press": 0.76,
+        "abs_error_ms": 11.65
+      }
+    ]
+  },
+  "4": {
+    "son_tinh": {
+      "frames": 240,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        33,
+        "r"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        239,
+        "r"
+      ],
+      "rotation_per_frame_deg": [
+        33.846,
+        52,
+        "l-hand"
+      ],
+      "displacement_per_frame_mm": [
+        155.151,
+        183,
+        "l-hand"
+      ],
+      "min_shaft_chest_vertex_mm": [
+        94.7,
+        52,
+        "spine-3"
+      ],
+      "minimum_shaft_torso_ellipse_radius": [
+        1.112,
+        52,
+        "spine-3"
+      ],
+      "mass_y_range_m": [
+        0.7327,
+        0.9134
+      ],
+      "mass_peak_forward_mps": 0.284
+    },
+    "thuy_tinh": {
+      "frames": 240,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        33,
+        "r"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        180,
+        "l"
+      ],
+      "rotation_per_frame_deg": [
+        27.694,
+        118,
+        "l-hand"
+      ],
+      "displacement_per_frame_mm": [
+        92.072,
+        117,
+        "l-hand"
+      ],
+      "min_shaft_chest_vertex_mm": [
+        62.473,
+        150,
+        "spine-3"
+      ],
+      "minimum_shaft_torso_ellipse_radius": [
+        1.099,
+        150,
+        "spine-3"
+      ],
+      "mass_y_range_m": [
+        0.7501,
+        0.9135
+      ],
+      "mass_peak_forward_mps": 0.363
+    },
+    "crest_contacts": [
+      {
+        "frame": 54,
+        "nearest_vertex_mm": 1.731,
+        "signed_x_gap_mm": -7.457
+      },
+      {
+        "frame": 120,
+        "nearest_vertex_mm": 2.142,
+        "signed_x_gap_mm": -7.114
+      },
+      {
+        "frame": 186,
+        "nearest_vertex_mm": 1.872,
+        "signed_x_gap_mm": -7.642
+      }
+    ],
+    "staff_centers_mm": [
+      139.22,
+      140.44,
+      139.01
+    ],
+    "closest_mm_frame": [
+      138.06,
+      187
+    ]
+  },
+  "5": {
+    "son_tinh": {
+      "frames": 360,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        271,
+        "r"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        359,
+        "r"
+      ],
+      "rotation_per_frame_deg": [
+        33.85,
+        310,
+        "l-hand"
+      ],
+      "displacement_per_frame_mm": [
+        149.511,
+        309,
+        "l-hand"
+      ],
+      "min_shaft_chest_vertex_mm": [
+        95.24,
+        243,
+        "spine-3"
+      ],
+      "minimum_shaft_torso_ellipse_radius": [
+        1.167,
+        310,
+        "spine-3"
+      ],
+      "mass_y_range_m": [
+        0.7746,
+        0.9774
+      ],
+      "mass_peak_forward_mps": 0.168
+    },
+    "thuy_tinh": {
+      "frames": 360,
+      "lowest_sole_mm": [
+        0.45,
+        0,
+        "l"
+      ],
+      "anchor_error_mm": [
+        0.0,
+        260,
+        "l"
+      ],
+      "planted_drift_mm": [
+        0.0,
+        297,
+        "r"
+      ],
+      "rotation_per_frame_deg": [
+        25.417,
+        310,
+        "l-hand"
+      ],
+      "displacement_per_frame_mm": [
+        73.727,
+        309,
+        "l-hand"
+      ],
+      "min_shaft_chest_vertex_mm": [
+        48.336,
+        91,
+        "spine-3"
+      ],
+      "minimum_shaft_torso_ellipse_radius": [
+        0.925,
+        91,
+        "spine-3"
+      ],
+      "mass_y_range_m": [
+        0.8581,
+        0.9324
+      ],
+      "mass_peak_forward_mps": 0.058
+    },
+    "crest_contacts": [
+      {
+        "frame": 312,
+        "nearest_vertex_mm": 1.945,
+        "signed_x_gap_mm": -8.002
+      }
+    ],
+    "staff_centers_mm": [
+      139.91
+    ],
+    "closest_mm_frame": [
+      139.28,
+      313
+    ]
+  }
+}
