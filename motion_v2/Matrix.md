@@ -8,7 +8,7 @@ Mỗi dòng có 25 tệp điều khiển 24 fps, 1 chỉ mục video, 1 báo cá
 |02|MV2-026 – MV2-050|50|[25 track](batches/02/manifest.json)|[24 fps](batches/02/motion.mp4) · [lưới cũ](batches/02/index.mp4)|[KT ≥10 · HOLD](batches/02/QA.md)|
 |03|MV2-051 – MV2-075|75|[25 track](batches/03/manifest.json)|[24 fps](batches/03/motion.mp4) · [lưới cũ](batches/03/index.mp4)|[KT ≥10 · HOLD](batches/03/QA.md)|
 |04|MV2-076 – MV2-100|100|[25 track](batches/04/manifest.json)|[24 fps](batches/04/motion.mp4) · [lưới cũ](batches/04/index.mp4)|[KT ≥10 · HOLD](batches/04/QA.md)|
-|05|MV2-101 – MV2-125|125|[25 track](batches/05/manifest.json)|[MP4](batches/05/index.mp4)|[HOLD](batches/05/QA.md)|
+|05|MV2-101 – MV2-125|125|[25 track](batches/05/manifest.json)|[24 fps](batches/05/motion.mp4) · [lưới cũ](batches/05/index.mp4)|[KT ≥9 · HOLD](batches/05/QA.md)|
 |06|MV2-126 – MV2-150|150|[25 track](batches/06/manifest.json)|[MP4](batches/06/index.mp4)|[HOLD](batches/06/QA.md)|
 |07|MV2-151 – MV2-175|175|[25 track](batches/07/manifest.json)|[MP4](batches/07/index.mp4)|[HOLD](batches/07/QA.md)|
 |08|MV2-176 – MV2-200|200|[25 track](batches/08/manifest.json)|[MP4](batches/08/index.mp4)|[HOLD](batches/08/QA.md)|
