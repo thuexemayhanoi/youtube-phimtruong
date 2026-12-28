@@ -108,3 +108,8 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 - Đã sản xuất thử [MP4 720p/24 FPS](../assets/vn-sttt/previews/SON-TINH-THUY-TINH-TEST-15S.mp4) từ tài sản repo, 8 shot, 360 frame khác nhau và SFX stereo. Technical PASS, **MOTION-HOLD**: dùng mesh biến dạng 2.5D và VFX, chưa đạt diễn xuất/chuyển động cơ thể thực. Không nhạc, không thoại; không render hàng loạt.
 - [QA và cách tái dựng](pilots/STTT-TEST-15S-QA.md). Bản thử không thay đổi manifest hoặc trạng thái PASS/HOLD tài sản.
+
+## 28/12/2026 — Đại Việt Chiến Quốc (kế hoạch tạm dừng)
+
+- [Master Matrix 7.000 ID](projects/daiviet-chien-quoc/DAI-VIET-CHIEN-QUOC-MASTER-MATRIX-20-PHIM-7000-TAI-SAN.xlsx) và [checkpoint](projects/daiviet-chien-quoc/README.md): 20 phim × 45 phút, 6.500 media/hồ sơ dự kiến + 500 motion, 100% QUEUED. Pilot P01 Đức Thánh Trần – Hưng Đạo Đại Vương.
+- **PAUSED** theo yêu cầu chủ repo. Chỉ lưu kế hoạch; không tạo thêm asset, không đổi manifest hiện hữu hoặc checkpoint Muse, không render hoặc mua quota. Chỉ bắt đầu khi chủ repo giao việc.

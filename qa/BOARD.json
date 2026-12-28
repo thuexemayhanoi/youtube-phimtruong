@@ -58,6 +58,15 @@
    ],
    "note": "Phase1: plan 7200 IDs + 200 US PASS QA avg 8.96; binary staged assets/us-expansion pending GitHub binary push approval",
    "done": "2026-12-28"
+  },
+  {
+   "agent": "codex",
+   "batch": "vn-wc-matrix-7000",
+   "ids": [
+    "VN-WC-MASTER-MATRIX-7000"
+   ],
+   "note": "Đã lưu Excel kế hoạch Đại Việt Chiến Quốc 20 phim, 15 giờ, 7.000 ID QUEUED. PAUSED theo yêu cầu chủ repo; không phát sinh sản xuất hoặc đổi manifest.",
+   "done": "2026-12-28 15:03"
   }
  ]
 }
