@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex",
+   "batch": "sttt-test-15s",
+   "ids": [
+    "VN-STTT-TEST-15S"
+   ],
+   "at": 1798439619.389
+  }
+ ],
  "log": [
   {
    "agent": "codex",
