@@ -96,3 +96,10 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 - Thêm `qa/prepare_media.py`: dựng media thử từ `assets/`, không cần tải Drive.
 - Claude tự nhận skill `phim-truong` khi mở repo. Codex chưa thử thật.
 - Còn mở: 800 tài sản thiếu `rights` (chưa xác minh điều khoản thương mại của Muse); repo chưa có LICENSE ở gốc; chuyển động thật vẫn MOTION-HOLD.
+
+## 28/12/2026 — Kịch bản pilot VN-STTT (45 phút)
+
+- Bản Excel nguyên bản: [SON-TINH-THUY-TINH-KICH-BAN-45-PHUT.xlsx](pilots/SON-TINH-THUY-TINH-KICH-BAN-45-PHUT.xlsx). 3 hồi × 15 phút; 30 cảnh, 171 nhịp, 353 câu thoại, 4.873 đơn vị tách theo khoảng trắng, 2.700 giây ở 24 FPS (64.800 frame).
+- Bản biên kịch có timecode, thoại lồng tiếng, hành động, camera/ánh sáng, cue âm thanh nguyên bản, cast giọng và 112 ID tài sản tham chiếu. Kiểm tra cấu trúc dữ liệu không phát hiện gap/overlap hoặc ID thiếu; chưa xác nhận thời lượng thoại bằng WAV thật.
+- Nhận xét biên kịch thủ công: 7,8/10; có thể bắt đầu tiền kỳ. Bản hiện tại giữ nguyên; các đề xuất chỉnh thoại, tăng tình cảm, thêm hành trình tìm linh thú của Thủy Tinh và mở rộng cao trào chưa triển khai. Dàn 24 cảnh cũ trong fixture vẫn giữ làm bài thử công cụ, không thay thế dữ liệu 30 cảnh trong Excel.
+- Bàn giao tiếp theo: tách shot ngắn dưới beat, thu thử thoại, sửa CH-012/CH-014, dựng đoạn test 20–30 giây và QA chuyển động/âm thanh/continuity ≥7/10 trước khi render dài. Không đổi trạng thái tài sản, không render hàng loạt, không mua quota.
