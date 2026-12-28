@@ -4,3 +4,4 @@
 - Engine 01 • Python checks.py 4/4, Mesa EGL chạy CPU. Sửa hở mắt lúc blink và khoang miệng sáng sau xem render tĩnh. QA video HOLD chờ lô clip. Không cấp điểm từ fixture.
 - [01 · MV2-001 – MV2-025](../../motion_v2/batches/01/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 186 pixel. HOLD. Kiểm thêm chân trụ và đạo cụ cầm nắm.
 - [02 · MV2-026 – MV2-050](../../motion_v2/batches/02/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 544 pixel. HOLD. Gắn vật thật để duyệt tiếp xúc.
+- [03 · MV2-051 – MV2-075](../../motion_v2/batches/03/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 497 pixel. HOLD. Kiểm hướng lực và khối lượng vật.
