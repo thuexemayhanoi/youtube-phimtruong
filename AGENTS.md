@@ -48,10 +48,8 @@
 - Lưu đầu ra thực (PNG/JPG, MP4 hoặc định dạng phù hợp), prompt/thông số, mã phiên bản, nguồn/quyền, thời lượng/FPS/độ phân giải thật (nếu là video), đường dẫn và điểm QA. Nếu có Drive và quyền đã xác minh, lưu media nặng tại Drive, repo giữ manifest/checkpoint để agent khác tiếp tục. Không commit video mẫu của bên thứ ba làm tài sản.
 - Làm lô nhỏ, kiểm tra nhất quán và chuyển động trước khi tạo thêm. Ghép thử một đoạn 20–30 giây từ nhiều shot khác nhau, QA từng shot và continuity toàn đoạn; dưới 7/10 thì HOLD. Không tự mua quota, không phát sinh phí ngoài hạn mức đã duyệt.
 
-## 7. Định tuyến skill
-Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), chọn theo đầu ra rồi đọc skills/<tên>/SKILL.md và [quy trình](docs/STUDIO_ORGANIZATION.md). Kiểm tra qa/SKILL_MATRIX.csv trước khi dùng. Skill HOLD chỉ dùng để sửa và thử lại. Các quy định trên luôn áp dụng.
-
-## 7. Định tuyến Agent Skills điện ảnh (bổ sung 2026-12-27)
+## 7. Định tuyến Agent Skills điện ảnh (bổ sung 2026-12-27, gộp mục trùng 28/12)
+- Claude, Codex và agent khác đi cùng một đường: chọn skill theo đầu ra trong registry, đọc `SKILL.md`, xem trạng thái QA. Skill hoặc công cụ HOLD chỉ dùng để sửa và thử lại.
 - Hệ thống 64 skill tự viết độc lập tại `skills/<department>/<skill>/SKILL.md`, dùng chung cho Claude/Codex/agent đọc repo. Danh mục: `docs/SKILL_REGISTRY.md`; tổ chức: `docs/STUDIO_ORGANIZATION.md`; QA: `qa/SKILL_MATRIX.csv (8 skill bộ phận) và qa/SKILL_MATRIX_64.csv (64 skill chi tiết)`; license nguồn: `docs/THIRD_PARTY_LICENSES.md`; tiến độ: `docs/PROGRESS.md`.
 - Định tuyến theo bộ phận: producer (kế hoạch/quota/checkpoint/QA gate), screenwriter (kịch bản 45p), director (breakdown/shot/blocking), cinematographer (camera/ánh sáng), production-designer (nhân vật/trang phục/đạo cụ/bối cảnh/alpha), vfx-supervisor (keyframe/motion package/compositing), post-production (dựng/âm thanh/màu/SRT/xuất bản), distribution (SEO/thumbnail/lịch đăng chờ duyệt).
 - Trước khi làm một đầu việc, đọc SKILL.md của bộ phận tương ứng và áp QA gate của skill đó (PASS ≥7/10, dưới 7 sửa hoặc HOLD, không PASS không bằng chứng).
@@ -68,4 +66,4 @@ Claude, Codex và agent đọc repo mở [registry](docs/SKILL_REGISTRY.md), ch�
 - 40 skill có thêm `TOOL.md` và `scripts/`: đọc `SKILL.md` để biết làm gì, đọc `TOOL.md` khi cần tạo hoặc đo đầu ra thật. Danh sách và trạng thái: cuối `docs/SKILL_REGISTRY.md`. Công cụ HOLD chỉ dùng thử, không lấy kết quả làm PASS.
 - Chạy từ gốc repo. Mã thoát: 0 đạt, 1 có lỗi phải sửa, 2 gọi sai. Dùng nhiều nhất: `asset_audit.py`, `shot_check.py`, `film_qa.py`, `gate.py`.
 - **Trước khi nhận việc:** `git fetch`, rồi `python3 skills/producer/checkpoint-manifest/scripts/checkpoint.py claim --agent <tên> --batch <lô> --ids <ID…>` và push `qa/BOARD.json`. Ngày 27/12 hai phiên đã làm trùng cả lô skill vì thiếu bước này.
-- Sửa công cụ: chạy `qa/run_tool_tests.py`. Không sửa `skills/_vendor/`. Phần dùng chung ở `skills/_shared/studio.py`.
+- Sửa công cụ: `python3 qa/prepare_media.py -h` để dựng thư mục media thử từ `assets/`, rồi chạy `qa/run_tool_tests.py --media <thư mục>`. Không sửa `skills/_vendor/`. Phần dùng chung ở `skills/_shared/studio.py`.

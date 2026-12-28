@@ -4,8 +4,8 @@
  "universe": "Thành phố lúc nửa đêm",
  "date": "2026-12-27",
  "total_planned": 200,
- "pass_count": 200,
- "hold_count": 0,
+ "pass_count": 199,
+ "hold_count": 1,
  "queued_count": 0,
  "motion_status": "MOTION-HOLD/KEYFRAME-READY",
  "drive_folder": "youtube-phimtruong/kr",
@@ -3593,7 +3593,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 8.7,
    "file": "assets/kr/KR-PR-023.jpg",
    "drive_file_id": "1oTNLVcIQCq_Ilp7sDh4eAHCr8XJSmUP3",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -3603,7 +3603,16 @@
    "desc_en": "white painted performance mask",
    "alpha_file": "assets/kr/alpha/KR-PR-023-alpha.png",
    "alpha_verified": true,
-   "drive_alpha_id": "1BfOVF3yo-Mx0t0s0IiLsK8_hpOllY4eY"
+   "drive_alpha_id": "1BfOVF3yo-Mx0t0s0IiLsK8_hpOllY4eY",
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 8,
+    "prompt_fidelity": 7,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026: dáng giống mặt nạ Noh Nhật hơn tal Hàn."
   },
   {
    "id": "KR-PR-024",
@@ -3613,7 +3622,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 8,
+   "qa_total": 8.3,
    "file": "assets/kr/KR-PR-024.jpg",
    "drive_file_id": "1UNbPVQkgB0meKiTZX1ipVwmRPSqkApW3",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -3623,7 +3632,16 @@
    "desc_en": "forensic scalpel set in steel tray",
    "alpha_file": "assets/kr/alpha/KR-PR-024-alpha.png",
    "alpha_verified": true,
-   "drive_alpha_id": "1DsS4iLZm_ymlCgChaMCwS-M2yyEmo6jJ"
+   "drive_alpha_id": "1DsS4iLZm_ymlCgChaMCwS-M2yyEmo6jJ",
+   "qa_axes": {
+    "photorealism": 8,
+    "detail": 7,
+    "composition": 9,
+    "layering": 8,
+    "prompt_fidelity": 8,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026: đầu nhíp méo."
   },
   {
    "id": "KR-PR-025",
@@ -3633,7 +3651,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 8.8,
    "file": "assets/kr/KR-PR-025.jpg",
    "drive_file_id": "1Kj6H9mk1HpDSgx1sBoCFfEAhqGt6csCt",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -3643,7 +3661,16 @@
    "desc_en": "medical chart clipboard, blank pages",
    "alpha_file": "assets/kr/alpha/KR-PR-025-alpha.png",
    "alpha_verified": true,
-   "drive_alpha_id": "1bA3vLMYCceI1aXby6PKMt9qhBZaaxun4"
+   "drive_alpha_id": "1bA3vLMYCceI1aXby6PKMt9qhBZaaxun4",
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 8,
+    "layering": 8,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-PR-026",
@@ -3653,7 +3680,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 9.0,
    "file": "assets/kr/KR-PR-026.jpg",
    "drive_file_id": "10iN-TvEE6XG5Nebzf8ZAfT3Q7NMHldiO",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -3663,7 +3690,16 @@
    "desc_en": "cold paper coffee cup on windowsill",
    "alpha_file": "assets/kr/alpha/KR-PR-026-alpha.png",
    "alpha_verified": true,
-   "drive_alpha_id": "1ZsKrqSbibB4QVPxhmcoNSP9x64xUhy3_"
+   "drive_alpha_id": "1ZsKrqSbibB4QVPxhmcoNSP9x64xUhy3_",
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 8,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-PR-027",
@@ -5095,7 +5131,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": null,
+   "qa_total": 9.0,
    "file": "assets/kr/KR-MO-031.jpg",
    "drive_file_id": "15oPZtWEpIl0fwB87Bo6645wImAqDyAE6",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5111,8 +5147,15 @@
     "duration_s": "5-10",
     "fps": 24
    },
-   "qa_axes": 9,
-   "notes": "Triptych rõ: khóc -> cười vỡ trong nước mắt -> ngửa đầu cười, nước mắt vẫn rơi; cùng nhân vật/trang phục; neon mờ không đọc được chữ."
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_lighting": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reusability": 9
+   },
+   "notes": "Triptych rõ: khóc -> cười vỡ trong nước mắt -> ngửa đầu cười, nước mắt vẫn rơi; cùng nhân vật/trang phục; neon mờ không đọc được chữ. Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-MO-032",
@@ -5122,7 +5165,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": null,
+   "qa_total": 8.5,
    "file": "assets/kr/KR-MO-032.jpg",
    "drive_file_id": "1Ecvo96a5QmTwRddHi4i29-RIUxWIOaFN",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5138,8 +5181,15 @@
     "duration_s": "5-10",
     "fps": 24
    },
-   "qa_axes": 9,
-   "notes": "Nằm ngửa mở mắt -> ôm gối nghiêng -> ngồi dậy ôm đầu; cùng nhân vật/pijama, đèn ngủ phát sáng, không số/chữ."
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 8,
+    "detail": 9,
+    "realism": 9,
+    "reusability": 8
+   },
+   "notes": "Nằm ngửa mở mắt -> ôm gối nghiêng -> ngồi dậy ôm đầu; cùng nhân vật/pijama, đèn ngủ phát sáng, không số/chữ. Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-MO-033",
@@ -5149,7 +5199,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": null,
+   "qa_total": 8.3,
    "file": "assets/kr/KR-MO-033.jpg",
    "drive_file_id": "1yQPBdhdQp3G4s3jlBK5koEPovLpJTlXa",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5165,8 +5215,15 @@
     "duration_s": "5-10",
     "fps": 24
    },
-   "qa_axes": 8,
-   "notes": "Gương thường -> phản chiếu lạnh/lạ khiến cô giật mình -> áp tay lên kính, phản chiếu mỉm cười lệch; chi tiết tuýp kem nhỏ không đọc được, không logo rõ."
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 8,
+    "detail": 9,
+    "realism": 8,
+    "reusability": 8
+   },
+   "notes": "Gương thường -> phản chiếu lạnh/lạ khiến cô giật mình -> áp tay lên kính, phản chiếu mỉm cười lệch; chi tiết tuýp kem nhỏ không đọc được, không logo rõ. Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-MO-034",
@@ -5176,7 +5233,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": null,
+   "qa_total": 8.3,
    "file": "assets/kr/KR-MO-034.jpg",
    "drive_file_id": "17DwW58XowXtT2-wwssytEYyUKtJ2NV-1",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5192,8 +5249,15 @@
     "duration_s": "5-10",
     "fps": 24
    },
-   "qa_axes": 9,
-   "notes": "Chân cầu thang -> giữa chừng ngoái lại bám lan can -> gần đỉnh vươn tay về phía sáng; cùng nhân vật/áo trench, chuyển động rõ, không chữ."
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 8,
+    "detail": 9,
+    "realism": 8,
+    "reusability": 8
+   },
+   "notes": "Chân cầu thang -> giữa chừng ngoái lại bám lan can -> gần đỉnh vươn tay về phía sáng; cùng nhân vật/áo trench, chuyển động rõ, không chữ. Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-MO-035",
@@ -5885,7 +5949,7 @@
    "type": "Hiệu ứng",
    "studio": "KR",
    "universe": "Thành phố lúc nửa đêm",
-   "status": "PASS",
+   "status": "HOLD",
    "version": "v1",
    "qa_total": 8.5,
    "file": "assets/kr/KR-FX-013.jpg",
@@ -5917,7 +5981,7 @@
     "prompt_fidelity": 8,
     "no_text_logo_ip": 6
    },
-   "notes": "Viewed 2048x1152: clock-repair room wall of analog clocks, foreground pendulum, moonlit city window; reverse motion implied by varied hands/blur; generic clock numerals present despite no-number prompt, no logo/IP."
+   "notes": "Viewed 2048x1152: clock-repair room wall of analog clocks, foreground pendulum, moonlit city window; reverse motion implied by varied hands/blur; generic clock numerals present despite no-number prompt, no logo/IP. HOLD 28/12/2026 (có trục 6/10): mặt đồng hồ có số, các kim cùng giờ, không thể hiện quay ngược."
   },
   {
    "id": "KR-FX-014",
@@ -5967,7 +6031,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 8.7,
    "file": "assets/kr/KR-FX-015.jpg",
    "drive_file_id": "19adsj2Nclu0d-uJUKpmr3WnXBnaYBBnL",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5988,7 +6052,16 @@
     "lighting": "cinematic neon/moonlight key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 8,
+    "prompt_fidelity": 8,
+    "no_text_logo_ip": 9
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-FX-016",
@@ -5998,7 +6071,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 8.8,
    "file": "assets/kr/KR-FX-016.jpg",
    "drive_file_id": "1zqOCW9CYSXz3zDuB7Sl0cdw3IL_0bomE",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -6019,7 +6092,16 @@
     "lighting": "cinematic neon/moonlight key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 8,
+    "prompt_fidelity": 8,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-FX-017",
@@ -6029,7 +6111,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 8.5,
    "file": "assets/kr/KR-FX-017.jpg",
    "drive_file_id": "1JRlv5UGk-Hh73xmzumNWPt9sMAuX0Xs7",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -6050,7 +6132,16 @@
     "lighting": "cinematic neon/moonlight key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 7,
+    "detail": 9,
+    "composition": 8,
+    "layering": 9,
+    "prompt_fidelity": 8,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026: tia máy chiếu ra sai phía."
   },
   {
    "id": "KR-FX-018",
@@ -6060,7 +6151,7 @@
    "universe": "Thành phố lúc nửa đêm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9,
+   "qa_total": 9.0,
    "file": "assets/kr/KR-FX-018.jpg",
    "drive_file_id": "1CgKENbNtERNiGMy8L-UN-cu76izbtuNJ",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -6081,7 +6172,16 @@
     "lighting": "cinematic neon/moonlight key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 9,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 9
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "KR-FX-019",

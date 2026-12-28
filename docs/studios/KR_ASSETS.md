@@ -134,10 +134,10 @@ Tâm lý/lãng mạn/kinh dị nguyên bản. QA PASS >=7/10 có bằng chứng 
 | KR-PR-020 | Xe máy giao đêm | PASS | 9.0 |
 | KR-PR-021 | Thuyền câu nhỏ sông Hàn | PASS | 9.2 |
 | KR-PR-022 | Giỏ hoa cúc trắng | PASS | 9.2 |
-| KR-PR-023 | Mặt nạ trắng múa | PASS | 9 |
-| KR-PR-024 | Dao mổ pháp y | PASS | 8 |
-| KR-PR-025 | Hồ sơ bệnh án kẹp | PASS | 9 |
-| KR-PR-026 | Cốc cà phê giấy nguội | PASS | 9 |
+| KR-PR-023 | Mặt nạ trắng múa | PASS | 8.7 |
+| KR-PR-024 | Dao mổ pháp y | PASS | 8.3 |
+| KR-PR-025 | Hồ sơ bệnh án kẹp | PASS | 8.8 |
+| KR-PR-026 | Cốc cà phê giấy nguội | PASS | 9.0 |
 | KR-PR-027 | Bánh mì khay nướng | PASS | 9.0 |
 | KR-PR-028 | Chai soju và ly nhỏ | PASS | 9.0 |
 | KR-PR-029 | Đèn lồng giấy lễ hội | PASS | 9.0 |
@@ -187,10 +187,10 @@ Tâm lý/lãng mạn/kinh dị nguyên bản. QA PASS >=7/10 có bằng chứng 
 | KR-MO-028 | Người đàn ông không bóng đi | PASS | 8.7 |
 | KR-MO-029 | Bán hoa đêm khuya | PASS | 9.0 |
 | KR-MO-030 | Mèo đen nhảy qua tường | PASS | 9.0 |
-| KR-MO-031 | Khóc cười cùng lúc | PASS | — |
-| KR-MO-032 | Mất ngủ trằn trọc | PASS | — |
-| KR-MO-033 | Soi gương thấy người lạ | PASS | — |
-| KR-MO-034 | Chạy lên cầu thang xoắn | PASS | — |
+| KR-MO-031 | Khóc cười cùng lúc | PASS | 9.0 |
+| KR-MO-032 | Mất ngủ trằn trọc | PASS | 8.5 |
+| KR-MO-033 | Soi gương thấy người lạ | PASS | 8.3 |
+| KR-MO-034 | Chạy lên cầu thang xoắn | PASS | 8.3 |
 | KR-MO-035 | Đứng trên sân thượng gió | PASS | 9.0 |
 | KR-MO-036 | Nhảy qua vũng nước neon | PASS | 9.0 |
 | KR-MO-037 | Ôm guitar hát vỉa hè | PASS | 9.0 |
@@ -214,12 +214,12 @@ Tâm lý/lãng mạn/kinh dị nguyên bản. QA PASS >=7/10 có bằng chứng 
 | KR-FX-010 | Bóng tối nuốt hành lang | PASS | 9.0 |
 | KR-FX-011 | Phản chiếu gương vô tận | PASS | 8.67 |
 | KR-FX-012 | Mưa trong nhà kỳ ảo | PASS | 9.67 |
-| KR-FX-013 | Đồng hồ quay ngược | PASS | 8.5 |
+| KR-FX-013 | Đồng hồ quay ngược | HOLD | 8.5 |
 | KR-FX-014 | Hoa cúc trắng rơi | PASS | 9.5 |
-| KR-FX-015 | Đèn neon tắt dần | PASS | 9 |
-| KR-FX-016 | Sóng sông đêm lấp lánh | PASS | 9 |
-| KR-FX-017 | Bụi sáng phòng chiếu phim | PASS | 9 |
-| KR-FX-018 | Hơi nước quán ăn đêm | PASS | 9 |
+| KR-FX-015 | Đèn neon tắt dần | PASS | 8.7 |
+| KR-FX-016 | Sóng sông đêm lấp lánh | PASS | 8.8 |
+| KR-FX-017 | Bụi sáng phòng chiếu phim | PASS | 8.5 |
+| KR-FX-018 | Hơi nước quán ăn đêm | PASS | 9.0 |
 | KR-FX-019 | Bóng mèo khổng lồ trên tường | PASS | 9.0 |
 | KR-FX-020 | Bình minh phá sương | PASS | 9.0 |
 

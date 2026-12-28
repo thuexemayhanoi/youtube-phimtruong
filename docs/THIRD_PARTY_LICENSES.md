@@ -67,4 +67,6 @@ Hai script trên đã đọc hết mã: không gọi mạng, chỉ gọi ffmpeg/
 
 Cài ngoài, không commit: NumPy, SciPy (BSD), OpenCV (Apache-2.0), Pillow (HPND), ONNX Runtime (MIT), FFmpeg (GPL khi có libx264), Depth Anything V2 **Small** ONNX (Apache-2.0, SHA-256 `fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d`), VieNeu-TTS v3 Turbo (Apache-2.0). Bản Depth Anything V2 Large phi thương mại, không dùng.
 
+Đối chiếu lại 28/12/2026: 10/10 nguồn vẫn ở đúng commit đã ghim, không có gì mới để nhập.
+
 Repo chưa có file LICENSE ở gốc: chủ repo cần chọn giấy phép cho phần tự viết.

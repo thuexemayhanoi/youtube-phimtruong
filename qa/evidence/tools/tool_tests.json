@@ -22,7 +22,7 @@
    {
     "cmd": "asset_audit.py",
     "exit": 0,
-    "result": "{\"tool\": \"asset_audit\", \"ok\": true, \"errors\": 0, \"warnings\": 2, \"assets\": 120, \"PASS\": 118, \"HOLD\": 2, \"KHÁC\": 0, \"motion_hold\": 54}"
+    "result": "{\"tool\": \"asset_audit\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"assets\": 120, \"PASS\": 118, \"HOLD\": 2, \"KHÁC\": 0, \"motion_hold\": 54}"
    }
   ],
   "negative": [
@@ -66,7 +66,7 @@
    {
     "cmd": "rights_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"rights_check\", \"ok\": true, \"errors\": 0, \"warnings\": 3, \"sources\": 5, \"paid\": 0, \"vendored\": 3}"
+    "result": "{\"tool\": \"rights_check\", \"ok\": true, \"errors\": 0, \"warnings\": 4, \"sources\": 4, \"paid\": 0, \"vendored\": 3}"
    }
   ],
   "negative": [
@@ -185,19 +185,19 @@
    {
     "cmd": "shot_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"shot_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"static\": 1, \"crane\": 1, \"tilt\": 1, \"dolly_in\": 2}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"crane\": 1, \"static\": 1, \"tilt\": 1, \"dolly_in\": 2}}"
    }
   ],
   "negative": [
    {
     "cmd": "shot_check.py",
     "exit": 1,
-    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"crane\": 1, \"tilt\": 1, \"static\": 1, \"dolly_in + orbit\": 1, \"dolly_in\": 1}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"static\": 1, \"dolly_in + orbit\": 1, \"crane\": 1, \"tilt\": 1, \"dolly_in\": 1}}"
    },
    {
     "cmd": "shot_check.py",
     "exit": 1,
-    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"crane\": 1, \"static\": 1, \"tilt\": 1, \"dolly_in\": 2}}"
+    "result": "{\"tool\": \"shot_check\", \"ok\": false, \"errors\": 1, \"warnings\": 0, \"shots\": 5, \"dur_s\": 26, \"moves\": {\"dolly_in\": 2, \"tilt\": 1, \"crane\": 1, \"static\": 1}}"
    }
   ]
  },
@@ -490,12 +490,12 @@
    {
     "cmd": "parallax.py",
     "exit": 0,
-    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"size\": \"854x480\", \"s_per_frame\": 0.029, \"depth_std\": 0.345, \"edge\": 0.853, \"layers\": 2, \"motion_mean\": 1.09}"
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"size\": \"854x480\", \"s_per_frame\": 0.015, \"depth_std\": 0.323, \"edge\": 0.033, \"layers\": 1, \"motion_mean\": 1.05}"
    },
    {
     "cmd": "parallax.py",
     "exit": 0,
-    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"size\": \"854x480\", \"s_per_frame\": 0.029, \"depth_std\": 0.313, \"edge\": 0.309, \"layers\": 2, \"motion_mean\": 0.39}"
+    "result": "{\"tool\": \"parallax\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"size\": \"854x480\", \"s_per_frame\": 0.016, \"depth_std\": 0.323, \"edge\": 0.033, \"layers\": 1, \"motion_mean\": 0.42}"
    }
   ],
   "negative": [
@@ -529,12 +529,12 @@
    {
     "cmd": "atmosphere.py",
     "exit": 0,
-    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.031, \"flashes\": 2, \"luma_peak_jump\": 23.0}"
+    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.028, \"flashes\": 2, \"luma_peak_jump\": 23.0}"
    },
    {
     "cmd": "atmosphere.py",
     "exit": 0,
-    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"s_per_frame\": 0.033, \"flashes\": 1, \"luma_peak_jump\": 18.0}"
+    "result": "{\"tool\": \"atmosphere\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 120, \"s_per_frame\": 0.028, \"flashes\": 1, \"luma_peak_jump\": 18.0}"
    }
   ],
   "negative": [
@@ -568,7 +568,7 @@
    {
     "cmd": "rockfall.py",
     "exit": 0,
-    "result": "{\"tool\": \"rockfall\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"frames\": 96, \"s_per_frame\": 0.013, \"impacts\": 27, \"max_penetration_px\": 0.0}"
+    "result": "{\"tool\": \"rockfall\", \"ok\": true, \"errors\": 0, \"warnings\": 1, \"frames\": 96, \"s_per_frame\": 0.059, \"impacts\": 27, \"max_penetration_px\": 0.0}"
    }
   ],
   "negative": [
@@ -632,12 +632,12 @@
    {
     "cmd": "voice_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 2.68, \"syl_per_s\": 4.89, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.38, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 2.58, \"syl_per_s\": 5.21, \"noise_floor_db\": -64.1, \"max_pause_s\": 0.38, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
    },
    {
     "cmd": "voice_check.py",
     "exit": 0,
-    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 4.19, \"syl_per_s\": 5.12, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.31, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+    "result": "{\"tool\": \"voice_check\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"speech_s\": 4.14, \"syl_per_s\": 5.12, \"noise_floor_db\": -96.6, \"max_pause_s\": 0.34, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
    }
   ],
   "negative": [
@@ -649,7 +649,7 @@
    {
     "cmd": "voice_check.py",
     "exit": 1,
-    "result": "{\"tool\": \"voice_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"speech_s\": 4.19, \"syl_per_s\": 0.54, \"noise_floor_db\": -140.0, \"max_pause_s\": 0.31, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
+    "result": "{\"tool\": \"voice_check\", \"ok\": false, \"errors\": 2, \"warnings\": 0, \"speech_s\": 4.14, \"syl_per_s\": 0.54, \"noise_floor_db\": -96.6, \"max_pause_s\": 0.34, \"note\": \"không thay cho nghe kiểm thanh điệu và cảm xúc\"}"
    }
   ]
  },
@@ -659,7 +659,7 @@
    {
     "cmd": "mix_master.py",
     "exit": 0,
-    "result": "{\"tool\": \"mix_master\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"lufs\": -14.08, \"true_peak\": -1.6, \"lra\": 8.8, \"gain_db\": 8.7, \"buses\": {\"amb\": 1, \"sfx\": 1, \"voice\": 1}}"
+    "result": "{\"tool\": \"mix_master\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"lufs\": -14.17, \"true_peak\": -1.6, \"lra\": 6.2, \"gain_db\": 10.2, \"buses\": {\"amb\": 1, \"sfx\": 1, \"voice\": 1}}"
    }
   ],
   "negative": [
@@ -715,7 +715,7 @@
    {
     "cmd": "film_qa.py",
     "exit": 0,
-    "result": "{\"tool\": \"film_qa\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"dur_s\": 12.0, \"size\": \"854x480\", \"black\": 0, \"freeze\": 0, \"lufs\": -13.5, \"true_peak\": -1.5, \"flashes\": 0, \"note\": \"đạt máy chưa phải PASS: phải mở phim xem và nghe\"}"
+    "result": "{\"tool\": \"film_qa\", \"ok\": true, \"errors\": 0, \"warnings\": 0, \"dur_s\": 12.0, \"size\": \"854x480\", \"black\": 0, \"freeze\": 0, \"lufs\": -13.7, \"true_peak\": -1.5, \"flashes\": 0, \"note\": \"đạt máy chưa phải PASS: phải mở phim xem và nghe\"}"
    }
   ],
   "negative": [

@@ -22,7 +22,7 @@
    "file": "assets/us/US-CH-001.jpg",
    "drive_file_id": "19wvo0XULxX1tyO8jRtTlttlvH2wx3YEg",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -57,7 +57,7 @@
    "file": "assets/us/US-CH-002.jpg",
    "drive_file_id": "14mnf-TL3EQS4olICTl4kfCMJpXIl5hoq",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -92,7 +92,7 @@
    "file": "assets/us/US-CH-003.jpg",
    "drive_file_id": "1f1BHJmwmqA7VYmY1AUeLK3UogOfrt6qP",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -127,7 +127,7 @@
    "file": "assets/us/US-CH-004.jpg",
    "drive_file_id": "1K52HlTtrwfFGmkToVBstw4xT6RQGypbb",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -162,7 +162,7 @@
    "file": "assets/us/US-CH-005.jpg",
    "drive_file_id": "1vbv95xpFKKK1MBpFaX7ykvcvKUV12ozr",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -197,7 +197,7 @@
    "file": "assets/us/US-CH-006.jpg",
    "drive_file_id": "1CiMxqUggY7w40mDxNAwqu7LXvlzxrRGp",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -232,7 +232,7 @@
    "file": "assets/us/US-CH-007.jpg",
    "drive_file_id": "1MBxm0b6ZxD3wN7KtB0z_J9UezQ_n-lND",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -267,7 +267,7 @@
    "file": "assets/us/US-CH-008.jpg",
    "drive_file_id": "1BFtrQAwxlw6_3QD2t6Y1HoEdHY5yP4Mv",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -302,7 +302,7 @@
    "file": "assets/us/US-CH-009.jpg",
    "drive_file_id": "1ONvpn852J-FhqT6xhl7SOL9UepIzmqFh",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -337,7 +337,7 @@
    "file": "assets/us/US-CH-010.jpg",
    "drive_file_id": "10AS2qHfRuOa5tj4s_jDbc8E8B6Uhz_JN",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -372,7 +372,7 @@
    "file": "assets/us/US-CH-011.jpg",
    "drive_file_id": "1SRHW4Oc53PhfAArv4_UsytPQr_xyr-ja",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -407,7 +407,7 @@
    "file": "assets/us/US-CH-012.jpg",
    "drive_file_id": "13YmHy82qklJ17VrQzsVk40jI5KijD-99",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -442,7 +442,7 @@
    "file": "assets/us/US-CH-013.jpg",
    "drive_file_id": "1TouTevN_VRiqnz22WA0G-kIIwtFwrrVU",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -477,7 +477,7 @@
    "file": "assets/us/US-CH-014.jpg",
    "drive_file_id": "1c9fRJ15e6Xvqq9q-tcarqm3t8cNvGDpz",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 8,
@@ -512,7 +512,7 @@
    "file": "assets/us/US-CH-015.jpg",
    "drive_file_id": "1ic--2mpGElyNb-dvaWuwS2Vml60mUJho",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 8,
@@ -547,7 +547,7 @@
    "file": "assets/us/US-CH-016.jpg",
    "drive_file_id": "1tII9xQm161d34agkQb-y3LMTBqSsPc1n",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -582,7 +582,7 @@
    "file": "assets/us/US-CH-017.jpg",
    "drive_file_id": "1-9LeySY_zwxP9tq4gTjwwyU0TP2qPlUv",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -617,7 +617,7 @@
    "file": "assets/us/US-CH-018.jpg",
    "drive_file_id": "1-aXy8tN7i6I8HuiIDc-tC_LmO6PLlyYX",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -652,7 +652,7 @@
    "file": "assets/us/US-CH-019.jpg",
    "drive_file_id": "1U2nb9AgS0ZcKcHCLqKsHjPqW7y32jyRU",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -687,7 +687,7 @@
    "file": "assets/us/US-CH-020.jpg",
    "drive_file_id": "1iDnovP7KHRo5tTEAoDubxHgJWtswQnwE",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -722,7 +722,7 @@
    "file": "assets/us/US-CH-021.jpg",
    "drive_file_id": "1nDyjkRYDyXnW9hLLcJanBPl0yV_qWBok",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -757,7 +757,7 @@
    "file": "assets/us/US-CH-022.jpg",
    "drive_file_id": "1m9c_IqVcjhMjBQpDzgU56Bu7JhUm2Z55",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -792,7 +792,7 @@
    "file": "assets/us/US-CH-023.jpg",
    "drive_file_id": "1GUY3yejAkuWWdxvOGK8TyAVab22Hvm8Q",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,
@@ -827,7 +827,7 @@
    "file": "assets/us/US-CH-024.jpg",
    "drive_file_id": "1JZSnw6wK6PmWlwseeoPNSpBI9j55OLY2",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
-   "source": "Muse image generation (planned)",
+   "source": "Muse image generation",
    "cost": 0,
    "qa_axes": {
     "anatomy": 9,

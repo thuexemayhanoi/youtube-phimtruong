@@ -5138,7 +5138,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9.0,
+   "qa_total": 8.3,
    "file": "assets/cn/CN-MO-031.jpg",
    "drive_file_id": "1rcUtca04D-k7ijLkwfJXXQ50Q-Lg14TL",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5153,7 +5153,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 8,
+    "detail": 9,
+    "realism": 8,
+    "reusability": 8
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-MO-032",
@@ -5163,7 +5172,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 8.83,
+   "qa_total": 8.5,
    "file": "assets/cn/CN-MO-032.jpg",
    "drive_file_id": "1ONS8uPqpDuiKPsc_YWQYN_5pegMAHE6_",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5178,7 +5187,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 8,
+    "reusability": 8
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-MO-033",
@@ -5188,7 +5206,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 8.83,
+   "qa_total": 8.7,
    "file": "assets/cn/CN-MO-033.jpg",
    "drive_file_id": "12lL7LJekSc74XJdx_ui_J_qzIpIWvn4p",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5203,7 +5221,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reusability": 8
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-MO-034",
@@ -5213,7 +5240,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9.0,
+   "qa_total": 8.7,
    "file": "assets/cn/CN-MO-034.jpg",
    "drive_file_id": "1n4CS1or7wtWjcDpy-w33xakeJvAuSlii",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -5228,7 +5255,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "anatomy": 8,
+    "camera_lighting": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reusability": 8
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-MO-035",
@@ -6002,7 +6038,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 9.0,
+   "qa_total": 9.2,
    "file": "assets/cn/CN-FX-015.jpg",
    "drive_file_id": "1zKcqlBiBN9wP0M99VoZqHjEvP_JeUEcT",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -6023,7 +6059,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 9,
+    "detail": 9,
+    "composition": 9,
+    "layering": 9,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-FX-016",
@@ -6054,7 +6099,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 8,
+    "detail": 9,
+    "composition": 9,
+    "layering": 9,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-FX-017",
@@ -6085,7 +6139,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 8,
+    "detail": 9,
+    "composition": 9,
+    "layering": 9,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 10
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026."
   },
   {
    "id": "CN-FX-018",
@@ -6095,7 +6158,7 @@
    "universe": "Thiên Hạ Kỳ Đàm",
    "status": "PASS",
    "version": "v1",
-   "qa_total": 8.83,
+   "qa_total": 8.5,
    "file": "assets/cn/CN-FX-018.jpg",
    "drive_file_id": "1bzeiverTewKWkq3iEnPAL4wP3h-yYz_F",
    "motion_status": "MOTION-HOLD/KEYFRAME-READY",
@@ -6116,7 +6179,16 @@
     "lighting": "cinematic key + rim, consistent direction",
     "duration_s": "5-10",
     "fps": 24
-   }
+   },
+   "qa_axes": {
+    "photorealism": 8,
+    "detail": 8,
+    "composition": 9,
+    "layering": 9,
+    "prompt_fidelity": 9,
+    "no_text_logo_ip": 8
+   },
+   "notes": "Mở xem ảnh, chấm lại 28/12/2026: bài vị có hoa văn giống chữ, không đọc được."
   },
   {
    "id": "CN-FX-019",

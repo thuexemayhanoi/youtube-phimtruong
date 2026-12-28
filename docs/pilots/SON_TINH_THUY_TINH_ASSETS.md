@@ -40,9 +40,9 @@ Mỗi ID phải được cập nhật đường dẫn đầu ra, phiên bản, �
 | VN-STTT-CH-009 | Dân làng nam | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-009.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CH-010 | Dân làng nữ | PASS | 9.0 | Drive vn-sttt/VN-STTT-CH-010.jpg; manifest docs/pilots/manifest-vn-sttt.json |
 | VN-STTT-CH-011 | Lính hộ vệ Văn Lang | PASS | 9.2 | Drive vn-sttt/VN-STTT-CH-011.jpg; manifest docs/pilots/manifest-vn-sttt.json |
-| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | HOLD | 8.5 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 7 ngà thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
+| VN-STTT-CH-012 | Voi chín ngà (thần thoại) | HOLD | 6.8 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 7 ngà thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
 | VN-STTT-CH-013 | Gà chín cựa (thần thoại) | PASS | 8.67 | Drive 1lE9Tcm79-UUopEyOdToROxSsyflGDH9- (VN-STTT-CH-013-v2.jpg master v2); lô 6 ảnh đơn góc nghiêng đếm đúng 9 cựa (4+5), crop kiểm chứng; manifest docs/pilots/manifest-vn-sttt.json |
-| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | HOLD | 8.0 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 10 lọn bờm thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
+| VN-STTT-CH-014 | Ngựa chín hồng mao (thần thoại) | HOLD | 7.5 | Lô 6 thử lại ảnh đơn tối đa 2 lần: đếm 10 lọn bờm thay vì 9 — giữ HOLD không hạ chuẩn; bằng chứng batch6_retry trong manifest; cần inpaint/edit đếm hoặc lượt tạo mới |
 
 ### Trang phục và phụ kiện (12)
 

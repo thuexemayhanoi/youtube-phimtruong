@@ -44,7 +44,7 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 - `gate.py` trả **HOLD** cho đoạn này: nhân vật chưa cử động, chưa có người nghe âm thanh.
 - Tốc độ trên 2 vCPU: khoảng 0,03 giây/khung 480p cho mưa, nước, thị sai.
 
-### Phát hiện trong dữ liệu cũ, chưa sửa
+### Phát hiện trong dữ liệu cũ (mục 2, 3, 4 đã sửa 28/12)
 
 1. `vn-sttt-animatic-test-480p.mp4` dùng pixel `yuvj444p` (nhiều điện thoại không phát được) và chỉ −21,6 LUFS.
 2. CH-012 và CH-014: điểm trong Asset Bible (8,5 và 8,0) khác manifest (6,8 và 7,5).
@@ -63,6 +63,8 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 # PROGRESS — thư viện tài sản 920 ID (kiểm toán cuối 27/12/2026)
 
+> Số mới nhất 28/12: 916 PASS / 4 HOLD, xem cuối file.
+
 - Tổng 920 ID: **918 PASS / 2 HOLD / 0 QUEUED**; Drive ID đủ 920/920.
 - VN-STTT pilot 118/120 PASS (HOLD: voi 7/9 ngà, ngựa 10/9 lọn bờm); US/CN/KR/UK mỗi studio 200/200 PASS.
 - Alpha tách nền verified: 100/studio US/CN/KR/UK (CH/CO/PR) + supplements pilot.
@@ -77,3 +79,20 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 - VN-STTT có 179 file gồm bản dựng nháp 480p. Giữ trạng thái HOLD và QA cũ.
 - assets/voices có 25 ZIP gốc. Giải nén khi cần và xem [hướng dẫn giọng đọc](VOICE_LIBRARY.md) để ghi công.
 - Bản gốc trên Drive được giữ nguyên. Số file bao gồm bản bổ sung và các bản trùng, khác số ID trong manifest.
+
+## 28/12/2026 — Kiểm chứng độc lập hệ thống skill
+
+| Hạng mục | Đạt | Tổng | HOLD |
+|---|---:|---:|---|
+| Nguồn GitHub còn đúng commit ghim | 10 | 10 | – |
+| Skill chi tiết (kiểm hợp đồng) | 64 | 64 | – |
+| Bộ định tuyến | 8 | 8 | – |
+| Công cụ chạy thật | 37 | 41 | `compile_prompt.py`, `rockfall.py`, `sfx_synth.py`, `retention.py` |
+| Tài sản tĩnh | 916 | 920 | VN-STTT-CH-012, VN-STTT-CH-014, KR-FX-013, UK-MO-017 |
+
+- Mở xem 22 ảnh: 20 ảnh trước đó thiếu điểm từng trục đã được chấm; KR-FX-013 và UK-MO-017 chuyển HOLD vì có trục 6/10.
+- Sửa điểm CH-012 (6,8) và CH-014 (7,5) trong Bible theo manifest; bỏ nhãn "(planned)" ở 24 tài sản US đã có file.
+- `rockfall.py`: thêm khớp sáng theo nền, nhoè chuyển động, đá vụn, lọc vân đá. Đã khớp cảnh lở đất có bụi, còn giả trên nền trống nên giữ HOLD.
+- Thêm `qa/prepare_media.py`: dựng media thử từ `assets/`, không cần tải Drive.
+- Claude tự nhận skill `phim-truong` khi mở repo. Codex chưa thử thật.
+- Còn mở: 800 tài sản thiếu `rights` (chưa xác minh điều khoản thương mại của Muse); repo chưa có LICENSE ở gốc; chuyển động thật vẫn MOTION-HOLD.

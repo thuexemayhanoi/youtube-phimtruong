@@ -173,7 +173,7 @@ Lịch sử/trinh thám/tài liệu điện ảnh nguyên bản. QA PASS >=7/10 
 | UK-MO-014 | Gõ điện báo khẩn | PASS | 8.8 |
 | UK-MO-015 | Vẽ tranh giả | PASS | 9.0 |
 | UK-MO-016 | Chăm sóc thương binh | PASS | 9.0 |
-| UK-MO-017 | Cứu hỏa bờ sông | PASS | 8.0 |
+| UK-MO-017 | Cứu hỏa bờ sông | HOLD | 8.0 |
 | UK-MO-018 | Bán hoa chợ sớm | PASS | 9.0 |
 | UK-MO-019 | Đào khảo cổ đô thị | PASS | 8.7 |
 | UK-MO-020 | Giảng bài trường nữ | PASS | 8.8 |

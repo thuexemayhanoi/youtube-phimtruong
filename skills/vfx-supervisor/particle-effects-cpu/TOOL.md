@@ -9,13 +9,15 @@ Phần này bổ sung cho [SKILL.md](SKILL.md): lệnh chạy được trên CPU
 **Đầu vào:** Plate; đường sườn dốc; vùng đá mẫu `--tex`.
 
 1. Kẻ `--slope` theo mép đất thật.
-2. Chọn `--tex` vùng đá sáng, sạch.
+2. Chọn `--tex` vùng toàn đá; công cụ cảnh báo khi lẫn trời hoặc bóng đen.
 3. Đặt `--height-m` đúng tỷ lệ để đá rơi không như đồ chơi.
 4. Xem từng khung lúc va chạm.
 
 Luật:
 
 - Đá lớn ≤ 0.06 chiều cao khung; gần hơn sẽ lộ CGI.
+- Chỉ thử trên plate đã có bụi và đá vỡ (`VN-STTT-FX-015`, `CN-FX-015`). Trên nền đá trống đá vẫn trông như dán vào.
+- `--gain` chỉnh sáng đá theo nền, `--haze` phủ sương theo độ xa.
 - Thêm `sfx quake` cùng thời điểm rung.
 
 ```bash

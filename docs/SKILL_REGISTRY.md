@@ -182,7 +182,7 @@ PASS nghĩa là công cụ chạy đúng, có bằng chứng; không có nghĩa 
 | [screenwriter/structure-45min](../skills/screenwriter/structure-45min/TOOL.md) | `beats_check.py` | Dựng và soát cấu trúc ba hồi cho phim 10–60 phút | PASS |
 | [vfx-supervisor/compositing-layers](../skills/vfx-supervisor/compositing-layers/TOOL.md) | `composite.py` | Ghép nhân vật alpha vào bối cảnh | PASS |
 | [vfx-supervisor/keyframe-motion-package](../skills/vfx-supervisor/keyframe-motion-package/TOOL.md) | `compile_prompt.py` | Biên dịch shot đã duyệt thành yêu cầu ảnh→video trung lập cho Muse hoặc công cụ khác | HOLD: đúng định dạng nhưng CHƯA gửi thử Muse/công cụ video nào |
-| [vfx-supervisor/particle-effects-cpu](../skills/vfx-supervisor/particle-effects-cpu/TOOL.md) | `rockfall.py` | Đá lăn trên sườn dốc có vật lý, bụi và rung máy, vân đá lấy từ chính plate | HOLD: đã xem: vật lý đúng nhưng đá còn giả, chưa đạt 7 về chân thực |
+| [vfx-supervisor/particle-effects-cpu](../skills/vfx-supervisor/particle-effects-cpu/TOOL.md) | `rockfall.py` | Đá lăn trên sườn dốc có vật lý, bụi và rung máy, vân đá lấy từ chính plate | HOLD: đã xem 28/12: khớp cảnh lở đất có bụi, còn giả trên nền trống |
 | [vfx-supervisor/vfx-shot-planning](../skills/vfx-supervisor/vfx-shot-planning/TOOL.md) | `vfx_check.py` | Bóc tách VFX | PASS |
 | [vfx-supervisor/water-flood-sim-spec](../skills/vfx-supervisor/water-flood-sim-spec/TOOL.md) | `flow_water.py` | Làm sông, biển, lũ trong ảnh chảy thật mà giữ nguyên chất ảnh (flow-map hai pha) | PASS |
 | [vfx-supervisor/weather-effects](../skills/vfx-supervisor/weather-effects/TOOL.md) | `atmosphere.py` | Phủ mưa nhiều lớp, sương trôi, chớp có giới hạn an toàn, hạt phim lên ảnh hoặc video | PASS |
@@ -191,7 +191,7 @@ PASS nghĩa là công cụ chạy đúng, có bằng chứng; không có nghĩa 
 
 ```bash
 pip install numpy scipy opencv-python-headless pillow onnxruntime   # và cần ffmpeg
-# tải media theo qa/tool_fixtures/media.json vào một thư mục ngoài repo
+# dựng media thử từ assets/ vào một thư mục ngoài repo: xem python3 qa/prepare_media.py -h
 python3 qa/run_tool_tests.py --media /duong/dan/media --model /duong/dan/depth_s_int8.onnx
 ```
 

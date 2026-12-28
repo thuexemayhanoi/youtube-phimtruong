@@ -1,16 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude-28-12",
-   "batch": "kiem-chung-skill",
-   "ids": [
-    "AGENTS-MD",
-    "DATA-KR-CN",
-    "TOOL-HOLD-4"
-   ],
-   "at": 1798438231.6774342
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -24,6 +13,17 @@
    ],
    "note": "1,388 studio files and 25 voice archives indexed in assets/MEDIA.csv",
    "done": "2026-12-28 02:59"
+  },
+  {
+   "agent": "claude-28-12",
+   "batch": "kiem-chung-skill",
+   "ids": [
+    "AGENTS-MD",
+    "DATA-KR-CN",
+    "TOOL-HOLD-4"
+   ],
+   "note": "xong: 916 PASS/4 HOLD, 37/41 công cụ",
+   "done": "2026-12-28 13:17"
   }
  ]
 }

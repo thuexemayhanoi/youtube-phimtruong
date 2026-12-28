@@ -4,8 +4,8 @@
  "universe": "Hồ sơ London bí ẩn",
  "date": "2026-12-27",
  "total_planned": 200,
- "pass_count": 200,
- "hold_count": 0,
+ "pass_count": 199,
+ "hold_count": 1,
  "queued_count": 0,
  "motion_status": "MOTION-HOLD/KEYFRAME-READY",
  "drive_folder": "youtube-phimtruong/uk",
@@ -4661,7 +4661,7 @@
    "type": "Chuyển động",
    "studio": "UK",
    "universe": "Hồ sơ London bí ẩn",
-   "status": "PASS",
+   "status": "HOLD",
    "version": "v1",
    "qa_total": 8.0,
    "file": "assets/uk/UK-MO-017.jpg",
@@ -4687,7 +4687,7 @@
     "realism": 9,
     "reusability": 6
    },
-   "notes": "Same firefighter/hose/Thames quay, fire rises then is extinguished; strong realism. Modern turnout gear, helmet and breathing apparatus clash with historical London setting, lowering reusability."
+   "notes": "Same firefighter/hose/Thames quay, fire rises then is extinguished; strong realism. Modern turnout gear, helmet and breathing apparatus clash with historical London setting, lowering reusability. HOLD 28/12/2026 (có trục 6/10): đồ cứu hoả hiện đại trong bối cảnh London lịch sử, reusability 6."
   },
   {
    "id": "UK-MO-018",

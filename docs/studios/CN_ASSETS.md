@@ -187,10 +187,10 @@ Võ hiệp/tiên hiệp/cổ trang nguyên bản. QA PASS >=7/10 có bằng ch�
 | CN-MO-028 | Đả cẩu bổng pháp | PASS | 9 |
 | CN-MO-029 | Song đao hợp bích | PASS | 9 |
 | CN-MO-030 | Cung tiễn liên châu | PASS | 9 |
-| CN-MO-031 | Ám khí mãn thiên | PASS | 9.0 |
-| CN-MO-032 | Trận pháp khởi động | PASS | 8.83 |
-| CN-MO-033 | Phù lục thiêu đốt | PASS | 8.83 |
-| CN-MO-034 | Luyện đan khai lô | PASS | 9.0 |
+| CN-MO-031 | Ám khí mãn thiên | PASS | 8.3 |
+| CN-MO-032 | Trận pháp khởi động | PASS | 8.5 |
+| CN-MO-033 | Phù lục thiêu đốt | PASS | 8.7 |
+| CN-MO-034 | Luyện đan khai lô | PASS | 8.7 |
 | CN-MO-035 | Đả tọa vận công | PASS | 9.3 |
 | CN-MO-036 | Tẩu hỏa nhập ma | PASS | 9.5 |
 | CN-MO-037 | Độ kiếp thiên lôi | PASS | 9.5 |
@@ -216,10 +216,10 @@ Võ hiệp/tiên hiệp/cổ trang nguyên bản. QA PASS >=7/10 có bằng ch�
 | CN-FX-012 | Độc vụ xanh lục | PASS | 9.0 |
 | CN-FX-013 | Thủy long phá không | PASS | 9.17 |
 | CN-FX-014 | Phong nhận xoáy | PASS | 9.0 |
-| CN-FX-015 | Địa chấn sơn băng | PASS | 9.0 |
+| CN-FX-015 | Địa chấn sơn băng | PASS | 9.2 |
 | CN-FX-016 | Thiên lôi độ kiếp | PASS | 9.0 |
 | CN-FX-017 | Tiên khí lượn lờ | PASS | 9.0 |
-| CN-FX-018 | Linh quang bảo vật | PASS | 8.83 |
+| CN-FX-018 | Linh quang bảo vật | PASS | 8.5 |
 | CN-FX-019 | Trận pháp quang mang | PASS | 9.7 |
 | CN-FX-020 | Huyễn cảnh mê vụ | PASS | 9.5 |
 
