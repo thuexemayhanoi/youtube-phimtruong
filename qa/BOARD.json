@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex",
+   "batch": "vn-wc-matrix-7000",
+   "ids": [
+    "VN-WC-MASTER-MATRIX-7000"
+   ],
+   "at": 1798444801.174
+  }
+ ],
  "log": [
   {
    "agent": "codex",
