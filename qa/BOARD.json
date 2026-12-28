@@ -1,15 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex-v31",
-   "batch": "profiles",
-   "ids": [
-    "V31-CH-001",
-    "V31-CH-002"
-   ],
-   "at": 1798475832.1749523
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -130,6 +120,16 @@
    ],
    "note": "docs/v3/CHECKPOINT.json — 5 MP4, 55s, A/B/C, thoại 1080p. HOLD diễn viên, không merge.",
    "done": "2026-12-28 14:32"
+  },
+  {
+   "agent": "codex-v31",
+   "batch": "profiles",
+   "ids": [
+    "V31-CH-001",
+    "V31-CH-002"
+   ],
+   "note": "V3.1 reference profiles + facial acting preview, HOLD",
+   "done": "2026-12-28 23:40"
   }
  ]
 }
