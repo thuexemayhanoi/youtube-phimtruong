@@ -103,3 +103,8 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 - Bản biên kịch có timecode, thoại lồng tiếng, hành động, camera/ánh sáng, cue âm thanh nguyên bản, cast giọng và 112 ID tài sản tham chiếu. Kiểm tra cấu trúc dữ liệu không phát hiện gap/overlap hoặc ID thiếu; chưa xác nhận thời lượng thoại bằng WAV thật.
 - Nhận xét biên kịch thủ công: 7,8/10; có thể bắt đầu tiền kỳ. Bản hiện tại giữ nguyên; các đề xuất chỉnh thoại, tăng tình cảm, thêm hành trình tìm linh thú của Thủy Tinh và mở rộng cao trào chưa triển khai. Dàn 24 cảnh cũ trong fixture vẫn giữ làm bài thử công cụ, không thay thế dữ liệu 30 cảnh trong Excel.
 - Bàn giao tiếp theo: tách shot ngắn dưới beat, thu thử thoại, sửa CH-012/CH-014, dựng đoạn test 20–30 giây và QA chuyển động/âm thanh/continuity ≥7/10 trước khi render dài. Không đổi trạng thái tài sản, không render hàng loạt, không mua quota.
+
+## 28/12/2026 — Preview Sơn Tinh – Thủy Tinh (15 giây)
+
+- Đã sản xuất thử [MP4 720p/24 FPS](../assets/vn-sttt/previews/SON-TINH-THUY-TINH-TEST-15S.mp4) từ tài sản repo, 8 shot, 360 frame khác nhau và SFX stereo. Technical PASS, **MOTION-HOLD**: dùng mesh biến dạng 2.5D và VFX, chưa đạt diễn xuất/chuyển động cơ thể thực. Không nhạc, không thoại; không render hàng loạt.
+- [QA và cách tái dựng](pilots/STTT-TEST-15S-QA.md). Bản thử không thay đổi manifest hoặc trạng thái PASS/HOLD tài sản.

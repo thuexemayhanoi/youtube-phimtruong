@@ -1,14 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex",
-   "batch": "sttt-test-15s",
-   "ids": [
-    "VN-STTT-TEST-15S"
-   ],
-   "at": 1798439619.389
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -42,6 +33,15 @@
    ],
    "note": "Đưa bản kịch bản Excel nguyên bản 45 phút lên repo; 3 hồi, 30 cảnh, 171 nhịp, 353 câu thoại; chưa dựng phim.",
    "done": "2026-12-28 13:24"
+  },
+  {
+   "agent": "codex",
+   "batch": "sttt-test-15s",
+   "ids": [
+    "VN-STTT-TEST-15S"
+   ],
+   "note": "Đã dựng MP4 15 giây 720p24 từ ảnh/âm thanh repo. Technical PASS; cinematic motion HOLD (2.5D keyframe mesh, chưa có diễn xuất rig/AI thật). Chỉ là preview, không đổi manifest tài sản.",
+   "done": "2026-12-28 13:37"
   }
  ]
 }
