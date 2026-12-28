@@ -1,0 +1,108 @@
+@travel 4.16
+Đứng thở|stand
+Đi thường|.40 0 0 0
+Lên thang|.29 .122 0 0
+Xuống thang|.29 -.122 0 0
+Lùi bước|-.29 0 0 0
+@travel 2.56
+Chạy|.56 0 0 1
+@travel 1.72
+Xoay phải|turn-96
+Quay lại trái|turn165
+Ngồi ghế|sit
+Đứng khỏi ghế|rise
+@body 2.8
+Múc nước lên rửa mặt|iiB bbA mmD eeN ddD
+Vắt khăn|ttF bBN BtA TBN
+Lau trán|dfD deI dwN
+Chải tóc|deN duI dqJ drN
+Buộc búi|eeD uuD qqD
+Kéo mũ trùm|qqD uuN ffD ggN
+Xỏ tay áo trái|bcD oxL sxL shN
+Chỉnh đai|bbD hhD biN
+Đeo túi chéo|raT wuI cxD hbD
+Phủi vai|dcM dxM djD
+Phủi hai ống quần|iiB aaC llA
+Kiểm tra giày|diB iaC ibB
+Quấn cổ tay|tpD TbD tjD
+Siết găng|btD xtD ptN
+Vươn vai|nnH vvE uuH ssN
+Xoay vai|hhD nnN qqH ggD
+Duỗi lưng|iiB ddA rrH
+Gãi gáy|dqI drD dqI
+Che miệng ngáp|dmH lmE cmD
+Dụi hai mắt|eeD mmD eeI
+@body 3
+Uống bát nước|bbD ttN mmE mmH
+Ăn bằng đũa|bjD bmN btD bmI
+Đưa quả lên cắn|daF dMD dmJ dBD
+Thổi nguội|btD tmD ttF
+Rót trà|btD bgI bjD
+Khuấy nồi|akA aTF aKA abA
+Bưng mâm|aaA ttF ttN ooN
+Nhấc vại|aaC kkB ooF jjN
+Tát nước|akC ttA ooL spL
+Kéo gầu|tbF bTF tbN cgH
+Rửa tay|aaA tbA btA ttA
+Chà sàn|iaC ikB iaC itB
+Lau cửa|dwN dyL doN dtF
+Quét sân|bkY bxX baF boR
+Vỗ đệm|kkF aaA kkN aaB
+Gấp chăn|llA ooA ttA bbD
+Phơi áo|iiA ttD zzE vvN
+Tháo móc cao|duE dzE dgN dbD
+Đóng then|dtF dpF dxL dcD
+Mở cửa hai cánh|ttF ppA ssH
+@body 2.7
+Bẻ cành|zgE wyE spL
+Hái quả|dvE dUE dGD hbN
+Gieo hạt|bbD bkA blR
+Xới luống|joF gkA baB bbA
+Cấy lúa|biC baB biB
+Gánh đòn|hhB qqA wwN ggN
+Chặt củi|jjN yyE ttA iiC
+Nện cọc|bgD bzE bkA
+Kéo cưa|toF tjN tpA tjF
+Mài dao|btD bxD boD bxA
+Nâng khúc gỗ|laC ooB ooN ggH
+Kéo lưới|ppA ttF bbH hhG
+Thả lưới|bbY nnR opL ssF
+Chèo thuyền|ppL joN brY
+Ném dây|bqR bwR bpF bkL
+Khâu áo|btD bjD bwI btD
+Luồn kim|ttD tmI tbD
+Đan giỏ|bbA btD tbA bjD
+Vặn chốt|dpF dPF dTF
+Thử dây cung|ggL pqO pgO
+@body 3.1
+Soi gương|btD pmI peJ
+Sờ má|dmI deJ dmD
+Thắt vòng cổ|ttD eeN qqD ccN
+Đeo nhẫn|btD ttI tjN
+Xem giờ|bdD tdD tcI
+Bật đèn|doR dpR deJ
+Thắp nến|bbD btF bmD
+Quạt bếp|daB dkA daB doA
+Hong tay|kkB ppF ttD
+Che khói|deT fxT dlR
+Trải bản đồ|bbA ttA llB
+Đọc thư|bbD ttD ttM ttO
+Lật trang|ttD txI toD
+Viết chữ|abA atD akA atA
+Đóng dấu|bjD bgN baA
+Cuộn giấy|ooD ttD ccD
+Rút đồ trong túi|dhD drR dBN
+Kiểm hàng|aaD apF aoR axL
+Nhặt đồng xu|diD daC dBA dtD
+Khiêng sọt|llC llB nnF nnN
+@body 2.9
+Đỡ đau vai|dxD dxJ cxD
+Xoa bụng|dbD ibA bbN
+Chống hông nghỉ|hhF hhH hhD
+Nghe tiếng động|dqM dqI dqO
+Nhòm xa|hfE hfM sfO
+Cúi tránh cành|efD ffB egA
+Vén rèm|dtD dwR dsM
+Kéo chăn ngang ngực|aaF ttN ccH
+Chắp tay cầu an|ccD mmN mmA
+Vái tạ|ttN yyD ttB

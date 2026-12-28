@@ -1,0 +1,105 @@
+@body 2.48
+Chào từ xa|dwN dvM dwN dvN
+Chào sát ngực|dcN dcA dcD
+Chào hai tay|wwN vvE wwN
+Chào nghiêm|djN dfN dfM
+Cúi chào khách|bbN bbA bbD
+Chào bạn thân|dsR dwM dpF
+Mời bắt tay|djN dkF dkN
+Mời ôm|ooN ssH ooF
+Chạm tay ăn mừng|dgN dzE dpN
+Tiễn biệt|dcD dwI dsM
+Gọi lại gần|dpF dgN dpN dgN
+Gọi cả nhóm|ssN ooF jjN
+Mời vào nhà|dcN doR dsR
+Mời ngồi|djN dkD dlR
+Mời đi trước|dtN dpF dsM
+Mời thưởng trà|bbN ttF ttD
+Nhường đường|ccN ooR llR
+Đưa quà|ccD ttN ttA
+Nhận quà|ttA ttD ccN
+Trao thư|dbD dtF dtD
+@body 2.2
+Chỉ chân trời|dgM dpM dsR
+Chỉ trên cao|dmN dvE duE
+Chỉ dưới đất|dhN daD diA
+Chỉ về sau|dgN dqM drM
+Chỉ bản thân|dpN dcN dcI
+Chỉ người bên trái|dtN dxL dsR
+Chỉ lối rẽ|dpN doR dpF
+Chỉ hai hướng|ppN ssN ssM
+Vạch ranh giới|dlR daF diL
+Khoanh vùng|dkF doR dwN dtL
+Đếm từng chỗ|dpN dtL doR
+Nhấn điểm giữa|ooN ttF ppF
+Mô tả chiều cao|daD dpN duE
+Mô tả khoảng rộng|ttN ooN ssN
+Mô tả kích thước nhỏ|jjI ttN tjI
+Mô tả đường dốc|diA dtN dvE
+Ra hiệu vòng lên|dhD dsM duE dpF
+Hỏi hướng|hhI ooN dsM
+Nhắc nhìn lên|deN dzE dvE
+Nhắc nhìn xuống|deN dtD daA
+@body 2.05
+Ra lệnh dừng|dgN dpF dpN
+Chặn cả hai|jjN ppF ppN
+Yêu cầu im lặng|cjD cmN cmI
+Cảnh báo bờ sông|dqM dpR dlD
+Ra lệnh hạ thấp|ppN kkF aaA
+Ra lệnh đứng dậy|aaD ooN vvE
+Ra lệnh tiến|dqM dgN dpA
+Ra lệnh lui|dpF dgG dqR
+Ra lệnh tản|ccN ppF ssN
+Ra lệnh tập trung|ssN ooN ttD
+Từ chối bằng tay|dtL doR dtL
+Từ chối dứt khoát|xxN xxM xxO
+Phủ nhận|ddM ddO ddM
+Không chắc|hhI nnJ ooI
+Đồng ý|ddN ddD ddN ddD
+Xác nhận nhận lệnh|dfM dcN dcD
+Trấn an|ooN kkF ooN kkN
+Xoa dịu tranh cãi|ssN ppF kkN
+Can ngăn|dsM ssN ppA
+Nài nỉ|ttN mmI ttF
+@body 2.8
+Cảm ơn chân thành|ccN ccA ccD
+Xin lỗi|hhD ccB ccA
+Xin phép|dcD dwN dcI
+Xin giúp đỡ|bbD ooI ppF
+Hứa danh dự|hcN hwN ccH
+Thề trước trời|cwN cvE cuE
+Bối rối|dnI dqJ hhD
+Thất vọng|nnD ddA ddD
+Đau buồn|dcD dmA deD
+Khóc che mặt|mmD eeA eeD
+Sửng sốt|nnG mmH ooG
+Nghi ngờ|hhJ djI dmJ
+Suy nghĩ|dbD dmD dmO
+Lắng nghe|cqI cqF cdD
+Kể bí mật|dmM dmF dmO
+Thì thầm gần|cmI cmA cmM
+Gọi lớn|mmN mmE ooF
+Hô đồng thanh|jjN uuE jjF
+Phản đối|jjD guN gpF
+Trách móc|hhM hpF hjI
+@body 2.6
+Tán thưởng|ooN ttN ooN ttN
+Ăn mừng chiến thắng|jjD VVH UUE
+Khích lệ|dgN dUE dgF
+Chúc may mắn|ccN wwI vvN
+Chia vui|ooF vvH ssN
+Tự hào|hcN hcH hcO
+Mỉa mai|hhJ doI dhM
+Lúng túng xua tay|wwG yyN wwJ
+Trình bày lý lẽ|djN otL toR ooN
+Đưa hai phương án|odL doR ooI
+Giải thích từng bước|btD bpF boR
+Nhắc thời gian|bdD ttD tpF
+Hối thúc|dpA djN dpA djF
+Ra dấu chờ|dpN dpI dcD
+Đề nghị hòa giải|ssN ooD ttF
+Thừa nhận lỗi|dcD ccD ccB
+Tặng lời chúc|ttD zzN vvE
+Báo tin vui|bbN ooH wwN ssH
+Báo nguy|duE dsR dpA
+Cúi chào kết màn|ssH ddB ddA

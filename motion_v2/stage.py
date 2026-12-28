@@ -61,8 +61,8 @@ void main(){N=normalize(normal);P=pos;C=color;Q=rest;gl_Position=vp*vec4(pos,1);
 FRAG = """#version 330
 in vec3 N,P,C,Q;
 out vec4 frag;
-uniform vec3 cam,root,footL,footR,tunic;
-uniform float water;
+uniform vec3 cam,root,footL,footR;
+
 float noise(vec2 q){return fract(52.982*fract(dot(q,vec2(.06711,.00584))))-.5;}
 float gauss(vec2 p){return exp(-dot(p,p));}
 void main(){
@@ -70,6 +70,8 @@ void main(){
  vec3 c=C;float gloss=.08;
  float grain=noise(gl_FragCoord.xy);
  if(C.r<-.5){
+  float water=C.g;
+  vec3 tunic=mix(vec3(.185,.345,.235),vec3(.065,.34,.41),water);
   vec3 q=vec3(abs(Q.x),Q.y,Q.z);
   float x=q.x,y=q.y,z=q.z;
   vec3 gold=vec3(.85,.53,.2),leather=vec3(.23,.109,.069);
@@ -179,7 +181,7 @@ class Stage:
         t = solve(c)
         self.pose = t
         v = skin(t, c)
-        self.mesh(v, TRI, [-1, 0, 0], normals(v, TRI), V)
+        self.mesh(v, TRI, [-1, float(blue), 0], normals(v, TRI), V)
         h = t["head"]
         rot = h[0]
 
@@ -234,8 +236,6 @@ class Stage:
                 spine[0],
             )
         p = self.p
-        p["water"].value = float(blue)
-        p["tunic"].value = (0.065, 0.34, 0.41) if blue else (0.185, 0.345, 0.235)
         for label, key in [
             ("root", "pelvis"),
             ("footL", "l-ankle"),
@@ -278,3 +278,4 @@ class Stage:
         if bg is not None:
             im = Image.composite(im, bg, im)
         return im.convert("RGB")
+
