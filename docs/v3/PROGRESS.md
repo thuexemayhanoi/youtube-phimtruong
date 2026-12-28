@@ -6,3 +6,4 @@
 - P4 So sánh cùng góc, cùng rig giữa hai cách dựng và chọn hybrid cục bộ
 - P5 Khóa bước chân, diễn xuất, viseme và hình học trượng núi, thủy long
 - P6 Đo 15 shot và sáu tiêu cự, biên nhỏ nhất trên điểm kiểm đầu và chân ở 01–02 là 9,63%
+- P7 Tạo địa hình có chiều sâu, sóng vỡ, đá, bụi tiếp đất và đèn chớp đồng bộ

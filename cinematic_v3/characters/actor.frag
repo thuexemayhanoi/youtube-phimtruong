@@ -75,7 +75,21 @@ void main(){
  float alpha=1.;float gloss=.08,rough=24.,skin=0.,metal=0.;
  vec2 uv=Q.xy+Q.z*vec2(.31,.63);
  float grain=hash21(floor(uv*1630.))-.5;
- if(C.r< -1.5){
+ if(C.r< -2.5){
+   // Emergent mountain. Q carries local stone colour sampled on the ridges.
+   vec2 slope=P.xy+P.z*vec2(.47,.79);
+   float bedding=valueNoise(slope*vec2(7.,26.));
+   float lichen=valueNoise(slope*15.+bedding);
+   float roughness=valueNoise(slope*73.);
+   float quartz=valueNoise(slope*188.);
+   vec3 fissure=vec3(.47*(roughness-.5),.44*(bedding-.5),.38*(quartz-.5));
+   n=normalize(n+fissure);
+   c=Q*(.71+.34*bedding+.22*quartz+.21*roughness);
+   c*=mix(.58,1.,smoothstep(.14,.57,lichen+.12*quartz));
+   c=mix(c,vec3(.158,.179,.094),.48*smoothstep(.57,.89,lichen));
+   gloss=.038+.061*roughness;
+   rough=58.;
+ }else if(C.r< -1.5){
    // A radial height field for the funnel. Advection accelerates near the throat.
    float r=Q.x, theta=Q.y, t=Q.z;
    vec2 flow=vec2(4.*r+t*.9,theta-1.75*log(.3+r)-2.4*t/(.67+r));
@@ -138,7 +152,7 @@ void main(){
  }else if(C.b<-.5){
   // Displaced water, animated short ripples and broken crests.
   float clock=Q.y;
-  vec2 w=P.xz*vec2(2.,4.)-vec2(.21,.92)*clock;
+  vec2 w=P.xz*vec2(2.,4.)+vec2(.19,1.48)*P.y-vec2(.21,.92)*clock;
   float wave=valueNoise(w*2.)+.5*valueNoise(w*6.1)+.23*valueNoise(w*12.);
   float fine=valueNoise(w*27.+wave);
   n=normalize(n+vec3(.26*(fine-.5),0.,.34*(wave-.86)));
