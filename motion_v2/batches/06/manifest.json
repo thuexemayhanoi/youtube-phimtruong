@@ -14,7 +14,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 9,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 0,
+  "end_exclusive": 40
  },
  {
   "id": "MV2-127",
@@ -31,7 +35,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 9,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 40,
+  "end_exclusive": 80
  },
  {
   "id": "MV2-128",
@@ -48,7 +56,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 80,
+  "end_exclusive": 120
  },
  {
   "id": "MV2-129",
@@ -65,7 +77,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 120,
+  "end_exclusive": 160
  },
  {
   "id": "MV2-130",
@@ -82,7 +98,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 160,
+  "end_exclusive": 200
  },
  {
   "id": "MV2-131",
@@ -99,7 +119,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 200,
+  "end_exclusive": 248
  },
  {
   "id": "MV2-132",
@@ -116,7 +140,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 248,
+  "end_exclusive": 296
  },
  {
   "id": "MV2-133",
@@ -133,7 +161,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 296,
+  "end_exclusive": 344
  },
  {
   "id": "MV2-134",
@@ -150,7 +182,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 344,
+  "end_exclusive": 392
  },
  {
   "id": "MV2-135",
@@ -167,7 +203,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 392,
+  "end_exclusive": 440
  },
  {
   "id": "MV2-136",
@@ -184,7 +224,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 9,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 440,
+  "end_exclusive": 488
  },
  {
   "id": "MV2-137",
@@ -201,7 +245,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 488,
+  "end_exclusive": 536
  },
  {
   "id": "MV2-138",
@@ -218,7 +266,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 536,
+  "end_exclusive": 584
  },
  {
   "id": "MV2-139",
@@ -235,7 +287,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 584,
+  "end_exclusive": 632
  },
  {
   "id": "MV2-140",
@@ -252,7 +308,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 632,
+  "end_exclusive": 680
  },
  {
   "id": "MV2-141",
@@ -269,7 +329,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 680,
+  "end_exclusive": 728
  },
  {
   "id": "MV2-142",
@@ -286,7 +350,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 728,
+  "end_exclusive": 776
  },
  {
   "id": "MV2-143",
@@ -303,7 +371,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 776,
+  "end_exclusive": 824
  },
  {
   "id": "MV2-144",
@@ -320,7 +392,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 824,
+  "end_exclusive": 872
  },
  {
   "id": "MV2-145",
@@ -337,7 +413,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 9,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 872,
+  "end_exclusive": 920
  },
  {
   "id": "MV2-146",
@@ -354,7 +434,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 920,
+  "end_exclusive": 968
  },
  {
   "id": "MV2-147",
@@ -371,7 +455,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 968,
+  "end_exclusive": 1016
  },
  {
   "id": "MV2-148",
@@ -388,7 +476,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 1016,
+  "end_exclusive": 1064
  },
  {
   "id": "MV2-149",
@@ -405,7 +497,11 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 10,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 1064,
+  "end_exclusive": 1112
  },
  {
   "id": "MV2-150",
@@ -422,6 +518,10 @@
   "cost": 0,
   "status": "HOLD",
   "score": null,
-  "qa": "numeric only; pending individual film review"
+  "qa": "batches/06/QA.md",
+  "technical_score": 9,
+  "video": "batches/06/motion.mp4",
+  "first_frame": 1112,
+  "end_exclusive": 1160
  }
 ]
