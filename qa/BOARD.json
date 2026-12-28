@@ -67,6 +67,15 @@
    ],
    "note": "Đã lưu Excel kế hoạch Đại Việt Chiến Quốc 20 phim, 15 giờ, 7.000 ID QUEUED. PAUSED theo yêu cầu chủ repo; không phát sinh sản xuất hoặc đổi manifest.",
    "done": "2026-12-28 15:03"
+  },
+  {
+   "agent": "claude",
+   "batch": "us1800-binary-push",
+   "ids": [
+    "US-expansion-1800"
+   ],
+   "note": "Đưa 2.660 file thật (1.700 WebP + 860 alpha + 100 OGG) từ Drive us1800-tam-nho lên assets/us-expansion/. SHA-256 khớp 2.660/2.660, 2.560 ảnh mở được 1280x720. Không chấm lại điểm QA nội dung.",
+   "done": "2026-12-29 00:13"
   }
  ]
 }
