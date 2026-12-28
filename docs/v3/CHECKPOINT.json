@@ -1,1 +1,6 @@
-{"phase":1,"status":"HOLD","source":"e0dad56","next":"Lock identities and compare actor stages"}
+{
+  "phase": 2,
+  "status": "HOLD",
+  "source": "e0dad56",
+  "next": "Actor stages A/C, CPU framing"
+}
