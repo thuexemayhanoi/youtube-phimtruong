@@ -1,0 +1,692 @@
+{
+ "batch": 55,
+ "ids": [
+  "KR-MO-271",
+  "KR-MO-272",
+  "KR-MO-273",
+  "KR-MO-274",
+  "KR-MO-275",
+  "KR-MO-276",
+  "KR-MO-277",
+  "KR-MO-278",
+  "KR-MO-279",
+  "KR-MO-280",
+  "KR-MO-281",
+  "KR-MO-282",
+  "KR-MO-283",
+  "KR-MO-284",
+  "KR-MO-285",
+  "KR-MO-286",
+  "KR-MO-287",
+  "KR-MO-288",
+  "KR-MO-289",
+  "KR-MO-290",
+  "KR-MO-291",
+  "KR-MO-292",
+  "KR-MO-293",
+  "KR-MO-294",
+  "KR-MO-295"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-055.zip",
+   "bytes": 3359552,
+   "sha256": "1e40cfcf88705a12d727be12ae063ff4c7e531cf4307bcbf03b86454338b2fc4",
+   "drive_id": "1fBF4XlFklgiUSlUaL8HxGyBiYKouzrAc",
+   "webViewLink": "https://drive.google.com/file/d/1fBF4XlFklgiUSlUaL8HxGyBiYKouzrAc/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-MO-271",
+   "name": "Ngắm thành phố từ sân thượng cầu đi bộ sông hàn hư cấu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Triptych minimalist: woman cream knit sweater, charcoal wide-leg trousers, white sneakers, black shoulder bag identical in 3 panels; walks to railing, gazes at river city, turns reflectively on fictional pedestrian-bridge rooftop at night.",
+   "notes": "Outfit identical across 3 panels (cream sweater/charcoal trousers/white sneakers/black bag, legs fully covered); no text/logo/watermark; anatomy and hands natural.",
+   "file": "assets/kr-expansion/KR-MO-271.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-271.jpg (triptych beginning/middle/end)",
+    "prompt": "Triptych minimalist: woman cream knit sweater, charcoal wide-leg trousers, white sneakers, black shoulder bag identical in 3 panels; walks to railing, gazes at river city, turns reflectively on fictional pedestrian-bridge rooftop at night.",
+    "camera": "slow dolly-in then gentle arc around subject at railing",
+    "lighting": "deep blue night, warm railing strip light, river reflections",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-272",
+   "name": "Ngắm thành phố từ sân thượng thư viện đêm bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Triptych minimalist: man navy sweater, beige trousers, brown loafers, blank book identical in 3 panels; exits night library to rooftop, sits on bench, stands at railing gazing at skyline.",
+   "notes": "Outfit identical across 3 panels (navy sweater/beige trousers/brown loafers/book, legs fully covered); bookshelves visible through glass; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-272.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-272.jpg (triptych beginning/middle/end)",
+    "prompt": "Triptych minimalist: man navy sweater, beige trousers, brown loafers, blank book identical in 3 panels; exits night library to rooftop, sits on bench, stands at railing gazing at skyline.",
+    "camera": "slow tracking shot from doorway to bench then pan to skyline",
+    "lighting": "deep blue night, warm library interior and rooftop lamps",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-273",
+   "name": "Điều tra hành lang chung cư hành lang khách sạn cũ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Triptych sunset: woman detective olive trench coat, black turtleneck/trousers/ankle boots, flashlight identical in 3 panels; enters old corridor, crouches examining floor by door, stands alert hearing something.",
+   "notes": "Outfit identical across 3 panels (olive trench/black turtleneck/black trousers/boots, legs fully covered); blank doors no numbers; no text/logo/watermark; sunset light consistent.",
+   "file": "assets/kr-expansion/KR-MO-273.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-273.jpg (triptych beginning/middle/end)",
+    "prompt": "Triptych sunset: woman detective olive trench coat, black turtleneck/trousers/ankle boots, flashlight identical in 3 panels; enters old corridor, crouches examining floor by door, stands alert hearing something.",
+    "camera": "slow push-in down corridor, tilt down to floor clue, whip pan to door",
+    "lighting": "warm orange sunset through end window, flashlight beam, dust haze",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-274",
+   "name": "Chơi piano trong phòng vắng ga tàu điện ngầm vắng bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Triptych premium: man black tailored suit, white shirt, black trousers/shoes identical in 3 panels; sits at grand piano in empty premium room by deserted subway platform, plays absorbed, looks up at final note.",
+   "notes": "Outfit identical across 3 panels (black suit/white shirt/black shoes, legs fully covered); piano/hands realistic; no text/logo/watermark/signage.",
+   "file": "assets/kr-expansion/KR-MO-274.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-274.jpg (triptych beginning/middle/end)",
+    "prompt": "Triptych premium: man black tailored suit, white shirt, black trousers/shoes identical in 3 panels; sits at grand piano in empty premium room by deserted subway platform, plays absorbed, looks up at final note.",
+    "camera": "slow lateral dolly around piano, ending low-angle close on face",
+    "lighting": "golden chandelier light mixed with cool blue station light, marble reflections",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-275",
+   "name": "Mở cửa tiệm sách cũ ga tàu điện ngầm vắng bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych MO: woman in charcoal wool coat, beige scarf, brown wide-leg trousers, black ankle boots, brown shoulder bag opening old bookshop door in empty winter subway station; approach/pull door/step inside.",
+   "notes": "Checked cross-panel: same woman, dark bob, identical coat/scarf/trousers fully covering legs/boots/bag in all 3 panels; breath vapor, snow on tiles, warm interior spill; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-275.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych: reach handle / pull frosted door open / step into warm bookshop",
+    "prompt": "Woman opens old bookshop door in empty winter subway station, warm light spills out, she steps inside among shelves",
+    "camera": "static wide per panel, slow push-in on door",
+    "lighting": "cold fluorescent station vs warm amber interior",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-276",
+   "name": "Chơi piano trong phòng vắng phòng tập piano bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych MO: man in navy sweater over white collared shirt, charcoal trousers, brown loafers, wristwatch playing upright piano alone in soundproof practice room; lift cover/play eyes closed/final chord bowed head.",
+   "notes": "Checked cross-panel: same man, short black hair, identical outfit and watch in all 3 panels; hands anatomically correct on keys; metronome and lamp consistent; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-276.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych: lift fallboard / play with eyes closed / bow into final chord",
+    "prompt": "Man plays upright piano alone in empty practice room at night, emotional arc to final chord",
+    "camera": "static medium side angle, slow dolly-in",
+    "lighting": "warm desk lamp mixed with cool blue window blinds",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-277",
+   "name": "Đợi người dưới mưa bảo tàng sau giờ đóng cửa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych MO: woman in sage-green trench coat, ivory blouse, dark indigo jeans, white sneakers, black crossbody, transparent umbrella waiting in rain outside closed museum at dawn; descend steps/wait/look up as sun breaks.",
+   "notes": "Checked cross-panel: same woman, long wavy hair, identical trench/blouse/jeans fully covering legs/sneakers/bag/umbrella in all 3 panels; wet stone dawn reflections; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-277.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych: descend museum steps in rain / wait under umbrella / look up as dawn sun breaks",
+    "prompt": "Woman waits for someone in rain outside closed museum, dawn light gradually warms",
+    "camera": "static wide, slow pan right following her gaze",
+    "lighting": "pale blue-grey dawn transitioning to warm sunrise, wet reflections",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-278",
+   "name": "Chơi piano trong phòng vắng tiệm sách cũ bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych MO: woman in rust-orange cardigan, white t-shirt, beige corduroy trousers, white canvas shoes, round glasses, low ponytail playing old upright piano in quiet second-hand bookshop; notice piano/play gently/rest hands, cat asleep on books.",
+   "notes": "Checked cross-panel: same woman, identical cardigan/tee/trousers fully covering legs/shoes/glasses/ponytail in all 3 panels; hands correct; sheet music is notation only, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-278.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych: hand on dusty piano / play gently smiling / hands in lap, cat asleep on book stack",
+    "prompt": "Woman plays old piano in cozy second-hand bookshop at night, everyday quiet mood",
+    "camera": "static medium side angle, gentle push-in",
+    "lighting": "warm hanging Edison bulbs, rainy blue window",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-279",
+   "name": "Đọc sách dưới đèn đường chung cư cũ lúc nửa đêm bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: woman in camel coat reads book under street lamp by old apartment at midnight",
+   "notes": "Trang phục giống hệt 3 panel: áo khoác camel dài, cổ lọ kem, quần charcoal ống rộng che kín chân, loafer nâu, túi xanh lá đậm. Hành động đầu/giữa/cuối rõ. Không text/logo.",
+   "file": "assets/kr-expansion/KR-MO-279.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-279.jpg",
+    "prompt": "Triptych keyframe: woman in camel coat reads book under street lamp by old apartment at midnight",
+    "camera": "Slow dolly-in then tilt up to lit window",
+    "lighting": "Warm sodium street lamp vs cool blue night, wet pavement reflections",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-280",
+   "name": "Mở cửa tiệm sách cũ quán bar jazz nhỏ bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: man unlocks and opens old bookstore/jazz bar door, three-quarter angle",
+   "notes": "Trang phục giống hệt 3 panel: blazer corduroy navy, cổ lọ đen, chino beige che kín chân, giày nâu. Đồng hồ chỉ rõ ở panel giữa (chi tiết nhỏ). Nội thất sách + contrabass jazz. Không text/logo.",
+   "file": "assets/kr-expansion/KR-MO-280.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-280.jpg",
+    "prompt": "Triptych keyframe: man unlocks and opens old bookstore/jazz bar door, three-quarter angle",
+    "camera": "Three-quarter tracking shot following door opening",
+    "lighting": "Cool blue alley vs warm amber interior spill",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-281",
+   "name": "Ngồi chờ tàu chuyến cuối cầu đi bộ sông hàn hư cấu bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: young man waits for last train on pedestrian river bridge late night",
+   "notes": "Trang phục giống hệt 3 panel: parka olive, hoodie xám, jeans đen che kín chân, sneaker trắng, balo đen. Tàu đến ở panel cuối, hơi thở lạnh rõ. Không text/logo.",
+   "file": "assets/kr-expansion/KR-MO-281.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-281.jpg",
+    "prompt": "Triptych keyframe: young man waits for last train on pedestrian river bridge late night",
+    "camera": "Static wide, cut to close-up watch check, pan with passing train",
+    "lighting": "Deep blue night, sodium bridge lamps, river mist and reflections",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-282",
+   "name": "Dìu bệnh nhân qua hành lang phố mưa neon bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: nurse supports elderly patient with IV stand through corridor to rainy neon street, doorway-framed backstage feel",
+   "notes": "Trang phục cả hai giống hệt 3 panel: điều dưỡng scrubs teal + áo trắng dài, bệnh nhân pijama xanh nhạt che kín tay chân + cardigan xám, cây truyền dịch nhất quán. Poster tường mờ không đọc được chữ. Không logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-282.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-282.jpg",
+    "prompt": "Triptych keyframe: nurse supports elderly patient with IV stand through corridor to rainy neon street, doorway-framed backstage feel",
+    "camera": "Observed through foreground doorway, slow push-in",
+    "lighting": "Fluorescent corridor mixed with pink/cyan neon rain reflections",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-283",
+   "name": "Chơi piano trong phòng vắng chợ đêm ẩm thực bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych: woman in cream sweater and long charcoal pleated skirt plays upright piano in empty room, night food market through window; begin playing / eyes-closed playing / hands lifted gazing out.",
+   "notes": "Opened and inspected: same woman, cream sweater, long charcoal pleated skirt fully covering legs, brown loafers and ponytail identical across 3 panels; clear action progression; sheet-music notation only, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-283.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych start/middle/end piano performance",
+    "prompt": "She begins playing, plays with eyes closed, then lifts hands and looks toward night market window",
+    "camera": "Locked-off side profile, slow push-in",
+    "lighting": "Warm lamp inside, teal night and warm market bokeh through window",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-284",
+   "name": "Chạy qua phố mưa đêm bảo tàng sau giờ đóng cửa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych: man in navy rain jacket, black trousers, white sneakers, grey backpack runs from closed museum steps through rainy street puddle to colonnade shelter.",
+   "notes": "Opened and inspected: same man and identical navy jacket/black trousers/white sneakers/grey backpack across 3 panels; strong rain, splash and reflections; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-284.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych start/middle/end rainy museum run",
+    "prompt": "He sprints down museum steps, splashes through puddle, stops under colonnade catching breath",
+    "camera": "Tracking side shot following run, settle under colonnade",
+    "lighting": "Blue-teal rainy night, warm museum lamps, wet pavement reflections",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-285",
+   "name": "Ngắm thành phố từ sân thượng bệnh viện ca đêm bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych: nurse in mint scrubs and navy cardigan on restored hospital rooftop at night; exits with cup / leans on railing over city and river / rests on bench.",
+   "notes": "Opened and inspected: same nurse, mint scrub set fully covering legs, navy cardigan, white shoes, blank badge identical across 3 panels; city/river vista clear; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-285.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych start/middle/end rooftop night-shift break",
+    "prompt": "She steps onto rooftop, leans on railing gazing at city, then sits on bench resting",
+    "camera": "Slow dolly from door to railing, gentle arc to bench",
+    "lighting": "Cool blue night, warm rooftop practicals, city bokeh",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-286",
+   "name": "Dìu bệnh nhân qua hành lang phòng tập piano bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych: caregiver in beige cardigan and dark-teal trousers helps elderly patient in pale-blue pajamas with cane through lantern-lit hospital corridor to piano room door.",
+   "notes": "Opened and inspected: both people and outfits identical across 3 panels (beige cardigan/dark-teal long trousers/white sneakers; pale-blue pajamas/grey slippers/cane); festival lanterns, piano visible in final panel; sheet-music notation only, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-286.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "3-panel triptych start/middle/end assisted corridor walk",
+    "prompt": "Caregiver helps patient stand, supports his arm walking corridor, he reaches piano room door handle",
+    "camera": "Slow backward tracking down corridor, settle at glass door",
+    "lighting": "Warm festival lanterns and string lights, cool night windows",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-287",
+   "name": "Pha cà phê rạng sáng cầu đi bộ sông hàn hư cấu bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych pha cà phê pour-over rạng sáng trên cầu đi bộ sông Hàn hư cấu; cùng nhân vật, áo khoác charcoal + len kem + tote giống hệt 3 panel",
+   "notes": "PASS: trang phục/tóc/tote giống hệt 3 panel, tay cầm ấm/cốc đúng, không text/logo, chuyển sáng đêm->rạng sáng rõ đầu/giữa/cuối.",
+   "file": "assets/kr-expansion/KR-MO-287.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin: set kettle/dripper on railing at blue dawn; mid: pour-over spiral with steam; end: hold cup facing sunrise over river",
+    "prompt": "woman in charcoal coat and cream knit brews pour-over coffee on fictional Han River pedestrian bridge at dawn, same outfit throughout",
+    "camera": "slow push-in then gentle arc, eye-level",
+    "lighting": "blue dawn to golden sunrise, city lights fading",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-288",
+   "name": "Chạy qua phố mưa đêm cầu đi bộ sông hàn hư cấu bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych chạy qua phố mưa đêm tới cầu đi bộ sông Hàn, bản hậu trường có đèn set; cùng nhân vật áo mưa đen + balo xám giống hệt 3 panel",
+   "notes": "PASS: trang phục/balo/giày giống hệt 3 panel, dáng chạy và bắn nước tự nhiên, đèn hậu trường hiện diện, không text/logo đọc được.",
+   "file": "assets/kr-expansion/KR-MO-288.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin: sprint from awning into rain; mid: splash through puddle by bridge; end: slow at bridge entrance breathing hard",
+    "prompt": "man in black hooded rain jacket and grey backpack runs through rainy night street to fictional Han River pedestrian bridge, behind-the-scenes lighting rigs at edges",
+    "camera": "tracking side shot, handheld energy",
+    "lighting": "neon reflections on wet pavement, production light spill",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-289",
+   "name": "Điều tra hành lang chung cư cầu đi bộ sông hàn hư cấu bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych điều tra hành lang chung cư góc ba phần tư, cầu sông Hàn qua cửa sổ cuối hành lang; trench olive + cổ lọ đen + boots giống hệt 3 panel",
+   "notes": "PASS: trang phục/tóc bob/đèn pin giống hệt 3 panel, dấu chân ướt rõ, không số phòng/text/logo, góc 3/4 nhất quán.",
+   "file": "assets/kr-expansion/KR-MO-289.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin: enter corridor flashlight raised; mid: crouch over wet footprints; end: stand alert by window with bridge lights",
+    "prompt": "woman detective in olive trench coat investigates dim apartment corridor with flashlight, fictional Han River bridge through end window, three-quarter angle",
+    "camera": "slow dolly three-quarter, low angle on footprints",
+    "lighting": "practical corridor bulbs, flashlight beam, cool window night light",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-290",
+   "name": "Chạy qua phố mưa đêm thư viện đêm bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych tối giản chạy qua phố mưa đêm trước thư viện đêm; áo mưa vàng mustard + jeans + ô đen + túi sách giống hệt 3 panel",
+   "notes": "PASS: trang phục/ô/túi/giày trắng giống hệt 3 panel, bố cục tối giản nhiều khoảng trống, phản chiếu ướt đẹp, không text/logo.",
+   "file": "assets/kr-expansion/KR-MO-290.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin: run down library steps into rain; mid: run along wet street past glowing library; end: slow under streetlamp smiling",
+    "prompt": "young woman in mustard raincoat holding closed umbrella runs through rainy night street past minimalist night library with warm windows",
+    "camera": "lateral tracking, minimalist negative space",
+    "lighting": "warm library glow vs cool rain night, streetlamp pool",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-291",
+   "name": "Viết thư không gửi thư viện đêm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych close-up photorealistic: same fictional Korean woman, deep teal knit sweater, low ponytail, silver stud earrings, night library with brass lamp and blue city windows; panel1 pen above blank paper, panel2 profile pausing thoughtfully, panel3 hands folding letter into plain envelope.",
+   "notes": "Cross-panel: identical teal sweater/hair/earrings in all 3 panels, same table/lamp/bookshelves; action arc clear; hands/anatomy correct; paper blank, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-291.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-291.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in teal sweater writes an unsent letter at a night library table, pauses in thought, folds it into a plain envelope; identical outfit/setting throughout.",
+    "camera": "Slow push-in from over-shoulder close-up to profile, then tilt down to hands",
+    "lighting": "Warm brass lamp vs deep blue night windows",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-292",
+   "name": "Mở cửa tiệm sách cũ quán cà phê tầng hầm bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych photorealistic: same fictional Korean man, olive work jacket, cream shirt, dark jeans, black boots, round glasses; panel1 hand on handle of closed wooden frosted-glass door on stone steps, panel2 door opening with warm light spilling out, panel3 stepping inside old bookstore basement cafe among shelves and tables.",
+   "notes": "Cross-panel: identical jacket/shirt/jeans/boots/glasses/hair, legs fully covered, same door/steps/interior; action arc clear; anatomy correct; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-292.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-292.jpg triptych beginning/middle/end",
+    "prompt": "Same man in olive jacket opens the wooden door of an old bookstore basement cafe and steps inside past bookshelves and cafe tables; identical outfit/setting throughout.",
+    "camera": "Static wide then slow dolly following him through the doorway",
+    "lighting": "Cool night alley vs warm amber interior practicals",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-293",
+   "name": "Dìu bệnh nhân qua hành lang phố mưa neon bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych three-quarter angle photorealistic: caregiver woman in navy raincoat, black trousers, white sneakers, hair bun, supporting elderly man in charcoal wool coat, beige sweater, dark trousers, cane; panel1 taking his arm in corridor, panel2 walking together, panel3 under black umbrella at rainy neon entrance.",
+   "notes": "Cross-panel: both people identical outfits/hair/shoes/cane/bag in all 3 panels, legs fully covered, same corridor/neon rain street; action arc clear; anatomy correct; neon abstract blurred, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-293.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-293.jpg triptych beginning/middle/end",
+    "prompt": "Caregiver in navy raincoat supports elderly patient with cane through a corridor into rainy neon street, raising an umbrella over them; identical outfits/setting throughout.",
+    "camera": "Three-quarter tracking shot moving backward ahead of them",
+    "lighting": "Warm corridor ceiling lights vs pink/cyan neon reflections on wet pavement",
+    "duration_s": 10,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-294",
+   "name": "Ngắm thành phố từ sân thượng quán cà phê tầng hầm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych photorealistic: same fictional Korean woman, rust-red padded jacket, black turtleneck, indigo jeans, white sneakers, canvas tote, chin-length bob; panel1 walking onto rooftop terrace above basement cafe with paper cup, panel2 leaning on railing gazing at Seoul night skyline, panel3 close profile with city bokeh.",
+   "notes": "Cross-panel: identical jacket/turtleneck/jeans/sneakers/tote/hair, legs fully covered, same terrace/string lights/skyline; action arc clear; anatomy correct; city lights blurred abstract, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-294.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-294.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in rust-red jacket walks onto rooftop terrace with coffee, leans on railing gazing over night city, calm profile close-up; identical outfit/setting throughout.",
+    "camera": "Gentle arc from wide terrace shot to profile close-up",
+    "lighting": "Warm string bulbs vs cool blue night skyline",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-295",
+   "name": "Pha cà phê rạng sáng sân thượng chung cư bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: cung phu nu Han quoc ao cardigan kem + ao trang + quan charcoal tren san thuong chung cu cao cap luc rang sang, panel1 xuc ca phe vao phin loc, panel2 rot nuoc nong tu am co ngong, panel3 cam coc ca phe boc khoi ngam binh minh Seoul hu cau.",
+   "notes": "Kiem cheo 3 panel: cung nguoi, toc duoi ngua thap, trang phuc giong het (cardigan kem dai, ao thun trang, quan charcoal ong rong che kin chan, giay trang o panel3), cung san thuong/cay olive/den day/skyline, hanh dong dau-giua-cuoi ro. Khong text/logo/watermark. Diem tru nho: panel2 con am thu hai tren ban. Anh sang rang sang tien trien tot.",
+   "file": "assets/kr-expansion/KR-MO-295.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-295.jpg triptych start/mid/end",
+    "prompt": "Same woman in cream cardigan brews pour-over coffee on luxury rooftop terrace at dawn: scoops grounds, pours hot water in spiral with steam, then holds steaming mug eyes closed as sunrise brightens over fictional Seoul skyline; outfit and terrace unchanged.",
+    "camera": "Static locked-off medium shot per panel, slight slow push-in across sequence, eye-level",
+    "lighting": "Dawn pink-gold sunrise progressing brighter, warm string lights, soft cinematic fill",
+    "duration_s": 6,
+    "fps": 24
+   }
+  }
+ ]
+}

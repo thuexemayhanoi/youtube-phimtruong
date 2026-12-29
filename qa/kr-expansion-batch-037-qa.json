@@ -1,0 +1,643 @@
+{
+ "batch": 37,
+ "ids": [
+  "KR-PR-161",
+  "KR-PR-162",
+  "KR-PR-163",
+  "KR-PR-164",
+  "KR-PR-165",
+  "KR-PR-166",
+  "KR-PR-167",
+  "KR-PR-168",
+  "KR-PR-169",
+  "KR-PR-170",
+  "KR-PR-171",
+  "KR-PR-172",
+  "KR-PR-173",
+  "KR-PR-174",
+  "KR-PR-175",
+  "KR-PR-176",
+  "KR-PR-177",
+  "KR-PR-178",
+  "KR-PR-179",
+  "KR-PR-180",
+  "KR-PR-181",
+  "KR-PR-182",
+  "KR-PR-183",
+  "KR-PR-184",
+  "KR-PR-185"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-037.zip",
+   "bytes": 4997619,
+   "sha256": "a2524c5b5ca2e6e6b6e72b21719732a3d763a81825950047eee6e3b230836f0a",
+   "drive_id": "1GisBhIv1W57KZsUxQnpjo9FgjI_OWJEL",
+   "webViewLink": "https://drive.google.com/file/d/1GisBhIv1W57KZsUxQnpjo9FgjI_OWJEL/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-PR-161": {
+   "transparent": 0.818,
+   "opaque": 0.144,
+   "bytes": 53996,
+   "ok": true
+  },
+  "KR-PR-162": {
+   "transparent": 0.72,
+   "opaque": 0.259,
+   "bytes": 79144,
+   "ok": true
+  },
+  "KR-PR-163": {
+   "transparent": 0.353,
+   "opaque": 0.548,
+   "bytes": 222514,
+   "ok": true
+  },
+  "KR-PR-164": {
+   "transparent": 0.864,
+   "opaque": 0.109,
+   "bytes": 34082,
+   "ok": true
+  },
+  "KR-PR-165": {
+   "transparent": 0.736,
+   "opaque": 0.245,
+   "bytes": 87852,
+   "ok": true
+  },
+  "KR-PR-166": {
+   "transparent": 0.749,
+   "opaque": 0.222,
+   "bytes": 65462,
+   "ok": true
+  },
+  "KR-PR-167": {
+   "transparent": 0.565,
+   "opaque": 0.383,
+   "bytes": 88884,
+   "ok": true
+  },
+  "KR-PR-168": {
+   "transparent": 0.714,
+   "opaque": 0.234,
+   "bytes": 93312,
+   "ok": true
+  },
+  "KR-PR-169": {
+   "transparent": 0.599,
+   "opaque": 0.284,
+   "bytes": 98910,
+   "ok": true
+  },
+  "KR-PR-170": {
+   "transparent": 0.696,
+   "opaque": 0.247,
+   "bytes": 93994,
+   "ok": true
+  },
+  "KR-PR-171": {
+   "transparent": 0.604,
+   "opaque": 0.103,
+   "bytes": 120664,
+   "ok": true
+  },
+  "KR-PR-172": {
+   "transparent": 0.872,
+   "opaque": 0.113,
+   "bytes": 37392,
+   "ok": true
+  },
+  "KR-PR-173": {
+   "transparent": 0.79,
+   "opaque": 0.186,
+   "bytes": 70050,
+   "ok": true
+  },
+  "KR-PR-174": {
+   "transparent": 0.64,
+   "opaque": 0.224,
+   "bytes": 80628,
+   "ok": true
+  },
+  "KR-PR-175": {
+   "transparent": 0.871,
+   "opaque": 0.071,
+   "bytes": 33012,
+   "ok": true
+  },
+  "KR-PR-176": {
+   "transparent": 0.902,
+   "opaque": 0.078,
+   "bytes": 28446,
+   "ok": true
+  },
+  "KR-PR-177": {
+   "transparent": 0.572,
+   "opaque": 0.297,
+   "bytes": 119790,
+   "ok": true
+  },
+  "KR-PR-178": {
+   "transparent": 0.809,
+   "opaque": 0.131,
+   "bytes": 59856,
+   "ok": true
+  },
+  "KR-PR-179": {
+   "transparent": 0.797,
+   "opaque": 0.183,
+   "bytes": 39126,
+   "ok": true
+  },
+  "KR-PR-180": {
+   "transparent": 0.584,
+   "opaque": 0.384,
+   "bytes": 122672,
+   "ok": true
+  },
+  "KR-PR-181": {
+   "transparent": 0.815,
+   "opaque": 0.145,
+   "bytes": 61772,
+   "ok": true
+  },
+  "KR-PR-182": {
+   "transparent": 0.778,
+   "opaque": 0.202,
+   "bytes": 60132,
+   "ok": true
+  },
+  "KR-PR-183": {
+   "transparent": 0.334,
+   "opaque": 0.493,
+   "bytes": 148028,
+   "ok": true
+  },
+  "KR-PR-184": {
+   "transparent": 0.67,
+   "opaque": 0.152,
+   "bytes": 96618,
+   "ok": true
+  },
+  "KR-PR-185": {
+   "transparent": 0.747,
+   "opaque": 0.225,
+   "bytes": 51254,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-PR-161",
+   "name": "Hộp nhạc gỗ linen be sáng bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same minimalist light wood music box with beige linen inlay and brass key, front closed/three-quarter open with brass drum/linen-wood-key detail, grey studio",
+   "notes": "Opened and inspected: identical box, linen panels, wood tone and brass key across 3 panels; realistic mechanism; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-161.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-162",
+   "name": "Đồng hồ bỏ túi vải chống thấm xanh rêu bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 7,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 7
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same field pocket watch in moss-green waterproof fabric cover with cream tick-only dial, front/three-quarter/fabric-steel detail, grey studio",
+   "notes": "Opened and inspected: consistent moss-green fabric, stitching, steel case and tick-only dial across 3 panels; carry loop reads strap-like, noted; no numerals/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-162.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-163",
+   "name": "Găng tay len vải tweed nâu bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same pair of brown herringbone tweed wool gloves with leather palms and ribbed cuffs, flat front/palm three-quarter/tweed-cuff detail, warm sunset side light on grey studio",
+   "notes": "Opened and inspected: consistent brown tweed, leather palms and cuffs across 3 panels; thumbs partly hidden in flat front panel but clear in panel 2; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-163.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-164",
+   "name": "Đèn bàn ấm vải chống thấm xanh rêu bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same premium desk lamp with moss-green waterproof fabric shade and dark bronze stem/base, front lit/three-quarter tilted/fabric-bulb detail, grey studio",
+   "notes": "Opened and inspected: identical moss-green stitched shade, bronze stem/base and warm glow across 3 panels; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-164.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-165",
+   "name": "Bình giữ nhiệt vải tweed nâu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel front/3-4/detail, brown tweed thermos, neutral studio",
+   "notes": "Tweed weave and cap consistent across 3 panels; close-up detail sharp; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-165.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-166",
+   "name": "Túi xách da cotton trắng ngà bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel front/3-4/detail, ivory cotton-leather handbag, neutral studio",
+   "notes": "Same ivory bag, clasp and stitching consistent; cotton/leather grain realistic; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-166.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-167",
+   "name": "Ly cà phê giấy lụa satin xanh đêm bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel front/3-4/detail, midnight-blue satin-sleeve paper coffee cup winter, neutral studio",
+   "notes": "Same cup/sleeve winter motif consistent; steam and condensation realistic; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-167.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-168",
+   "name": "Chìa khóa chung cư cũ da mềm đen bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel front/3-4/detail, old apartment key with soft black leather fob, neutral studio",
+   "notes": "Same aged brass key and black leather fob consistent; teeth/leather detail sharp; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-168.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-169",
+   "name": "Túi xách da cotton trắng ngà bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same ivory cotton-canvas and leather handbag, front/three-quarter/handle-stitching detail, neutral grey studio",
+   "notes": "Viewed: identical ivory bag, brass hardware and stitching across 3 panels; real cotton/leather texture; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-169.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-170",
+   "name": "Mặt nạ sân khấu linen be sáng bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same light-beige linen stage mask, front/three-quarter/eye-opening linen detail, neutral grey studio",
+   "notes": "Viewed: same mask shape, linen weave, seams and ribbon ties across 3 panels; close-up detail strong; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-170.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-171",
+   "name": "Đồng hồ bỏ túi len xám khói bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same pocket watch in smoke-grey wool-felt cover and strap, front/three-quarter/crown-hinge detail, neutral grey studio",
+   "notes": "Viewed: same metal case, crown, ring and smoke-grey wool across 3 panels; dial tick marks only, no numbers/text/logo; minor hand-position difference between panels.",
+   "file": "assets/kr-expansion/KR-PR-171.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-172",
+   "name": "Đèn bàn ấm linen be sáng bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet, same warm table lamp with light-beige linen shade, front/three-quarter/linen-shade detail, dark late-night studio",
+   "notes": "Viewed: identical linen shade, slim stem, round base and warm glow across 3 panels; real linen texture; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-172.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-173",
+   "name": "Đèn bàn ấm vải tweed nâu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same warm table lamp, brown tweed shade, dark bronze stem/base, front/three-quarter/tweed-and-bulb close-up, grey studio",
+   "notes": "Consistent lamp across 3 panels; tweed weave and warm glow detailed in close-up; center panel slightly tilted but plausible; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-173.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-174",
+   "name": "Máy ghi âm cassette lụa satin xanh đêm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same portable cassette recorder, midnight-blue satin finish, clear cassette window, silver buttons, front/three-quarter/reel detail, grey studio",
+   "notes": "Consistent recorder across 3 panels; reels, tape, speaker grille and satin sheen detailed; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-174.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-175",
+   "name": "Máy phát nhạc đĩa than linen be sáng bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same vinyl turntable, light beige linen plinth, black record blank label, silver tonearm, front/three-quarter/needle-groove close-up, grey studio",
+   "notes": "Consistent turntable across 3 panels; linen weave, vinyl grooves and tonearm detailed; blank label, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-175.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-176",
+   "name": "Kính đọc sách lụa satin xanh đêm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same reading glasses, midnight-blue satin frames, clear lenses, silver hinges, front/three-quarter/lens-hinge close-up, grey studio",
+   "notes": "Consistent glasses across 3 panels; satin frame, glass reflections and hinge detailed; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-176.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-177",
+   "name": "Bình giữ nhiệt linen be sáng bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: light beige linen thermos front/three-quarter/close-up cap+weave, neutral studio",
+   "notes": "Consistent bottle, cap, patch across panels; sharp linen texture; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-177.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-178",
+   "name": "Bảng hiệu neon nhỏ linen be sáng bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: small beige linen neon sign moon+wave front/three-quarter/close-up tube+clips",
+   "notes": "Consistent sign/stand/glow; abstract shape only, no letters/text/logo.",
+   "file": "assets/kr-expansion/KR-PR-178.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-179",
+   "name": "Mặt nạ sân khấu lụa satin xanh đêm bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: midnight-blue satin theatre mask front/three-quarter/close-up embroidery",
+   "notes": "Consistent mask, silver embroidery, ribbons; satin sheen real; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-179.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-180",
+   "name": "Ba lô vải cũ linen be sáng bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: restored worn beige linen backpack front/three-quarter/close-up buckle+stitching",
+   "notes": "Consistent backpack, leather straps, patch, wear; no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-180.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-181",
+   "name": "Đàn cello denim bạc màu bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 prop sheet 3 panel (front / three-quarter / bridge-f-hole close-up), same original cello with faded silver-blue denim fabric body, ebony fingerboard, four steel strings, wooden bridge, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "3 panel cùng một cello denim bạc màu, vân vải và f-hole chi tiết thật; hông đàn panel giữa xanh đậm hơn do rim light và miếng bọc tailpiece chỉ rõ ở panel trái — sai lệch nhỏ, vẫn nhận diện cùng vật; không text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-PR-181.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-182",
+   "name": "Hộp nhạc gỗ len xám khói bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 prop sheet 3 panel (front / three-quarter / mechanism close-up), same minimalist light-wood music box wrapped in smoky grey wool felt, brass winding key and pinned cylinder, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "3 panel cùng hộp gỗ sáng + dải len xám khói + khóa cót đồng thau giống hệt; cơ cấu trống ghim/lược thép cận cảnh thật; nắp mở panel giữa hơi lơ lửng do khuất bản lề nhưng không phá cấu trúc; không text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-PR-182.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-183",
+   "name": "Bảng hiệu neon nhỏ len cashmere kem bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 prop sheet 3 panel (front / three-quarter / neon tube close-up), same small restored neon sign, abstract crescent moon and star in warm cream neon tubing on cream cashmere wool upholstered backing, coiled cable, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "3 panel cùng bảng neon trăng sao kem, nền cashmere kem và dây nguồn giống hệt; ống neon, kẹp giữ và vân len cận cảnh thật; không chữ/số/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-PR-183.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-184",
+   "name": "Hộp nhạc gỗ linen be sáng bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 prop sheet 3 panel (front open / three-quarter closed / mechanism close-up), same experimental pale-wood music box covered in light beige linen with stitched seams, clear acrylic lid window, exposed brass pinned cylinder and steel comb, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "3 panel cùng hộp linen be sáng, cửa sổ acrylic, khóa cót và cơ cấu đồng thau giống hệt; đường may và ghim trống nhạc chi tiết thật; không text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-PR-184.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "file": "assets/kr-expansion/KR-PR-185.jpg",
+   "id": "KR-PR-185",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Túi xách da lụa satin xanh đêm bản cao cấp",
+   "notes": "Opened and inspected: same structured trapezoid bag, midnight-blue satin sheen, silver clasp, handles and pouch charm consistent across front, three-quarter and detail panels; realistic stitching/material; no text, logo, watermark or people. JPG 2048x1152.",
+   "prompt_summary": "3-panel prop sheet same premium midnight-blue satin silk-leather handbag, front/three-quarter/close-up detail of clasp stitching and satin sheen, neutral grey studio, silver unbranded hardware, small plain pouch charm",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 8,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS"
+  }
+ ]
+}

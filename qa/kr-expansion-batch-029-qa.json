@@ -1,0 +1,492 @@
+{
+ "batch": 29,
+ "ids": [
+  "KR-EN-211",
+  "KR-EN-212",
+  "KR-EN-213",
+  "KR-EN-214",
+  "KR-EN-215",
+  "KR-EN-216",
+  "KR-EN-217",
+  "KR-EN-218",
+  "KR-EN-219",
+  "KR-EN-220",
+  "KR-EN-221",
+  "KR-EN-222",
+  "KR-EN-223",
+  "KR-EN-224",
+  "KR-EN-225",
+  "KR-EN-226",
+  "KR-EN-227",
+  "KR-EN-228",
+  "KR-EN-229",
+  "KR-EN-230",
+  "KR-EN-231",
+  "KR-EN-232",
+  "KR-EN-233",
+  "KR-EN-234",
+  "KR-EN-235"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-029.zip",
+   "bytes": 3816514,
+   "sha256": "d8ffe4f929cd885b301b2c439269c0468b26938a224b6f28fe4eac3aacc697c4",
+   "drive_id": "17ocvV85lb--otRbEIgiwZiBDqOAV1NMP",
+   "webViewLink": "https://drive.google.com/file/d/17ocvV85lb--otRbEIgiwZiBDqOAV1NMP/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-EN-211",
+   "name": "Quán cà phê tầng hầm hơi thở trắng trời lạnh bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Empty winter basement cafe, steaming cups and white vapor curling near snowy stairwell, frosted high windows, warm amber pendants vs cold blue night, blank boards, no people, no text",
+   "notes": "Photoreal, deep fg/mg/bg, vapor reads as cold-air breath, snow on stairs; blank posters/menu, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-211.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-212",
+   "name": "Chợ đêm ẩm thực mưa đêm phản chiếu neon bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Empty rainy winter night food-market alley, steaming stalls, wet pavement reflecting pink/cyan/amber blank neon, plastic stools, rain and mist, no people, no text",
+   "notes": "Excellent reflections and steam, strong depth; signs blank glowing shapes, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-212.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-213",
+   "name": "Phố mưa neon tuyết đầu mùa lặng bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Quiet empty Seoul street in first snow and rain, neon pink/teal reflections in puddles, slush curbs, snow-dusted bicycles and bare trees, lit apartments, no people, no text",
+   "notes": "Serene photoreal winter street, foreground puddle reflection strong; no signage text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-213.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-214",
+   "name": "Phòng tập piano đèn đường nhấp nháy nhẹ bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Empty piano practice room at night, upright piano with blank sheet pages, metronome and headphones, warm lamp, large window to wet street with softly flickering streetlamp reflection, no people, no text",
+   "notes": "On-location feel, streetlamp glow reflected on wet road; flicker implied in still, blank pages, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-214.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-215",
+   "name": "Thư viện đêm ánh đèn vàng ấm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Archive library at night, warm golden desk lamps, tall bookshelves, ladder, card catalog, arched windows to blue night city",
+   "notes": "Photoreal, deep fg/mg/bg, no people, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-215.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-216",
+   "name": "Phố mưa neon mưa đêm phản chiếu neon bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Winter rainy Seoul alley at night, pink/cyan/violet blank neon panels reflected on wet asphalt, steam, slush, umbrellas",
+   "notes": "Photoreal, strong reflections/depth, no people, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-216.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-217",
+   "name": "Ga tàu điện ngầm vắng tuyết đầu mùa lặng bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Empty subway platform at night, stationary dark train, first snow drifted on platform and bench, blank sign panels, stairs",
+   "notes": "Photoreal, quiet mood, deep perspective, no people, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-217.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-218",
+   "name": "Thư viện đêm hoàng hôn tím khói bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "After-hours library, purple dusk through huge windows, drifting haze, stacked chairs, book cart, spiral staircase",
+   "notes": "Photoreal, violet/amber contrast, deep fg/mg/bg, no people, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-218.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-219",
+   "name": "Phố mưa neon mưa đêm phản chiếu neon bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Rain-soaked fictional Seoul neon alley at night, blank pink/cyan/violet signs, steam grate foreground, scooter midground, misty towers background, no people, no text",
+   "notes": "Photoreal cinematic; strong fg steam/puddles, mg scooter+shopfronts, bg wires/towers in mist; neon reflections on wet asphalt excellent; signs blank, no text/logo/watermark, no people.",
+   "file": "assets/kr-expansion/KR-EN-219.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-220",
+   "name": "Quán cà phê tầng hầm hoàng hôn tím khói bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Basement cafe interior, purple dusk through high slit windows, haze, warm Edison bulbs, counter and vinyl shelves, staircase to street, film light stand for behind-the-scenes version, no people, no text",
+   "notes": "Photoreal cinematic; fg table/cup/book, mg counter+chairs, bg shelves/staircase to purple street; smoky purple dusk matches name, BTS light stand visible; no readable text/logo/watermark, no people.",
+   "file": "assets/kr-expansion/KR-EN-220.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-221",
+   "name": "Cầu đi bộ sông Hàn hư cấu bình minh xám xanh bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Minimalist fictional pedestrian cable-stayed bridge over wide misty river at grey-blue dawn, empty wet walkway, bench foreground, faint skyline background, no people, no text",
+   "notes": "Photoreal minimalist; fg bench/wet railing, mg curving bridge deck+cables, bg foggy river/skyline/hills; grey-blue dawn palette exact, vast negative space; no text/logo/watermark, no people.",
+   "file": "assets/kr-expansion/KR-EN-221.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-222",
+   "name": "Chợ đêm ẩm thực hoàng hôn tím khói bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Night food market alley at purple smoky sunset dusk, blank striped awnings, string lights and lanterns, steaming skewers/pots foreground, stalls receding, sunset sky background, distant tiny silhouettes, no text",
+   "notes": "Photoreal cinematic; fg skewers/steaming pots/bowls, mg lantern-lit stall alley, bg purple-orange sunset skyline; cooking smoke/haze present, wet pavement reflections; only tiny distant figures, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-222.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-223",
+   "name": "Sân thượng chung cư bình minh xám xanh bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic fictional Seoul apartment rooftop at blue-grey dawn, close detail: frosted parapet, rusted water tank and pipes, dead potted plants, wet reflective roof, stairwell bulkhead, layered towers and hazy mountains, no people, no text.",
+   "notes": "PASS: chi tiết cận cảnh rõ (sương muối, gỉ sét, vũng nước phản chiếu), chiều sâu tiền/trung/hậu tốt, bảng màu xám xanh bình minh đúng tên, không người, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-223.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-224",
+   "name": "Bảo tàng sau giờ đóng cửa hoàng hôn tím khói bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic fictional museum atrium after closing at smoky purple sunset, festival edition: paper lanterns, purple-gold drapes, glass display cases with original sculptures, empty chairs, grand staircase, violet dusk through tall windows, no people, no text.",
+   "notes": "PASS: hoàng hôn tím khói và trang trí lễ hội rõ, tủ trưng bày/ghế trống/cầu thang tạo chiều sâu, phản chiếu sàn đá thật, không người, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-224.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-225",
+   "name": "Ga tàu điện ngầm vắng bình minh xám xanh bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic fictional empty Seoul subway platform deep late night before blue-grey dawn: dark tunnel mouths with mist, tactile paving, blank ad frames, empty benches, staircase to faint dawn glow, wet reflective floor, no people, no text.",
+   "notes": "PASS: ga vắng đêm khuya, ánh sáng huỳnh quang lạnh + vệt bình minh xám xanh ở cầu thang, khung quảng cáo trống không chữ, chiều sâu phối cảnh tốt, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-225.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-226",
+   "name": "Hành lang khách sạn cũ hơi thở trắng trời lạnh bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic fictional old luxury hotel corridor on freezing night, premium edition: dark wood doors, burgundy-gold carpet, warm sconces, marble wainscoting, frosted window glowing pale blue, white cold mist drifting low, no people, no text.",
+   "notes": "PASS: hơi lạnh trắng là là sàn rõ, tương phản đèn ấm/cửa sổ đóng băng, vật liệu cao cấp chi tiết, phối cảnh một điểm sâu, không số phòng/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-226.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-227",
+   "name": "Bến xe buýt rạng sáng đèn đường nhấp nháy nhẹ bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Empty dawn bus stop, flickering amber streetlight, wet pavement, misty fictional Seoul street",
+   "notes": "No people/text/logo; blank sign panels; strong fg/mg/bg depth; early dawn light variant clear.",
+   "file": "assets/kr-expansion/KR-EN-227.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-228",
+   "name": "Tiệm sách cũ đèn đường nhấp nháy nhẹ bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rear alley behind old bookstore at night, book crates, warm back-door light, flickering streetlight",
+   "notes": "No people/text/logo/readable titles; backstage/rear view clear; layered depth.",
+   "file": "assets/kr-expansion/KR-EN-228.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-229",
+   "name": "Tiệm sách cũ ánh đèn vàng ấm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Old bookstore three-quarter corner view, warm golden windows, bicycle with books, wet night street",
+   "notes": "No people/text/logo; three-quarter angle and warm light clear; deep street background.",
+   "file": "assets/kr-expansion/KR-EN-229.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-230",
+   "name": "Thư viện đêm sương lạnh rạng sáng bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Stone library in cold fog at dawn, wet steps, bare trees, warm arched windows",
+   "notes": "No people/text/logo; blank plaque; foggy dawn on-location feel, layered depth.",
+   "file": "assets/kr-expansion/KR-EN-230.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-231",
+   "name": "Bảo tàng sau giờ đóng cửa bình minh xám xanh bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Empty museum gallery after closing at blue-grey dawn, three-quarter view, glass cases, staircase, tall windows, dawn light beams",
+   "notes": "Photoreal, strong fg/mg/bg depth, blue-grey dawn vs warm spotlights; no people, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-231.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-232",
+   "name": "Cửa hàng tiện lợi 24 giờ hoàng hôn tím khói bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "24-hour convenience store at smoky purple dusk, glowing blank sign panel, wet street reflections, vending machines, empty plastic chairs",
+   "notes": "Photoreal, purple dusk vs warm interior, deep street depth; signage blank, interior packaging tiny/illegible, no readable text/logo/watermark, no people.",
+   "file": "assets/kr-expansion/KR-EN-232.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-233",
+   "name": "Chung cư cũ lúc nửa đêm bình minh xám xanh bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Old apartment corridor close-detail at midnight toward blue-grey dawn, weathered walls, AC units, fluorescent tube, laundry, lit windows",
+   "notes": "Photoreal close detail, peeling paint/cracked tiles sharp, corridor depth; no people, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-233.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-234",
+   "name": "Cầu đi bộ sông Hàn hư cấu ánh đèn vàng ấm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Fictional Han River pedestrian bridge at night, three-quarter view, warm golden lamps, cable stays, mist, river reflections, skyline",
+   "notes": "Photoreal, warm lamps vs blue night, strong diagonal depth; no people, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-EN-234.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-EN-235",
+   "name": "Phố mưa neon hoàng hôn tím khói bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic rainy neon street at smoky purple dusk, three-quarter diagonal angle, blank unlettered neon signs, wet reflective asphalt, steam/haze, layered foreground awning/pavement, midground storefronts and parked scooter, background hillside city lights, no people, no text/logo/watermark.",
+   "notes": "EN environment checked visually: three-quarter diagonal perspective down rainy street, purple smoky dusk sky and haze, magenta/violet/cyan neon reflections on wet road, clear foreground/midground/background depth, empty street with no people, blank signs with no text/logo/watermark/brand. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-EN-235.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

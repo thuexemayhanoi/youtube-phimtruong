@@ -1,0 +1,492 @@
+{
+ "batch": 61,
+ "ids": [
+  "KR-FX-061",
+  "KR-FX-062",
+  "KR-FX-063",
+  "KR-FX-064",
+  "KR-FX-065",
+  "KR-FX-066",
+  "KR-FX-067",
+  "KR-FX-068",
+  "KR-FX-069",
+  "KR-FX-070",
+  "KR-FX-071",
+  "KR-FX-072",
+  "KR-FX-073",
+  "KR-FX-074",
+  "KR-FX-075",
+  "KR-FX-076",
+  "KR-FX-077",
+  "KR-FX-078",
+  "KR-FX-079",
+  "KR-FX-080",
+  "KR-FX-081",
+  "KR-FX-082",
+  "KR-FX-083",
+  "KR-FX-084",
+  "KR-FX-085"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-061.zip",
+   "bytes": 3606830,
+   "sha256": "7d98055133cbee4b6bcd47869bf42a951e12044dbd9a4ba2a6affcd56aefbc4a",
+   "drive_id": "1B7Hj371INje05e7qwDEP3SyZlWYvmKke",
+   "webViewLink": "https://drive.google.com/file/d/1B7Hj371INje05e7qwDEP3SyZlWYvmKke/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-FX-061",
+   "name": "Mưa neon phản chiếu sân thượng chung cư bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Neon rain rooftop winter midnight, pink/cyan puddle reflections, frost railings",
+   "notes": "Rain streaks, ice edges, steam, neon reflection layer clear; no text/logo",
+   "file": "assets/kr-expansion/KR-FX-061.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-062",
+   "name": "Đèn đường chớp tắt quán cà phê tầng hầm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Basement cafe, flickering streetlamp through rainy window, dust light beams",
+   "notes": "Flicker implied by harsh lamp + light pool on floor; archival damp mood; no text/logo",
+   "file": "assets/kr-expansion/KR-FX-062.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-063",
+   "name": "Mưa neon phản chiếu sân thượng chung cư bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Rooftop neon rain at dawn, pink/teal reflections mixing sunrise",
+   "notes": "Dawn variant distinct from 061; rain ripples clear; no text/logo",
+   "file": "assets/kr-expansion/KR-FX-063.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-064",
+   "name": "Sương lạnh tràn phố tiệm sách cũ bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Cold fog spilling across alley by old bookstore, streetlamp cones, bicycle",
+   "notes": "Fog layer flowing low across wet cobblestones clear; book spines unreadable; no text/logo",
+   "file": "assets/kr-expansion/KR-FX-064.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-065",
+   "name": "Bóng người qua kính mờ hành lang khách sạn cũ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Blurred human silhouette passing behind frosted glass in old hotel corridor, amber dusk backlight",
+   "notes": "Silhouette mid-stride clearly readable through condensation-covered frosted glass; worn wallpaper/wood doors; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-065.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-066",
+   "name": "Đèn đường chớp tắt cửa hàng tiện lợi 24 giờ bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.5,
+   "status": "PASS",
+   "prompt_summary": "Flickering street lamp mid-stutter outside minimalist glass 24h convenience store at night, wet pavement reflections",
+   "notes": "Blank sign panel, no readable text/logo; lamp bloom and broken wet reflections imply flicker in still frame; minimalist composition.",
+   "file": "assets/kr-expansion/KR-FX-066.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-067",
+   "name": "Sương lạnh tràn phố bến xe buýt rạng sáng bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Cold ground fog flooding street at bus stop at dawn, warm lamp orb through mist, blank signs",
+   "notes": "Layered fog swallows road and shelter base; dawn blue-grey palette, depth fore/mid/background; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-067.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-068",
+   "name": "Khói thuốc xa mờ phố mưa neon bản hậu trường",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 8,
+    "anatomy": 8,
+    "consistency": 7,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.0,
+   "status": "PASS",
+   "prompt_summary": "Translucent smoke wisps drifting through rainy neon street, blank pink/cyan panels, distant lone figure, production gear edge",
+   "notes": "Smoke layer prominent in foreground rather than distant, but clearly readable and neon-lit; behind-the-scenes rig visible at right edge; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-068.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-069",
+   "name": "Khói thuốc xa mờ bảo tàng sau giờ đóng cửa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic winter night exterior of a closed fictional Seoul museum, snow-dusted plaza, bare trees, warm glass lobby, distant softly blurred cigarette smoke ribbon backlit by a cool street lamp, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd: smoke effect layer clear and translucent against dark facade, museum after closing readable (glass lobby, statues inside), winter snow and wet reflections convincing, no people close to camera, no readable text/logo/watermark/brand. Smoke ribbon slightly stylized but plausible as backlit haze. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-069.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-070",
+   "name": "Bóng người qua kính mờ bệnh viện ca đêm bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic hospital corridor on a winter night shift, large frosted glass partition glowing pale green-white, blurred dark silhouette of one person passing behind it, frost patterns at glass edges, empty reflective corridor, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd: frosted-glass silhouette effect is the clear hero, soft shadow figure with no facial detail, condensation/frost detail realistic, night-shift hospital corridor depth convincing, no readable text/logo/watermark/signage. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-070.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-071",
+   "name": "Bóng người qua kính mờ ga tàu điện ngầm vắng bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty fictional Seoul subway platform at dawn, frosted glass screen wall glowing pale gold from early morning light, blurred silhouette of one lone commuter with shoulder bag behind the glass, bench, tiled columns, dark tunnel, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd: early-morning light variant clear (gold dawn glow vs cool platform), frosted-glass silhouette readable as soft shadow with bag, empty station depth to tunnel mouth, no readable text/logo/watermark/signage/ads. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-071.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-072",
+   "name": "Đèn đường chớp tắt cửa hàng tiện lợi 24 giờ bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic rainy-season Seoul night outside a blank-sign 24-hour convenience store glowing warm white, tall sodium-orange street lamp with halo through falling rain, wet asphalt reflections, steam from drain, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd: rain streaks, wet reflections and steam convincing, convenience store readable with completely blank signboard and no readable packaging text/logo/watermark; street lamp caught bright with strong halo — flicker implied rather than half-dim in this still frame, acceptable FX keyframe. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-072.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-073",
+   "name": "Hơi nước quán ăn đêm hành lang khách sạn cũ bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Steam from late-night eatery kitchen drifting through old hotel corridor, service cart, backstage mood",
+   "notes": "Hơi nước lớp rõ, bắt sáng hổ phách/teal, chiều sâu tốt, không text/logo.",
+   "file": "assets/kr-expansion/KR-FX-073.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-074",
+   "name": "Tuyết rơi lặng phố mưa neon bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Quiet snowfall over rain-wet neon street, blank glowing signs, reflections",
+   "notes": "Tuyết rơi rõ nhiều lớp, phản chiếu neon hồng/xanh, biển trống không chữ.",
+   "file": "assets/kr-expansion/KR-FX-074.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-075",
+   "name": "Khói thuốc xa mờ hành lang khách sạn cũ bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Faint cigarette smoke haze layered in old hotel corridor, ashtray stand",
+   "notes": "Khói xanh xám rõ trong vệt sáng, hành lang cũ chân thực, không text/logo.",
+   "file": "assets/kr-expansion/KR-FX-075.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-076",
+   "name": "Vũng nước gợn sóng sân thượng chung cư bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rain puddles rippling on apartment rooftop at midnight, city neon reflections",
+   "notes": "Gợn sóng đồng tâm rõ, phản chiếu neon/đèn sân thượng, không text/logo.",
+   "file": "assets/kr-expansion/KR-FX-076.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-077",
+   "name": "Đèn đường chớp tắt hành lang khách sạn cũ bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: old restored hotel corridor at midnight, uneven flickering wall sconces with varied intensity and light falloff on worn carpet and aged wood doors, teal/amber night light, no people, no text/logo.",
+   "notes": "Opened and inspected: sconce lighting varies in intensity along corridor implying flicker, strong one-point depth, worn materials detailed, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-077.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-078",
+   "name": "Tuyết rơi lặng tiệm sách cũ bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: quiet snowfall before old secondhand bookstore in fictional Seoul alley at night, warm window glow, snow-covered books and awning, wet pavement reflections, no text/logo.",
+   "notes": "Opened and inspected: snowfall layer clearly readable in foreground and background, bookstore detail rich, blank awning/book spines, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-078.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-079",
+   "name": "Ánh sáng cửa sổ chung cư chung cư cũ lúc nửa đêm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: three-quarter low angle of old apartment facade at midnight, scattered warm/cool glowing windows with curtains and houseplants, mist, wet street reflection, no text/logo.",
+   "notes": "Opened and inspected: window-light effect clearly readable across facade at three-quarter angle, weathered building detail strong, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-079.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-080",
+   "name": "Vũng nước gợn sóng cầu đi bộ sông hàn hư cấu bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: rainy-season night puddle on pedestrian bridge over fictional Han river, raindrop concentric ripples, reflected bridge/city lights, wet railing, distant skyline, no text/logo.",
+   "notes": "Opened and inspected: ripple effect layer clearly readable in foreground puddle with splash crowns, reflections and river/bridge depth strong, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-080.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-081",
+   "name": "Mưa neon phản chiếu chung cư cũ lúc nửa đêm bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Neon rain reflecting on wet courtyard of old apartment at midnight, festival string lights, steam, city backdrop",
+   "notes": "Rain streaks and neon puddle reflections clearly visible; no readable text/logo/watermark; photorealistic depth.",
+   "file": "assets/kr-expansion/KR-FX-081.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-082",
+   "name": "Tuyết rơi lặng phòng tập piano bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Quiet snowfall in minimalist piano room at night, grand piano by panoramic window, moonlight shaft",
+   "notes": "Snow layer drifting indoors and outside clearly visible; minimalist set; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-082.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-083",
+   "name": "Tuyết rơi lặng quán bar jazz nhỏ bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Quiet snowfall at small jazz bar, frosted window, double bass and saxophone stage, vinyl archive shelves",
+   "notes": "Snow inside/outside and frost layer clear; warm archive mood; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-083.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-084",
+   "name": "Sương lạnh tràn phố bệnh viện ca đêm bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Cold fog rolling across hospital night street, teal-lit entrance, ambulance bay, wet asphalt",
+   "notes": "Dense low fog layer clearly spilling across street; premium cinematic grade; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-084.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-085",
+   "name": "Đèn đường chớp tắt chợ đêm ẩm thực bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX three-quarter angle: flickering street lamp prominent in upper foreground over fictional Seoul night food market alley, bright unstable burst with halo, lens flare and sparks, striped awnings, steaming griddles, hanging bulbs, wet pavement reflections, distant blurred figures, no text/logo.",
+   "notes": "Opened and inspected: flicker effect layer clearly readable (burst, flare streak, sparks, uneven amber/cold light on wet asphalt), strong foreground/midground/background depth, market stalls detailed, distant figures unrecognizable, no text/logo/watermark/brand.",
+   "file": "assets/kr-expansion/KR-FX-085.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

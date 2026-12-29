@@ -1,0 +1,643 @@
+{
+ "batch": 11,
+ "ids": [
+  "KR-CH-281",
+  "KR-CH-282",
+  "KR-CH-283",
+  "KR-CH-284",
+  "KR-CH-285",
+  "KR-CH-286",
+  "KR-CH-287",
+  "KR-CH-288",
+  "KR-CH-289",
+  "KR-CH-290",
+  "KR-CO-031",
+  "KR-CO-032",
+  "KR-CO-033",
+  "KR-CO-034",
+  "KR-CO-035",
+  "KR-CO-036",
+  "KR-CO-037",
+  "KR-CO-038",
+  "KR-CO-039",
+  "KR-CO-040",
+  "KR-CO-041",
+  "KR-CO-042",
+  "KR-CO-043",
+  "KR-CO-044",
+  "KR-CO-045"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-011.zip",
+   "bytes": 4554722,
+   "sha256": "b7ddf34916c9e315f9b0547820f53df255711c203eaf985dda98f8381e88b597",
+   "drive_id": "1xbEb9tT87pLP_8uepR-li3q8xtRbu1Vj",
+   "webViewLink": "https://drive.google.com/file/d/1xbEb9tT87pLP_8uepR-li3q8xtRbu1Vj/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-CH-281": {
+   "transparent": 0.553,
+   "opaque": 0.412,
+   "bytes": 112540,
+   "ok": true
+  },
+  "KR-CH-282": {
+   "transparent": 0.504,
+   "opaque": 0.443,
+   "bytes": 102388,
+   "ok": true
+  },
+  "KR-CH-283": {
+   "transparent": 0.533,
+   "opaque": 0.424,
+   "bytes": 101098,
+   "ok": true
+  },
+  "KR-CH-284": {
+   "transparent": 0.529,
+   "opaque": 0.432,
+   "bytes": 110058,
+   "ok": true
+  },
+  "KR-CH-285": {
+   "transparent": 0.526,
+   "opaque": 0.426,
+   "bytes": 97702,
+   "ok": true
+  },
+  "KR-CH-286": {
+   "transparent": 0.538,
+   "opaque": 0.423,
+   "bytes": 113204,
+   "ok": true
+  },
+  "KR-CH-287": {
+   "transparent": 0.53,
+   "opaque": 0.424,
+   "bytes": 96130,
+   "ok": true
+  },
+  "KR-CH-288": {
+   "transparent": 0.552,
+   "opaque": 0.403,
+   "bytes": 82294,
+   "ok": true
+  },
+  "KR-CH-289": {
+   "transparent": 0.537,
+   "opaque": 0.417,
+   "bytes": 102496,
+   "ok": true
+  },
+  "KR-CH-290": {
+   "transparent": 0.505,
+   "opaque": 0.457,
+   "bytes": 116918,
+   "ok": true
+  },
+  "KR-CO-031": {
+   "transparent": 0.4,
+   "opaque": 0.471,
+   "bytes": 118954,
+   "ok": true
+  },
+  "KR-CO-032": {
+   "transparent": 0.706,
+   "opaque": 0.252,
+   "bytes": 63602,
+   "ok": true
+  },
+  "KR-CO-033": {
+   "transparent": 0.709,
+   "opaque": 0.259,
+   "bytes": 46018,
+   "ok": true
+  },
+  "KR-CO-034": {
+   "transparent": 0.63,
+   "opaque": 0.345,
+   "bytes": 54010,
+   "ok": true
+  },
+  "KR-CO-035": {
+   "transparent": 0.344,
+   "opaque": 0.302,
+   "bytes": 128578,
+   "ok": true
+  },
+  "KR-CO-036": {
+   "transparent": 0.6,
+   "opaque": 0.359,
+   "bytes": 112110,
+   "ok": true
+  },
+  "KR-CO-037": {
+   "transparent": 0.762,
+   "opaque": 0.208,
+   "bytes": 66564,
+   "ok": true
+  },
+  "KR-CO-038": {
+   "transparent": 0.743,
+   "opaque": 0.222,
+   "bytes": 49290,
+   "ok": true
+  },
+  "KR-CO-039": {
+   "transparent": 0.668,
+   "opaque": 0.296,
+   "bytes": 85914,
+   "ok": true
+  },
+  "KR-CO-040": {
+   "transparent": 0.748,
+   "opaque": 0.222,
+   "bytes": 63236,
+   "ok": true
+  },
+  "KR-CO-041": {
+   "transparent": 0.665,
+   "opaque": 0.308,
+   "bytes": 51722,
+   "ok": true
+  },
+  "KR-CO-042": {
+   "transparent": 0.566,
+   "opaque": 0.355,
+   "bytes": 82518,
+   "ok": true
+  },
+  "KR-CO-043": {
+   "transparent": 0.518,
+   "opaque": 0.442,
+   "bytes": 72134,
+   "ok": true
+  },
+  "KR-CO-044": {
+   "transparent": 0.657,
+   "opaque": 0.318,
+   "bytes": 68988,
+   "ok": true
+  },
+  "KR-CO-045": {
+   "transparent": 0.716,
+   "opaque": 0.252,
+   "bytes": 80960,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-CH-281",
+   "name": "Ha Kyung-min — thợ sửa đồng hồ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Watch repairman 54, salt-pepper hair, round glasses, forest-green cardigan over beige shirt, brown corduroy trousers, brown loafers, brown wristwatch; 3-panel sheet grey studio",
+   "notes": "Cross-panel check: same face/glasses/hair; identical green cardigan, beige shirt, brown corduroy trousers fully covering legs, brown loafers and wristwatch in front/3-4/close-up. No text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-281.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-282",
+   "name": "Jung Ha-rin — nữ họa sĩ tranh tường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Mural painter 32, low bun, mustard overshirt open over white tee, olive cargo trousers, white sneakers, silver hoop earrings; 3-panel sheet grey studio",
+   "notes": "Cross-panel check: same face/bun/earrings; identical mustard overshirt with rolled sleeves, white tee, olive cargo trousers fully covering legs, white sneakers in all panels. No text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-282.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-283",
+   "name": "Hwang Kyung-min — nhà thiết kế ánh sáng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Lighting designer 41, slicked-back hair grey temples, neat beard, charcoal blazer over black turtleneck, black trousers, black ankle boots, silver rings; 3-panel sheet grey studio",
+   "notes": "Cross-panel check: same face/hair/beard; identical charcoal blazer, black turtleneck, black trousers fully covering legs, black boots in all panels. No text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-283.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-284",
+   "name": "Han Dong-hyun — tài xế taxi đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Night taxi driver 62, grey hair, light stubble, navy zip jacket over light-blue shirt, dark grey trousers, black shoes, black wristwatch; 3-panel sheet grey studio",
+   "notes": "Cross-panel check: same face/grey hair/stubble; identical navy zip jacket, light-blue shirt, dark grey trousers fully covering legs, black shoes and wristwatch in all panels. No text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-284.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-285",
+   "name": "Lee Eun-bi — nữ biên kịch truyền hình",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel nữ biên kịch, cardigan xám than + cổ lọ kem + quần navy ống rộng + loafers đen",
+   "notes": "Cùng người/trang phục giống hệt 3 panel, chân che phủ đầy đủ, không text/logo.",
+   "file": "assets/kr-expansion/KR-CH-285.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-286",
+   "name": "Shim Ji-hoon — thợ cắt tóc khu cũ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel thợ cắt tóc lớn tuổi, sơ mi xanh chàm + tạp dề nâu + quần đen + giày nâu",
+   "notes": "Cùng người/trang phục giống hệt 3 panel gồm kính treo cổ và đồng hồ, không text/logo.",
+   "file": "assets/kr-expansion/KR-CH-286.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-287",
+   "name": "Ahn Ye-jin — nhân viên thư viện đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel nhân viên thư viện đêm, áo len xanh sage + váy xếp ly than dài + tất đen + Mary Jane + tote canvas",
+   "notes": "Cùng người/trang phục giống hệt 3 panel, chân che phủ đầy đủ, không text/logo.",
+   "file": "assets/kr-expansion/KR-CH-287.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-288",
+   "name": "Nam Min-ho — nữ đầu bếp quán nhỏ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel nữ đầu bếp, áo chef trắng cúc đen + khăn burgundy + tạp dề xám dài + quần đen + clogs",
+   "notes": "Cùng người/trang phục giống hệt 3 panel, chân che phủ đầy đủ, không text/logo.",
+   "file": "assets/kr-expansion/KR-CH-288.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-289",
+   "name": "Kwon Hyun-woo — kỹ thuật viên thang máy",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet, original Korean elevator technician 38, navy/grey work jacket, charcoal shirt, dark grey full-length trousers, black safety boots, tool belt, silver watch, grey studio, no text/logo",
+   "notes": "Cross-panel: same face/hair and identical jacket, shirt, trousers fully covering legs, boots and watch in all 3 panels; tool pouch count visibility varies slightly between full-body panels (consistency 8). Anatomy/hands correct; no text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-289.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-290",
+   "name": "Ryu Tae-yang — nhà nghiên cứu dân gian",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel character sheet, original Korean folklore researcher 54, salt-pepper hair, grey beard, round glasses, brown wool overcoat, cream turtleneck, olive corduroy full-length trousers, brown shoes, burgundy scarf, leather satchel, grey studio, no text/logo",
+   "notes": "Cross-panel: same face/hair/beard/glasses and identical coat, sweater, scarf, satchel strap, trousers fully covering legs and shoes in all 3 panels. Anatomy/hands correct; no text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-290.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-031",
+   "name": "Hanbok hiện đại cách tân vải chống thấm xanh rêu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, minimalist modern hanbok, moss-green waterproof cropped wrap jacket with dark tie ribbon and long wrap skirt, water droplets, grey studio, no text/logo",
+   "notes": "Cross-panel: same moss-green outfit, collar, dark tie ribbon and long skirt in front/three-quarter/detail; waterproof droplets clear in detail. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-031.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-032",
+   "name": "Trang phục sân khấu nhỏ len cashmere kem bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, cream cashmere small-stage backstage outfit, long toggle cardigan coat, ribbed knit top, wide-leg knit trousers, grey studio, no text/logo",
+   "notes": "Cross-panel: same cream cashmere outfit, wooden toggles and wide-leg trousers in front/three-quarter/detail; knit texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-032.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-033",
+   "name": "Áo dài dạ hội đơn giản vải chống thấm xanh rêu bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Moss-green long evening gown ghost mannequin 3 panels front/three-quarter/detail",
+   "notes": "Cùng váy xanh rêu cổ vuông tay dài, đường chéo eo và thêu gấu nhất quán 3 panel; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-033.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-034",
+   "name": "Áo hoodie nghệ sĩ len cashmere kem bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Cream cashmere artist hoodie ghost mannequin 3 panels front/three-quarter/knit detail",
+   "notes": "Cùng hoodie kem, dây rút, túi kangaroo, bo gấu/cổ tay nhất quán 3 panel; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-034.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-035",
+   "name": "Áo khoác trench dài cotton trắng ngà bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Ivory cotton long trench coat ghost mannequin 3 panels front/three-quarter/lapel-belt detail",
+   "notes": "Cùng trench trắng ngà, ve áo, đai, khuy và độ dài nhất quán 3 panel; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-035.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-036",
+   "name": "Hanbok hiện đại cách tân vải tweed nâu bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Brown tweed modern hanbok ghost mannequin 3 panels front/three-quarter/ribbon detail",
+   "notes": "Cùng hanbok tweed nâu, cổ trắng, nơ kem, jeogori ngắn và váy dài nhất quán 3 panel; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-036.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-037",
+   "name": "Đồng phục bác sĩ ca đêm denim bạc màu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: minimalist faded blue-grey denim night-shift doctor scrub set, V-neck top with chest and lower patch pockets, matching straight trousers, black slip-on shoes; front / three-quarter / close-up of V-neck, pocket stitching and plain stethoscope; neutral cold-grey studio, photorealistic, no text/logo.",
+   "notes": "Cross-panel check: identical faded denim scrub set in all 3 panels — same V-neck, pocket layout, trousers and black shoes; detail panel matches fabric/pocket. Real denim weave and seam fading; no person, no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-037.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-038",
+   "name": "Trang phục sân khấu nhỏ vải nhung đỏ rượu bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: everyday small-stage outfit in deep wine-red velvet, single-button blazer with satin shawl lapel over black crew-neck top, matching velvet trousers, black loafers; front / three-quarter / close-up detail column of lapel, covered button and velvet pile; neutral cold-grey studio, photorealistic, no text/logo.",
+   "notes": "Cross-panel check: identical wine-red velvet suit in all 3 panels — same satin lapel, black inner top, single covered button, trousers and loafers; detail column matches lapel/button/fabric. Rich velvet sheen; no person, no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-038.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-039",
+   "name": "Áo mưa trong suốt vải chống thấm xanh rêu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: transparent hooded raincoat over moss-green waterproof inner layer, moss-green placket/cuffs/hem binding and snap buttons; front / three-quarter / extreme close-up of transparent material, sealed seams, water droplets, moss-green weave and snap; neutral cold-grey studio, photorealistic, no text/logo.",
+   "notes": "Cross-panel check: identical transparent raincoat with moss-green layer/trim in all 3 panels — same hood, placket, cuffs, pockets and snaps; close-up matches droplets/seams/snap. Realistic PVC transparency; lower legs cropped at frame bottom in front panels (minor); no person, no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-039.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-040",
+   "name": "Áo hoodie nghệ sĩ linen be sáng bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: on-set artist hoodie in light beige natural linen with off-white drawstrings, kangaroo pocket plus side utility pocket, ribbed cuffs, charcoal-grey trousers, off-white canvas shoes; front / three-quarter / close-up detail column of drawstring, pocket and cuff; neutral cold-grey studio, photorealistic, no text/logo.",
+   "notes": "Cross-panel check: identical beige linen hoodie outfit in all 3 panels — same hood, drawstrings, kangaroo/utility pockets, grey trousers and canvas shoes; detail column matches weave/pocket/cuff. Natural linen creases; no person, no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-040.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-041",
+   "name": "Áo khoác trench dài da mềm đen bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 costume sheet 3 panel (front / three-quarter / close-up detail), same long black soft-leather trench coat on invisible ghost mannequin, wide lapels, double-breasted matte buttons, belt with rectangular buckle, strap cuffs, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: identical long black soft-leather trench in all 3 panels — same lapels, double-breasted buttons, belt/buckle, strap cuffs, floor length; leather grain clear in close-up; no people/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-041.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-042",
+   "name": "Áo mưa trong suốt cotton trắng ngà bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 costume sheet 3 panel (front / three-quarter / close-up detail), same translucent clear raincoat with ivory cotton trim/lining, hood, ivory snaps, flap pockets, waist drawstring, water droplets, invisible ghost mannequin, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: identical transparent raincoat with ivory cotton collar/cuffs/pocket flaps/snaps and drawstring in all 3 panels; hood and droplet detail clear; no people/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-042.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-043",
+   "name": "Áo vest thám tử vải chống thấm xanh rêu bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 costume sheet 3 panel (front / three-quarter / close-up detail), same moss-green waterproof sleeveless detective vest, stand collar, storm flap with dark snaps, four cargo pockets, side straps, water beading, invisible ghost mannequin, neutral cold-grey studio, no badges/text/logo/watermark",
+   "notes": "Cross-panel check: identical moss-green vest in all 3 panels — same stand collar, snap storm flap, four flap cargo pockets, side strap; waterproof beading clear in close-up; no insignia/text/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-043.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-044",
+   "name": "Hanbok hiện đại cách tân linen be sáng bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 costume sheet 3 panel (front / three-quarter / close-up detail), same modern reinterpreted hanbok in light beige linen, shortened jeogori with V collar band, wide sleeves, sage-green goreum ribbon bow, high-waisted flowing wrap skirt, invisible ghost mannequin, neutral cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: identical light beige linen hanbok in all 3 panels — same jeogori, wide sleeves, sage ribbon bow position, long wrap skirt; linen weave clear in close-up; no people/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-044.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-045",
+   "name": "Bộ đồ đầu bếp denim bạc màu bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: archival faded indigo denim double-breasted chef jacket with cloth knot buttons, denim neckerchief, waist apron with front pocket and ties, faded denim trousers, worn kitchen clogs; front / three-quarter / close-up detail of frayed collar, knot buttons and apron pocket; neutral cool-grey studio, photorealistic, no text/logo.",
+   "notes": "Cross-panel check: identical outfit in all 3 panels — same faded indigo denim, double-breasted jacket, knot buttons, neckerchief, apron with bow ties and front pocket, trousers and dark clogs; detail panel matches collar/buttons/pocket. Real denim weave, fading and fraying; no people, no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-045.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

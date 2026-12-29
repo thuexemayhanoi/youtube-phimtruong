@@ -1,0 +1,517 @@
+{
+ "batch": 69,
+ "ids": [
+  "KR-AU-011",
+  "KR-AU-012",
+  "KR-AU-013",
+  "KR-AU-014",
+  "KR-AU-015",
+  "KR-AU-016",
+  "KR-AU-017",
+  "KR-AU-018",
+  "KR-AU-019",
+  "KR-AU-020",
+  "KR-AU-021",
+  "KR-AU-022",
+  "KR-AU-023",
+  "KR-AU-024",
+  "KR-AU-025",
+  "KR-AU-026",
+  "KR-AU-027",
+  "KR-AU-028",
+  "KR-AU-029",
+  "KR-AU-030",
+  "KR-AU-031",
+  "KR-AU-032",
+  "KR-AU-033",
+  "KR-AU-034",
+  "KR-AU-035"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-069.zip",
+   "bytes": 2773745,
+   "sha256": "db5c83c6c63adbfde785a0baa0fb51ffe0bd0c54db83898f9ee082f94a86fccc",
+   "drive_id": "1pFLLCdNI-lWD9NhDc4vcvS7AM2ZYZ3xH",
+   "webViewLink": "https://drive.google.com/file/d/1pFLLCdNI-lWD9NhDc4vcvS7AM2ZYZ3xH/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-AU-011",
+   "name": "Tiếng bước chân hành lang cầu đi bộ sông hàn hư cấu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.111); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-011.ogg",
+   "bytes": 110330,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-012",
+   "name": "Tiếng đĩa than xước nhẹ cầu đi bộ sông hàn hư cấu bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.125); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-012.ogg",
+   "bytes": 110228,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-013",
+   "name": "Tiếng mưa trên mái hiên sân thượng chung cư bản lưu trữ",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.132); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-013.ogg",
+   "bytes": 110901,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-014",
+   "name": "Tiếng bước chân hành lang phố mưa neon bản góc ba phần tư",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.144); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-014.ogg",
+   "bytes": 111009,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-015",
+   "name": "Tiếng bước chân hành lang sân thượng chung cư bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.143); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-015.ogg",
+   "bytes": 112814,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-016",
+   "name": "Tiếng đồng hồ tích tắc phố mưa neon bản hiện trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.143); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-016.ogg",
+   "bytes": 111169,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-017",
+   "name": "Tiếng bước chân hành lang ga tàu điện ngầm vắng bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.144); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-017.ogg",
+   "bytes": 113001,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-018",
+   "name": "Tiếng đĩa than xước nhẹ phòng tập piano bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.127); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-018.ogg",
+   "bytes": 112780,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-019",
+   "name": "Tiếng tàu điện xa cầu đi bộ sông hàn hư cấu bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.125); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-019.ogg",
+   "bytes": 110520,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-020",
+   "name": "Tiếng đĩa than xước nhẹ bảo tàng sau giờ đóng cửa bản mùa mưa",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.131); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-020.ogg",
+   "bytes": 110873,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-021",
+   "name": "Tiếng mưa trên mái hiên cửa hàng tiện lợi 24 giờ bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.129); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-021.ogg",
+   "bytes": 111287,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-022",
+   "name": "Tiếng xe buýt rạng sáng chợ đêm ẩm thực bản đêm khuya",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.127); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-022.ogg",
+   "bytes": 112279,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-023",
+   "name": "Tiếng xe buýt rạng sáng thư viện đêm bản đêm khuya",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.154); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-023.ogg",
+   "bytes": 113134,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-024",
+   "name": "Tiếng bước chân hành lang hành lang khách sạn cũ bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.154); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-024.ogg",
+   "bytes": 113123,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-025",
+   "name": "Tiếng chuông cửa hàng tiện lợi quán cà phê tầng hầm bản thường nhật",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.155); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-025.ogg",
+   "bytes": 108731,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-026",
+   "name": "Tiếng cà phê pha máy phố mưa neon bản tối giản",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.131); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-026.ogg",
+   "bytes": 111202,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-027",
+   "name": "Tiếng cà phê pha máy cửa hàng tiện lợi 24 giờ bản thử nghiệm",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.137); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-027.ogg",
+   "bytes": 113041,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-028",
+   "name": "Tiếng tàu điện xa chợ đêm ẩm thực bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.134); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-028.ogg",
+   "bytes": 112360,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-029",
+   "name": "Tiếng bước chân hành lang tiệm sách cũ bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.143); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-029.ogg",
+   "bytes": 113169,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-030",
+   "name": "Tiếng đĩa than xước nhẹ cửa hàng tiện lợi 24 giờ bản lễ hội",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.148); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-030.ogg",
+   "bytes": 113312,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-031",
+   "name": "Tiếng bước chân hành lang bến xe buýt rạng sáng bản lễ hội",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.131); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-031.ogg",
+   "bytes": 113010,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-032",
+   "name": "Tiếng chuông cửa hàng tiện lợi phố mưa neon bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.150); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-032.ogg",
+   "bytes": 108854,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-033",
+   "name": "Tiếng đĩa than xước nhẹ chung cư cũ lúc nửa đêm bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.119); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-033.ogg",
+   "bytes": 112921,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-034",
+   "name": "Tiếng gió sân thượng cửa hàng tiện lợi 24 giờ bản hoàng hôn",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.116); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-034.ogg",
+   "bytes": 110446,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-AU-035",
+   "name": "Tiếng bước chân hành lang quán bar jazz nhỏ bản cao cấp",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.156); synthesized reference, not listened directly",
+   "file": "assets/kr-expansion/KR-AU-035.ogg",
+   "bytes": 112954,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

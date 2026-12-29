@@ -1,0 +1,643 @@
+{
+ "batch": 15,
+ "ids": [
+  "KR-CO-121",
+  "KR-CO-122",
+  "KR-CO-123",
+  "KR-CO-124",
+  "KR-CO-125",
+  "KR-CO-126",
+  "KR-CO-127",
+  "KR-CO-128",
+  "KR-CO-129",
+  "KR-CO-130",
+  "KR-CO-131",
+  "KR-CO-132",
+  "KR-CO-133",
+  "KR-CO-134",
+  "KR-CO-135",
+  "KR-CO-136",
+  "KR-CO-137",
+  "KR-CO-138",
+  "KR-CO-139",
+  "KR-CO-140",
+  "KR-CO-141",
+  "KR-CO-142",
+  "KR-CO-143",
+  "KR-CO-144",
+  "KR-CO-145"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-015.zip",
+   "bytes": 4937916,
+   "sha256": "af70b53658eea0c1c968610c3fea6c7bdc09073e46ceb3f6c3e3df5e21f794e6",
+   "drive_id": "1zN2qG-aQbrzlEEdy7Utsro6sYSWAqoa9",
+   "webViewLink": "https://drive.google.com/file/d/1zN2qG-aQbrzlEEdy7Utsro6sYSWAqoa9/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-CO-121": {
+   "transparent": 0.264,
+   "opaque": 0.532,
+   "bytes": 243164,
+   "ok": true
+  },
+  "KR-CO-122": {
+   "transparent": 0.65,
+   "opaque": 0.312,
+   "bytes": 65268,
+   "ok": true
+  },
+  "KR-CO-123": {
+   "transparent": 0.718,
+   "opaque": 0.255,
+   "bytes": 48870,
+   "ok": true
+  },
+  "KR-CO-124": {
+   "transparent": 0.741,
+   "opaque": 0.232,
+   "bytes": 38300,
+   "ok": true
+  },
+  "KR-CO-125": {
+   "transparent": 0.771,
+   "opaque": 0.196,
+   "bytes": 55488,
+   "ok": true
+  },
+  "KR-CO-126": {
+   "transparent": 0.418,
+   "opaque": 0.531,
+   "bytes": 153162,
+   "ok": true
+  },
+  "KR-CO-127": {
+   "transparent": 0.763,
+   "opaque": 0.194,
+   "bytes": 77976,
+   "ok": true
+  },
+  "KR-CO-128": {
+   "transparent": 0.634,
+   "opaque": 0.22,
+   "bytes": 93710,
+   "ok": true
+  },
+  "KR-CO-129": {
+   "transparent": 0.671,
+   "opaque": 0.297,
+   "bytes": 63242,
+   "ok": true
+  },
+  "KR-CO-130": {
+   "transparent": 0.701,
+   "opaque": 0.248,
+   "bytes": 92118,
+   "ok": true
+  },
+  "KR-CO-131": {
+   "transparent": 0.712,
+   "opaque": 0.259,
+   "bytes": 80458,
+   "ok": true
+  },
+  "KR-CO-132": {
+   "transparent": 0.757,
+   "opaque": 0.215,
+   "bytes": 53598,
+   "ok": true
+  },
+  "KR-CO-133": {
+   "transparent": 0.607,
+   "opaque": 0.322,
+   "bytes": 86318,
+   "ok": true
+  },
+  "KR-CO-134": {
+   "transparent": 0.595,
+   "opaque": 0.382,
+   "bytes": 61630,
+   "ok": true
+  },
+  "KR-CO-135": {
+   "transparent": 0.7,
+   "opaque": 0.27,
+   "bytes": 91986,
+   "ok": true
+  },
+  "KR-CO-136": {
+   "transparent": 0.635,
+   "opaque": 0.284,
+   "bytes": 74516,
+   "ok": true
+  },
+  "KR-CO-137": {
+   "transparent": 0.684,
+   "opaque": 0.285,
+   "bytes": 42398,
+   "ok": true
+  },
+  "KR-CO-138": {
+   "transparent": 0.659,
+   "opaque": 0.314,
+   "bytes": 80660,
+   "ok": true
+  },
+  "KR-CO-139": {
+   "transparent": 0.697,
+   "opaque": 0.28,
+   "bytes": 40644,
+   "ok": true
+  },
+  "KR-CO-140": {
+   "transparent": 0.706,
+   "opaque": 0.266,
+   "bytes": 67936,
+   "ok": true
+  },
+  "KR-CO-141": {
+   "transparent": 0.544,
+   "opaque": 0.382,
+   "bytes": 73346,
+   "ok": true
+  },
+  "KR-CO-142": {
+   "transparent": 0.319,
+   "opaque": 0.476,
+   "bytes": 117944,
+   "ok": true
+  },
+  "KR-CO-143": {
+   "transparent": 0.632,
+   "opaque": 0.346,
+   "bytes": 59566,
+   "ok": true
+  },
+  "KR-CO-144": {
+   "transparent": 0.732,
+   "opaque": 0.23,
+   "bytes": 56736,
+   "ok": true
+  },
+  "KR-CO-145": {
+   "transparent": 0.665,
+   "opaque": 0.31,
+   "bytes": 90708,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-CO-121",
+   "name": "Áo vest thám tử denim bạc màu bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, faded indigo denim detective utility vest with four flap pockets and matte snaps over charcoal t-shirt, grey studio, no text/logo",
+   "notes": "Cross-panel: same faded denim vest, four flap pockets, matte snaps and charcoal t-shirt in front/three-quarter/detail; denim weave and fading clear in detail. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-121.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-122",
+   "name": "Hanbok hiện đại cách tân len xám khói bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, modern hanbok in smoke-gray wool, cropped wrap jeogori with ivory collar trim and charcoal goreum bow, long darker smoke-gray skirt, grey studio, no text/logo",
+   "notes": "Cross-panel: same smoke-gray wool hanbok, ivory trim, charcoal ribbon bow and long skirt in front/three-quarter/detail; wool texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-122.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-123",
+   "name": "Trang phục sân khấu nhỏ vải chống thấm xanh rêu bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, experimental moss-green waterproof stage outfit, cropped stand-collar jacket with black zip and dark piping, wide-leg trousers with side zips, grey studio, no text/logo",
+   "notes": "Cross-panel: same moss-green waterproof outfit, black zips and shoulder piping in front/three-quarter/detail; sealed seam and zip detail clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-123.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-124",
+   "name": "Áo dài dạ hội đơn giản da mềm đen bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, simple floor-length soft black leather evening gown, straight neckline, thin straps, modest side slit, plain no embellishment, grey studio, no text/logo",
+   "notes": "Cross-panel: same soft black leather gown, thin straps, straight neckline and same-side slit in front/three-quarter/detail; leather grain clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-124.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-125",
+   "name": "Đồng phục bác sĩ ca đêm linen be sáng bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "CO 3-panel invisible mannequin: minimalist light beige linen V-neck scrub top, two patch pockets, matching trousers, charcoal slip-ons; front/3-4/detail, neutral grey studio, no text/logo",
+   "notes": "Checked all 3 panels: identical beige linen outfit, pockets, trousers and shoes; close-up shows linen weave and pocket stitching; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-125.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-126",
+   "name": "Trang phục sân khấu nhỏ denim bạc màu bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "CO 3-panel invisible mannequin: faded pale denim cropped jacket over plain white tee, wide faded denim trousers, silver chain belt, black ankle boots; front/3-4/detail, dark grey studio, no text/logo",
+   "notes": "Checked all 3 panels: identical faded denim wash, jacket, white tee, chain belt and boots; detail panel shows denim weave and plain silver snaps; no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-126.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-127",
+   "name": "Áo mưa trong suốt len xám khói bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "CO 3-panel invisible mannequin: long transparent hooded raincoat with droplets over smoky grey wool turtleneck and charcoal wool trousers, black rain boots; front/3-4/detail, neutral grey studio, no text/logo",
+   "notes": "Checked all 3 panels: identical transparent coat, grey wool layers, trousers and boots; close-up shows droplets over wool knit; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-127.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-128",
+   "name": "Váy len mùa đông len cashmere kem bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "CO 3-panel invisible mannequin: cream cashmere ribbed turtleneck midi knit dress, brown leather belt with brass buckle, dark brown suede ankle boots; front/3-4/detail, warm grey studio, no text/logo",
+   "notes": "Checked all 3 panels: identical cream ribbed cashmere dress, brown belt and suede boots; close-up shows turtleneck, cuff knit and belt buckle; boots presented below hem on invisible form; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-128.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-129",
+   "name": "Hanbok hiện đại cách tân da mềm đen bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: modernized black soft-leather hanbok, cropped wrap jeogori, charcoal ribbon, lantern embroidery, pleated chiffon chima, gold lantern waist chain; front/three-quarter/close-up detail, neutral grey studio.",
+   "notes": "Trang phục giống hệt 3 panel (màu đen, nơ ruy băng, thêu đèn lồng ở cổ/tay, dây xích eo, giày bệt đen); da mềm và chiffon thật, không text/logo/người.",
+   "file": "assets/kr-expansion/KR-CO-129.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-130",
+   "name": "Áo mưa trong suốt len xám khói bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: transparent clear raincoat with hood and grey snap buttons over smoky-grey chunky wool turtleneck and charcoal wide-leg trousers, black rain boots; front/three-quarter/close-up with rain droplets, cool grey studio.",
+   "notes": "Cùng một bộ ở 3 panel; lớp trong suốt, len xám khói và giọt mưa cận cảnh rất thật; không text/logo/người.",
+   "file": "assets/kr-expansion/KR-CO-130.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-131",
+   "name": "Áo khoác trench dài denim bạc màu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: long double-breasted trench coat in faded blue-grey denim, belt tied, epaulettes, cuff straps, horn buttons, tan topstitching, dark jeans and Chelsea boots; front/three-quarter/macro denim-button detail, neutral grey studio.",
+   "notes": "Trench denim bạc màu giống hệt 3 panel, panel cận cảnh rõ sợi denim/cúc sừng/chỉ tương phản; không text/logo/người.",
+   "file": "assets/kr-expansion/KR-CO-131.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-132",
+   "name": "Váy len mùa đông len cashmere kem bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: cream cashmere midi sweater dress, cowl turtleneck, tan leather belt, ribbed cuffs, brown tights, cream suede ankle boots; front/prominent three-quarter/close-up knit-and-belt detail, neutral grey studio.",
+   "notes": "Váy cashmere kem giống hệt 3 panel, góc ba phần tư rõ phom, sợi len cận cảnh thật; không text/logo/người.",
+   "file": "assets/kr-expansion/KR-CO-132.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-133",
+   "name": "Hanbok hiện đại cách tân len xám khói bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Modern reinterpreted smoky grey wool hanbok, festival version, invisible mannequin 3 panels front/three-quarter/close-up ribbon and embroidered hem, neutral grey studio",
+   "notes": "Checked all 3 panels: identical smoky grey wool jeogori, charcoal ribbon bow, layered wrap skirt and silver embroidery; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-133.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-134",
+   "name": "Áo hoodie nghệ sĩ da mềm đen bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Artist hoodie in soft black leather, winter version, invisible mannequin 3 panels front/three-quarter/close-up zipper and leather grain, neutral grey studio",
+   "notes": "Checked all 3 panels: identical matte black leather hooded jacket, gunmetal zipper, kangaroo pocket, ribbed cuffs, charcoal inner layer; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-134.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-135",
+   "name": "Váy len mùa đông denim bạc màu bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Winter knit midi dress in faded denim tones, backstage version, invisible mannequin 3 panels front/three-quarter/close-up knit and denim stitching, neutral grey studio",
+   "notes": "Checked all 3 panels: identical faded blue-grey knit dress, turtleneck, denim shoulder/waist panels, ribbed cuffs and hem; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-135.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-136",
+   "name": "Áo vest thám tử len xám khói bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Detective vest in smoky grey wool, everyday version over off-white shirt, invisible mannequin 3 panels front/three-quarter/close-up buttons and pockets, neutral grey studio",
+   "notes": "Checked all 3 panels: identical smoky grey wool vest, notched lapels, four horn buttons, flap and welt pockets, off-white shirt; no person/text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-136.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-137",
+   "name": "Áo dài dạ hội đơn giản da mềm đen bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, simple floor-length black soft lambskin leather evening gown, high neckline, long fitted sleeves, flared skirt, extreme close-up leather grain/seam/cuff detail panel, grey studio, no text/logo",
+   "notes": "Cross-panel: identical black leather gown, high neckline, long sleeves and flared skirt in front/three-quarter; detail panel shows fine leather grain, tonal stitching and cuff. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-137.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-138",
+   "name": "Hanbok hiện đại cách tân denim bạc màu bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, modern everyday hanbok in faded washed light-blue denim, cropped wrap jeogori jacket with darker denim goreum ribbon, high-waisted long wrap skirt, close-up ribbon/denim weave detail, grey studio, no text/logo",
+   "notes": "Cross-panel: same faded denim hanbok, wrap collar, darker ribbon tie and long skirt in front/three-quarter/detail; natural fading consistent. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-138.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-139",
+   "name": "Váy len mùa đông len cashmere kem bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, cream ivory cashmere knit winter dress, high round neckline, long sleeves, self-fabric belt with square buckle, midi A-line skirt, detail panel with knit/cuff/belt close-ups, grey studio, no text/logo",
+   "notes": "Cross-panel: identical cream cashmere dress, belt with square buckle and ribbed cuffs in front/three-quarter; detail sub-panels show fine knit, cuff ribbing and belt. Pristine archival condition. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-139.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-140",
+   "name": "Đồng phục bác sĩ ca đêm denim bạc màu bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, reconstructed night-shift doctor uniform in faded washed blue denim, long open doctor coat over V-neck scrubs and straight scrub trousers, blank patch pockets, close-up lapel/pocket/denim detail, grey studio, no text/logo",
+   "notes": "Cross-panel: same faded denim coat, V-neck scrub top, trousers and blank patch pockets in front/three-quarter/detail; no badge/embroidery/lettering. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-140.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-141",
+   "name": "Áo vest thám tử len cashmere kem bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Cream cashmere detective blazer ghost-mannequin 3-panel: front / three-quarter / close-up lapel and horn button, neutral gray studio.",
+   "notes": "Cung mot ao kem cashmere o 3 panel: mau, ve ao, 2 nut sung, tui nap giong het; panel can thay ro soi len va duong chi. Khong text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-141.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-142",
+   "name": "Hanbok hiện đại cách tân vải nhung đỏ rượu bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Modernized wine-red velvet hanbok ghost-mannequin 3-panel: front / three-quarter / close-up collar and ribbon, dusk amber rim light.",
+   "notes": "Cung mot bo hanbok nhung do ruou o 3 panel: co, no day, vay xoe va theu ga mau giong het; anh hoang hon nhe. Khong text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-142.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-143",
+   "name": "Áo khoác trench dài cotton trắng ngà bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Long ivory cotton trench coat ghost-mannequin 3-panel: front / three-quarter / close-up belt buckle and buttons, neutral gray studio.",
+   "notes": "Cung mot trench trang nga dai o 3 panel: hai hang nut, dai lung khoa chu nhat, cau vai, dai co tay giong het; chat cotton that. Khong text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-143.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-144",
+   "name": "Trang phục biểu diễn quán bar linen be sáng bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Light beige linen bar performance outfit ghost-mannequin 3-panel: front / three-quarter / close-up linen weave and lapel, moody amber accent.",
+   "notes": "Cung mot bo linen be sang (blazer, so mi, quan) o 3 panel mau va chat vai giong het; panel can ro soi linen. Khong text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CO-144.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-145",
+   "name": "Áo mưa trong suốt len xám khói bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin costume sheet: long transparent clear raincoat over smoky grey wool long coat, dusk amber-violet rim light; front / three-quarter / close-up detail of clear PVC, snap button, seams and wool texture over neutral grey studio",
+   "notes": "Opened and inspected: same transparent belted raincoat and smoky grey wool underlayer identical across front and 3/4 panels (collar, belt, buttons, length, sleeves); close-up shows matching clear material, stitching, button and wool. No person/face/hands, no text/logo/watermark/brand. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-145.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

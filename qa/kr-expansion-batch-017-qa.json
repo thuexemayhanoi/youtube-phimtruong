@@ -1,0 +1,643 @@
+{
+ "batch": 17,
+ "ids": [
+  "KR-CO-171",
+  "KR-CO-172",
+  "KR-CO-173",
+  "KR-CO-174",
+  "KR-CO-175",
+  "KR-CO-176",
+  "KR-CO-177",
+  "KR-CO-178",
+  "KR-CO-179",
+  "KR-CO-180",
+  "KR-CO-181",
+  "KR-CO-182",
+  "KR-CO-183",
+  "KR-CO-184",
+  "KR-CO-185",
+  "KR-CO-186",
+  "KR-CO-187",
+  "KR-CO-188",
+  "KR-CO-189",
+  "KR-CO-190",
+  "KR-CO-191",
+  "KR-CO-192",
+  "KR-CO-193",
+  "KR-CO-194",
+  "KR-CO-195"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-017.zip",
+   "bytes": 4712350,
+   "sha256": "12958649dd2c54fa9cb803f138f51090fa35da2bdb86c8dcf5b1f21896fb8ac2",
+   "drive_id": "1XyJ3U8WaQf1wpkEWZlVixrtvqk09J9cJ",
+   "webViewLink": "https://drive.google.com/file/d/1XyJ3U8WaQf1wpkEWZlVixrtvqk09J9cJ/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-CO-171": {
+   "transparent": 0.708,
+   "opaque": 0.267,
+   "bytes": 42264,
+   "ok": true
+  },
+  "KR-CO-172": {
+   "transparent": 0.719,
+   "opaque": 0.253,
+   "bytes": 48308,
+   "ok": true
+  },
+  "KR-CO-173": {
+   "transparent": 0.712,
+   "opaque": 0.256,
+   "bytes": 61758,
+   "ok": true
+  },
+  "KR-CO-174": {
+   "transparent": 0.499,
+   "opaque": 0.445,
+   "bytes": 133216,
+   "ok": true
+  },
+  "KR-CO-175": {
+   "transparent": 0.587,
+   "opaque": 0.375,
+   "bytes": 103556,
+   "ok": true
+  },
+  "KR-CO-176": {
+   "transparent": 0.63,
+   "opaque": 0.344,
+   "bytes": 115518,
+   "ok": true
+  },
+  "KR-CO-177": {
+   "transparent": 0.393,
+   "opaque": 0.453,
+   "bytes": 106562,
+   "ok": true
+  },
+  "KR-CO-178": {
+   "transparent": 0.775,
+   "opaque": 0.196,
+   "bytes": 45904,
+   "ok": true
+  },
+  "KR-CO-179": {
+   "transparent": 0.641,
+   "opaque": 0.336,
+   "bytes": 71684,
+   "ok": true
+  },
+  "KR-CO-180": {
+   "transparent": 0.768,
+   "opaque": 0.202,
+   "bytes": 43184,
+   "ok": true
+  },
+  "KR-CO-181": {
+   "transparent": 0.487,
+   "opaque": 0.48,
+   "bytes": 108784,
+   "ok": true
+  },
+  "KR-CO-182": {
+   "transparent": 0.723,
+   "opaque": 0.245,
+   "bytes": 53160,
+   "ok": true
+  },
+  "KR-CO-183": {
+   "transparent": 0.711,
+   "opaque": 0.263,
+   "bytes": 47078,
+   "ok": true
+  },
+  "KR-CO-184": {
+   "transparent": 0.578,
+   "opaque": 0.383,
+   "bytes": 113538,
+   "ok": true
+  },
+  "KR-CO-185": {
+   "transparent": 0.275,
+   "opaque": 0.632,
+   "bytes": 202568,
+   "ok": true
+  },
+  "KR-CO-186": {
+   "transparent": 0.48,
+   "opaque": 0.322,
+   "bytes": 93638,
+   "ok": true
+  },
+  "KR-CO-187": {
+   "transparent": 0.776,
+   "opaque": 0.193,
+   "bytes": 49402,
+   "ok": true
+  },
+  "KR-CO-188": {
+   "transparent": 0.686,
+   "opaque": 0.279,
+   "bytes": 61930,
+   "ok": true
+  },
+  "KR-CO-189": {
+   "transparent": 0.761,
+   "opaque": 0.21,
+   "bytes": 47890,
+   "ok": true
+  },
+  "KR-CO-190": {
+   "transparent": 0.667,
+   "opaque": 0.283,
+   "bytes": 101892,
+   "ok": true
+  },
+  "KR-CO-191": {
+   "transparent": 0.393,
+   "opaque": 0.562,
+   "bytes": 109646,
+   "ok": true
+  },
+  "KR-CO-192": {
+   "transparent": 0.59,
+   "opaque": 0.383,
+   "bytes": 99918,
+   "ok": true
+  },
+  "KR-CO-193": {
+   "transparent": 0.663,
+   "opaque": 0.312,
+   "bytes": 70410,
+   "ok": true
+  },
+  "KR-CO-194": {
+   "transparent": 0.711,
+   "opaque": 0.265,
+   "bytes": 40296,
+   "ok": true
+  },
+  "KR-CO-195": {
+   "transparent": 0.52,
+   "opaque": 0.232,
+   "bytes": 107204,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-CO-171",
+   "name": "Áo dài dạ hội đơn giản cotton trắng ngà bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel invisible-mannequin costume sheet: simple floor-length ivory cotton evening gown, high neckline, long sleeves, fabric-covered back buttons; front / three-quarter back / extreme close-up cotton weave-button-cuff detail, neutral grey studio, photorealistic, no text/logo",
+   "notes": "Cross-panel check: identical ivory cotton, high collar, long fitted sleeves with cuffs, A-line floor-length silhouette and fabric-covered buttons consistent across front, 3/4 and close-up panels; close-up shows real cotton weave and stitching. No people, text, logo or watermark. 2048x1152 JPG verified visually.",
+   "file": "assets/kr-expansion/KR-CO-171.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-172",
+   "name": "Trang phục biểu diễn quán bar cotton trắng ngà bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel invisible-mannequin costume sheet: ivory cotton bar lounge performance outfit, cropped shawl-collar jacket with tone-on-tone embroidered trim, camisole top, wide-leg trousers; front / prominent three-quarter / close-up collar embroidery-button detail, neutral grey studio, photorealistic, no text/logo",
+   "notes": "Cross-panel check: identical ivory cotton, cropped jacket, embroidered shawl collar and cuffs, V camisole and pleated wide-leg trousers consistent across front, 3/4 and detail panels. No people, text, logo or watermark. 2048x1152 JPG verified visually.",
+   "file": "assets/kr-expansion/KR-CO-172.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-173",
+   "name": "Bộ đồ đầu bếp vải chống thấm xanh rêu bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel invisible-mannequin costume sheet: moss-green waterproof chef uniform, double-breasted jacket, stand collar, waist apron with patch pocket, matching trousers; front / three-quarter / close-up water-beading fabric-snap-pocket detail, warm sunset studio light, photorealistic, no text/logo",
+   "notes": "Cross-panel check: identical moss-green waterproof fabric, stand collar, dark snap buttons, tied waist apron with patch pocket and trousers consistent across front, 3/4 and detail panels; droplets bead realistically in close-up; sunset-toned light consistent. No people, text, logo or watermark. 2048x1152 JPG verified visually.",
+   "file": "assets/kr-expansion/KR-CO-173.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-174",
+   "name": "Áo vest thám tử denim bạc màu bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel invisible-mannequin costume sheet: faded washed-denim detective blazer, festival edition with burgundy satin pocket square and lining over charcoal shirt; front / three-quarter / close-up denim weave-stitching-button-pocket-square detail, neutral grey studio, photorealistic, no text/logo",
+   "notes": "Cross-panel check: identical faded denim wash, notched lapels, two horn buttons, flap pockets, burgundy pocket square/lining and charcoal shirt consistent across front, 3/4 and detail panels. No people, text, logo or watermark. 2048x1152 JPG verified visually.",
+   "file": "assets/kr-expansion/KR-CO-174.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-175",
+   "name": "Váy len mùa đông linen be sáng bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "CO 3 panel: vay len linen be sang ghost mannequin chinh dien/3-4/can co-cuc-soi len-tay ao, cung mau kieu dai that lung",
+   "notes": "Trang phuc giong het 3 panel: mau be, co V, 3 cuc, that lung, tay dai, dai midi; khong nguoi/text/logo.",
+   "file": "assets/kr-expansion/KR-CO-175.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-176",
+   "name": "Áo khoác da cũ vải tweed nâu bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "CO 3 panel: ao khoac da nau cu + tweed nau chinh dien/3-4/can khoa-tweed-da",
+   "notes": "Cung ao 3 panel: tay/co/hem da nau, than tweed, tui nguc khoa cheo, 2 tui nap; khong text/logo doc duoc.",
+   "file": "assets/kr-expansion/KR-CO-176.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-177",
+   "name": "Váy len mùa đông vải nhung đỏ rượu bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "CO 3 panel: vay nhung do ruou ghost mannequin chinh dien/3-4/can nhung-eo-tay ao",
+   "notes": "Cung vay 3 panel: do ruou, co V dap cheo, tay dai, eo nhun, dai midi; khong nguoi/text/logo.",
+   "file": "assets/kr-expansion/KR-CO-177.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-178",
+   "name": "Đồng phục bác sĩ ca đêm da mềm đen bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "CO 3 panel: dong phuc bac si ca dem da mem den + ong nghe chinh dien/3-4/can tui-ong nghe",
+   "notes": "Cung bo 3 panel: ao scrub V den, quan den, giay den, ong nghe; khong nguoi/text/logo/the ten.",
+   "file": "assets/kr-expansion/KR-CO-178.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-179",
+   "name": "Áo khoác trench dài len xám khói bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, long smoke-grey wool double-breasted winter trench coat with belt and rectangular buckle, grey studio, no text/logo",
+   "notes": "Cross-panel: identical smoke-grey wool trench, lapels, dark buttons, belt buckle, strap cuffs and calf length in front/three-quarter/detail strips; wool texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-179.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-180",
+   "name": "Đồng phục bác sĩ ca đêm da mềm đen bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, night-shift doctor field uniform, black V-neck scrub top under soft black leather zip utility vest with four flap pockets, black trousers and shoes, grey studio, no text/logo",
+   "notes": "Cross-panel: identical black outfit, vest flap pockets, zipper, trousers and shoes in front/three-quarter/detail; soft leather grain clear. No person/text/logo/watermark/medical symbol. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-180.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-181",
+   "name": "Áo dài dạ hội đơn giản linen be sáng bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, simple floor-length light-beige linen evening gown, square neckline, wide straps, thin waist tie, grey studio, no text/logo",
+   "notes": "Cross-panel: identical light-beige linen gown, square neckline, straps, waist tie knot and A-line skirt in front/three-quarter/detail strips; linen weave clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-181.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-182",
+   "name": "Bộ đồ đầu bếp cotton trắng ngà bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, premium ivory-white cotton chef uniform, double-breasted cloth-knot-button jacket, neckerchief, long waist apron, ivory trousers, black kitchen shoes, grey studio, no text/logo",
+   "notes": "Cross-panel: identical ivory chef outfit, knot buttons, neckerchief, apron bow, trousers and black shoes in front/three-quarter/detail; cotton texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-182.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-183",
+   "name": "Trang phục sân khấu nhỏ len cashmere kem bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: cream cashmere wrap top + wide-leg trousers, ivory satin sash, tailor chalk marks and pinned swatch (prototype), front/3-4/detail",
+   "notes": "Cùng bộ kem cashmere giống hệt 3 panel (màu, dáng wrap, tay 3/4, sash thắt hông, mẫu vải ghim trên đùi); cận cảnh rõ sợi len, đường may tay, phấn thợ may; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-183.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-184",
+   "name": "Áo khoác da cũ len cashmere kem bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: distressed dark-brown vintage leather jacket, cream cashmere knit collar/cuffs/lining, brass zips, cream embroidered pocket trim, front/3-4/detail",
+   "notes": "Cùng áo da nâu cũ + cổ/gấu len cashmere kem giống hệt 3 panel; thêu kem ở túi nhất quán; cận cảnh rõ da nứt patina, sợi len, khóa đồng; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-184.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-185",
+   "name": "Áo khoác da cũ len cashmere kem bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: quilted vintage dark-brown leather winter jacket, thick cream cashmere pile collar and knit lining/cuffs, brass hardware, front/3-4/detail",
+   "notes": "Cùng áo da chần bông mùa đông + cổ lông len kem dày giống hệt 3 panel; dáng phồng ấm nhất quán; cận cảnh rõ chất da, lớp len, khóa/cúc đồng; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-185.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-186",
+   "name": "Hanbok hiện đại cách tân len xám khói bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost-mannequin sheet: minimalist modernized hanbok, smoky grey wool cropped jeogori wrap jacket, white collar trim, long grey goreum ribbon, darker grey A-line ankle skirt, front/3-4/detail",
+   "notes": "Cùng bộ hanbok xám khói tối giản giống hệt 3 panel (cổ trắng, nơ goreum, váy xòe dài); không hoa văn; cận cảnh rõ sợi len xám và nút thắt ruy băng; không text/logo.",
+   "file": "assets/kr-expansion/KR-CO-186.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-187",
+   "name": "Đồng phục bác sĩ ca đêm lụa satin xanh đêm bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, everyday night-shift doctor uniform in midnight-blue silk satin, V-neck scrub top with two patch pockets, drawstring trousers, black clogs, cool-grey studio, no text/logo",
+   "notes": "Cross-panel: identical midnight-blue satin scrub set, V-neck, patch pockets, drawstring and black clogs in front/three-quarter/detail; satin sheen and stitching clear in close-up. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-187.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-188",
+   "name": "Trang phục biểu diễn quán bar lụa satin xanh đêm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, backstage bar-performance costume in midnight-blue silk satin, cowl-neck draped gown with silver bead trim, side slit, matching satin shawl, black low heels, cool-grey studio, no text/logo",
+   "notes": "Cross-panel: identical midnight-blue satin gown, cowl drape, silver bead trim, shawl and side slit in front/three-quarter/detail; beadwork and satin folds clear in close-up. Faint foot hint at slit/shoe only. No text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-188.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-189",
+   "name": "Áo vest thám tử da mềm đen bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, detective black soft-leather blazer with notched lapels and flap pockets over charcoal shirt, black trousers and leather shoes, clear three-quarter center panel, cool-grey studio, no text/logo",
+   "notes": "Cross-panel: identical black soft-leather blazer, charcoal shirt, trousers and shoes in front/three-quarter/detail; leather grain and lapel clear in close-up. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-189.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-190",
+   "name": "Trang phục biểu diễn quán bar cotton trắng ngà bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, rainy-season bar-performance costume in ivory-white cotton, ruffled-collar pearl-button blouse, layered pleated midi skirt, translucent rain capelet with droplets, ivory flat shoes, cool-grey studio, no text/logo",
+   "notes": "Cross-panel: identical ivory cotton blouse, layered skirt, clear rain capelet and flat shoes in front/three-quarter/detail; pearl buttons, cotton weave and rain droplets clear in close-up. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-190.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-191",
+   "name": "Bộ đồ đầu bếp lụa satin xanh đêm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, midnight-blue satin chef outfit, double-breasted knot-button jacket, matching trousers, black neckerchief, grey studio, no text/logo",
+   "notes": "Cross-panel: identical midnight-blue satin jacket/trousers, black neckerchief and knot buttons in front/three-quarter/detail; satin sheen realistic. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-191.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-192",
+   "name": "Áo vest thám tử denim bạc màu bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, faded silver-grey denim quilted winter detective vest over charcoal thermal shirt, four flap pockets, snap buttons, grey studio, no text/logo",
+   "notes": "Cross-panel: same faded silver denim vest, pocket layout, snap buttons, padded collar and charcoal sleeves in front/three-quarter/detail; denim weave clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-192.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-193",
+   "name": "Trang phục sân khấu nhỏ cotton trắng ngà bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, ivory cotton small-stage outfit, gathered blouse, amber sash belt, pleated long skirt with amber hem, warm sunset glow, no text/logo",
+   "notes": "Cross-panel: identical ivory blouse/skirt, amber sash knot and amber hem band in front/three-quarter/detail; cotton texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-193.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-194",
+   "name": "Áo dài dạ hội đơn giản len cashmere kem bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 3-panel ghost-mannequin costume sheet, simple cream cashmere long evening gown, round neckline, long sleeves, self-fabric belt, rain droplets, grey studio, no text/logo",
+   "notes": "Cross-panel: same cream cashmere gown, neckline, belt knot and droplet finish in front/three-quarter/detail; knit texture clear. No person/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CO-194.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CO-195",
+   "name": "Áo mưa trong suốt len cashmere kem bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel ghost mannequin: transparent hooded PVC raincoat over cream cashmere sweater, front / three-quarter / close-up snap-button and droplet detail, neutral grey studio",
+   "notes": "Cross-panel check: identical transparent hooded raincoat, cream cashmere sweater, clear belt and snap buttons in front and three-quarter panels; close-up matches materials. No text/logo/watermark. 2048x1152 JPG verified visually.",
+   "file": "assets/kr-expansion/KR-CO-195.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

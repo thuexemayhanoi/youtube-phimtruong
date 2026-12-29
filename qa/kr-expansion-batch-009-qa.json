@@ -1,0 +1,643 @@
+{
+ "batch": 9,
+ "ids": [
+  "KR-CH-231",
+  "KR-CH-232",
+  "KR-CH-233",
+  "KR-CH-234",
+  "KR-CH-235",
+  "KR-CH-236",
+  "KR-CH-237",
+  "KR-CH-238",
+  "KR-CH-239",
+  "KR-CH-240",
+  "KR-CH-241",
+  "KR-CH-242",
+  "KR-CH-243",
+  "KR-CH-244",
+  "KR-CH-245",
+  "KR-CH-246",
+  "KR-CH-247",
+  "KR-CH-248",
+  "KR-CH-249",
+  "KR-CH-250",
+  "KR-CH-251",
+  "KR-CH-252",
+  "KR-CH-253",
+  "KR-CH-254",
+  "KR-CH-255"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-009.zip",
+   "bytes": 3826422,
+   "sha256": "cd8e1bda120c198dc723fec3841eb24dcc18b102f978b52b57f3107e605d14df",
+   "drive_id": "1PWZDtyvBy3kHyAToez-5a4kdriFS-OL4",
+   "webViewLink": "https://drive.google.com/file/d/1PWZDtyvBy3kHyAToez-5a4kdriFS-OL4/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-CH-231": {
+   "transparent": 0.557,
+   "opaque": 0.404,
+   "bytes": 86836,
+   "ok": true
+  },
+  "KR-CH-232": {
+   "transparent": 0.543,
+   "opaque": 0.415,
+   "bytes": 88704,
+   "ok": true
+  },
+  "KR-CH-233": {
+   "transparent": 0.519,
+   "opaque": 0.435,
+   "bytes": 128914,
+   "ok": true
+  },
+  "KR-CH-234": {
+   "transparent": 0.546,
+   "opaque": 0.403,
+   "bytes": 101500,
+   "ok": true
+  },
+  "KR-CH-235": {
+   "transparent": 0.544,
+   "opaque": 0.412,
+   "bytes": 97452,
+   "ok": true
+  },
+  "KR-CH-236": {
+   "transparent": 0.543,
+   "opaque": 0.416,
+   "bytes": 79648,
+   "ok": true
+  },
+  "KR-CH-237": {
+   "transparent": 0.476,
+   "opaque": 0.484,
+   "bytes": 77596,
+   "ok": true
+  },
+  "KR-CH-238": {
+   "transparent": 0.488,
+   "opaque": 0.469,
+   "bytes": 89088,
+   "ok": true
+  },
+  "KR-CH-239": {
+   "transparent": 0.564,
+   "opaque": 0.398,
+   "bytes": 75416,
+   "ok": true
+  },
+  "KR-CH-240": {
+   "transparent": 0.469,
+   "opaque": 0.492,
+   "bytes": 78306,
+   "ok": true
+  },
+  "KR-CH-241": {
+   "transparent": 0.548,
+   "opaque": 0.409,
+   "bytes": 91532,
+   "ok": true
+  },
+  "KR-CH-242": {
+   "transparent": 0.514,
+   "opaque": 0.451,
+   "bytes": 79600,
+   "ok": true
+  },
+  "KR-CH-243": {
+   "transparent": 0.513,
+   "opaque": 0.446,
+   "bytes": 96090,
+   "ok": true
+  },
+  "KR-CH-244": {
+   "transparent": 0.571,
+   "opaque": 0.387,
+   "bytes": 81940,
+   "ok": true
+  },
+  "KR-CH-245": {
+   "transparent": 0.526,
+   "opaque": 0.438,
+   "bytes": 84284,
+   "ok": true
+  },
+  "KR-CH-246": {
+   "transparent": 0.516,
+   "opaque": 0.437,
+   "bytes": 93008,
+   "ok": true
+  },
+  "KR-CH-247": {
+   "transparent": 0.478,
+   "opaque": 0.477,
+   "bytes": 89534,
+   "ok": true
+  },
+  "KR-CH-248": {
+   "transparent": 0.555,
+   "opaque": 0.403,
+   "bytes": 110798,
+   "ok": true
+  },
+  "KR-CH-249": {
+   "transparent": 0.525,
+   "opaque": 0.438,
+   "bytes": 111300,
+   "ok": true
+  },
+  "KR-CH-250": {
+   "transparent": 0.526,
+   "opaque": 0.434,
+   "bytes": 82822,
+   "ok": true
+  },
+  "KR-CH-251": {
+   "transparent": 0.558,
+   "opaque": 0.404,
+   "bytes": 77098,
+   "ok": true
+  },
+  "KR-CH-252": {
+   "transparent": 0.548,
+   "opaque": 0.414,
+   "bytes": 112004,
+   "ok": true
+  },
+  "KR-CH-253": {
+   "transparent": 0.506,
+   "opaque": 0.446,
+   "bytes": 115626,
+   "ok": true
+  },
+  "KR-CH-254": {
+   "transparent": 0.557,
+   "opaque": 0.402,
+   "bytes": 91034,
+   "ok": true
+  },
+  "KR-CH-255": {
+   "transparent": 0.552,
+   "opaque": 0.409,
+   "bytes": 85494,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-CH-231",
+   "name": "Ryu Dong-hyun — nhân viên thư viện đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 16:9 character sheet 3 panel, original Korean male night library employee early 30s, round glasses, dark teal shirt, navy cardigan, charcoal full-length trousers, brown loafers, blank lanyard badge, cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel: same face/glasses, identical outfit all 3 panels (teal shirt, navy cardigan, charcoal trousers fully covering legs, brown loafers, blank badge, no text); anatomy correct; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-231.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-232",
+   "name": "Cho Bo-ra — nữ đầu bếp quán nhỏ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 16:9 character sheet 3 panel, original Korean female small-restaurant chef late 30s, navy bandana low bun, off-white chef jacket, burgundy long waist apron, black full-length trousers, black kitchen shoes, cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel: same face/bandana, same outfit colors/coverage all 3 panels (chef jacket, burgundy apron below knees, black trousers fully covering legs, black shoes); minor apron strap visible only in close-up, consistency scored 8; anatomy correct; no text; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-232.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-233",
+   "name": "Kwon Tae-yang — nhà nghiên cứu dân gian",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 16:9 character sheet 3 panel, original Korean male folklore researcher late 40s, salt-and-pepper hair/beard, rectangular glasses, olive corduroy blazer, cream turtleneck, dark brown full-length trousers, brown suede boots, canvas satchel, cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel: same face/beard/glasses, identical outfit all 3 panels (olive blazer, cream turtleneck, brown trousers fully covering legs, brown boots, satchel strap); anatomy correct; no text; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-233.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-234",
+   "name": "Kim Sang-chul — nữ vận động viên bơi",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic 16:9 character sheet 3 panel, original Korean female swimmer mid 20s, wet ponytail, navy tracksuit with white side stripes fully zipped, navy full-length tracksuit trousers, white sneakers, black swim goggles around neck, cold-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel: same face/ponytail, identical outfit all 3 panels (navy tracksuit white stripes, trousers fully covering legs, white sneakers, goggles at neck); anatomy correct; no text/logo; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-234.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-235",
+   "name": "Ryu Min-ho — thợ may áo cưới",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel: thợ may áo cưới nam 38 tuổi, suit ba mảnh xám than, sơ mi trắng, thước dây kem quanh cổ, đê bạc, giày Oxford đen, nền studio xám lạnh.",
+   "notes": "Kiểm chéo 3 panel: cùng người, suit xám than/sơ mi trắng/thước dây/giày đen giống hệt, chân che phủ đầy đủ. Không logo/watermark; số đo trên thước dây là chi tiết đạo cụ.",
+   "file": "assets/kr-expansion/KR-CH-235.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-236",
+   "name": "Ryu Ji-woo — nhân viên bảo tàng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel: nhân viên bảo tàng nữ 29 tuổi tóc đuôi ngựa thấp, blazer+quần navy, áo lụa kem cổ tròn, thẻ trắng trơn dây navy, loafer đen, nền studio xám lạnh.",
+   "notes": "Kiểm chéo 3 panel: cùng người, trang phục navy/kem, thẻ trơn không chữ, giày loafer giống hệt, chân che phủ đầy đủ. Không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-236.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-237",
+   "name": "Lee Seo-yeon — nữ nhạc sĩ cello",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel: nữ nhạc sĩ cello 32 tuổi tóc nâu dài, váy dạ hội nhung burgundy dài tay cổ cao chạm sàn, dây chuyền vàng mảnh, khuyên tai vàng, nền studio xám lạnh.",
+   "notes": "Kiểm chéo 3 panel: cùng người, váy nhung burgundy/dây chuyền/khuyên tai giống hệt, chân che phủ đầy đủ bởi váy dài. Không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-237.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-238",
+   "name": "Ji Tae-yang — nữ thám tử mất ngủ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Character sheet 3 panel: nữ thám tử mất ngủ 34 tuổi tóc bob đen, quầng thâm mắt, trench coat xanh olive mở, áo cổ lọ đen, quần đen, thắt lưng đen, bốt đen, nền studio xám lạnh.",
+   "notes": "Kiểm chéo 3 panel: cùng người, trench olive/cổ lọ đen/quần đen/bốt giống hệt, chân che phủ đầy đủ. Không text/logo/watermark/huy hiệu.",
+   "file": "assets/kr-expansion/KR-CH-238.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-239",
+   "name": "Hwang Min-ho — kiến trúc sư hoài niệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean male nostalgic architect late 30s, short black side-parted hair, round thin metal glasses, navy blazer over plain white crew-neck shirt, charcoal grey straight trousers fully covering legs, black loafers, neutral cool-grey studio, cool blue rim light, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/hairstyle/glasses and identical outfit in all 3 panels — navy blazer, white crew-neck shirt, charcoal trousers to ankles, black loafers; anatomy/hands correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-239.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-240",
+   "name": "Kang Min-ho — nữ ca sĩ quán bar đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean female night bar lounge singer early 30s, long wavy dark brown hair, modest floor-length black velvet gown with long sleeves and high round neckline fully covering arms and legs, silver drop earrings, black closed-toe heels, neutral grey studio, warm amber rim light, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/hairstyle and identical outfit in all 3 panels — black velvet floor-length long-sleeve gown, silver drop earrings, black heels; full coverage; anatomy/hands correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-240.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-241",
+   "name": "Jung Bo-ra — bác sĩ cấp cứu ca đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean female night-shift ER doctor mid 30s, black low ponytail, teal V-neck scrubs and matching scrub trousers fully covering legs, plain white knee-length lab coat open, black stethoscope around neck, white sneakers, neutral cool-grey studio, cool blue rim light, no text/logo/watermark/badge",
+   "notes": "Cross-panel check: same face/ponytail and identical outfit in all 3 panels — teal scrubs, white open lab coat, black stethoscope, white sneakers; minor coat-sleeve roll difference panel 1 vs 2; anatomy/hands correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-241.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-242",
+   "name": "Moon Bo-ra — nữ nhà văn kinh dị",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean female horror novelist early 30s, pale skin, long straight black center-parted hair, black long-sleeve turtleneck, long dark grey pleated ankle-length skirt fully covering legs, black ankle boots, small silver crescent pendant, neutral cool-grey studio, cold blue rim light, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/hairstyle and identical outfit in all 3 panels — black turtleneck, dark grey pleated ankle skirt, black ankle boots, silver crescent pendant; full coverage; anatomy/hands correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-242.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-243",
+   "name": "Seo Ha-rin — nhiếp ảnh gia đường phố",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean street photographer 28, chin-length black bob with fringe, olive field jacket open over black turtleneck, charcoal wide-leg trousers to ankles, black sneakers, vintage film camera on black strap, neutral cool-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/bob hairstyle and identical outfit in all 3 panels — olive jacket, black turtleneck, charcoal wide trousers fully covering legs, black sneakers, same camera+strap; anatomy correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-243.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-244",
+   "name": "Shin Hyun-woo — nhân viên cửa hàng tiện lợi đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean night convenience-store clerk 24, short black hair, white long-sleeve shirt, plain teal work apron tied at waist, black trousers to ankles, black work shoes, neutral cool-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/hairstyle and identical outfit in all 3 panels — white shirt, teal apron same color/shape, black trousers fully covering legs, black shoes; anatomy correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-244.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-245",
+   "name": "Lee Chae-won — giáo viên piano",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean piano teacher 32, long dark-brown low ponytail, burgundy cardigan open over cream blouse, long navy skirt to ankles, black flat shoes, pearl stud earrings, neutral cool-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/ponytail and identical outfit in all 3 panels — burgundy cardigan, cream blouse, navy ankle-length skirt fully covering legs, black flats, pearl studs; anatomy correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-245.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-246",
+   "name": "Yang Eun-bi — thợ làm bánh rạng sáng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean dawn baker 26, black top bun, white double-breasted baker jacket, beige waist apron, rust-orange neckerchief, grey trousers to ankles, white kitchen clogs, neutral cool-grey studio, no text/logo/watermark",
+   "notes": "Cross-panel check: same face/top bun and identical outfit — white baker jacket, beige waist apron, rust neckerchief, grey trousers fully covering legs, white clogs in full-body panels; close-up cropped tighter to face/neckerchief after first render showed a bib-apron variant in panel 3 (fixed once, inconsistency removed); anatomy correct; no text/watermark/logo. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CH-246.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-247",
+   "name": "Seo Seo-yeon — phóng viên điều tra",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "CH 3-panel: fictional Korean investigative reporter mid-30s, charcoal long coat, off-white turtleneck, black full-length trousers, black ankle boots, crossbody bag, notebook; grey studio",
+   "notes": "Cross-panel check: same face/hair, identical coat/turtleneck/trousers/boots/bag strap/earrings in front, 3/4 and close-up; legs fully covered; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-247.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-248",
+   "name": "Shin Woo-sung — kỹ sư âm thanh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "CH 3-panel: fictional Korean sound engineer early 40s, navy sweater over grey tee, indigo jeans, grey sneakers, headphones around neck, recorder; grey studio",
+   "notes": "Cross-panel check: same face/beard/glasses, identical sweater/jeans/sneakers/headphones/watch/recorder in all 3 panels; legs fully covered; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-248.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-249",
+   "name": "Shin Na-rae — chủ tiệm sách cũ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "CH 3-panel: fictional Korean old-bookstore owner late 50s, burgundy cardigan, cream blouse, long brown skirt, brown loafers, beige tote, blank old book; grey studio",
+   "notes": "Cross-panel check: same face/bun/glasses, identical cardigan/blouse/skirt/loafers/tote/book/pearl earrings in all 3 panels; legs fully covered by ankle-length skirt; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-249.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-250",
+   "name": "Seo Bo-ra — nữ cảnh sát khu phố",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "CH 3-panel: fictional Korean neighborhood policewoman late 20s, generic blank navy uniform shirt/trousers, duty belt/radio, black duty shoes, blank navy cap in hand; grey studio",
+   "notes": "Cross-panel check: same face/ponytail, identical navy uniform/trousers/belt/pouches/radio/shoes/watch/cap in all 3 panels, no insignia/text/logo; legs fully covered.",
+   "file": "assets/kr-expansion/KR-CH-250.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-251",
+   "name": "Ryu Eun-bi — bác sĩ tâm lý",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Original Korean female psychologist 38, low ponytail, navy blazer, white blouse, charcoal full-length trousers, black loafers; 3-panel character sheet on cold gray studio",
+   "notes": "Viewed image: same face/hair and identical navy blazer/white blouse/charcoal trousers/black loafers in all 3 panels, legs fully covered; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-251.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-252",
+   "name": "Moon Kyung-min — thợ sửa đồng hồ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Original Korean male watch repairman 62, gray hair, round glasses, brown cardigan, beige shirt, brown full-length trousers and shoes, loupe on cord; 3-panel character sheet",
+   "notes": "Viewed image: same face/glasses and identical cardigan/shirt/trousers/shoes/loupe in all 3 panels, legs fully covered; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-252.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-253",
+   "name": "Han Bo-ra — nữ họa sĩ tranh tường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Original Korean female mural painter 29, black bob, mustard overshirt, black t-shirt, dark indigo full-length jeans, white sneakers, beige canvas tool belt; 3-panel character sheet",
+   "notes": "Viewed image: same face/hair and identical mustard overshirt/black tee/jeans/sneakers/tool belt in all 3 panels, legs fully covered; minor necklace visibility in close-up only; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CH-253.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CH-254",
+   "name": "Jung Tae-yang — điều dưỡng bệnh viện",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Original Korean male hospital nurse 34, short black hair, teal scrub top and full-length trousers, white sneakers, black stethoscope; 3-panel character sheet",
+   "notes": "Viewed image: same face/hair and identical teal scrubs/white sneakers/stethoscope in all 3 panels, legs fully covered; no text/logo/watermark/badge.",
+   "file": "assets/kr-expansion/KR-CH-254.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "file": "assets/kr-expansion/KR-CH-255.jpg",
+   "id": "KR-CH-255",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Shin Tae-yang — nhà thiết kế ánh sáng",
+   "notes": "Cross-panel check: same face/hairstyle and identical outfit in all 3 panels — black zip utility jacket with chest flap pockets, charcoal crew-neck tee (collar matches in close-up), black full-length trousers fully covering legs, black sneakers, black watch on left wrist in both full-body panels; anatomy/hands correct; no text/watermark/logo. 2048x1152 JPG.",
+   "prompt_summary": "Photorealistic cinematic 16:9 character sheet 3 panel (full-body front / three-quarter / face close-up), original fictional Korean male lighting designer mid-30s, short black side-part hair, matte black zip utility jacket open, dark charcoal crew-neck t-shirt, black straight full-length trousers, black low-top sneakers, black wristwatch on left wrist, neutral cold-grey studio, no text/logo/watermark",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 8,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS"
+  }
+ ]
+}

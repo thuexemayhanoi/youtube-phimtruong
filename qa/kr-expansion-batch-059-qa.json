@@ -1,0 +1,572 @@
+{
+ "batch": 59,
+ "ids": [
+  "KR-MO-371",
+  "KR-MO-372",
+  "KR-MO-373",
+  "KR-MO-374",
+  "KR-MO-375",
+  "KR-MO-376",
+  "KR-MO-377",
+  "KR-MO-378",
+  "KR-MO-379",
+  "KR-MO-380",
+  "KR-FX-021",
+  "KR-FX-022",
+  "KR-FX-023",
+  "KR-FX-024",
+  "KR-FX-025",
+  "KR-FX-026",
+  "KR-FX-027",
+  "KR-FX-028",
+  "KR-FX-029",
+  "KR-FX-030",
+  "KR-FX-031",
+  "KR-FX-032",
+  "KR-FX-033",
+  "KR-FX-034",
+  "KR-FX-035"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-059.zip",
+   "bytes": 3081999,
+   "sha256": "05856cc1c9c571c0e47129c46e5c72619292ac90abb61261935483868a211509",
+   "drive_id": "1io6fs_HaiI_DVROsDYao5O3MPbvSnu9r",
+   "webViewLink": "https://drive.google.com/file/d/1io6fs_HaiI_DVROsDYao5O3MPbvSnu9r/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-MO-371",
+   "name": "Chơi piano trong phòng vắng bảo tàng sau giờ đóng cửa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: woman playing grand piano alone in empty museum after closing, charcoal coat dress identical in 3 panels",
+   "notes": "Trang phục xám than + cổ lọ đen + giày bệt đen giống hệt 3 panel, chân che phủ đầy đủ; cùng nhân vật/bối cảnh bảo tàng; không text/logo (khuông nhạc mờ không đọc được chữ).",
+   "file": "assets/kr-expansion/KR-MO-371.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-371.jpg",
+    "prompt": "Slow dolly-in from side, then gentle arc; hands begin, play with eyes closed, lift off keys looking to window light.",
+    "camera": "Static side medium shot, slow push-in",
+    "lighting": "Dim gallery spotlights, cool blue window light, polished floor reflections",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-372",
+   "name": "Đọc sách dưới đèn đường cửa hàng tiện lợi 24 giờ bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: man reading blank book under streetlight outside 24h convenience store in rain, navy rain jacket identical in 3 panels",
+   "notes": "Áo mưa navy + quần xám + bốt đen giống hệt 3 panel; cùng nhân vật/cửa hàng/mưa; bìa sách trống, không text/logo đọc được.",
+   "file": "assets/kr-expansion/KR-MO-372.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-372.jpg",
+    "prompt": "Man opens book in rain, turns page under streetlight, looks up holding book to chest as cars pass on wet street.",
+    "camera": "Slow push-in from full shot to medium close-up",
+    "lighting": "Warm streetlight + cool store glow, rain backlit, wet pavement reflections",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-373",
+   "name": "Viết thư không gửi phòng tập piano bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: woman writing unsent letter beside upright piano in practice room, cream sweater and long brown skirt identical in 3 panels",
+   "notes": "Áo len kem + váy nâu dài che chân + vòng tay bạc giống hệt 3 panel; giấy trống/kẻ mờ không chữ đọc được; không logo.",
+   "file": "assets/kr-expansion/KR-MO-373.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-373.jpg",
+    "prompt": "She writes under desk lamp, pauses, folds letter and gazes wistfully toward piano, pen set down.",
+    "camera": "Static side shot with slow push-in on hands then face",
+    "lighting": "Warm desk lamp key light, cool night city window fill",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-374",
+   "name": "Điều tra hành lang chung cư bảo tàng sau giờ đóng cửa bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: man investigating dim apartment/museum corridor with flashlight after closing, black overcoat identical in 3 panels",
+   "notes": "Áo khoác đen dài + cổ lọ xám + quần/giày đen giống hệt 3 panel; cùng hành lang/tranh trừu tượng trống; cửa không số/chữ, không logo.",
+   "file": "assets/kr-expansion/KR-MO-374.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-374.jpg",
+    "prompt": "He walks corridor with flashlight, crouches to examine floor by door, stands turning sharply back toward camera.",
+    "camera": "Tracking shot down corridor, low angle on crouch, static on turn",
+    "lighting": "Cold ceiling fluorescents, flashlight beam, glossy floor reflections",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-375",
+   "name": "Viết thư không gửi bảo tàng sau giờ đóng cửa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe nữ Hàn áo khoác burgundy dài, cổ lọ kem, quần charcoal viết thư tại bàn gỗ trong bảo tàng sau giờ đóng cửa, ánh sáng sớm qua cửa vòm, đèn bàn brass, tượng và tranh nền: cầm bút do dự/viết chăm chú/ôm thư gấp vào ngực nhắm mắt.",
+   "notes": "Kiểm chéo 3 panel: cùng người, tóc đuôi ngựa thấp, áo khoác burgundy + cổ lọ kem + quần charcoal che kín chân + giày đen + khuyên tai giống hệt; cùng bàn/đèn/bảo tàng/ánh sáng sớm. Hành động đầu-giữa-cuối rõ, tay hợp lý. Không text/logo/watermark đọc được. Static QA only, không PASS chuyển động.",
+   "file": "assets/kr-expansion/KR-MO-375.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start pen hesitating over blank page, mid writing intently, end holding folded letter to chest eyes closed",
+    "prompt": "Korean woman in burgundy wool coat and cream turtleneck writes an unsent letter at a wooden desk in a closed museum at dawn, arched windows, brass lamp, statue and paintings behind",
+    "camera": "locked medium wide, subtle slow push-in, 35mm",
+    "lighting": "pale dawn blue-gold through arched windows mixed with warm brass lamp glow",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-376",
+   "name": "Chụp ảnh phố neon quán bar jazz nhỏ bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 7,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe nam Hàn áo field jacket olive, áo đen, jeans indigo, sneaker trắng chụp ảnh phố neon trước quán bar jazz nhỏ đêm lễ hội, đèn lồng giấy màu, pavement ướt phản chiếu neon hồng/cyan, saxophone trong cửa kính: nâng máy lên mắt/bấm chụp/hạ máy mỉm cười.",
+   "notes": "Kiểm chéo 3 panel: cùng người, tóc đen ngắn, field jacket olive + áo đen + jeans indigo che kín chân + sneaker trắng giống hệt; cùng phố neon/quán jazz/đèn lồng lễ hội. Điểm trừ: panel 1-2 có thêm một máy ảnh thứ hai đeo hông ngoài máy đang cầm (đọc như mang 2 máy), panel 3 chỉ một máy. Hành động rõ. Không text/logo/watermark đọc được. Static QA only, không PASS chuyển động.",
+   "file": "assets/kr-expansion/KR-MO-376.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start raising film camera to eye, mid pressing shutter at neon street, end lowering camera smiling at jazz bar entrance",
+    "prompt": "Korean man in olive field jacket photographs a neon festival alley outside a small jazz bar, colorful paper lanterns, wet pavement neon reflections",
+    "camera": "locked medium full shot, slight handheld drift, 35mm",
+    "lighting": "pink and cyan neon with warm amber jazz bar windows and festival lanterns",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-377",
+   "name": "Ngắm thành phố từ sân thượng quán bar jazz nhỏ bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe tối giản nữ Hàn tóc bob đen, blazer slate-grey oversized, áo trắng, quần đen ống rộng trên sân thượng quán bar jazz nhỏ ban đêm, string lights, lan can đơn giản, skyline thành phố mờ phía dưới, nhiều khoảng trống trời đêm: đi về phía lan can cầm ly/tựa lan can ngắm thành phố/ngước trời mỉm cười gió thổi tóc.",
+   "notes": "Kiểm chéo 3 panel: cùng người, tóc bob, blazer slate-grey + áo trắng + quần đen che kín chân + boot đen + dây chuyền bạc giống hệt; cùng sân thượng/string lights/skyline. Bố cục tối giản đúng tên. Hành động đầu-giữa-cuối rõ. Không text/logo/watermark. Static QA only, không PASS chuyển động.",
+   "file": "assets/kr-expansion/KR-MO-377.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start walking to railing with glass, mid leaning on railing gazing at city, end tilting face up to sky with faint smile in wind",
+    "prompt": "Korean woman in slate-grey blazer and black wide-leg trousers gazes over night city from a minimalist jazz bar rooftop, string bulbs, vast dark sky",
+    "camera": "locked wide minimalist composition, very slow push-in, 35mm",
+    "lighting": "muted deep-blue night sky, warm string bulbs, soft distant city lights",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-378",
+   "name": "Đọc sách dưới đèn đường bệnh viện ca đêm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe hiện trường nam Hàn nhân viên bệnh viện ca đêm, scrubs navy dưới áo khoác hoodie xám đậm, giày chạy trắng, thẻ ID trống, ngồi ghế băng dưới đèn đường ấm trước bệnh viện đêm sương nhẹ: mở sách/đọc lật trang/ngước nhìn cửa sổ bệnh viện mệt mỏi suy tư.",
+   "notes": "Kiểm chéo 3 panel: cùng người, tóc đen ngắn, scrubs navy + hoodie xám + quần scrubs che kín chân + giày trắng + thẻ ID giống hệt; cùng ghế băng/đèn đường/mặt tiền bệnh viện. Hành động đầu-giữa-cuối rõ, tay hợp lý. Biển tòa nhà phía sau mờ không đọc được chữ, không logo/watermark. Static QA only, không PASS chuyển động.",
+   "file": "assets/kr-expansion/KR-MO-378.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start opening paperback under street lamp, mid reading turning a page, end looking up at hospital windows book on lap",
+    "prompt": "Tired Korean night-shift hospital worker in navy scrubs and grey hoodie reads a book on a bench under a warm street lamp outside a hospital at night, light mist",
+    "camera": "locked medium wide on-location feel, subtle slow push-in, 35mm",
+    "lighting": "warm street lamp pool against cool blue night and lit hospital windows",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-379",
+   "name": "Ngắm thành phố từ sân thượng bảo tàng sau giờ đóng cửa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic behind-the-scenes: same fictional Korean woman, low bun, long dark navy coat, cream turtleneck, black wide-leg trousers, black ankle boots, black chain shoulder bag; museum rooftop terrace after closing with softbox/tripod silhouettes at edges; panel1 exits glass door, panel2 walks across wet terrace, panel3 leans on stone railing gazing at night city.",
+   "notes": "Opened and inspected cross-panel: identical face/hair/outfit/bag/boots in all 3 panels, legs fully covered, same terrace/railing/city backdrop; action arc clear; anatomy correct; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-379.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-379.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in navy coat and cream turtleneck exits museum rooftop door, walks across wet terrace past film-set lights, leans on stone railing looking over night city; identical outfit/setting throughout.",
+    "camera": "Slow lateral tracking then gentle push-in, eye-level",
+    "lighting": "Cool blue night with warm practical lamps and softbox spill",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-380",
+   "name": "Ngồi chờ tàu chuyến cuối phố mưa neon bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic everyday version: same fictional Korean man, damp short black hair, beige trench coat, dark grey sweater, dark indigo jeans, white sneakers, closed black umbrella, black backpack; rainy neon station platform at midnight; panel1 sits on bench looking down tracks, panel2 looks up at approaching train headlights, panel3 stands as last train arrives blurred.",
+   "notes": "Opened and inspected cross-panel: identical face/hair/outfit/umbrella/backpack/sneakers in all 3 panels, legs fully covered, same platform/neon reflections; action arc clear; anatomy correct; neon signs abstract/illegible, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-380.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-380.jpg triptych beginning/middle/end",
+    "prompt": "Same man in beige trench coat waits on rainy neon platform holding closed umbrella, looks up at distant headlights, stands as last train arrives; identical outfit/setting throughout.",
+    "camera": "Static medium shot with slight push-in, eye-level",
+    "lighting": "Pink/cyan neon reflections on wet pavement, warm train windows",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-FX-021",
+   "name": "Sương lạnh tràn phố bảo tàng sau giờ đóng cửa bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX on-location: thick cold ground fog flooding street in front of fictional stone museum after closing, columns/steps, warm street lamps glowing through fog, bollards and bicycle rack in mist, wet asphalt reflections, no people, no text/logo.",
+   "notes": "Opened and inspected: fog effect layer clearly readable rolling down steps across street, strong foreground/midground/background depth, volumetric lamp glow, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-021.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-022",
+   "name": "Vũng nước gợn sóng phố mưa neon bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX minimalist: single large rain puddle on dark wet asphalt, low angle, concentric raindrop ripples and splash crowns breaking pink/cyan neon reflections, dark negative space, blurred curb, no people, no text/logo.",
+   "notes": "Opened and inspected: ripple effect layer clearly readable with realistic water physics, minimalist composition per name, neon reflections strong, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-022.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-023",
+   "name": "Sương lạnh tràn phố sân thượng chung cư bản đêm khuya",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: cold fog spilling over apartment rooftop terrace into street below, fictional Seoul midnight, volumetric mist, wet concrete, no text/logo",
+   "notes": "Opened and inspected: layered cold fog clearly spills over rooftop railing down to street, towers/windows depth strong, no text/logo/watermark, no people.",
+   "file": "assets/kr-expansion/KR-FX-023.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-024",
+   "name": "Vũng nước gợn sóng thư viện đêm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX: rippling rain puddle outside dark library at night, concentric ripples, warm lamp reflection, mist, no text/logo",
+   "notes": "Opened and inspected: concentric ripple rings clear in foreground puddle, library windows and warm lamp reflected, rain/mist layers visible, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-FX-024.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-025",
+   "name": "Khói thuốc xa mờ hành lang khách sạn cũ bản tối giản",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX minimalist: thin distant cigarette smoke ribbon drifting in old hotel corridor at night, sconces, worn carpet, no text/logo",
+   "notes": "Opened and inspected: pale smoke ribbon clearly visible mid-corridor against dark window light, minimalist empty hallway, no people, no text/logo/room numbers.",
+   "file": "assets/kr-expansion/KR-FX-025.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-026",
+   "name": "Bóng người qua kính mờ hành lang khách sạn cũ bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX dawn variant: blurred human silhouette passing behind frosted glass door in old hotel corridor, early morning light, no text/logo",
+   "notes": "Opened and inspected: indistinct walking silhouette clearly visible through frosted glass glowing with dawn light, face obscured, aged corridor, no text/logo/room numbers.",
+   "file": "assets/kr-expansion/KR-FX-026.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-027",
+   "name": "Cực quang đô thị hư cấu nhẹ quán cà phê tầng hầm bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 FX still: gentle fictional teal/violet urban aurora ribbons flowing through a premium basement cafe at night, warm pendant lamps, stone walls, espresso counter, aurora reflections on tabletops, no people, no text/logo/watermark",
+   "notes": "Aurora effect layer clear inside cafe and through high basement windows; premium cafe detail rich, materials realistic, depth layered; no readable text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-027.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-028",
+   "name": "Khói thuốc xa mờ bảo tàng sau giờ đóng cửa bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 FX still: distant blurred pale smoke wisps drifting in far background of a dark museum gallery after closing, glass cases with ceramic vessels, moonbeam through high windows, polished reflective floor, no people, no text/logo/watermark",
+   "notes": "Smoke layer clearly visible in far background catching light; archive/after-hours mood strong, chiaroscuro lighting, realistic ceramics/glass; no labels/text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-028.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-029",
+   "name": "Cực quang đô thị hư cấu nhẹ sân thượng chung cư bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 FX still: gentle fictional teal/violet urban aurora over apartment rooftop at night, water tanks, laundry lines, potted plants, film lighting stand and coiled cable at frame edge for behind-the-scenes feel, city skyline beyond, no people, no text/logo/watermark",
+   "notes": "Aurora layer dominant and clear; rooftop detail and BTS lighting rig read well, wet concrete reflections realistic; no readable text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-029.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-030",
+   "name": "Sương lạnh tràn phố sân thượng chung cư bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic 16:9 FX still: thick cold fog flooding night street below viewed from apartment rooftop, water tank and railing foreground, lamp halos diffusing through fog river between apartment blocks, no people, no text/logo/watermark",
+   "notes": "Fog effect dominant, clearly flooding street level with lamp halos; layered depth rooftop-to-skyline, cold palette consistent; no text/logo/watermark. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-030.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-031",
+   "name": "Ánh sáng cửa sổ chung cư sân thượng chung cư bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX still: warm amber apartment window light spilling onto fictional Seoul rooftop terrace at night, volumetric beams through haze, laundry lines, potted plants, distant city bokeh, teal-amber grade, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd. Window-light effect clear with volumetric haze beams; rooftop depth foreground/midground/background; no text, logo, watermark or brand; no people. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-031.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-032",
+   "name": "Vũng nước gợn sóng chung cư cũ lúc nửa đêm bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX still: rippling rain puddle in old fictional Korean apartment courtyard, midnight-to-dawn light, reflections of warm windows and pale pink-blue early sky, wet concrete, mist, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd. Concentric ripples and dawn reflections clear as hero effect; old apartment setting readable; no text, logo, watermark or brand; no people. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-032.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-033",
+   "name": "Bóng người qua kính mờ tiệm sách cũ bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX close-up: anonymous silhouette behind rain-streaked frosted glass of old fictional Korean bookstore at night, warm tungsten glow, blurred unmarked bookshelves, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd. Frosted-glass silhouette effect clear and close-up detailed; face fully obscured/anonymous; no readable text, logo, watermark or brand. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-033.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-034",
+   "name": "Cực quang đô thị hư cấu nhẹ hành lang khách sạn cũ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX still: gentle fictional teal-violet aurora over city skyline at dusk seen through arched windows of old hotel corridor, aurora reflections on polished marble floor, vintage lamps, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd. Aurora layer clear with floor reflections; dusk hotel corridor depth strong; no text, logo, watermark or brand; no people. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-034.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-FX-035",
+   "name": "Tuyết rơi lặng bảo tàng sau giờ đóng cửa bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic FX still: silent layered snowfall at night outside a fictional contemporary Korean museum after closing, dark stone/glass facade, warm amber lobby glow, snow-dusted plaza/steps/sculpture/benches/bare trees, wet reflective pavement, cool blue-grey night atmosphere, no text/logo/watermark.",
+   "notes": "Opened and visually QA'd. Snow effect clear in foreground/midground/background through plaza lamp beams; museum empty after closing; deep cinematic depth; no text, logo, watermark or brand; no people. 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-FX-035.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

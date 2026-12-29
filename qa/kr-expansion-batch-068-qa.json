@@ -1,0 +1,492 @@
+{
+ "batch": 68,
+ "ids": [
+  "KR-CL-056",
+  "KR-CL-057",
+  "KR-CL-058",
+  "KR-CL-059",
+  "KR-CL-060",
+  "KR-CL-061",
+  "KR-CL-062",
+  "KR-CL-063",
+  "KR-CL-064",
+  "KR-CL-065",
+  "KR-CL-066",
+  "KR-CL-067",
+  "KR-CL-068",
+  "KR-CL-069",
+  "KR-CL-070",
+  "KR-CL-071",
+  "KR-CL-072",
+  "KR-CL-073",
+  "KR-CL-074",
+  "KR-CL-075",
+  "KR-CL-076",
+  "KR-CL-077",
+  "KR-CL-078",
+  "KR-CL-079",
+  "KR-CL-080"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-068.zip",
+   "bytes": 2764797,
+   "sha256": "dca74b4cd2641d0afc44facd422e90222fc3ce9823a1fb3f2c1f9d64eb532ffe",
+   "drive_id": "1KOd36YN3ZNsLKCUEdBxdoUY6b5RR5Y1j",
+   "webViewLink": "https://drive.google.com/file/d/1KOd36YN3ZNsLKCUEdBxdoUY6b5RR5Y1j/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "KR-CL-056",
+   "name": "Góc cao sáng mềm sương mù quán cà phê tầng hầm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "High-angle shot down into basement cafe, soft diffused pendant light, drifting mist, cool blue stairwell vs warm interior",
+   "notes": "Góc cao rõ, sương mù mềm quanh bàn, sáng thực cảnh ấm, cầu thang tầng hầm xanh lạnh; không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-056.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-057",
+   "name": "Tĩnh máy khung cửa đèn thực cảnh ấm chợ đêm ẩm thực",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Static locked-off shot through dark window frame into warm night food market stall, practical bulbs, steam",
+   "notes": "Khung cửa tiền cảnh tạo frame-in-frame, đèn thực cảnh ấm, hơi nước bếp rõ; biển/vải trống, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-057.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-058",
+   "name": "Tracking ngang rim light ngược sáng bảo tàng sau giờ đóng cửa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking feel with horizontal motion blur, rim/backlight silhouette walking past museum display cases after hours, moonlight shafts",
+   "notes": "Blur tracking ngang ở tiền/hậu cảnh, rim light ngược sáng trên nhân vật, tia sáng cửa sổ cao, sàn phản chiếu; nhãn trống, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-058.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-059",
+   "name": "Góc cao tương phản thấp điện ảnh chợ đêm ẩm thực",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "High-angle low-contrast cinematic shot over night food market alley, lifted blacks, hazy pastel neon, wet pavement",
+   "notes": "Góc cao toàn cảnh hẻm chợ đêm, tương phản thấp sương mờ pastel, mái che sọc và đèn lồng; biển trống, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-059.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-060",
+   "name": "Phản chiếu gương đèn neon phụ trợ bến xe buýt rạng sáng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Mirror reflection neon bus stop dawn",
+   "notes": "Gương cầu lồi phản chiếu neon hồng/xanh, bến xe buýt ướt mưa rạng sáng, bokeh tiền cảnh, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-060.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-061",
+   "name": "Cận cảnh nắng xiên hoàng hôn bệnh viện ca đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Slanting sunset hospital night shift",
+   "notes": "Nắng xiên qua rèm sáo lên quầy trực bệnh viện lúc hoàng hôn chuyển ca đêm, tương phản ấm/lạnh, không text đọc được.",
+   "file": "assets/kr-expansion/KR-CL-061.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-062",
+   "name": "Cận cảnh rim light ngược sáng phòng tập piano",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rim light backlit piano room",
+   "notes": "Rim light viền tóc/vai nghệ sĩ piano ẩn danh và nắp đàn, tia sáng bụi, tay hợp lý, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-062.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-063",
+   "name": "Tracking ngang đèn thực cảnh ấm cầu đi bộ sông hàn hư cấu",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking warm practicals pedestrian bridge fictional Han river",
+   "notes": "Tracking ngang lan can motion blur, đèn thực cảnh ấm dẫn tuyến, sông và skyline đêm, người xa ẩn danh, không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-063.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-064",
+   "name": "Góc thấp nắng xiên hoàng hôn sân thượng chung cư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Low-angle rooftop, raking golden-hour sunset light, water tanks, laundry lines, fictional Seoul skyline",
+   "notes": "Opened and inspected: raking sunset light and long shadows across weathered rooftop, laundry/water tanks/potted plants, dusk skyline depth; low angle present but mild; no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-064.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-065",
+   "name": "Tĩnh máy khung cửa nắng xiên hoàng hôn quán bar jazz nhỏ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static locked-off shot through doorway frame, small jazz bar, raking sunset through venetian blinds, piano/double bass/drums",
+   "notes": "Opened and inspected: clear door-frame foreground framing, sunset shafts through blinds across stage and tables, amber pendants, teal-amber grade; no readable text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-065.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-066",
+   "name": "Tĩnh máy khung cửa ánh trăng lạnh sân thượng chung cư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static locked-off shot through rooftop doorway frame, cold moonlight, full moon, laundry lines, night skyline",
+   "notes": "Opened and inspected: strong doorway frame-in-frame, cold blue moonlight on wet concrete vs warm city windows, full moon and mist; no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-066.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-067",
+   "name": "Phản chiếu gương sáng mềm sương mù hành lang khách sạn cũ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Old hotel corridor, large antique mirror reflection, soft diffused sconce light, drifting fog",
+   "notes": "Opened and inspected: mirror doubles foggy corridor perspective, soft warm sconce light, haze over worn carpet, aged wallpaper/doors; no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-067.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-068",
+   "name": "Dolly chậm sáng mềm sương mù bến xe buýt rạng sáng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Slow dolly depth, soft diffused dawn light, foggy empty Seoul bus stop, wet pavement",
+   "notes": "Opened and inspected: foreground shelter post/bench blur to midground glass shelter and fog-faded street/apartments conveys slow dolly; soft dawn fog light, condensation, wet reflections; blank sign panel, no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-068.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-069",
+   "name": "Tĩnh máy khung cửa tương phản thấp điện ảnh cửa hàng tiện lợi 24 giờ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Static locked-off frame-within-doorway, low-contrast milky grade, 24h convenience store interior to rainy street",
+   "notes": "Opened and inspected: dark door frame creates frame-within-frame, static composition; lifted blacks/muted teal low contrast; shelves/freezer/stools to fogged windows and street; packaging blurred with no readable text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-069.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-070",
+   "name": "Dolly chậm đèn neon phụ trợ cửa hàng tiện lợi 24 giờ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Slow dolly depth, magenta/cyan neon fill, corner 24h convenience store, wet alley reflections, bicycle foreground",
+   "notes": "Opened and inspected: bicycle/puddle foreground to neon-lit corner store conveys dolly depth; blank pink/cyan neon panels act as fill light on facade and wet ground; no readable text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-070.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-071",
+   "name": "Tracking ngang ánh trăng lạnh cửa hàng tiện lợi 24 giờ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking motion blur foreground, cold moonlight, full moon, warm 24h convenience store on wet hillside street",
+   "notes": "Opened and inspected: strong horizontal motion blur on foreground pole/hedge conveys tracking ngang; sharp storefront midground, cold blue moonlight with full moon vs warm store spill, wet reflections; blank signs, no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-071.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-072",
+   "name": "Toàn cảnh tương phản thấp điện ảnh tiệm sách cũ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Wide low-contrast cinematic shot, old secondhand bookstore, rain window, warm practicals, muted palette",
+   "notes": "Toàn cảnh tiệm sách cũ tương phản thấp, bảng màu trầm mờ, đèn ấm và cửa sổ mưa xanh lạnh; không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CL-072.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-073",
+   "name": "Toàn cảnh nắng xiên hoàng hôn quán cà phê tầng hầm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 10,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Wide basement cafe, slanted golden-hour sunbeams through high window, pendant practicals",
+   "notes": "Nắng xiên hoàng hôn xuyên cửa sổ cao tạo tia sáng rõ trong quán cà phê tầng hầm; không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CL-073.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-074",
+   "name": "Cận cảnh đèn thực cảnh ấm bảo tàng sau giờ đóng cửa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 10,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Close-up warm brass practical lamp, ceramic vase, museum display cases after hours",
+   "notes": "Cận cảnh đèn đồng ấm, bình gốm và tủ trưng bày mờ phía sau đúng không khí bảo tàng sau giờ đóng cửa; không text/logo.",
+   "file": "assets/kr-expansion/KR-CL-074.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-075",
+   "name": "Phản chiếu gương sáng mềm sương mù sân thượng chung cư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 10,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Oval mirror on foggy apartment rooftop reflecting moon and soft city lights",
+   "notes": "Gương oval phản chiếu trăng và đèn thành phố mềm trong sương trên sân thượng chung cư; không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-CL-075.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-076",
+   "name": "Phản chiếu gương tương phản thấp điện ảnh chung cư cũ lúc nửa đêm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Low-contrast mirror reflection, old fictional Seoul apartment at midnight, rain window, warm floor lamp vs cold night light",
+   "notes": "Opened and inspected: large aged mirror frames reflection of worn sofa, lamp, rainy midnight window; muted low-contrast grade, lifted blacks; no people, no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-076.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-077",
+   "name": "Tracking ngang ánh trăng lạnh quán bar jazz nhỏ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking feeling, cold moonlight through tall windows in small jazz bar, piano and double bass, warm practicals",
+   "notes": "Opened and inspected: blurred foreground chairs suggest lateral tracking past tables; cold moonbeams through windows contrast warm lamps; piano/double bass stage clear; no people, no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-077.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-078",
+   "name": "Cận cảnh ánh trăng lạnh bến xe buýt rạng sáng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Close-up rain droplets on bus shelter glass, cold dawn moonlight, blank sign, wet pavement bokeh",
+   "notes": "Opened and inspected: sharp close-up condensation/rain on shelter glass with bench behind, blank unmarked sign, cold blue dawn and wet reflections; no people, no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-078.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-079",
+   "name": "Dolly chậm đèn neon phụ trợ phòng tập piano",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Slow dolly-in feeling toward upright piano, pink/cyan neon tube fill light, warm desk lamp, night city window",
+   "notes": "Opened and inspected: blurred door frame foreground creates dolly depth toward piano; plain neon tubes (no letters) give pink/cyan fill vs warm lamp; sheet music notation only, no readable text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-079.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-CL-080",
+   "name": "Tracking ngang tương phản thấp điện ảnh cầu đi bộ sông hàn hư cấu",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking side-profile on fictional Han River pedestrian bridge at midnight, low-contrast muted teal-grey grade, lifted blacks, fog, horizontal motion blur foreground/background, lone figure in dark long coat sharp in midground",
+   "notes": "Opened and inspected: clear lateral tracking feel via horizontal motion blur on foreground railing/deck and background skyline while walking figure stays sharp in profile; low-contrast cinematic grade with lifted soft blacks, desaturated teal-grey, haze over river, diffused bridge lamps; wet deck reflections, plausible railing/cables; no text/logo/watermark; 2048x1152 JPG.",
+   "file": "assets/kr-expansion/KR-CL-080.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "batch": 45,
+ "ids": [
+  "KR-PR-361",
+  "KR-PR-362",
+  "KR-PR-363",
+  "KR-PR-364",
+  "KR-PR-365",
+  "KR-PR-366",
+  "KR-PR-367",
+  "KR-PR-368",
+  "KR-PR-369",
+  "KR-PR-370",
+  "KR-PR-371",
+  "KR-PR-372",
+  "KR-PR-373",
+  "KR-PR-374",
+  "KR-PR-375",
+  "KR-PR-376",
+  "KR-PR-377",
+  "KR-PR-378",
+  "KR-PR-379",
+  "KR-PR-380",
+  "KR-MO-041",
+  "KR-MO-042",
+  "KR-MO-043",
+  "KR-MO-044",
+  "KR-MO-045"
+ ],
+ "zips": [
+  {
+   "name": "kr1800-batch-045.zip",
+   "bytes": 4265629,
+   "sha256": "d792491839e8fde252c7823d894875280d0872d47d982521a52cc54d0cce05a7",
+   "drive_id": "1MwhDmEvpryiPlDmo-en907OiDBnCTXqK",
+   "webViewLink": "https://drive.google.com/file/d/1MwhDmEvpryiPlDmo-en907OiDBnCTXqK/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "KR-PR-361": {
+   "transparent": 0.745,
+   "opaque": 0.236,
+   "bytes": 42344,
+   "ok": true
+  },
+  "KR-PR-362": {
+   "transparent": 0.853,
+   "opaque": 0.126,
+   "bytes": 37384,
+   "ok": true
+  },
+  "KR-PR-363": {
+   "transparent": 0.806,
+   "opaque": 0.159,
+   "bytes": 55126,
+   "ok": true
+  },
+  "KR-PR-364": {
+   "transparent": 0.682,
+   "opaque": 0.282,
+   "bytes": 80730,
+   "ok": true
+  },
+  "KR-PR-365": {
+   "transparent": 0.722,
+   "opaque": 0.245,
+   "bytes": 73444,
+   "ok": true
+  },
+  "KR-PR-366": {
+   "transparent": 0.447,
+   "opaque": 0.215,
+   "bytes": 149964,
+   "ok": true
+  },
+  "KR-PR-367": {
+   "transparent": 0.859,
+   "opaque": 0.124,
+   "bytes": 24422,
+   "ok": true
+  },
+  "KR-PR-368": {
+   "transparent": 0.812,
+   "opaque": 0.152,
+   "bytes": 54826,
+   "ok": true
+  },
+  "KR-PR-369": {
+   "transparent": 0.625,
+   "opaque": 0.333,
+   "bytes": 110322,
+   "ok": true
+  },
+  "KR-PR-370": {
+   "transparent": 0.589,
+   "opaque": 0.132,
+   "bytes": 145368,
+   "ok": true
+  },
+  "KR-PR-371": {
+   "transparent": 0.653,
+   "opaque": 0.294,
+   "bytes": 57898,
+   "ok": true
+  },
+  "KR-PR-372": {
+   "transparent": 0.765,
+   "opaque": 0.117,
+   "bytes": 42562,
+   "ok": true
+  },
+  "KR-PR-373": {
+   "transparent": 0.639,
+   "opaque": 0.328,
+   "bytes": 71128,
+   "ok": true
+  },
+  "KR-PR-374": {
+   "transparent": 0.804,
+   "opaque": 0.125,
+   "bytes": 71342,
+   "ok": true
+  },
+  "KR-PR-375": {
+   "transparent": 0.857,
+   "opaque": 0.111,
+   "bytes": 57100,
+   "ok": true
+  },
+  "KR-PR-376": {
+   "transparent": 0.694,
+   "opaque": 0.281,
+   "bytes": 74676,
+   "ok": true
+  },
+  "KR-PR-377": {
+   "transparent": 0.86,
+   "opaque": 0.1,
+   "bytes": 40912,
+   "ok": true
+  },
+  "KR-PR-378": {
+   "transparent": 0.438,
+   "opaque": 0.397,
+   "bytes": 134988,
+   "ok": true
+  },
+  "KR-PR-379": {
+   "transparent": 0.345,
+   "opaque": 0.4,
+   "bytes": 149756,
+   "ok": true
+  },
+  "KR-PR-380": {
+   "transparent": 0.802,
+   "opaque": 0.164,
+   "bytes": 42860,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "KR-PR-361",
+   "name": "Ly cà phê giấy da mềm đen bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: ly cà phê giấy chính diện/3-4/cận chi tiết, bao da mềm đen khâu chỉ, nắp đen, hơi nóng, nền studio xám lạnh, không text/logo",
+   "notes": "Cùng một ly ở 3 panel; vân da, đường khâu, giấy dập họa tiết mùa đông mờ rõ; không chữ/thương hiệu.",
+   "file": "assets/kr-expansion/KR-PR-361.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-362",
+   "name": "Đàn cello vải chống thấm xanh rêu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: cello chính diện/3-4/cận chi tiết, thân gỗ ấm, bao vải chống thấm xanh rêu khóa đen tối giản, nền studio trung tính, không text/logo",
+   "notes": "Cùng cello+bao xanh rêu ở 3 panel; dây/ngựa đàn/khóa/vải rõ; cầu đàn hơi thấp do bao phủ nhưng vẫn hợp lý.",
+   "file": "assets/kr-expansion/KR-PR-362.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-363",
+   "name": "Sổ tay thám tử denim bạc màu bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: sổ tay chính diện/3-4/cận chi tiết, bìa denim bạc màu phục dựng, dây thun đen, góc kim loại, cạnh giấy kem, nền studio xám, không text/logo",
+   "notes": "Cùng sổ ở 3 panel; sợi denim bạc màu, đường khâu, góc kim loại mòn rõ; không chữ/số.",
+   "file": "assets/kr-expansion/KR-PR-363.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-364",
+   "name": "Đèn pin nhỏ da mềm đen bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: đèn pin nhỏ chính diện/3-4/cận chi tiết, bọc da mềm đen khâu chỉ, vành kim loại tối, ánh sáng ấm sớm, dây đeo cổ tay, nền studio xám, không text/logo",
+   "notes": "Cùng đèn ở 3 panel; nút bấm, vân da, chóa/ống kính và ánh ấm nhất quán; không chữ/thương hiệu.",
+   "file": "assets/kr-expansion/KR-PR-364.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-365",
+   "name": "Găng tay len cotton trắng ngà bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same pair of ivory cotton-wool knit gloves, front/three-quarter/knit-cuff close-up, cool grey studio",
+   "notes": "Identical ivory gloves and ribbed cuffs across 3 panels, realistic knit fibers, correct thumb placement, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-365.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-366",
+   "name": "Ô trong suốt len xám khói bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same transparent dome umbrella with smoke-gray wool trim and wool-wrapped handle, front/three-quarter/trim-handle close-up, cool grey studio",
+   "notes": "Consistent clear canopy, smoke-gray wool trim and handle across 3 panels, realistic vinyl reflections and wool texture, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-366.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-367",
+   "name": "Kính đọc sách lụa satin xanh đêm bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same slim reading glasses on midnight-blue silk satin case, front/three-quarter/hinge-satin close-up, cool grey studio",
+   "notes": "Consistent glasses and midnight-blue satin case across 3 panels, realistic lens, hinge screws and satin sheen, no readable text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-367.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-368",
+   "name": "Đàn cello cotton trắng ngà bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same wooden cello with ivory cotton cloth and bow, front/three-quarter/bridge-f-hole-cloth close-up, cool grey studio",
+   "notes": "Consistent cello, ivory cotton cloth and bow across 3 panels, realistic wood grain, strings and bridge, no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-368.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-369",
+   "name": "Đèn pin nhỏ da mềm đen bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same small black soft-leather flashlight, front/hero three-quarter/lens-and-stitching detail, cool grey studio",
+   "notes": "Identical black leather body, gunmetal head/tail, knurled button and lanyard across 3 panels; leather grain and LED reflector crisp; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-369.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-370",
+   "name": "Mặt nạ sân khấu vải nhung đỏ rượu bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same premium burgundy velvet stage half-mask with gold cord trim and black satin ribbons, front/three-quarter/velvet-and-crystal detail, grey studio",
+   "notes": "Same burgundy velvet, gold trim, dark crystal temple ornaments and ribbons in all 3 panels; velvet pile realistic; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-370.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-371",
+   "name": "Bảng hiệu neon nhỏ vải nhung đỏ rượu bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same small rose-pink neon crescent-and-circle sign on burgundy velvet board, front/three-quarter/neon-tube close-up detail, grey studio",
+   "notes": "Abstract crescent/circle neon shape with no letters; same velvet board, standoffs, cable and switch across panels; close-up shows tube end caps and velvet texture; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-371.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-372",
+   "name": "Máy phát nhạc đĩa than len xám khói bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same premium vinyl turntable with smoky grey wool-felt plinth, front/elevated three-quarter/tonearm-and-grooves detail, grey studio",
+   "notes": "Same grey wool plinth, blank-label vinyl, silver tonearm, knob and amber light across panels (tonearm position varies by view); wool and groove detail crisp; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-372.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-373",
+   "name": "Ba lô vải cũ da mềm đen bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: worn black soft-leather/canvas field backpack front, three-quarter, buckle-stitch detail; neutral grey studio",
+   "notes": "Mở xem trực tiếp: cùng ba lô đen cuộn miệng, 2 túi khóa đồng thau ở cả 3 panel, chất liệu da/vải cũ thật, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-373.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-374",
+   "name": "Găng tay len denim bạc màu bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: faded denim gloves with grey wool cuffs front pair, three-quarter overlap, denim-wool detail; neutral grey studio",
+   "notes": "Mở xem trực tiếp: cùng đôi găng denim bạc màu cổ len xám ở 3 panel, ngón tay đủ và tự nhiên, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-374.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-375",
+   "name": "Mặt nạ sân khấu vải nhung đỏ rượu bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: burgundy velvet festival stage half-mask front, three-quarter, velvet-braid detail; neutral grey studio",
+   "notes": "Mở xem trực tiếp: cùng mặt nạ nhung đỏ rượu viền bện vàng sẫm + dây ruy băng ở 3 panel, không text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-375.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-376",
+   "name": "Thẻ thư viện vải chống thấm xanh rêu bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "PR 3-panel: moss-green waterproof fabric library card holder, blank window, front, three-quarter, droplet-stitch detail; neutral grey studio",
+   "notes": "Mở xem trực tiếp: cùng bao thẻ xanh rêu cửa sổ trống hoàn toàn, giọt nước chống thấm rõ, không chữ/số/logo/watermark.",
+   "file": "assets/kr-expansion/KR-PR-376.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-377",
+   "name": "Đàn cello cotton trắng ngà bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same ivory-white cotton-wrapped cello, front/three-quarter/bridge+f-hole detail, soft early-morning grey studio",
+   "notes": "Consistent ivory cotton cello across 3 panels, woven texture/strings/f-holes clear, no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-377.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-378",
+   "name": "Đồng hồ bỏ túi lụa satin xanh đêm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same brass pocket watch on midnight-blue satin, front/three-quarter/dial detail, night-city bokeh",
+   "notes": "Consistent watch and blue satin across 3 panels, engraved brass/dial tick marks only, no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-378.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-379",
+   "name": "Máy ảnh phim cũ lụa satin xanh đêm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same vintage film camera on midnight-blue satin, front/three-quarter/lens detail, grey studio",
+   "notes": "Consistent camera across 3 panels, leatherette/metal/lens coating detail, no readable text/logo.",
+   "file": "assets/kr-expansion/KR-PR-379.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-PR-380",
+   "name": "Bảng hiệu neon nhỏ vải chống thấm xanh rêu bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet same small neon sign on moss-green waterproof fabric, abstract moon/wave tubes, front/three-quarter/tube detail",
+   "notes": "Consistent sign across 3 panels, water droplets on moss-green fabric, abstract shapes only, no text/logo.",
+   "file": "assets/kr-expansion/KR-PR-380.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "KR-MO-041",
+   "name": "Đọc sách dưới đèn đường hành lang khách sạn cũ bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: same fictional Korean woman, charcoal wool coat, cream turtleneck, navy wide-leg trousers, black ankle boots, brown shoulder bag, low ponytail, old hotel corridor with amber wall lamps; panel1 walking holding closed book, panel2 stopping under lamp opening book, panel3 close reading turning page.",
+   "notes": "Cross-panel: identical outfit/hair/bag/boots, legs fully covered, same corridor/lamps/frosted doors; action arc clear; hands/anatomy correct; no readable text/logo/watermark (book print illegible).",
+   "file": "assets/kr-expansion/KR-MO-041.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-041.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in charcoal coat walks old hotel corridor holding a book, stops under amber wall lamp, opens it and reads intently turning a page; identical outfit/setting throughout.",
+    "camera": "Slow tracking then gentle push-in to medium close-up, eye-level",
+    "lighting": "Warm amber sconce practicals, moody cinematic contrast",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-042",
+   "name": "Điều tra hành lang chung cư chung cư cũ lúc nửa đêm bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: same fictional Korean man, dark olive trench coat, black sweater, charcoal trousers, black shoes, flashlight, old apartment corridor midnight pale-green peeling walls; panel1 entering cautiously, panel2 shining flashlight at door listening, panel3 crouching examining floor by door.",
+   "notes": "Cross-panel: identical outfit/hair/stubble/flashlight/shoes, legs fully covered, same corridor/doors/fluorescent light; action arc clear; anatomy correct; no text/numbers/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-042.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-042.jpg triptych beginning/middle/end",
+    "prompt": "Same man in olive trench coat investigates old apartment corridor at midnight with flashlight, checks a door, crouches to examine floor; identical outfit/setting throughout.",
+    "camera": "Slow dolly following, then static medium, slight handheld tension",
+    "lighting": "Cold green fluorescent plus flashlight beam, thriller contrast",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-043",
+   "name": "Ngắm thành phố từ sân thượng quán cà phê tầng hầm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: same fictional Korean woman, rust-red cardigan, white blouse, long beige pleated skirt, brown loafers, black crossbody bag, rooftop cafe terrace at night with string bulbs overlooking city lights; panel1 stepping out with coffee cup, panel2 leaning on railing gazing at city, panel3 close profile sipping coffee.",
+   "notes": "Cross-panel: identical outfit/hair/bag/shoes, skirt ankle-length fully covering legs, same terrace/railing/city view; action arc clear; anatomy correct; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-043.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-043.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in rust-red cardigan and beige pleated skirt steps onto rooftop cafe terrace with coffee, leans on railing gazing at night city, sips coffee wistfully; identical outfit/setting throughout.",
+    "camera": "Gentle arc from wide to profile close-up, city bokeh background",
+    "lighting": "Warm string bulbs vs cool blue night city lights",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-044",
+   "name": "Đợi người dưới mưa quán bar jazz nhỏ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: same fictional Korean man, navy overcoat, burgundy scarf, grey turtleneck, dark grey trousers, black dress shoes, black umbrella, rainy alley outside small jazz bar at dusk with double-bass silhouette in warm window; panel1 arriving looking down alley, panel2 checking wristwatch anxiously, panel3 smiling with relief.",
+   "notes": "Cross-panel: identical outfit/scarf/umbrella/shoes, legs fully covered, same alley/window/rain reflections; action arc clear; hands/anatomy correct; no text/logo/watermark.",
+   "file": "assets/kr-expansion/KR-MO-044.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-044.jpg triptych beginning/middle/end",
+    "prompt": "Same man in navy coat and burgundy scarf waits in rain under black umbrella outside small jazz bar at dusk, checks watch anxiously, then smiles with relief as person arrives; identical outfit/setting throughout.",
+    "camera": "Static medium-wide with slow push-in, wet-street reflections",
+    "lighting": "Dusk blue rain vs warm amber bar window glow",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "KR-MO-045",
+   "name": "Viết thư không gửi hành lang khách sạn cũ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe photorealistic: same fictional Korean woman in burgundy wool coat, cream turtleneck, charcoal trousers, black loafers, low ponytail, in old hotel corridor at dusk; panel1 hesitating with pen over blank letter, panel2 writing intently, panel3 holding folded letter gazing to sunset window, deciding not to send.",
+   "notes": "Cross-panel check: identical outfit (burgundy coat/cream turtleneck/charcoal full-length trousers/black loafers), same hair/earrings/bench/corridor/sunset window in all 3 panels; action arc clear; hands/anatomy correct; no text/logo/watermark; paper writing illegible faint lines only.",
+   "file": "assets/kr-expansion/KR-MO-045.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/kr-expansion/KR-MO-045.jpg triptych beginning/middle/end",
+    "prompt": "Same woman in burgundy coat sits on bench in old hotel corridor at dusk, hesitates with pen, writes an unsent letter, folds it and holds it to her chest gazing toward sunset window; identical outfit and setting throughout, subtle emotional acting, no dialogue text.",
+    "camera": "Static locked-off medium-wide, slight slow push-in, eye-level, corridor depth to sunset window",
+    "lighting": "Warm amber dusk through end window plus brass sconce practicals, soft cinematic contrast",
+    "duration_s": 8,
+    "fps": 24
+   }
+  }
+ ]
+}
