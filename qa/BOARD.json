@@ -1,5 +1,17 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude",
+   "batch": "uk-push-021-035",
+   "ids": [
+    "UK-CO-271",
+    "UK-EN-031",
+    "UK-PR-041",
+    "VN-WC-CH-0001"
+   ],
+   "at": 1798535490.9908001
+  }
+ ],
  "log": [
   {
    "agent": "codex",
