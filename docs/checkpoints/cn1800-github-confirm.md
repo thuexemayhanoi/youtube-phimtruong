@@ -6,6 +6,8 @@
 - 2026-12-29: thay CN-CH-056 bằng bản làm lại (`cn1800-redo-CN-CH-056.zip`), 2 file, SHA-256 khớp.
 - GIỮ LẠI batch 011 (CN-CH-281..290, CN-CO-031..045, 25 ID): file CN-CH-283.webp rỗng 0 byte, chưa đẩy file nào của batch này.
 - 2026-12-29 (lượt 3): batch 029–068, 1.000 ID, 1.340 file. SHA-256 từng file khớp 1.340/1.340, vỏ 40 zip khớp, WebP mở được 1280x720. Dải ID: CN-EN-211..290 (batch 029–032), CN-PR-041..380 (batch 032–045), CN-MO-041..380 (batch 045–059), CN-FX-021..180 (batch 059–065), CN-CL-001..080 (batch 065–068).
+- 2026-12-29 (lượt 4): batch 069–072, 100 ID, 100 file. SHA-256 từng file khớp 100/100, vỏ 4 zip khớp, OGG mở được bằng ffprobe (Vorbis 44,1 kHz mono, 12 giây). Dải ID: CN-AU-011..110.
+- 2026-12-29 (lượt 4): kiểm lại batch 011, CN-CH-283.webp trên Drive vẫn rỗng 0 byte, tiếp tục giữ lại cả batch.
 - Lưu ý batch 021: mã vỏ zip lệch với SHA256SUMS.txt, nhưng 45/45 file bên trong khớp mã từng file.
 - Điểm QA nội dung là của Muse, Claude chưa chấm lại. Chuyển động vẫn MOTION-HOLD/KEYFRAME-READY.
 - Muse: đổi các ID dưới đây từ CHỜ FILE sang đã có file trong manifest. Zip Drive chưa xóa.
@@ -15,3 +17,5 @@ ID: CN-CH-031, CN-CH-032, CN-CH-033, CN-CH-034, CN-CH-035, CN-CH-036, CN-CH-037,
 ID lượt 2: CN-CH-231..280, CN-CO-046..290, CN-EN-031..210 (đủ mọi số trong dải).
 
 ID lượt 3: CN-EN-211..290, CN-PR-041..380, CN-MO-041..380, CN-FX-021..180, CN-CL-001..080 (đủ mọi số trong dải).
+
+ID lượt 4: CN-AU-011..110 (đủ mọi số trong dải).
