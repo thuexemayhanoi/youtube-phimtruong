@@ -4,7 +4,7 @@
 - SHA256SUMS.txt tích lũy trên Drive: SHA-256 từng zip + từng file; hash từng file cũng nằm trong mỗi zip.
 - Đường dẫn trong zip: assets/cn-expansion/... (WebP 1280x720 q85 + alpha rembg CH/CO/PR + OGG tổng hợp nguyên bản AU).
 - Trạng thái: CHỜ FILE trên GitHub — Claude tải từng zip (<10MB), kiểm SHA256SUMS.txt, giải nén vào assets/cn-expansion/ và push; xác nhận xong mới ghi hoàn thành cuối. MOTION-HOLD/KEYFRAME-READY, không PASS chuyển động.
-- Tiến độ manifest: {'ĐÃ CÓ FILE TRÊN GITHUB': 199, 'CHỜ FILE (bản sửa)': 1, 'CHỜ FILE': 75, 'QUEUED': 1525} / 1800; lô đã đóng: 11; zip Drive: 12.
+- Tiến độ manifest: {'ĐÃ CÓ FILE TRÊN GITHUB': 1762, 'CHỜ FILE': 25, 'CHỜ FILE (bản sửa)': 13} / 1800; lô đã đóng: 72; zip Drive: 80.
 
 - batch 001 cn1800-batch-001.zip 6241772 byte SHA-256 77e3b0ed2deda2ab2952ac5095ba3fb689e852e78d831b521d293d75042271fd https://drive.google.com/file/d/1vlKN3GG16jfTMcqDtlrlD4EvSWU69Oxr/view?usp=drivesdk
 - batch 002 cn1800-batch-002.zip 6326809 byte SHA-256 0f920aa8b7b9e6ffbbf0d1c9cbbb76fb0e60349fb637f8250e9873b14071c702 https://drive.google.com/file/d/1CwtoHdiAbhMBY-Cvg8-uAi_2hsTEGQm5/view?usp=drivesdk
@@ -18,3 +18,71 @@
 - batch 010 cn1800-batch-010.zip 6118397 byte SHA-256 6d4c8b96dec10b6246117003cee94e8dcf2934707b4d978c4e46603713a2bcf2 https://drive.google.com/file/d/1yQYj2-7Q0tkjiYXjpLQuJqH24FaCwl44/view?usp=drivesdk
 - batch 011 cn1800-batch-011-part1.zip 6454387 byte SHA-256 3b26eff7a9dc4cd5e12b78d0e26cb8c63510212953ae3cafe7dad639c46168f8 https://drive.google.com/file/d/1uyVda9vE11EAJ8BpUK6HRvHj-21-fUzG/view?usp=drivesdk
 - batch 011 cn1800-batch-011-part2.zip 224139 byte SHA-256 65564dcc9b4b43f9ae01ba3876c2edc16db5b7cd2ef4ea1c1e3123fdd68be4f8 https://drive.google.com/file/d/1KJmSA7UmwsjfKRxebiovqsLny55m33vT/view?usp=drivesdk
+- batch 012 cn1800-batch-012.zip 6057052 byte SHA-256 de2a3fa80b0556a6728c6f4d5e4ad424c8f98f8bf6712a373fcc2a9faef41d60 https://drive.google.com/file/d/1W1N34lAd7nf28HfR2mRjjndsaA8N68bK/view?usp=drivesdk
+- batch 013 cn1800-batch-013-part1.zip 6460223 byte SHA-256 088bf57ea8d9b2b73e5adc09494bf755c0a09ab469bfc1600915244978840a4b https://drive.google.com/file/d/1agtM6vqdZTPH3tYm3rOlrd6PxQUzz9_w/view?usp=drivesdk
+- batch 013 cn1800-batch-013-part2.zip 175278 byte SHA-256 a3f80a3ac1332b5440a664ae3287b9e13b73046248f98d33b36ce00995db7098 https://drive.google.com/file/d/1wae33hRvRFPszjj58hFNYWcmFlByU6Ks/view?usp=drivesdk
+- batch 014 cn1800-batch-014.zip 6277955 byte SHA-256 33fc023d63dd7dfdc2fa846794b02ca2409147d84db49f0286241cc7bc367415 https://drive.google.com/file/d/1V9-cH_iX1kdJnOaH8xRqCGh1eLqbYx5f/view?usp=drivesdk
+- batch 015 cn1800-batch-015-part1.zip 6378283 byte SHA-256 965ddc4b9f3a3f767b3ba391e7915c1435a7dcb3bc58734ad78b2365dd551705 https://drive.google.com/file/d/1YvIDoJ3zW7-xkE0HMW8h3YSGyByLBwng/view?usp=drivesdk
+- batch 015 cn1800-batch-015-part2.zip 582197 byte SHA-256 97fbf7eed8d4a5b8cbb9cd9784664c6b9d4dc5d7dd85612933d8f4a90540bc80 https://drive.google.com/file/d/15MzGaTvvLBl9jFaQwliuIdZ4YEnOkPVw/view?usp=drivesdk
+- batch 016 cn1800-batch-016-part1.zip 6494921 byte SHA-256 4dfe0be0a74aa215920a12f9372592fe5007fd4a6d57cb423fd7acdec695a91a https://drive.google.com/file/d/1V6SQ7OyzV-513lwtSmIBqLlOxQrwTyvQ/view?usp=drivesdk
+- batch 016 cn1800-batch-016-part2.zip 404180 byte SHA-256 2e2f0558e3ec76b3f2da54e89a53ec07b4bb0a222bc8461b3d59661cab56f9a8 https://drive.google.com/file/d/1BoNgtpPpQGHyy7xHeNENIA8JlvRTD5pk/view?usp=drivesdk
+- batch 017 cn1800-batch-017-part1.zip 6434387 byte SHA-256 eb5d581febb9e7c32f7b1e7f033eb6b2fe733a5dba2c785b3fcb42ffd35d7629 https://drive.google.com/file/d/1gJoBYlVyStEp5Cpw_912zgKbdTyjafzJ/view?usp=drivesdk
+- batch 017 cn1800-batch-017-part2.zip 306295 byte SHA-256 50f08301d0b4016e4049cefe0a989972427646293e22dde14c2abc96dfdd6724 https://drive.google.com/file/d/1eU8pmszyENA0EDWTfnXJArtZAqHNmtW-/view?usp=drivesdk
+- batch 018 cn1800-batch-018-part1.zip 6422121 byte SHA-256 1aaeff548200587478b0f7d92a685f84da6b8194b17b7a96828b3a6d3f960cf8 https://drive.google.com/file/d/1MymXLdkZC1D62VnguCoxKQ1ZYgspfdtr/view?usp=drivesdk
+- batch 018 cn1800-batch-018-part2.zip 215098 byte SHA-256 09121603f341d1160796a48a57e36ced33431e1de420d2212bcb047adcafea7a https://drive.google.com/file/d/1yJP3JfGV7Pk-6aUUCoKQxOLx27_QOecn/view?usp=drivesdk
+- batch 019 cn1800-batch-019-part1.zip 6327302 byte SHA-256 f4e439d124362a4d1c9d16700f51f747206cb325d26d7ca98ec88d406edf36e2 https://drive.google.com/file/d/17N5Cgqu6Ozq20IUaKYb9WtA0qFT4yn9S/view?usp=drivesdk
+- batch 019 cn1800-batch-019-part2.zip 727886 byte SHA-256 c11162e245ea906d549fc57a5868e1d773ec649138ceff74bb498f7a8bba52b3 https://drive.google.com/file/d/1bO9RmwtIz7vtreTN59O_kTG25o4kiYAk/view?usp=drivesdk
+- batch 020 cn1800-batch-020-part1.zip 6477520 byte SHA-256 bf433847fa5bf1b9c53bb50f8a6a399df758aab93cb111948b049802655af593 https://drive.google.com/file/d/1tZ6YT64_kP7jpTm2IfNXc0p2C508lUc-/view?usp=drivesdk
+- batch 020 cn1800-batch-020-part2.zip 269798 byte SHA-256 ab73262d6a299dceb01fe08474431d11a1cbd3e5452872f1477da87f70076487 https://drive.google.com/file/d/1qlCIi5kkA4b1FoqrX3G7Uj53n-xjYAx6/view?usp=drivesdk
+- batch 021 cn1800-batch-021.zip 6311509 byte SHA-256 f8edd7351b2412b97b8ac649e9205293ddfa30d5c6c77a354748ba85ee4bc0a0 https://drive.google.com/file/d/1x2MG4fNdUMAZoMvXZACS9YvYV2DzbwZX/view?usp=drivesdk
+- batch 022 cn1800-batch-022.zip 5439846 byte SHA-256 0cca88613b17cbb332a4ca0287856fd2c6f97472e96b43f40b89bba3c830ddfb https://drive.google.com/file/d/1GyDtK4R4N7ZRdPmG_Ex1J5TyMOpdCI0i/view?usp=drivesdk
+- batch 023 cn1800-batch-023.zip 5310305 byte SHA-256 f72f58d035ed49590d108dac744478d9195c2bef185fb19a023d07b416936948 https://drive.google.com/file/d/1D51FqSnO5gEZZWJwSxQgIFxFQjejfIgU/view?usp=drivesdk
+- batch 024 cn1800-batch-024.zip 5283790 byte SHA-256 f828ec112a719977c4b87fc1fbd24b065b100693ba0528811f1d9054523dd1d5 https://drive.google.com/file/d/1wBt_ExfQi0Nf73qrUVljBmhosWVOJI-A/view?usp=drivesdk
+- batch 025 cn1800-batch-025.zip 4709540 byte SHA-256 74715df7afadf98db2fb591b53d2063b3f9f176c3d2c7cf53beb9f584fa29b66 https://drive.google.com/file/d/1OM0aygW77A_Fh36tV5Pscq8QlY41Np7v/view?usp=drivesdk
+- batch 026 cn1800-batch-026.zip 5760236 byte SHA-256 f8fa887d07a51abef107330ffd73d0edc95da8380d784e5428e5df3966775240 https://drive.google.com/file/d/1_nLo1uHg5hil3xMM3shx8HrmWTwha0Fi/view?usp=drivesdk
+- batch 027 cn1800-batch-027.zip 5496819 byte SHA-256 cfef86faf25add08b28ea4b48bb87b0ec32ea5e73da5caf858fa0c41975ea90a https://drive.google.com/file/d/1G_w5b0Z2cH7EYUtJARBd0c8_t0yx3b8g/view?usp=drivesdk
+- batch 028 cn1800-batch-028.zip 5039878 byte SHA-256 ba443738ee086cdd34c3f8ad1348c7c95068c54844bc7513a1ca03dc2f726b82 https://drive.google.com/file/d/1bGtG9fan_w9N5p5nn5lyPgvpIWg8liOn/view?usp=drivesdk
+- batch 029 cn1800-batch-029.zip 5532138 byte SHA-256 9dff4734aa6bacaeee61d22edb9ce8bc8a2d5f93b8f2d89bc4d785eec13171bd https://drive.google.com/file/d/1LvvJ5wVs2BG1hmYyoblZZ8PCn2ZWXTDu/view?usp=drivesdk
+- batch 030 cn1800-batch-030.zip 5558324 byte SHA-256 aba8e82559d8c8d2d4aa453a82a5610428962b27ead5c9c68237a15ad1abd27a https://drive.google.com/file/d/1eeOhutu0l0Ic7KkG494nWY9vnxTWUUBn/view?usp=drivesdk
+- batch 031 cn1800-batch-031.zip 5106489 byte SHA-256 be2f986df314730efc965cdec37046f4881e5aaff833b8810c2587adb10ce898 https://drive.google.com/file/d/1GK2gJ8m35ljiMDVWCnyCgbLfR7ZErURf/view?usp=drivesdk
+- batch 032 cn1800-batch-032.zip 5433904 byte SHA-256 aa7479e276c8ecfe48f79558bcf2664d4a783de57460d862baed577ca96fdd73 https://drive.google.com/file/d/1YlLatRMkx4lmakxB-kpd-FxFi7lJ2AfJ/view?usp=drivesdk
+- batch 033 cn1800-batch-033.zip 5266041 byte SHA-256 0b761b2467a02c9a1e399c4dccdeca4ce9e7bf3c40f204914fe9b2ec225457ac https://drive.google.com/file/d/1NhhSrcDoIRDgi36LUUDIcU9p4LAfPY9r/view?usp=drivesdk
+- batch 034 cn1800-batch-034.zip 5186155 byte SHA-256 b753f6d85484bae3f33ce45586e30a065fc4f7525adb878d00452b6f48cffab1 https://drive.google.com/file/d/1-w00s0cBV5JdkGbFfk5xGX15ftMY2vUc/view?usp=drivesdk
+- batch 035 cn1800-batch-035.zip 5868664 byte SHA-256 1725aa38c6b36c47d5fc77d857bf80d1419ba9671b1fd91df9709fbc5300a2cc https://drive.google.com/file/d/19a3HCNClZHXwLwCBaXQ2eLPV_pUuhJqL/view?usp=drivesdk
+- batch 036 cn1800-batch-036.zip 5613283 byte SHA-256 51607e994f6313140cd930356bc2c61344f3f06754627c3248338d3e2ffd1d6c https://drive.google.com/file/d/1AfGz6TdbZhf-hfj59X3Lw5LLCk1XgTdl/view?usp=drivesdk
+- batch 037 cn1800-batch-037.zip 5809637 byte SHA-256 de14689cb4bce4e6bcfc6911973b2ff0460fad010c41b74b370bbd24b821b67c https://drive.google.com/file/d/1i0usuOXtUwHYdR8f-_XBgC3coTsMK6YB/view?usp=drivesdk
+- batch 038 cn1800-batch-038.zip 5716105 byte SHA-256 fb0374777eb343b23d8a4327c16530d4f74e9307cea61fd67c064ae7ae9f4165 https://drive.google.com/file/d/1KNvggcFS2bcH5HMBNtWDppCPxAriFHJ_/view?usp=drivesdk
+- batch 039 cn1800-batch-039.zip 5093281 byte SHA-256 503988905147928bdd28a086c0c8640f5b5a835a5cd848c9d984e398f4da3ffc https://drive.google.com/file/d/1qsytdJqljC5geYhehnVVm7ElIn8RMlx1/view?usp=drivesdk
+- batch 040 cn1800-batch-040.zip 5190871 byte SHA-256 9511c92aa758cd782d9e45d97e63d2005f8bab7f7e2ad9a8cca76167ef67a8b6 https://drive.google.com/file/d/1EaPZHdLdzQUbYV6Zu1YhCoOetBkmm62L/view?usp=drivesdk
+- batch 041 cn1800-batch-041.zip 6198956 byte SHA-256 f170d0428eb8d1884e96db5b5178439134f1f3a3b3b49c1e4e5bb9f682ec1fe9 https://drive.google.com/file/d/19W7Gr1j9hAVurnISxlpovyHmBkm6G_Wh/view?usp=drivesdk
+- batch 042 cn1800-batch-042.zip 5119164 byte SHA-256 ca9c441f8da23a0001b61581376411fc25ef15f6a7808f3b8edc8bceb5056557 https://drive.google.com/file/d/1P1atWvNwz6sqrKEN2386jvJP-E7kSwMr/view?usp=drivesdk
+- batch 043 cn1800-batch-043.zip 5543640 byte SHA-256 8e543596fe87cbf4af1717de67b619abafd338aadcae0e566b27f255529b3a56 https://drive.google.com/file/d/1ItVgsxP3wCwctWqaEzAq4LDD46EgVCQ3/view?usp=drivesdk
+- batch 044 cn1800-batch-044.zip 4989578 byte SHA-256 2ad3a4f9c02377191f11a2de7092ef85ba07f271ee8355fb3e87c4183e47dcd7 https://drive.google.com/file/d/1rlC3_XX3DRta3mXWXxbWyKr_dEwq1-h1/view?usp=drivesdk
+- batch 045 cn1800-batch-045.zip 5288547 byte SHA-256 870793a49bcc066a75136ad9f60f623c26f83741dd45ff42a629dba99154dbfa https://drive.google.com/file/d/1owvjaXlbqLH3bcM2soPslsAt7jDotx8_/view?usp=drivesdk
+- batch 046 cn1800-batch-046.zip 4600052 byte SHA-256 89d7dda8ce9ccfecd4fc5ddf8683ac326cdad4c9ff56a0202e3840ae4b65963c https://drive.google.com/file/d/1dTL294a-npw7kUinO3P8ORNG96CPwKhK/view?usp=drivesdk
+- batch 047 cn1800-batch-047.zip 4242915 byte SHA-256 caac51cef16b634c7f55b6cef7547d8500702bab7a0f9d023ec87e707f62785c https://drive.google.com/file/d/1fkcgv4lJZuMWJZYCggF_6WOPvhLW0E4r/view?usp=drivesdk
+- batch 048 cn1800-batch-048.zip 4221821 byte SHA-256 be2d9724bb9b797180d7cb925bb0c1a53a8505abfee25785c911a90ac6c6e462 https://drive.google.com/file/d/1-K_yRXvCEm3z6k7vV7YQpbcxhw8N65m8/view?usp=drivesdk
+- batch 049 cn1800-batch-049.zip 4675989 byte SHA-256 66be56ad4aa1d6b474ebc69ff0b5c3438853ff95bc142cb7e78d8314522fdff6 https://drive.google.com/file/d/18JlKPE9-HDTkNtvZexXkkPlMpuyNP3P1/view?usp=drivesdk
+- batch 050 cn1800-batch-050.zip 4489453 byte SHA-256 914e642ff89f3b8258cbbffa3677c369c691e6787774d7889bb349738ccd33e1 https://drive.google.com/file/d/1tE70pErR7fDfm6pHxCmR_EulhNk0_Yni/view?usp=drivesdk
+- batch 051 cn1800-batch-051.zip 4361364 byte SHA-256 64a86be852287bddba3ecf9d7055a7d279bcb5452a3ee8bcfcb69ee7c9c4a375 https://drive.google.com/file/d/1RDNQ__tSVjFmd885SX6l5GczcChJl0JZ/view?usp=drivesdk
+- batch 052 cn1800-batch-052.zip 4754053 byte SHA-256 fc7917eac64f6c620ba47f02a1cd44ddd323dac4b73a455073ca0bfc26de9a25 https://drive.google.com/file/d/1bkFlNAFfYp0GuFUjbtXsmH7EpNL72NzO/view?usp=drivesdk
+- batch 053 cn1800-batch-053.zip 4644286 byte SHA-256 9b9b878c08512314994a88d7eda7bf40b20a8d811ed15f90f88965cd1f6caf88 https://drive.google.com/file/d/1705_4FTON7p2GjysI2ilAsWfGX_wZ4sY/view?usp=drivesdk
+- batch 054 cn1800-batch-054.zip 4654278 byte SHA-256 a8a242d83a7171cb86f51f3db2502ce504e23db800b08d62e9800791315c8b39 https://drive.google.com/file/d/1kj19yW5Tj-70jYx521VtiyLBDWXKTIkQ/view?usp=drivesdk
+- batch 055 cn1800-batch-055.zip 4286872 byte SHA-256 c0b79b089efe4ad241c8aa5f77b6913a58b2ba00c2ae2a21430cf42f8a302e87 https://drive.google.com/file/d/13RTNCdRiuOpKI13qfijRFej7QebjdPXg/view?usp=drivesdk
+- batch 056 cn1800-batch-056.zip 4731383 byte SHA-256 02b97eed839147747bb695b0f6f268e52b53452099def02af63858821c90797d https://drive.google.com/file/d/14Zaj-gWY7unDba-n0_TZdozstmxwADF1/view?usp=drivesdk
+- batch 057 cn1800-batch-057.zip 4304332 byte SHA-256 d9706aa58f535f71ad78ebc47d5270024c16f3e958a45ed75cc63d1f1dc5f1d0 https://drive.google.com/file/d/1_HiegA0tAFm_lpFSAa9wWj2v4aNmnwx3/view?usp=drivesdk
+- batch 058 cn1800-batch-058.zip 4894383 byte SHA-256 95b2b08c51aae695e8ac2b95d4c77f559b15197975bc82b1b08914d4ace74b4d https://drive.google.com/file/d/1Jy-YhuT8GfChQzMmJrbeyjoQVcOdFopd/view?usp=drivesdk
+- batch 059 cn1800-batch-059.zip 4875270 byte SHA-256 b20dc3db6d30ed34abd2b4b4d242a68848ec36c0f0565dfc066202223cd69441 https://drive.google.com/file/d/1ldjcnMh5IYvarklSUR7Xhe37f01EFC_z/view?usp=drivesdk
+- batch 060 cn1800-batch-060.zip 5037878 byte SHA-256 2d525d2b51f0dff0731363714639a62340ee4d29feffe5ced229f7dac2008385 https://drive.google.com/file/d/1nAyOgi8yvAV99HxPlQ67naDyqL6zbEAh/view?usp=drivesdk
+- batch 061 cn1800-batch-061.zip 5020466 byte SHA-256 32ab9e0c65382a958f776866254221ab694d5a022dc31ba8a9580c1747e6416d https://drive.google.com/file/d/1D5ks3EX-qO6WNnRTOQYYqKQdMl5HMXIB/view?usp=drivesdk
+- batch 062 cn1800-batch-062.zip 5022027 byte SHA-256 d32dc2435264e1aab21e15eff1f40407781dea7aa295c1fe57f08bd062282cd3 https://drive.google.com/file/d/12O16qColjj-haIa4WgHVn0-awmU7Lg-i/view?usp=drivesdk
+- batch 063 cn1800-batch-063.zip 5231205 byte SHA-256 3e4ee929bcc582db0dd711e65d002421906a68533446f411ab5f682b42bc7c94 https://drive.google.com/file/d/1ISXGm-br24RwzsUjZke_nOS4im9YH25t/view?usp=drivesdk
+- batch 064 cn1800-batch-064.zip 5072515 byte SHA-256 23e1801efa3d3cc9fb9be253ab66179b0fb89cb4eb2b20303f36d9ae48a3b973 https://drive.google.com/file/d/1w8P0YxCzdUKoGJo_MlFM3pQM4uNiTF7w/view?usp=drivesdk
+- batch 065 cn1800-batch-065.zip 4848104 byte SHA-256 56ee7ec5206821814fd398f37a371ae4e106d46f1e162b2da20dc0abf6ed1945 https://drive.google.com/file/d/14FRAxSdGP7M3JufTuwdF2p-7OO9yppaE/view?usp=drivesdk
+- batch 066 cn1800-batch-066.zip 3997813 byte SHA-256 aaf9ed228206567ad83ea29b534c0ac893dcf92c4bb24b3400003c2309499fcc https://drive.google.com/file/d/1Paf1cGCM5MEVa5ZjD9JcOsp6pOPs_B2P/view?usp=drivesdk
+- batch 067 cn1800-batch-067.zip 3571490 byte SHA-256 5caa10d05acc7acb827dcbb498b847e1ab9a0bd04024d36f24347b92b9a7f0df https://drive.google.com/file/d/1xE7z_w2DIO7fA55Dpvd9jHHN90SQTQCI/view?usp=drivesdk
+- batch 068 cn1800-batch-068.zip 3740510 byte SHA-256 0da3da6b6298bc37039bc79465f486f188992ae718fac3528d01aa544624fe47 https://drive.google.com/file/d/1cX_q3AA-eGwIrdAES76uWr1E4ods2AfA/view?usp=drivesdk
+- batch 069 cn1800-batch-069.zip 2781061 byte SHA-256 8b9201937c48480db72b8e9423b2d308d542a2af8d59e700b3d714d8223dd14d https://drive.google.com/file/d/13X-tGgONHUWvSuRXE9yRnKMgXZGHQw5N/view?usp=drivesdk
+- batch 070 cn1800-batch-070.zip 2787261 byte SHA-256 7a08a1f926344a14820c75b3c8b59f62adc707faab5c2b4f74e57b641a6002b6 https://drive.google.com/file/d/1hJqosCnKeZenIMcBG6IBXW54kT7iw4Ee/view?usp=drivesdk
+- batch 071 cn1800-batch-071.zip 2776999 byte SHA-256 b5879aae2a77a43d1b119db0fdb96305789fd50af9583583189258996f9404a0 https://drive.google.com/file/d/1PSDEtHm1zUREAXly9efLTOBMmzZxlVph/view?usp=drivesdk
+- batch 072 cn1800-batch-072.zip 2784970 byte SHA-256 ddeb4414d34f3f565e5f6b82f01661751b1cb7c80c0300f9f3d4a79d855aba03 https://drive.google.com/file/d/1xPrt1N1OYkWMqhoejCy4s9QSMALJBH2Y/view?usp=drivesdk

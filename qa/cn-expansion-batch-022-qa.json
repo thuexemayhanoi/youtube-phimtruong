@@ -1,0 +1,492 @@
+{
+ "batch": 22,
+ "ids": [
+  "CN-EN-036",
+  "CN-EN-037",
+  "CN-EN-038",
+  "CN-EN-039",
+  "CN-EN-040",
+  "CN-EN-041",
+  "CN-EN-042",
+  "CN-EN-043",
+  "CN-EN-044",
+  "CN-EN-045",
+  "CN-EN-046",
+  "CN-EN-047",
+  "CN-EN-048",
+  "CN-EN-049",
+  "CN-EN-050",
+  "CN-EN-051",
+  "CN-EN-052",
+  "CN-EN-053",
+  "CN-EN-054",
+  "CN-EN-055",
+  "CN-EN-056",
+  "CN-EN-057",
+  "CN-EN-058",
+  "CN-EN-059",
+  "CN-EN-060"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-022.zip",
+   "bytes": 5439846,
+   "sha256": "0cca88613b17cbb332a4ca0287856fd2c6f97472e96b43f40b89bba3c830ddfb",
+   "drive_id": "1GyDtK4R4N7ZRdPmG_Ex1J5TyMOpdCI0i",
+   "webViewLink": "https://drive.google.com/file/d/1GyDtK4R4N7ZRdPmG_Ex1J5TyMOpdCI0i/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-EN-036",
+   "name": "Đỉnh núi tuyết mây ngũ sắc xa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Snow peak above cloud sea, distant five-colored clouds, tiny pavilion, dawn light",
+   "notes": "Opened and viewed; photoreal, no people/text, early light and distant iridescent clouds clear.",
+   "file": "assets/cn-expansion/CN-EN-036.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-037",
+   "name": "Trạm dịch biên ải mây ngũ sắc xa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Frontier relay station backstage feel: stables, carts, hay, trough, banners without lettering, distant iridescent clouds",
+   "notes": "Opened and viewed; rich lived-in detail, no readable text/watermark; iridescent cloud band fairly prominent but distant.",
+   "file": "assets/cn-expansion/CN-EN-037.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-038",
+   "name": "Hang động thần thú tuyết đầu mùa bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Close detail divine-beast cave mouth, frost stone guardian relief, icicles, early snow, warm glow inside",
+   "notes": "Opened and viewed; sharp foreground detail, no people/text/watermark, cold/warm contrast strong.",
+   "file": "assets/cn-expansion/CN-EN-038.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-039",
+   "name": "Lò rèn binh khí sương sớm mờ ảo bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ancient weapon forge at misty dawn, glowing forge, bellows, anvil, weapon racks, quench trough, foggy river mountains beyond doorway",
+   "notes": "No people/text/watermark; strong depth, warm-cool contrast, archival plate mood; minor tool clutter acceptable.",
+   "file": "assets/cn-expansion/CN-EN-039.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-040",
+   "name": "Cầu đá cổ hoàng hôn đỏ rực bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ancient arched stone bridge at blazing red sunset, carved balustrades, stone lanterns/lion, pagoda, boats, crimson reflection",
+   "notes": "No people/text/watermark; premium epic sunset, saturated but cinematic, excellent depth.",
+   "file": "assets/cn-expansion/CN-EN-040.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-041",
+   "name": "Tửu lâu ven sông sương sớm mờ ảo bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Riverside tavern inn at misty dawn, lanterns, wine jars, dock and boats, bamboo, foggy karst river",
+   "notes": "No people/text/watermark; on-location realism, warm lantern vs blue dawn, excellent reuse.",
+   "file": "assets/cn-expansion/CN-EN-041.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-042",
+   "name": "Am tự trên núi tuyết đầu mùa bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple in first snow at sunset, snow roof/icicles, pines, lantern glow, sea of clouds, footprints",
+   "notes": "No people/text/watermark; serene sunset snow, strong foreground framing and depth.",
+   "file": "assets/cn-expansion/CN-EN-042.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-043",
+   "name": "Vườn đào tiên cảnh gió cuốn cánh hoa bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Peach blossom celestial garden, everyday daylight, petals in wind, pavilion, waterfalls",
+   "notes": "No people/text/watermark; deep layered depth; petals airborne and carpeting path.",
+   "file": "assets/cn-expansion/CN-EN-043.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-044",
+   "name": "Vườn đào tiên cảnh gió cuốn cánh hoa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Peach blossom garden in rainy season, wet petals, pond ripples, rain from pavilion eaves",
+   "notes": "Rain/mist/wet reflections clear; no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-044.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-045",
+   "name": "Lò rèn binh khí hoàng hôn đỏ rực bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Ancient weapon forge at blazing red sunset, glowing forge, anvil, sword/spear racks, quench trough",
+   "notes": "Forge glow + crimson sunset strong; no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-045.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-046",
+   "name": "Cổng thành cổ đèn lồng lễ hội bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Ancient city gate tower, lantern festival at dusk, blank red/gold lanterns, stone street",
+   "notes": "Lanterns blank, banners plain, no readable text/watermark; tiny distant figures only.",
+   "file": "assets/cn-expansion/CN-EN-046.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-047",
+   "name": "Đỉnh núi tuyết đèn lồng lễ hội bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Snowy mountain summit terrace at dusk, red/amber festival lantern strings, pavilion, sea of clouds, stone steps",
+   "notes": "No people/text/watermark; lanterns blank; strong depth, warm-cool contrast, architecture plausible.",
+   "file": "assets/cn-expansion/CN-EN-047.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-048",
+   "name": "Tửu lâu ven sông tuyết đầu mùa bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Riverside wooden tavern in first snow, festival red lanterns, snow-covered boats, river reflections, blue hour",
+   "notes": "No people/text/watermark; signboards blank; reflections and snow detail coherent.",
+   "file": "assets/cn-expansion/CN-EN-048.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-049",
+   "name": "Am tự trên núi mưa phùn tháng ba bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Premium mountain temple hermitage in March drizzle, wet tile roofs, peach blossom, bamboo, misty peaks, stone courtyard",
+   "notes": "No people/text/watermark; rain, puddle reflections and blossom detail coherent; high reuse.",
+   "file": "assets/cn-expansion/CN-EN-049.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-050",
+   "name": "Tửu lâu ven sông sương sớm mờ ảo bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Minimalist riverside tavern at dawn in mist, single boat, calm mirror water, pastel sky, negative space",
+   "notes": "No people/text/watermark; blank signboard; serene minimalist composition as named.",
+   "file": "assets/cn-expansion/CN-EN-050.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-051",
+   "name": "Cổng thành cổ ánh trăng rằm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ancient stone city gate three-quarter angle under full moon, lanterns, misty moat and mountains",
+   "notes": "Opened and inspected: photoreal cinematic, no people/text/watermark, coherent architecture, strong moonlight/lantern contrast.",
+   "file": "assets/cn-expansion/CN-EN-051.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-052",
+   "name": "Thung lũng hoa mơ sương sớm mờ ảo bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Close plum blossom branches with dew over misty dawn valley, stone path and stream",
+   "notes": "Opened and inspected: detailed foreground blossoms, layered mist valley, dawn light, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-052.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-053",
+   "name": "Bến đò sương sớm tuyết đầu mùa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Snowy ferry dock and covered wooden boat at misty winter dawn, pavilion lantern",
+   "notes": "Opened and inspected: realistic snow/wood/water, coherent boat and pier, cold dawn with warm lantern, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-053.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-054",
+   "name": "Phố đèn lồng sương sớm mờ ảo bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Backstage lantern street at dawn mist, bamboo scaffolding, spare lanterns and prop crates, wet stone reflections",
+   "notes": "Opened and inspected: backstage elements clear without modern equipment, lantern depth and reflections strong, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-054.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-055",
+   "name": "Trạm dịch biên ải mây ngũ sắc xa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Winter frontier relay station, snow roofs, stable horses, red lanterns, five-colored clouds over mountain fortress",
+   "notes": "Opened/inspected: winter relay station clear, five-colored cloud swirl prominent, horses anatomy ok, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-055.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-056",
+   "name": "Cầu đá cổ mây ngũ sắc xa bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Premium ancient carved stone arch bridge, stone lanterns, pavilion, five-colored clouds reflected in river",
+   "notes": "Opened/inspected: ornate premium bridge, cloud colors in sky+water reflection, deep misty gorge, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-056.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-057",
+   "name": "Phố đèn lồng sương sớm mờ ảo bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Lantern street dawn mist three-quarter diagonal view, wet stone reflections, timber shop houses",
+   "notes": "Opened/inspected: three-quarter diagonal composition, dawn mist and lantern reflections strong, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-057.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-058",
+   "name": "Thư viện môn phái gió cuốn cánh hoa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Sect library hall, towering scroll shelves, morning god rays, wind-blown pink petals",
+   "notes": "Opened/inspected: early morning light beams clear, petals swirling, multi-level library depth, no people/readable text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-058.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-059",
+   "name": "Cung điện hoàng thành mưa phùn tháng ba bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Imperial palace late night fine drizzle, wet courtyard lantern reflections",
+   "notes": "Photorealistic cinematic EN, no people/text/watermark/logo; visually QA checked",
+   "file": "assets/cn-expansion/CN-EN-059.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-060",
+   "name": "Am tự trên núi gió cuốn cánh hoa bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.1,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage daylight wind-blown petals",
+   "notes": "Photorealistic cinematic EN, no people/text/watermark/logo; visually QA checked",
+   "file": "assets/cn-expansion/CN-EN-060.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

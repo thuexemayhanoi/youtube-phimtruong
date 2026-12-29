@@ -1,0 +1,492 @@
+{
+ "batch": 26,
+ "ids": [
+  "CN-EN-136",
+  "CN-EN-137",
+  "CN-EN-138",
+  "CN-EN-139",
+  "CN-EN-140",
+  "CN-EN-141",
+  "CN-EN-142",
+  "CN-EN-143",
+  "CN-EN-144",
+  "CN-EN-145",
+  "CN-EN-146",
+  "CN-EN-147",
+  "CN-EN-148",
+  "CN-EN-149",
+  "CN-EN-150",
+  "CN-EN-151",
+  "CN-EN-152",
+  "CN-EN-153",
+  "CN-EN-154",
+  "CN-EN-155",
+  "CN-EN-156",
+  "CN-EN-157",
+  "CN-EN-158",
+  "CN-EN-159",
+  "CN-EN-160"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-026.zip",
+   "bytes": 5760236,
+   "sha256": "f8fa887d07a51abef107330ffd73d0edc95da8380d784e5428e5df3966775240",
+   "drive_id": "1_nLo1uHg5hil3xMM3shx8HrmWTwha0Fi",
+   "webViewLink": "https://drive.google.com/file/d/1_nLo1uHg5hil3xMM3shx8HrmWTwha0Fi/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-EN-136",
+   "name": "Am tự trên núi đèn lồng lễ hội bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple festival lanterns at dawn sunrise, mist peaks, wet courtyard, no people",
+   "notes": "Photorealistic, dawn variant clear, no readable text/watermark",
+   "file": "assets/cn-expansion/CN-EN-136.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-137",
+   "name": "Bí cảnh rừng trúc mưa phùn tháng ba bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Winter drizzle bamboo forest, wet stone path, stream bridge stone lantern frost mist, no people",
+   "notes": "Photorealistic, winter drizzle clear, no text/watermark",
+   "file": "assets/cn-expansion/CN-EN-137.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-138",
+   "name": "Thung lũng hoa mơ hoàng hôn đỏ rực bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "Plum blossom valley red early light, stream pavilion bridge petals mist, no people",
+   "notes": "Photorealistic, saturated red dawn per name, no text/watermark",
+   "file": "assets/cn-expansion/CN-EN-138.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-139",
+   "name": "Cầu đá cổ ánh trăng rằm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Ancient arched stone bridge over misty river under huge full moon, willows, distant pagoda and mountains, no people",
+   "notes": "Excellent depth and moonlight reflection; no text/watermark; anatomy N/A for environment scored on structural plausibility.",
+   "file": "assets/cn-expansion/CN-EN-139.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-140",
+   "name": "Cung điện hoàng thành đèn lồng lễ hội bản thường nhật",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "Imperial palace courtyard at dusk, red walls, golden roofs, rows of festival lanterns, pine planters, wet stone reflections, no people",
+   "notes": "Strong depth/lighting; tiny illegible decorative glyph-like mark on one lantern, no readable text; anatomy N/A structural.",
+   "file": "assets/cn-expansion/CN-EN-140.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-141",
+   "name": "Am tự trên núi ánh trăng rằm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Stone-timber mountain hermitage temple on pine ledge under full moon, candlelit lattice windows, sea of clouds, stone steps, no people",
+   "notes": "Excellent on-location realism and contrast; no text/watermark; anatomy N/A structural.",
+   "file": "assets/cn-expansion/CN-EN-141.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-142",
+   "name": "Trạm dịch biên ải sương sớm mờ ảo bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Frontier courier relay station late night in ethereal mist, rammed-earth/timber building, cart, well, lanterns, watchtower and frontier wall, no people",
+   "notes": "Excellent mist/night atmosphere matching late-night variant; no text/watermark; anatomy N/A structural.",
+   "file": "assets/cn-expansion/CN-EN-142.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-143",
+   "name": "Đỉnh núi tuyết đèn lồng lễ hội bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Snowy mountain summit dawn, festival lanterns, pavilion terraces, cloud sea, no people/text",
+   "notes": "Photoreal cinematic, strong depth, lantern glow on snow, early light matches variant; no readable text/watermark",
+   "file": "assets/cn-expansion/CN-EN-143.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-144",
+   "name": "Vườn đào tiên cảnh sương sớm mờ ảo bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist peach blossom garden, dawn mist, pond, stone path, no people/text",
+   "notes": "Serene minimal negative space, misty depth, petals on water; no text/watermark",
+   "file": "assets/cn-expansion/CN-EN-144.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-145",
+   "name": "Vườn đào tiên cảnh hoàng hôn đỏ rực bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "Peach garden vivid red dawn glow, stone bridge, stream reflection, pavilion, no people/text",
+   "notes": "Fiery red sky matches name, saturated cinematic; no text/watermark",
+   "file": "assets/cn-expansion/CN-EN-145.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-146",
+   "name": "Bến đò sương sớm mây ngũ sắc xa bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist ferry dock dawn mist, empty wooden boat, distant iridescent five-color clouds, no people/text",
+   "notes": "Quiet minimal, distant colored clouds visible, reflections; no text/watermark",
+   "file": "assets/cn-expansion/CN-EN-146.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-147",
+   "name": "Tửu lâu ven sông gió cuốn cánh hoa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Riverside ancient Chinese tavern, wind-blown pink petals, boats, willows, karst mountains, subtle practical set scaffolding/platform at edges, golden light, no people/text",
+   "notes": "No text/watermark/logo; blank banners; behind-the-scenes scaffolding subtle left edge and wooden platform foreground; anatomy N/A scored for architecture coherence.",
+   "file": "assets/cn-expansion/CN-EN-147.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-148",
+   "name": "Am tự trên núi gió cuốn cánh hoa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple above sea of mist, wind-blown pink petals, bell pavilion, stone path, pines, subtle set scaffolding right side, morning light, no people/text",
+   "notes": "No text/watermark/logo/calligraphy; scaffolding clearly marks behind-the-scenes variant without modern equipment.",
+   "file": "assets/cn-expansion/CN-EN-148.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-149",
+   "name": "Cầu đá cổ mưa phùn tháng ba bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Ancient arched stone bridge in March drizzle, wet steps, willows, peach blossom, boat, misty old town, bamboo set scaffolding/platform under bridge, no people/text",
+   "notes": "No text/watermark/logo; carved motifs abstract only; scaffolding marks behind-the-scenes variant.",
+   "file": "assets/cn-expansion/CN-EN-149.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-150",
+   "name": "Am tự trên núi mây ngũ sắc xa bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Close-detail foreground roof tiles/lattice/stone lantern framing mountain hermitage on ridge, distant luminous five-colour clouds over sea of mist at dawn, no people/text",
+   "notes": "No text/watermark/logo; five-colour clouds distant as named; foreground close detail sharp.",
+   "file": "assets/cn-expansion/CN-EN-150.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-151",
+   "name": "Am tự trên núi mây ngũ sắc xa bản hoàng hôn",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple above five-colored cloud sea at sunset, photorealistic cinematic 16:9",
+   "notes": "No text/watermark; tiny distant figure only; vivid ngũ sắc clouds, deep depth",
+   "file": "assets/cn-expansion/CN-EN-151.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-152",
+   "name": "Cầu đá cổ mây ngũ sắc xa bản mùa đông",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Ancient snow-covered stone arch bridge over gorge with five-colored clouds in winter",
+   "notes": "No people/text/watermark; snow, icicles, ngũ sắc mist clear",
+   "file": "assets/cn-expansion/CN-EN-152.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-153",
+   "name": "Am tự trên núi đèn lồng lễ hội bản hoàng hôn",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple with festival lanterns at sunset",
+   "notes": "No text/watermark; blank red banners, lantern festival clear, dusk light",
+   "file": "assets/cn-expansion/CN-EN-153.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-154",
+   "name": "Chợ đêm giang hồ mưa phùn tháng ba bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Jianghu night market backstage alley in March drizzle, lanterns, peach petals, wet stone",
+   "notes": "No text/watermark; distant umbrella silhouettes only; scaffolding/crates give backstage feel",
+   "file": "assets/cn-expansion/CN-EN-154.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-155",
+   "name": "Vườn đào tiên cảnh hoàng hôn đỏ rực bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic celestial peach-blossom garden close detailed view, fiery red sunset, gnarled peach trees foreground, stone path/lanterns, misty mountains pagoda, no people/text",
+   "notes": "No people/text/watermark; strong foreground detail, depth, red sunset as named.",
+   "file": "assets/cn-expansion/CN-EN-155.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-156",
+   "name": "Bí cảnh rừng trúc gió cuốn cánh hoa bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic secret-realm bamboo forest restored version, wind-swept pink petals, stone steps/steles blank, pavilion, arched bridge misty stream, no people/text",
+   "notes": "No people/readable text/watermark; petals wind clear, restored stonework.",
+   "file": "assets/cn-expansion/CN-EN-156.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-157",
+   "name": "Am tự trên núi hoàng hôn đỏ rực bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic mountain hermitage temple fiery red sunset, cliff courtyard, bell pavilion, stone stairway sea of clouds, no people/text",
+   "notes": "No people/text/watermark; sunset dominant, architecture coherent.",
+   "file": "assets/cn-expansion/CN-EN-157.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-158",
+   "name": "Cổng thành cổ đèn lồng lễ hội bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient city gate festival lanterns backstage version, scaffolding/ladders/crates/spare lanterns/film lights at edges, dusk, no readable text",
+   "notes": "No readable text/watermark; backstage elements clear, lantern gate centered.",
+   "file": "assets/cn-expansion/CN-EN-158.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-159",
+   "name": "Cổng thành cổ mây ngũ sắc xa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ancient city gate in rainy season, wet causeway/moat, stone lanterns, plain banners, distant five-colored iridescent clouds through rain haze, no people/text.",
+   "notes": "Opened and inspected: gate tower, wet reflections and rain clear; iridescent five-color cloud band distant left; banners blank, no text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-159.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-160",
+   "name": "Đỉnh núi tuyết mưa phùn tháng ba bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8.5,
+    "camera_light": 8.5,
+    "reuse": 8.5
+   },
+   "qa_total": 8.75,
+   "status": "PASS",
+   "prompt_summary": "Snowy summit pavilion in March drizzle, melting snow, plum blossom, pines; behind-the-scenes bamboo scaffolding, spare tiles, crates, rope at edges, no people/text.",
+   "notes": "Opened and inspected: drizzle/wet snow and early plum blossom clear, backstage rigging/props match variant without modern gear; no text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-160.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "batch": 45,
+ "ids": [
+  "CN-PR-361",
+  "CN-PR-362",
+  "CN-PR-363",
+  "CN-PR-364",
+  "CN-PR-365",
+  "CN-PR-366",
+  "CN-PR-367",
+  "CN-PR-368",
+  "CN-PR-369",
+  "CN-PR-370",
+  "CN-PR-371",
+  "CN-PR-372",
+  "CN-PR-373",
+  "CN-PR-374",
+  "CN-PR-375",
+  "CN-PR-376",
+  "CN-PR-377",
+  "CN-PR-378",
+  "CN-PR-379",
+  "CN-PR-380",
+  "CN-MO-041",
+  "CN-MO-042",
+  "CN-MO-043",
+  "CN-MO-044",
+  "CN-MO-045"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-045.zip",
+   "bytes": 5288547,
+   "sha256": "870793a49bcc066a75136ad9f60f623c26f83741dd45ff42a629dba99154dbfa",
+   "drive_id": "1owvjaXlbqLH3bcM2soPslsAt7jDotx8_",
+   "webViewLink": "https://drive.google.com/file/d/1owvjaXlbqLH3bcM2soPslsAt7jDotx8_/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "CN-PR-361": {
+   "transparent": 0.522,
+   "opaque": 0.092,
+   "bytes": 109052,
+   "ok": true
+  },
+  "CN-PR-362": {
+   "transparent": 0.654,
+   "opaque": 0.323,
+   "bytes": 80056,
+   "ok": true
+  },
+  "CN-PR-363": {
+   "transparent": 0.748,
+   "opaque": 0.223,
+   "bytes": 89942,
+   "ok": true
+  },
+  "CN-PR-364": {
+   "transparent": 0.727,
+   "opaque": 0.251,
+   "bytes": 85874,
+   "ok": true
+  },
+  "CN-PR-365": {
+   "transparent": 0.879,
+   "opaque": 0.106,
+   "bytes": 35598,
+   "ok": true
+  },
+  "CN-PR-366": {
+   "transparent": 0.888,
+   "opaque": 0.047,
+   "bytes": 47468,
+   "ok": false
+  },
+  "CN-PR-367": {
+   "transparent": 0.386,
+   "opaque": 0.181,
+   "bytes": 173430,
+   "ok": true
+  },
+  "CN-PR-368": {
+   "transparent": 0.735,
+   "opaque": 0.238,
+   "bytes": 99010,
+   "ok": true
+  },
+  "CN-PR-369": {
+   "transparent": 0.735,
+   "opaque": 0.242,
+   "bytes": 81748,
+   "ok": true
+  },
+  "CN-PR-370": {
+   "transparent": 0.518,
+   "opaque": 0.424,
+   "bytes": 155532,
+   "ok": true
+  },
+  "CN-PR-371": {
+   "transparent": 0.74,
+   "opaque": 0.228,
+   "bytes": 49032,
+   "ok": true
+  },
+  "CN-PR-372": {
+   "transparent": 0.704,
+   "opaque": 0.131,
+   "bytes": 97162,
+   "ok": true
+  },
+  "CN-PR-373": {
+   "transparent": 0.416,
+   "opaque": 0.278,
+   "bytes": 212712,
+   "ok": true
+  },
+  "CN-PR-374": {
+   "transparent": 0.799,
+   "opaque": 0.096,
+   "bytes": 72638,
+   "ok": true
+  },
+  "CN-PR-375": {
+   "transparent": 0.813,
+   "opaque": 0.118,
+   "bytes": 82394,
+   "ok": true
+  },
+  "CN-PR-376": {
+   "transparent": 0.904,
+   "opaque": 0.079,
+   "bytes": 31896,
+   "ok": true
+  },
+  "CN-PR-377": {
+   "transparent": 0.835,
+   "opaque": 0.148,
+   "bytes": 49570,
+   "ok": true
+  },
+  "CN-PR-378": {
+   "transparent": 0.649,
+   "opaque": 0.225,
+   "bytes": 82146,
+   "ok": true
+  },
+  "CN-PR-379": {
+   "transparent": 0.369,
+   "opaque": 0.519,
+   "bytes": 179264,
+   "ok": true
+  },
+  "CN-PR-380": {
+   "transparent": 0.491,
+   "opaque": 0.394,
+   "bytes": 154518,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "CN-PR-361",
+   "name": "Mặt nạ lễ hội lụa trắng tuyết bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel snow-white silk festival half-mask prototype, silver cloud/plum embroidery, pearl trim, silk ties; front/three-quarter/close-up, no text",
+   "notes": "No text/watermark/people; prototype stitching visible; consistent mask.",
+   "file": "assets/cn-expansion/CN-PR-361.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-362",
+   "name": "Đèn lồng giấy vải lanh nhuộm chàm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel indigo-dyed linen paper field lantern, bamboo ribs, wood caps, hemp cord, warm glow; front/three-quarter/close-up, no text",
+   "notes": "No text/watermark; linen weave, weathered scuffs and glow clear; consistent.",
+   "file": "assets/cn-expansion/CN-PR-362.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-363",
+   "name": "Dây thừng leo núi da hươu mềm bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel restored soft deerskin braided climbing rope coil, darker leather whipping splice, bronze hook, wood toggle; front/three-quarter/close-up, no text",
+   "notes": "No text/watermark/modern gear; deerskin grain and restored whipping clear; consistent.",
+   "file": "assets/cn-expansion/CN-PR-363.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-364",
+   "name": "Quạt xếp ngọc vải gai thô nâu bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 8.5
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "3-panel jade folding fan, brown coarse hemp leaf, backstage worn matte, neutral studio, no text",
+   "notes": "Left panel slightly cropped at edge; jade/hemp texture strong, consistent.",
+   "file": "assets/cn-expansion/CN-PR-364.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-365",
+   "name": "Chuông đồng nhỏ lụa trắng tuyết bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel small aged bronze bell, snow-white silk cord/tassel, backstage, neutral studio, no text",
+   "notes": "Excellent patina and silk; clapper visible middle panel.",
+   "file": "assets/cn-expansion/CN-PR-365.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-366",
+   "name": "Sáo ngọc satin đỏ thẫm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 8.5
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel celadon jade flute, deep crimson satin wrap/tassel, trial version, neutral studio, no text",
+   "notes": "Jade grain and satin sheen clear; finger holes consistent.",
+   "file": "assets/cn-expansion/CN-PR-366.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-367",
+   "name": "Sáo ngọc vải lanh nhuộm chàm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 8.5
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel celadon jade flute, indigo-dyed linen wrap/tassel, rainy droplets damp linen, neutral studio, no text",
+   "notes": "Rain droplets and indigo linen weave strong; consistent.",
+   "file": "assets/cn-expansion/CN-PR-367.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-368",
+   "name": "Dây thừng leo núi vải gai thô nâu bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9.0,
+    "detail": 9.0,
+    "anatomy": 9.0,
+    "consistency": 9.0,
+    "camera_light": 9.0,
+    "reuse": 9.0
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Brown rough hemp climbing rope coil, 3 panels front/three-quarter/fiber close-up",
+   "notes": "Consistent coil and loop across panels; excellent fiber detail; no text.",
+   "file": "assets/cn-expansion/CN-PR-368.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-369",
+   "name": "Lò luyện đan nhỏ vải bố xám bản mùa đông",
+   "qa_axes": {
+    "realism": 9.0,
+    "detail": 9.0,
+    "anatomy": 9.0,
+    "consistency": 9.0,
+    "camera_light": 9.0,
+    "reuse": 9.0
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Small bronze alchemy furnace wrapped in gray linen, winter frost, 3 panels",
+   "notes": "Consistent furnace, gray linen wrap and frost; ember vent detail; no text.",
+   "file": "assets/cn-expansion/CN-PR-369.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-370",
+   "name": "Chuông đồng nhỏ satin đỏ thẫm bản lễ hội",
+   "qa_axes": {
+    "realism": 9.0,
+    "detail": 9.0,
+    "anatomy": 9.0,
+    "consistency": 9.0,
+    "camera_light": 9.0,
+    "reuse": 9.0
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Small bronze festival bell with deep crimson satin ribbon/tassel, 3 panels",
+   "notes": "Consistent bell and crimson satin; engraved cloud detail; no text.",
+   "file": "assets/cn-expansion/CN-PR-370.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-371",
+   "name": "Hộp gỗ đựng bí kíp lụa tím khói bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9.0,
+    "detail": 9.0,
+    "anatomy": 9.0,
+    "consistency": 9.0,
+    "camera_light": 9.0,
+    "reuse": 9.0
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Dark wooden secret-manual box, brass fittings, smoky violet silk, dusk light, 3 panels",
+   "notes": "Consistent box/silk/latch; blank scroll no writing; warm dusk light; no text.",
+   "file": "assets/cn-expansion/CN-PR-371.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-372",
+   "name": "Trâm cài tóc ngọc lụa tím khói bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.9,
+   "status": "PASS",
+   "prompt_summary": "3-panel celadon jade cloud-scroll hairpin, smoky purple silk cord/ribbon tassel, amethyst bead, macro detail panel, neutral studio, no text",
+   "notes": "Jade translucency and silk weave excellent; identical prop across front/3-4/macro panels; no text.",
+   "file": "assets/cn-expansion/CN-PR-372.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-373",
+   "name": "Túi gấm đựng thuốc da hươu mềm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.9,
+   "status": "PASS",
+   "prompt_summary": "3-panel soft tan deerskin drawstring medicine pouch, sage-gold brocade front panel, braided cord wooden beads, brass belt ring, macro detail, neutral studio, no text",
+   "notes": "Suede grain, brocade weave and stitching excellent; consistent across panels; no text.",
+   "file": "assets/cn-expansion/CN-PR-373.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-374",
+   "name": "Cổ cầm bảy dây satin đỏ thẫm bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8.5,
+    "anatomy": 8,
+    "consistency": 8.5,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.6,
+   "status": "PASS",
+   "prompt_summary": "3-panel seven-string guqin dark lacquered wood, pale silk strings, shell inlay markers, tuning pegs, deep dark-red satin sash/tassel, macro detail, neutral studio, no text",
+   "notes": "Full instrument front panel; middle 3/4 crops far end slightly; macro strings/pegs/satin strong; no text/calligraphy.",
+   "file": "assets/cn-expansion/CN-PR-374.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-375",
+   "name": "Trâm cài tóc ngọc gấm thêu chỉ vàng bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.9,
+   "status": "PASS",
+   "prompt_summary": "3-panel deep green jade crescent-moon cloud hairpin, midnight-blue brocade gold-thread floral embroidery, pearl bead, dark low-key late-night studio warm rim light, macro detail, no text",
+   "notes": "Gold embroidery and jade translucency excellent under night lighting; middle panel tip touches frame edge; no text.",
+   "file": "assets/cn-expansion/CN-PR-375.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-376",
+   "name": "Cổ cầm bảy dây satin đỏ thẫm bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.5,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: cổ cầm 7 dây gỗ tối, satin đỏ thẫm + tua rua, thông/sương mùa đông; chính diện/3-4/cận chi tiết, nền studio xám ấm, không text",
+   "notes": "Không text/watermark; panel trái đàn chạm mép phải nhưng vẫn đọc rõ toàn thân/dây/satin; vật liệu gỗ-ngọc trai-satin thật, nhất quán 3 panel",
+   "file": "assets/cn-expansion/CN-PR-376.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-377",
+   "name": "Sáo ngọc vải lanh nhuộm chàm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: sáo ngọc celadon lỗ bấm tròn, quấn/dây/tua vải lanh nhuộm chàm sờn hiện trường, hạt gỗ; chính diện/3-4 trên vải chàm/cận lỗ sáo+vải, không text",
+   "notes": "Không text/watermark; ngọc vân sữa và sợi lanh chàm rõ, nhất quán 3 panel, cấu trúc sáo hợp lý",
+   "file": "assets/cn-expansion/CN-PR-377.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-378",
+   "name": "Quạt xếp ngọc lụa xanh ngọc bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: quạt xếp nan ngọc celadon, mặt lụa xanh ngọc trơn không họa tiết/chữ, tua lụa, túi lanh lưu trữ; mở chính diện/3-4/cận trục đồng+nan ngọc, không text",
+   "notes": "Không text/thư pháp/watermark; panel trái mép quạt chạm biên nhưng cấu trúc nan-lụa rõ; ngọc/lụa nhất quán 3 panel",
+   "file": "assets/cn-expansion/CN-PR-378.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-379",
+   "name": "Ấn tín môn phái vải lanh nhuộm chàm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "PR 3 panel: ấn đồng patina núm long quy, mặt ấn họa tiết xoắn hình học trừu tượng không chữ, đĩa mực đỏ, vải/túi lanh nhuộm chàm lưu trữ; chính diện/lộ mặt ấn/cận núm ấn, không text",
+   "notes": "Không text/chữ triện đọc được/watermark; đồng patina và sợi lanh chàm rõ, nhất quán 3 panel",
+   "file": "assets/cn-expansion/CN-PR-379.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-380",
+   "name": "Lò luyện đan nhỏ lụa trắng tuyết bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Small xianxia alchemy furnace, snow-white silk drape/knot, frosted pale bronze, winter, 3 panels front/three-quarter/close-up detail, neutral studio",
+   "notes": "3 panel exact, same furnace/silk/frost across panels, real bronze and silk weave, glowing fire mouth; no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-380.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-MO-041",
+   "name": "Cưỡi ngựa qua cầu đá chợ đêm giang hồ bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ kiếm khách áo choàng teal cưỡi ngựa nâu qua cầu đá chợ đêm mưa: chân cầu/giữa cầu tung nước/cuối cầu ngoái lại, đèn lồng ấm vs mưa xanh.",
+   "notes": "Cùng người/ngựa/trang phục 3 panel, hành động rõ, không text. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-041.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start bridge foot, mid trot splash, end look back",
+    "prompt": "Swordswoman in teal rain cloak rides chestnut horse across wet stone bridge at rainy jianghu night market, lantern reflections, cloak flowing, rain",
+    "camera": "tracking side dolly then rear 3/4, 35mm",
+    "lighting": "warm lantern practicals vs blue rainy night",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-042",
+   "name": "Châm cứu cứu người bí cảnh rừng trúc bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych lão y sư châm cứu kiếm khách bị thương trên chiếu tre rừng trúc: bắt mạch/cận kim châm/tỉnh lại.",
+   "notes": "Tay/kim rõ panel giữa, cùng nhân vật, không text. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-042.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "pulse check, needle insertion close-up, patient wakes",
+    "prompt": "Elderly physician acupuncture rescue of wounded swordsman on bamboo mat in misty bamboo forest, careful needle insertion, patient opens eyes",
+    "camera": "wide to macro insert then medium, slow push-in",
+    "lighting": "dappled natural bamboo forest light, mist",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-043",
+   "name": "Cưỡi ngựa qua cầu đá cổng thành cổ bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych hậu trường: diễn viên đen-đỏ cưỡi ngựa đen qua cầu đá cổng thành, crane/reflector/crew hiện rõ, chờ/phi/qua cổng giơ tay.",
+   "notes": "Đúng bản hậu trường, cùng người/ngựa, không text đọc được. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-043.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "waiting with handler, gallop bridge, pass gate arch arm raised",
+    "prompt": "Behind scenes wuxia shoot, actor in black crimson rides black horse across stone bridge through ancient city gate, crane and crew visible",
+    "camera": "crane tracking wide, golden hour",
+    "lighting": "golden hour sun plus reflector",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-044",
+   "name": "Leo vách đá bí cảnh bí cảnh rừng trúc bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ leo vách đá rêu cạnh rừng trúc ánh sáng sớm: chân vách/giữa vách với tay/gần đỉnh nhìn thung lũng sương.",
+   "notes": "Cùng người/trang phục/kiếm sau lưng, tiến trình leo rõ, không text. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-044.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "cliff base grip, mid reach, top ledge sunrise",
+    "prompt": "Woman in white sage hanfu climbs mossy cliff beside bamboo hidden realm at sunrise, reaching handholds, misty valley below",
+    "camera": "side tracking rising crane reveal",
+    "lighting": "early golden sunrise rim light, mist",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-045",
+   "name": "Cưỡi ngựa qua cầu đá bến đò sương sớm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych kiếm khách áo teal cưỡi ngựa nâu đen qua cầu đá bến đò sương sớm: lên cầu/giữa cầu phi nước kiệu/cuối cầu ngoái lại lúc mặt trời mọc.",
+   "notes": "Cùng người/ngựa/trang phục/cầu 3 panel, sương + phản chiếu đá ướt đẹp, tay cầm cương đúng, không text/watermark. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-045.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "start stepping onto bridge at ferry dock, mid trot on arched bridge, end look back at sunrise",
+    "prompt": "Young swordsman in deep teal hanfu rides dark bay horse across arched stone bridge at misty ferry dock dawn, robe and mane flowing, fog over river, ferry boats and lanterns",
+    "camera": "tracking side dolly then rear 3/4 crane, 35mm",
+    "lighting": "cool blue dawn fog transitioning to warm sunrise backlight",
+    "duration_s": 6,
+    "fps": 24
+   }
+  }
+ ]
+}

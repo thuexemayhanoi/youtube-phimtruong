@@ -1,0 +1,492 @@
+{
+ "batch": 30,
+ "ids": [
+  "CN-EN-236",
+  "CN-EN-237",
+  "CN-EN-238",
+  "CN-EN-239",
+  "CN-EN-240",
+  "CN-EN-241",
+  "CN-EN-242",
+  "CN-EN-243",
+  "CN-EN-244",
+  "CN-EN-245",
+  "CN-EN-246",
+  "CN-EN-247",
+  "CN-EN-248",
+  "CN-EN-249",
+  "CN-EN-250",
+  "CN-EN-251",
+  "CN-EN-252",
+  "CN-EN-253",
+  "CN-EN-254",
+  "CN-EN-255",
+  "CN-EN-256",
+  "CN-EN-257",
+  "CN-EN-258",
+  "CN-EN-259",
+  "CN-EN-260"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-030.zip",
+   "bytes": 5558324,
+   "sha256": "aba8e82559d8c8d2d4aa453a82a5610428962b27ead5c9c68237a15ad1abd27a",
+   "drive_id": "1eeOhutu0l0Ic7KkG494nWY9vnxTWUUBn",
+   "webViewLink": "https://drive.google.com/file/d/1eeOhutu0l0Ic7KkG494nWY9vnxTWUUBn/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-EN-236",
+   "name": "Bến đò sương sớm đèn lồng lễ hội bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Premium ferry dock at dawn mist, festival red/gold lanterns, moored wooden boats, willows, misty peaks",
+   "notes": "Không người, không text/watermark; sương sớm + đèn lễ hội + phản chiếu mặt sông rõ, chi tiết thuyền gỗ tốt.",
+   "file": "assets/cn-expansion/CN-EN-236.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-237",
+   "name": "Am tự trên núi sương sớm mờ ảo bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage temple in dawn mist, pine trees, stone steps, sea of clouds, incense smoke",
+   "notes": "Không người, không text/watermark; sương mờ ảo lớp núi sâu, am tự đá/gỗ thật, ánh bình minh dịu.",
+   "file": "assets/cn-expansion/CN-EN-237.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-238",
+   "name": "Cầu đá cổ sương sớm mờ ảo bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Ancient arched stone bridge at sunset with lingering mist, river gorge reflections, pavilion on cliff",
+   "notes": "Không người, không text/watermark; cầu đá chạm khắc rõ, hoàng hôn vàng cam + sương mặt sông đúng biến thể.",
+   "file": "assets/cn-expansion/CN-EN-238.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-239",
+   "name": "Cung điện hoàng thành gió cuốn cánh hoa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Imperial palace courtyard in winter, snow on golden roofs, plum blossom petals swept by wind, stone lions",
+   "notes": "Không người, không text/watermark; tuyết + cánh hoa cuốn gió rõ, chiều sâu tốt.",
+   "file": "assets/cn-expansion/CN-EN-239.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-240",
+   "name": "Cổng thành cổ gió cuốn cánh hoa bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Restored ancient city gate, fresh grey brick wall, red doors open, cherry petals in wind, stone road",
+   "notes": "Không người, không text/watermark; cổng phục dựng sạch mới, cánh hoa rõ.",
+   "file": "assets/cn-expansion/CN-EN-240.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-241",
+   "name": "Lò rèn binh khí sương sớm mờ ảo bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Weapon forge at dusk, glowing furnace, anvil, sword/spear racks, mist over valley, sunset sky",
+   "notes": "Không người, không text/watermark; lửa lò + sương + hoàng hôn tương phản tốt.",
+   "file": "assets/cn-expansion/CN-EN-241.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-242",
+   "name": "Tửu lâu ven sông sương sớm mờ ảo bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Riverside tavern at dusk, lanterns, wine jars, boats on misty river, sunset reflection, arched bridge",
+   "notes": "Không người, không text/watermark; sương sông + đèn lồng + hoàng hôn tốt.",
+   "file": "assets/cn-expansion/CN-EN-242.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-243",
+   "name": "Cổng thành cổ gió cuốn cánh hoa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: snow-dusted ancient Chinese city gate tower and grey brick walls, wind swirling pink plum petals and snow, red lanterns, blank plaque, misty snow mountains, cold winter light, 16:9, no people/text.",
+   "notes": "QA visual: cổng thành mùa đông rõ, cánh hoa cuốn gió, tuyết phủ mái/đường đá, bảng trống không chữ, không người/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-243.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-244",
+   "name": "Vườn đào tiên cảnh hoàng hôn đỏ rực bản hậu trường",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment, wide establishing location angle: celestial peach-blossom garden at fiery red sunset, reflective pond, arched stone bridge, pavilion, stone path with lit lanterns, misty peaks, falling petals, 16:9, no people/text/equipment.",
+   "notes": "QA visual: vườn đào + hoàng hôn đỏ rực đúng tên, góc rộng toàn cảnh (bản hậu trường, không thiết bị quay), màu bão hòa mạnh nhưng hợp tiên cảnh; không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-244.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-245",
+   "name": "Phố đèn lồng sương sớm mờ ảo bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: ancient Chinese lantern street at dawn, wet stone pavement with warm reflections, wooden shopfronts with blank signs, rows of glowing red/amber lanterns, blue morning mist, distant pagoda, 16:9, no people/text.",
+   "notes": "QA visual: phố đèn lồng sương sớm mờ ảo, phản chiếu trên đá ướt, biển hiệu trống không chữ, không người/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-245.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-246",
+   "name": "Thung lũng hoa mơ mưa phùn tháng ba bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: plum-blossom valley in fine March drizzle, white/pale-pink blooms, clear stream with rain ripples and floating petals, arched stone bridge, small pavilion, misty green ridges, diffused rainy-season light, 16:9, no people/text.",
+   "notes": "QA visual: thung lũng hoa mơ mưa phùn rõ (gợn mưa trên suối, đá ướt, sương lớp), cầu đá + đình, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-246.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-247",
+   "name": "Vườn đào tiên cảnh tuyết đầu mùa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic peach garden first snow at dawn, pavilion, frozen jade pond, no people",
+   "notes": "Đúng tên: đào+tuyết đầu mùa+ánh sáng sớm, chiều sâu tốt, không người/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-247.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-248",
+   "name": "Chợ đêm giang hồ hoàng hôn đỏ rực bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Close-detail jianghu market stalls lanterns swords fans at blazing red sunset by canal bridge, no people",
+   "notes": "Đúng tên: cận cảnh chi tiết, hoàng hôn đỏ rực, đèn lồng chợ đêm, không người/text đọc được/watermark.",
+   "file": "assets/cn-expansion/CN-EN-248.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-249",
+   "name": "Bến đò sương sớm gió cuốn cánh hoa bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Misty dawn ferry dock wooden boat wind-blown peach petals, mountains, no people",
+   "notes": "Đúng tên: bến đò sương sớm, cánh hoa cuốn gió rõ, không người/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-249.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-250",
+   "name": "Hang động thần thú ánh trăng rằm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rainy-season sacred beast cavern, moonlight shaft, underground pool, claw marks shed scales crystals, no people",
+   "notes": "Đúng tên: hang thần thú (vết vuốt/vảy), ánh trăng bạc, mưa ẩm, không người/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-250.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-251",
+   "name": "Thư viện môn phái hoàng hôn đỏ rực bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Grand sect library hall, towering shelves/scrolls, crimson sunset through lattice windows, volumetric light, no people",
+   "notes": "No people/text/watermark; blazing red sunset premium variant clear; deep aisle perspective, rich detail.",
+   "file": "assets/cn-expansion/CN-EN-251.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-252",
+   "name": "Trạm dịch biên ải đèn lồng lễ hội bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Frontier relay station courtyard at sunset, festival lanterns overhead, watchtower, stables, carts, frontier wall",
+   "notes": "No people/text/watermark; lanterns blank; sunset festival mood strong, layered depth.",
+   "file": "assets/cn-expansion/CN-EN-252.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-253",
+   "name": "Am tự trên núi sương sớm mờ ảo bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Mountain hermitage shrine at dawn, misty ridges, pine trees, stone steps and lanterns, warm interior glow",
+   "notes": "No people/text/watermark (blank plaque); ethereal early mist, experimental soft dawn grade.",
+   "file": "assets/cn-expansion/CN-EN-253.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-254",
+   "name": "Trạm dịch biên ải đèn lồng lễ hội bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rear service yard of frontier relay station at blue-hour dusk, ladders, unlit lantern stacks, bamboo frames, cart, watchtower",
+   "notes": "No people/text/watermark; backstage preparation variant distinct from 252, period-authentic, no modern gear.",
+   "file": "assets/cn-expansion/CN-EN-254.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-255",
+   "name": "Cổng thành cổ đèn lồng lễ hội bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Minimalist ancient city gate tower at dusk, few red festival lanterns, empty misty stone plaza, layered mountains",
+   "notes": "No people, no text/watermark; sparse minimalist composition, strong depth.",
+   "file": "assets/cn-expansion/CN-EN-255.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-256",
+   "name": "Phố đèn lồng hoàng hôn đỏ rực bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Lantern street at blazing red sunset, timber shopfronts, hundreds of red lanterns, wet stone pavement reflections, distant pagoda",
+   "notes": "No people, no legible text/watermark; archival establishing shot, saturated red as named.",
+   "file": "assets/cn-expansion/CN-EN-256.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-257",
+   "name": "Đỉnh núi tuyết hoàng hôn đỏ rực bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Snowy summit pavilion above sea of clouds at fiery red sunrise/sunset alpenglow, snow pines, layered ranges",
+   "notes": "No people, no text/watermark; early light glow on snow.",
+   "file": "assets/cn-expansion/CN-EN-257.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-258",
+   "name": "Cung điện hoàng thành hoàng hôn đỏ rực bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Imperial palace in winter at blazing red sunset, snow-dusted roofs, vermilion walls, frozen moat and stone bridge",
+   "notes": "No people, no text/watermark; winter snow + red sunset clear.",
+   "file": "assets/cn-expansion/CN-EN-258.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-259",
+   "name": "Bí cảnh rừng trúc hoàng hôn đỏ rực bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: secret bamboo forest, rainy season, wet emerald bamboo, mossy stone path with puddles reflecting fiery red sunset, rain and mist, stone lantern, misty ridges, 16:9, no people/text.",
+   "notes": "QA visual: rừng trúc ướt mưa rõ (giọt nước, vũng phản chiếu đỏ), hoàng hôn đỏ rực, đèn đá, chiều sâu tốt, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-259.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-260",
+   "name": "Hang động thần thú ánh trăng rằm bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: restored divine-beast cavern, stone beast reliefs flanking arch, full-moon shaft onto underground pool, stalactites, restored wooden beams/lantern stands, mist, 16:9, no people/text.",
+   "notes": "QA visual: hang động, phù điêu thần thú hai bên, trăng rằm + tia sáng xuống hồ, yếu tố phục dựng gỗ/đèn, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-260.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

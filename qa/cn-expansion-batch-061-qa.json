@@ -1,0 +1,492 @@
+{
+ "batch": 61,
+ "ids": [
+  "CN-FX-061",
+  "CN-FX-062",
+  "CN-FX-063",
+  "CN-FX-064",
+  "CN-FX-065",
+  "CN-FX-066",
+  "CN-FX-067",
+  "CN-FX-068",
+  "CN-FX-069",
+  "CN-FX-070",
+  "CN-FX-071",
+  "CN-FX-072",
+  "CN-FX-073",
+  "CN-FX-074",
+  "CN-FX-075",
+  "CN-FX-076",
+  "CN-FX-077",
+  "CN-FX-078",
+  "CN-FX-079",
+  "CN-FX-080",
+  "CN-FX-081",
+  "CN-FX-082",
+  "CN-FX-083",
+  "CN-FX-084",
+  "CN-FX-085"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-061.zip",
+   "bytes": 5020466,
+   "sha256": "32ab9e0c65382a958f776866254221ab694d5a022dc31ba8a9580c1747e6416d",
+   "drive_id": "1D5ks3EX-qO6WNnRTOQYYqKQdMl5HMXIB",
+   "webViewLink": "https://drive.google.com/file/d/1D5ks3EX-qO6WNnRTOQYYqKQdMl5HMXIB/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-FX-061",
+   "name": "Sương linh khí bốc lên trạm dịch biên ải bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic close-up, jade-green/gold spiritual mist wisps rising from wet flagstones at frontier courier relay station, timber gate, blank lanterns, distant watchtower, dawn volumetric light, no people/text",
+   "notes": "Opened and inspected: FX layer clear foreground, materials wet stone/wood detailed, no text/watermark/logo, 2048x1152 JPG",
+   "file": "assets/cn-expansion/CN-FX-061.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-062",
+   "name": "Tia chớp trên đỉnh núi trạm dịch biên ải bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic wide shot, branching lightning striking mountain peak above frontier courier relay station at orange-purple sunset, storm clouds, wet tiled roofs reflecting light, blank lanterns, no text",
+   "notes": "Opened and inspected: lightning FX hero clear, sunset/storm contrast strong, no text/watermark/logo, 2048x1152 JPG",
+   "file": "assets/cn-expansion/CN-FX-062.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-063",
+   "name": "Cánh hoa đào bay cầu đá cổ bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic premium cinematic shot, pink peach petals swirling over ancient arched carved stone bridge over jade stream, peach trees, distant pavilion, golden daylight, no people/text",
+   "notes": "Opened and inspected: petal FX layered foreground/mid/background, bridge anatomy sound, no text/watermark/logo, 2048x1152 JPG",
+   "file": "assets/cn-expansion/CN-FX-063.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-064",
+   "name": "Bụi tuyết cuốn cung điện hoàng thành bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic wide shot, swirling powder snow vortices over imperial palace courtyard at orange-pink sunset, golden tiled roofs, red pillars, marble terrace, bronze burners, blank lanterns/plaques, no text",
+   "notes": "Opened and inspected: snow-dust FX spirals hero foreground backlit sunset, architecture sound, plaques blank, no text/watermark/logo, 2048x1152 JPG",
+   "file": "assets/cn-expansion/CN-FX-064.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-065",
+   "name": "Bụi tuyết cuốn phố đèn lồng bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "FX close-up swirling snow dust vortex through ancient lantern street at night, warm lanterns vs cold blue snow",
+   "notes": "Snow vortex clear foreground, lantern street depth, no text/watermark",
+   "file": "assets/cn-expansion/CN-FX-065.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-066",
+   "name": "Mưa kiếm hư cấu xa đỉnh núi tuyết bản hoàng hôn",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8,
+   "status": "PASS",
+   "prompt_summary": "FX distant fictional glowing sword rain over snow mountain peak at sunset",
+   "notes": "Sword streaks read meteor-like at distance, sunset snow peaks and pagoda clear, no text",
+   "file": "assets/cn-expansion/CN-FX-066.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-067",
+   "name": "Ánh sáng đan dược phát quang bến đò sương sớm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "FX glowing elixir pill light at misty dawn ferry dock, golden-green particles reflecting on wet planks",
+   "notes": "Effect layer clear, ferry boat and dawn fog, no text",
+   "file": "assets/cn-expansion/CN-FX-067.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-068",
+   "name": "Ánh sáng đan dược phát quang cầu đá cổ bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "FX glowing elixir pill light above ancient mossy stone bridge railing over misty gorge",
+   "notes": "Effect clear, wet stone detail, gorge depth, no text",
+   "file": "assets/cn-expansion/CN-FX-068.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-069",
+   "name": "Khói bếp làng cổ đỉnh núi tuyết bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "FX close-up kitchen smoke from stone chimney, snow ancient mountain village, warm lattice window, blue dawn",
+   "notes": "Viewed: clear layered smoke ribbons foreground, detailed snow tiles/stone/wood, warm-cool contrast, depth to village/peaks; no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-069.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-070",
+   "name": "Tia chớp trên đỉnh núi bí cảnh rừng trúc bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Premium FX branching lightning striking peak above bamboo secret realm, wet stone steps and pavilion",
+   "notes": "Viewed: dominant branching lightning, rain-wet bamboo/stone detail, mist depth, pavilion; no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-070.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-071",
+   "name": "Mây ngũ sắc cuộn thư viện môn phái bản hậu trường",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Rear-courtyard view five-colored cloud ribbons rolling around sect library pavilion at dawn",
+   "notes": "Viewed: iridescent gold/rose/jade/azure/violet clouds wrap roofs/courtyard, bookshelves visible, carved wood/stone lanterns detailed; no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-071.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-072",
+   "name": "Cánh hoa đào bay thung lũng hoa mơ bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Minimalist pink peach petals drifting over white plum valley, misty stream and pale mountains",
+   "notes": "Viewed: clear petal stream, generous negative space, white plum trees, reflective water, pastel dawn; no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-072.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-073",
+   "name": "Tia chớp trên đỉnh núi bí cảnh rừng trúc bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Branching lightning striking jagged peak above secret-realm bamboo forest, wet bamboo foreground, pavilion, muted archival grade, photoreal cinematic 16:9",
+   "notes": "Lightning VFX layer clear, no text/watermark/logo, no close people",
+   "file": "assets/cn-expansion/CN-FX-073.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-074",
+   "name": "Sương linh khí bốc lên lò rèn binh khí bản lễ hội",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.7,
+   "status": "PASS",
+   "prompt_summary": "Teal-gold spiritual mist rising from forge furnace and quench trough, festival lanterns, weapon racks, photoreal cinematic 16:9",
+   "notes": "Mist VFX clear, festival mood, no readable text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-074.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-075",
+   "name": "Đom đóm rừng trúc cầu đá cổ bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Fireflies with light trails around ancient arched stone bridge in bamboo forest late night, moon shafts, stream reflections, photoreal cinematic 16:9",
+   "notes": "Firefly VFX clear, no people/text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-075.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-076",
+   "name": "Đom đóm rừng trúc thung lũng hoa mơ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Fireflies and falling petals, bamboo grove into plum-blossom valley at sunset, stream and stone path, photoreal cinematic 16:9",
+   "notes": "Firefly/petal VFX clear, dusk grade, no people/text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-076.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-077",
+   "name": "Đom đóm rừng trúc cổng thành cổ bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic midnight bamboo forest, dense glowing firefly FX layer with trails/bokeh, ancient tiled gate, moonlit mist, wet stone path reflecting lights, no text",
+   "notes": "FX layer very clear; gate/bamboo/mist coherent; no text/watermark/logo; anatomy N/A no people scored neutral-high",
+   "file": "assets/cn-expansion/CN-FX-077.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-078",
+   "name": "Khói bếp làng cổ hang động thần thú bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "On-location ancient village at dawn, braiding blue-grey kitchen smoke FX plumes from chimneys, huge mythical-beast cave mouth in cliff with faint eyes, sun shafts through smoke, no text",
+   "notes": "Smoke FX layer dominant and readable; cave/beast hint present; village detail rich; no text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-078.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-079",
+   "name": "Mưa kiếm hư cấu xa đỉnh núi tuyết bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Restored-film clarity, distant fictional rain of glowing spectral swords over snowy peak, pavilion and pine foreground, lantern contrast, no text",
+   "notes": "Sword-rain FX unmistakable incl. large blades; snow/pavilion coherent; no text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-079.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-080",
+   "name": "Tia chớp trên đỉnh núi vườn đào tiên cảnh bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Three-quarter view, branching lightning striking peak as clear FX layer, celestial peach-blossom garden, pavilions, arched bridge and pond, petals in charged wind, no text",
+   "notes": "Lightning FX dominant; peach garden/pavilion/bridge coherent; no text/watermark/logo",
+   "file": "assets/cn-expansion/CN-FX-080.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-081",
+   "name": "Ánh sáng đan dược phát quang am tự trên núi bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic FX: glowing green-gold elixir pill levitating above bronze furnace, luminous vapor/particles, mountain hermitage at dusk, behind-the-scenes lighting rigs/scaffold at edges.",
+   "notes": "Mở xem trực tiếp: lớp hiệu ứng đan dược phát quang rõ trung tâm, am tự trên núi + thiết bị hậu trường hai bên đúng bản hậu trường; không text/watermark/logo; không người cận cảnh.",
+   "file": "assets/cn-expansion/CN-FX-081.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-082",
+   "name": "Mưa kiếm hư cấu xa tửu lâu ven sông bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic FX: rain of glowing spectral swords with light trails falling diagonally over distant riverside tavern inn, dawn golden light, misty river, willows, boats.",
+   "notes": "Mở xem trực tiếp: mưa kiếm hư cấu rõ toàn khung, tửu lâu ven sông xa, ánh sáng sớm vàng + sương sông; chuôi kiếm hơi thiên phương Tây nhưng nhất quán; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-082.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-083",
+   "name": "Ánh sáng đan dược phát quang cầu đá cổ bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic FX: glowing golden elixir pill levitating above bronze dish on ancient stone arch bridge railing, luminous vapor/particles, twilight river, lanterns, distant pagoda village.",
+   "notes": "Mở xem trực tiếp: đan dược phát quang rõ tiền cảnh phải, cầu đá cổ hiện trường, phản chiếu nước/đá ướt tốt; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-083.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-084",
+   "name": "Bụi tuyết cuốn lò rèn binh khí bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic FX: swirling snow-dust vortex curling through ancient weapons forge yard, glowing forge furnace, anvil, sword/spear racks, snow roofs, cold winter light vs warm fire.",
+   "notes": "Mở xem trực tiếp: bụi tuyết cuốn xoáy rõ trung tâm, lò rèn binh khí hiện trường đầy đủ đê/anvil/giá kiếm giáo; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-084.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-085",
+   "name": "Đom đóm rừng trúc đỉnh núi tuyết bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic FX: dense glowing firefly streams swirling through snow bamboo forest on snowy mountain peak at dusk, ancient pavilion, stone steps, misty snow peaks.",
+   "notes": "Mở xem trực tiếp: lớp đom đóm vàng-xanh dày, rõ tiền/trung/hậu cảnh, rừng trúc phủ tuyết + đỉnh núi tuyết + đình cổ; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-085.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

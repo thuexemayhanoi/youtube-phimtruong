@@ -1,0 +1,492 @@
+{
+ "batch": 31,
+ "ids": [
+  "CN-EN-261",
+  "CN-EN-262",
+  "CN-EN-263",
+  "CN-EN-264",
+  "CN-EN-265",
+  "CN-EN-266",
+  "CN-EN-267",
+  "CN-EN-268",
+  "CN-EN-269",
+  "CN-EN-270",
+  "CN-EN-271",
+  "CN-EN-272",
+  "CN-EN-273",
+  "CN-EN-274",
+  "CN-EN-275",
+  "CN-EN-276",
+  "CN-EN-277",
+  "CN-EN-278",
+  "CN-EN-279",
+  "CN-EN-280",
+  "CN-EN-281",
+  "CN-EN-282",
+  "CN-EN-283",
+  "CN-EN-284",
+  "CN-EN-285"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-031.zip",
+   "bytes": 5106489,
+   "sha256": "be2f986df314730efc965cdec37046f4881e5aaff833b8810c2587adb10ce898",
+   "drive_id": "1GK2gJ8m35ljiMDVWCnyCgbLfR7ZErURf",
+   "webViewLink": "https://drive.google.com/file/d/1GK2gJ8m35ljiMDVWCnyCgbLfR7ZErURf/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-EN-261",
+   "name": "Bí cảnh rừng trúc tuyết đầu mùa bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: on-location secret bamboo forest in first snow, snow-dusted bamboo and leaves, snow-covered stone path, falling snow, pale misty light, snow-capped stone lantern, 16:9, no people/text.",
+   "notes": "QA visual: tuyết đầu mùa phủ trúc/đường đá/đèn đá, tuyết rơi + sương, hiện trường tự nhiên, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-261.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-262",
+   "name": "Cầu đá cổ hoàng hôn đỏ rực bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment: close-detail ancient arched stone bridge, carved railing and mossy slabs foreground, river reflecting fiery red sunset, misty karst mountains, bamboo banks, 16:9, no people/text.",
+   "notes": "QA visual: chi tiết cận cảnh lan can/trụ đá chạm khắc tiền cảnh rõ, cầu vòm + sông phản chiếu hoàng hôn đỏ, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-262.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-263",
+   "name": "Lò rèn binh khí đèn lồng lễ hội bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment, minimalist: ancient Chinese weapon forge courtyard at dusk, glowing stone forge, anvil, rack of plain swords/spears, sparse red-amber festival lanterns overhead, wet stone reflecting light, misty mountains, 16:9, no people/text.",
+   "notes": "QA visual: lò rèn + đe + giá binh khí rõ, đèn lồng lễ hội thưa tối giản, sân đá ướt phản chiếu, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-263.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-264",
+   "name": "Vườn đào tiên cảnh sương sớm mờ ảo bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment, rainy season: ethereal peach-blossom fairy garden in morning mist and gentle rain, gnarled pink peach trees, petals on wet stone path and stream with rain ripples, arched stone bridge, white pavilion, diffused dawn light, 16:9, no people/text.",
+   "notes": "QA visual: vườn đào tiên cảnh sương sớm + mưa rõ (gợn mưa, cánh hoa ướt, sương lớp), cầu đá + đình, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-264.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-265",
+   "name": "Hang động thần thú mây ngũ sắc xa bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment, distant sunset view: vast sacred-beast cave mouth in towering cliff, faint golden glow inside, five-colored auspicious clouds in layered bands, waterfalls, pines, misty layered ridges, 16:9, no people/text/creature.",
+   "notes": "QA visual: miệng hang xa trên vách đá + mây ngũ sắc (vàng/hồng/tím/xanh) + hoàng hôn rõ, không thú/người/text đọc được/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-265.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-266",
+   "name": "Đỉnh núi tuyết hoàng hôn đỏ rực bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic cinematic empty environment, minimalist: lone snow summit glowing fiery red at sunset, blue-violet shadowed slopes, sparse pine silhouettes, pink-orange sea of clouds, vast gradient sky, 16:9, no people/text.",
+   "notes": "QA visual: đỉnh tuyết đơn độc đỏ rực hoàng hôn, bố cục tối giản nhiều khoảng trống, biển mây + thông thưa, không người/text/watermark. Master JPG 2048x1152.",
+   "file": "assets/cn-expansion/CN-EN-266.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-267",
+   "name": "Trạm dịch biên ải gió cuốn cánh hoa bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8.5
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic wuxia frontier relay station at mountain pass, stone-timber post house, stable, crates, plain banner pennants, watchtower, wind sweeping pink petals, golden light, no people/text.",
+   "notes": "Opened/inspected: petals wind motion clear foreground-midground, station/watchtower/road depth strong, materials coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-267.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-268",
+   "name": "Lò rèn binh khí hoàng hôn đỏ rực bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient weapons forge at fiery red sunset, glowing hearth/sparks, anvil, bellows, quench trough, spear/sword racks, crimson sky over mountains, no people/text.",
+   "notes": "Opened/inspected: forge fire and sunset balance excellent, weapons/tools coherent, steam/sparks clear, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-268.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-269",
+   "name": "Lò rèn binh khí đèn lồng lễ hội bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8.5,
+    "camera_light": 9,
+    "reuse": 8.5
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic on-location weapons forge courtyard at dusk, glowing hearth, anvil, quench trough, weapon racks, strings of plain red/gold festival lanterns, blue twilight, no people/text.",
+   "notes": "Opened/inspected: lanterns plain without characters, forge/lantern light mix strong, courtyard depth clear, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-269.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-270",
+   "name": "Hang động thần thú hoàng hôn đỏ rực bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic winter sacred beast cave at fiery red sunset, snow cliff, icicles, snow-dusted stone beast statues, partly frozen jade pool, warm cave glow vs cold snow, no people/text.",
+   "notes": "Opened/inspected: winter+red sunset contrast excellent, statues/icicles/pool reflection coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-270.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-271",
+   "name": "Đỉnh núi tuyết mây ngũ sắc xa bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic snowy summit pavilion/terrace above distant five-colored cloud sea, snow pines, stone steps, layered peaks, morning light, no people/text.",
+   "notes": "Opened/inspected: five-colored clouds clear in distance, restored pavilion/terrace coherent, snow/rock detail strong, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-271.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-272",
+   "name": "Bến đò sương sớm đèn lồng lễ hội bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient ferry landing at dawn mist, festival red lanterns, moored wooden boat, willows, golden early light reflecting on river, no people/text.",
+   "notes": "Opened/inspected: dawn mist + festival lanterns clear, boat/pier/reflections coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-272.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-273",
+   "name": "Bến đò sương sớm ánh trăng rằm bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic winter ferry landing under full moon, mist, snow-covered boat/pier, partly frozen river, warm lanterns vs silver moonlight, no people/text.",
+   "notes": "Opened/inspected: full moon, winter ice/snow and mist clear, lighting coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-273.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-274",
+   "name": "Lò rèn binh khí sương sớm mờ ảo bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient weapon forge at hazy dawn, festival red lanterns/ribbons, glowing furnace, anvil/bellows, sword/spear racks, steaming quench trough, no people/text.",
+   "notes": "Opened/inspected: forge/festival/dawn mist clear, tools/weapons coherent, fire vs dawn light strong, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-274.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-275",
+   "name": "Bí cảnh rừng trúc tuyết đầu mùa bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic secret bamboo forest clearing, first early-season snow on bamboo/stone lanterns/path, jade pond, golden-pink dawn beams through mist, distant karst peaks, no people/text.",
+   "notes": "Opened/inspected: early snow + dawn light variant clear, pond reflection and depth excellent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-275.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-276",
+   "name": "Phố đèn lồng mây ngũ sắc xa bản lễ hội",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient lantern festival street at dusk, rows of glowing silk lanterns, fabric/umbrella/pottery stalls, wet cobblestone reflections, distant five-colored auspicious clouds, no people/text.",
+   "notes": "Opened/inspected: festival lantern street and five-colored clouds prominent, rich detail/reflections, no people/legible text/watermark; slightly saturated fantasy palette.",
+   "file": "assets/cn-expansion/CN-EN-276.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-277",
+   "name": "Bến đò sương sớm mây ngũ sắc xa bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic empty ancient ferry dock in early mist, moored wooden canopy boats, pavilion, willows, jars/baskets/ropes, distant five-colored clouds in dawn sky, no people/text/modern equipment.",
+   "notes": "Opened/inspected: misty ferry dock still/empty set feel, boats/pavilion coherent, faint five-colored clouds distant, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-277.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-278",
+   "name": "Cung điện hoàng thành mây ngũ sắc xa bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic archival establishing view of imperial palace, symmetrical marble terraces/staircases, golden glazed-tile roofs, vermilion halls, bronze incense burners, distant five-colored clouds, no people/text.",
+   "notes": "Opened/inspected: palace symmetry/architecture crisp, five-colored clouds across distant sky, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-278.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-279",
+   "name": "Tửu lâu ven sông sương sớm mờ ảo bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic late-night riverside wooden tavern in ethereal river mist, amber lantern glow, moored boats, willows, moon, reflections, no people/text.",
+   "notes": "Opened/inspected: night mist + warm tavern vs blue river excellent, boats/pier/reflections coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-279.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-280",
+   "name": "Đỉnh núi tuyết đèn lồng lễ hội bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic snow mountain summit pavilion in winter with red/gold festival lanterns, sea of clouds, snow pines, icicles, twilight, no people/text.",
+   "notes": "Opened/inspected: winter lantern festival on snowy peak excellent, cloud sea/depth coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-280.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-281",
+   "name": "Lò rèn binh khí ánh trăng rằm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient weapon forge under full moon, glowing furnace, anvil, quench trough, sword/spear racks, moonbeams and smoke, no people/text.",
+   "notes": "Opened/inspected: forge fire vs silver full-moon contrast excellent, tools/weapons coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-281.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-282",
+   "name": "Bí cảnh rừng trúc đèn lồng lễ hội bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic hidden bamboo forest sanctuary with strings of festival lanterns, arched bridge, misty stream, pavilion, fireflies, god rays, no people/text.",
+   "notes": "Opened/inspected: bamboo secret realm + lantern strings excellent, bridge/stream/pavilion coherent, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-282.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-283",
+   "name": "Cổng thành cổ tuyết đầu mùa bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9.5,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient city gate at midnight, first snow, lantern glow vs cold moonlight, empty wet stone road through arch, no people/text.",
+   "notes": "Opened/inspected: gate, snow, lanterns, deep perspective clear; banners blank, no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-283.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-284",
+   "name": "Vườn đào tiên cảnh sương sớm mờ ảo bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9.5,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic celestial peach garden, dawn mist, close-up dew-covered blossoms foreground, pond/pavilion depth, no people/text.",
+   "notes": "Opened/inspected: close-up blossom detail and mist layers strong; no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-284.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-285",
+   "name": "Cầu đá cổ ánh trăng rằm bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9.5,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Photorealistic ancient carved stone bridge at midnight under full moon, moon reflection on river, willow/mist, no people/text.",
+   "notes": "Opened/inspected: bridge, full moon, reflections clear; no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-285.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

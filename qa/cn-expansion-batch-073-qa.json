@@ -1,0 +1,154 @@
+{
+ "batch": 73,
+ "note": "13 AU làm lại tiếng chính đúng tên; chưa nghe trực tiếp nên chưa chấm điểm nghe; QA kỹ thuật waveform/phổ/ffprobe",
+ "assets": {
+  "CN-AU-011": {
+   "kind": "market",
+   "peak_db": -1.01,
+   "rms_db": -17.24,
+   "bands": {
+    "low<200": 0.017,
+    "mid200-2k": 0.313,
+    "high>2k": 0.493
+   },
+   "size": 112661
+  },
+  "CN-AU-055": {
+   "kind": "market",
+   "peak_db": -1.01,
+   "rms_db": -17.11,
+   "bands": {
+    "low<200": 0.017,
+    "mid200-2k": 0.316,
+    "high>2k": 0.492
+   },
+   "size": 112598
+  },
+  "CN-AU-069": {
+   "kind": "market",
+   "peak_db": -1.01,
+   "rms_db": -16.07,
+   "bands": {
+    "low<200": 0.017,
+    "mid200-2k": 0.317,
+    "high>2k": 0.491
+   },
+   "size": 113071
+  },
+  "CN-AU-071": {
+   "kind": "market",
+   "peak_db": -1.01,
+   "rms_db": -16.93,
+   "bands": {
+    "low<200": 0.018,
+    "mid200-2k": 0.315,
+    "high>2k": 0.492
+   },
+   "size": 112783
+  },
+  "CN-AU-027": {
+   "kind": "gallop",
+   "peak_db": -1.01,
+   "rms_db": -22.23,
+   "bands": {
+    "low<200": 0.035,
+    "mid200-2k": 0.061,
+    "high>2k": 0.451
+   },
+   "size": 123894
+  },
+  "CN-AU-057": {
+   "kind": "gallop",
+   "peak_db": -1.01,
+   "rms_db": -22.61,
+   "bands": {
+    "low<200": 0.035,
+    "mid200-2k": 0.062,
+    "high>2k": 0.446
+   },
+   "size": 123958
+  },
+  "CN-AU-085": {
+   "kind": "gallop",
+   "peak_db": -1.01,
+   "rms_db": -22.36,
+   "bands": {
+    "low<200": 0.035,
+    "mid200-2k": 0.062,
+    "high>2k": 0.449
+   },
+   "size": 123688
+  },
+  "CN-AU-037": {
+   "kind": "wind",
+   "peak_db": -1.01,
+   "rms_db": -17.6,
+   "bands": {
+    "low<200": 0.102,
+    "mid200-2k": 0.322,
+    "high>2k": 0.419
+   },
+   "size": 111625
+  },
+  "CN-AU-078": {
+   "kind": "wind",
+   "peak_db": -1.01,
+   "rms_db": -19.12,
+   "bands": {
+    "low<200": 0.097,
+    "mid200-2k": 0.316,
+    "high>2k": 0.428
+   },
+   "size": 111720
+  },
+  "CN-AU-059": {
+   "kind": "rain",
+   "peak_db": -1.01,
+   "rms_db": -14.96,
+   "bands": {
+    "low<200": 0.012,
+    "mid200-2k": 0.156,
+    "high>2k": 0.578
+   },
+   "size": 109674
+  },
+  "CN-AU-104": {
+   "kind": "rain",
+   "peak_db": -1.01,
+   "rms_db": -15.2,
+   "bands": {
+    "low<200": 0.012,
+    "mid200-2k": 0.156,
+    "high>2k": 0.578
+   },
+   "size": 110098
+  },
+  "CN-AU-097": {
+   "kind": "oar",
+   "peak_db": -1.01,
+   "rms_db": -23.66,
+   "bands": {
+    "low<200": 0.019,
+    "mid200-2k": 0.117,
+    "high>2k": 0.442
+   },
+   "size": 111972
+  },
+  "CN-AU-106": {
+   "kind": "oar",
+   "peak_db": -1.01,
+   "rms_db": -23.32,
+   "bands": {
+    "low<200": 0.019,
+    "mid200-2k": 0.116,
+    "high>2k": 0.442
+   },
+   "size": 112320
+  }
+ },
+ "ch283": {
+  "qa_total": 9.2,
+  "variants": 2,
+  "kept": "bản 1 khớp nhận diện alpha gốc"
+ }
+}

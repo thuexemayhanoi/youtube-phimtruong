@@ -1,0 +1,512 @@
+{
+ "batch": 68,
+ "ids": [
+  "CN-CL-056",
+  "CN-CL-057",
+  "CN-CL-058",
+  "CN-CL-059",
+  "CN-CL-060",
+  "CN-CL-061",
+  "CN-CL-062",
+  "CN-CL-063",
+  "CN-CL-064",
+  "CN-CL-065",
+  "CN-CL-066",
+  "CN-CL-067",
+  "CN-CL-068",
+  "CN-CL-069",
+  "CN-CL-070",
+  "CN-CL-071",
+  "CN-CL-072",
+  "CN-CL-073",
+  "CN-CL-074",
+  "CN-CL-075",
+  "CN-CL-076",
+  "CN-CL-077",
+  "CN-CL-078",
+  "CN-CL-079",
+  "CN-CL-080"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-068.zip",
+   "bytes": 3740510,
+   "sha256": "0da3da6b6298bc37039bc79465f486f188992ae718fac3528d01aa544624fe47",
+   "drive_id": "1cX_q3AA-eGwIrdAES76uWr1E4ods2AfA",
+   "webViewLink": "https://drive.google.com/file/d/1cX_q3AA-eGwIrdAES76uWr1E4ods2AfA/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-CL-056",
+   "name": "Phản chiếu gương tương phản thấp điện ảnh bí cảnh rừng trúc",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Low-contrast mirror pond and bronze mirror reflecting bamboo forest secret realm pavilion, mist",
+   "notes": "No text/watermark; dual mirror/water reflection clear, low contrast",
+   "file": "assets/cn-expansion/CN-CL-056.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-057",
+   "name": "Tracking ngang đèn thực cảnh ấm cung điện hoàng thành",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking palace colonnade, warm practical lantern/candle/brazier light, foreground pillar/lantern motion blur parallax",
+   "notes": "Tracking ngang rõ: cột/đèn tiền cảnh mờ chuyển động, đèn thực cảnh ấm, phản chiếu sàn; không text/watermark.",
+   "file": "assets/cn-expansion/CN-CL-057.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-058",
+   "name": "Tracking ngang rim light ngược sáng am tự trên núi",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Lateral tracking mountain hermitage at dawn, rim/back light behind roof and pines, foreground pine/stone lantern parallax",
+   "notes": "Rim light ngược sáng mạnh sau mái am tự, tracking ngang qua cành thông/đèn đá mờ; không text.",
+   "file": "assets/cn-expansion/CN-CL-058.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-059",
+   "name": "Góc thấp ánh trăng lạnh hang động thần thú",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Low-angle mythical beast cave, cold blue moonlight shaft from ceiling opening, reflective pool foreground",
+   "notes": "Góc thấp từ mặt nước, trăng lạnh xanh, thần thú nguyên bản trên mỏm đá; không text.",
+   "file": "assets/cn-expansion/CN-CL-059.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-060",
+   "name": "Góc thấp rim light ngược sáng cung điện hoàng thành",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Low-angle imperial palace, sun behind roof ridge, golden rim light on tiles/eaves/banners, wet courtyard reflection",
+   "notes": "Góc thấp sân đá ướt, rim light vàng viền mái/cột/cờ; không text.",
+   "file": "assets/cn-expansion/CN-CL-060.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "bytes": 602462,
+   "file": "assets/cn-expansion/CN-CL-061.jpg",
+   "id": "CN-CL-061",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Góc thấp ánh sáng cửa sổ dịu bến đò sương sớm",
+   "notes": "Góc thấp sát mặt nước/bến rõ, ánh sáng cửa sổ lattice dịu ấm tương phản sương sớm xanh; gỗ ướt/dây thừng/phản chiếu thật; không text/watermark/logo.",
+   "prompt_summary": "Low-angle misty dawn ferry dock, soft warm lattice-window light from left, wooden boat foreground, lone hanfu figure, foggy karst river",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 8,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS"
+  },
+  {
+   "bytes": 658708,
+   "file": "assets/cn-expansion/CN-CL-062.jpg",
+   "id": "CN-CL-062",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Dolly chậm tương phản thấp điện ảnh vườn đào tiên cảnh",
+   "notes": "Tương phản thấp/pastel sữa rõ, lớp tiền cảnh mờ + chiều sâu gợi dolly chậm (keyframe tĩnh, không PASS motion); không text/watermark/logo.",
+   "prompt_summary": "Slow dolly-in keyframe, low-contrast pastel peach blossom immortal garden, blurred foreground branches/petals, pavilion, arched bridge, floating islets",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS"
+  },
+  {
+   "bytes": 678590,
+   "file": "assets/cn-expansion/CN-CL-063.jpg",
+   "id": "CN-CL-063",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Qua vai đèn neon phụ trợ bí cảnh rừng trúc",
+   "notes": "Qua vai rõ (vai/tóc/chuôi kiếm tiền cảnh trái), neon phụ trợ cyan/hồng phủ vai+sương+phản chiếu, bí cảnh trúc/cổng đá tốt; không text/watermark/logo.",
+   "prompt_summary": "Over-the-shoulder swordsman foreground left, secret bamboo realm night, cyan/magenta neon accent fill vs warm lanterns, stone gate and glowing pool",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS"
+  },
+  {
+   "bytes": 436002,
+   "file": "assets/cn-expansion/CN-CL-064.jpg",
+   "id": "CN-CL-064",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Cận cảnh ánh sáng cửa sổ dịu phố đèn lồng",
+   "notes": "Cận cảnh mặt/nghiêng rõ, ánh sáng cửa sổ dịu falloff mượt, phố đèn lồng bokeh ấm nền; da/tóc/lụa thật, không text/watermark/logo.",
+   "prompt_summary": "Close-up hanfu woman at lattice window, soft diffused window light on face, blurred lantern street dusk bokeh background",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS"
+  },
+  {
+   "bytes": 479439,
+   "file": "assets/cn-expansion/CN-CL-065.jpg",
+   "id": "CN-CL-065",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Cận cảnh nắng xiên hoàng hôn phố đèn lồng",
+   "notes": "Cận cảnh nghiêng rõ, vệt nắng xiên hoàng hôn cắt chéo mặt/tóc, đèn lồng bokeh ấm nền; da/tóc/vải thật, không text/watermark/logo.",
+   "prompt_summary": "Close-up swordsman, diagonal raking golden sunset light across face, blurred lantern street dusk bokeh",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS"
+  },
+  {
+   "bytes": 402537,
+   "file": "assets/cn-expansion/CN-CL-066.jpg",
+   "id": "CN-CL-066",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Phản chiếu gương tương phản thấp điện ảnh chợ đêm giang hồ",
+   "notes": "Phản chiếu gương oval rõ trung tâm, người thật mờ tiền cảnh, chợ đêm giang hồ đèn lồng; tương phản mềm/milky, không text/watermark/logo.",
+   "prompt_summary": "Low-contrast cinematic mirror reflection of swordswoman at jianghu night market, soft lifted blacks, lantern glow",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 8,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS"
+  },
+  {
+   "bytes": 518361,
+   "file": "assets/cn-expansion/CN-CL-067.jpg",
+   "id": "CN-CL-067",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Dolly chậm rim light ngược sáng phố đèn lồng",
+   "notes": "Keyframe dolly chậm: kiếm khách tiến về camera giữa phố đèn lồng, rim light ngược sáng viền tóc/vai/áo, bokeh đèn tiền cảnh; không text/watermark/logo.",
+   "prompt_summary": "Slow dolly-in keyframe, backlit rim light swordsman walking toward camera down lantern street at dusk, foreground lantern bokeh",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS"
+  },
+  {
+   "bytes": 610925,
+   "file": "assets/cn-expansion/CN-CL-068.jpg",
+   "id": "CN-CL-068",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "name": "Góc thấp sáng mềm sương mù cổng thành cổ",
+   "notes": "Góc thấp sát nền đá ướt nhìn lên cổng thành cổ, sáng mềm khuếch tán trong sương mù, bóng người nhỏ dưới vòm tạo tỉ lệ; không text/watermark/logo.",
+   "prompt_summary": "Low-angle soft diffused foggy light at ancient city gate tower, wet stone foreground, tiny cloaked swordsman under arch",
+   "qa_axes": {
+    "anatomy": 9,
+    "camera_light": 9,
+    "consistency": 9,
+    "detail": 9,
+    "realism": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS"
+  },
+  {
+   "id": "CN-CL-069",
+   "name": "Phản chiếu gương tương phản thấp điện ảnh thung lũng hoa mơ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Low-contrast mirror reflection, plum blossom valley lake reflecting blossom trees, pavilion, misty mountains, distant robed figure, soft overcast dawn",
+   "notes": "Phản chiếu gương đối xứng rõ trên hồ tĩnh, tương phản thấp pastel/sương đúng tên; người xa nhỏ; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-069.jpg",
+   "bytes": 590375,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-070",
+   "name": "Trung cảnh nắng xiên hoàng hôn bí cảnh rừng trúc",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Medium shot swordsman in green/white robes in bamboo forest, slanting golden sunset god rays, rim light, falling leaves, stone lantern",
+   "notes": "Trung cảnh ngang hông rõ, nắng xiên hoàng hôn xuyên trúc + rim light mạnh; tay/mặt tự nhiên; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-070.jpg",
+   "bytes": 590629,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-071",
+   "name": "Tĩnh máy khung cửa nắng xiên hoàng hôn vườn đào tiên cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static doorway frame-within-frame from dark pavilion to peach blossom garden at sunset, moon gate, slanting light stripes on wooden floor, distant robed figure",
+   "notes": "Khung cửa tĩnh tiền cảnh tối + vườn đào hoàng hôn, vệt nắng xiên trên sàn rõ; không text/watermark/logo/bảng chữ.",
+   "file": "assets/cn-expansion/CN-CL-071.jpg",
+   "bytes": 627221,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-072",
+   "name": "Tĩnh máy khung cửa ánh sáng cửa sổ dịu bí cảnh rừng trúc",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static doorway/lattice window frame from hermitage interior with tea table and blank scrolls to misty bamboo forest stream path, soft diffuse window light",
+   "notes": "Khung cửa/cửa sổ tĩnh, sáng dịu khuếch tán xanh trúc, nội thất trà/cuộn giấy trống chữ; người rất xa; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-072.jpg",
+   "bytes": 556680,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-073",
+   "name": "Cận cảnh đèn neon phụ trợ trạm dịch biên ải",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Extreme close-up cyan neon auxiliary tube on weathered wooden post, frontier relay station with warm lanterns and watchtower at dusk, shallow depth of field",
+   "notes": "Cận cảnh ống neon cyan sắc nét tiền cảnh, trạm dịch biên ải/lầu canh mờ hậu cảnh, tương phản neon lạnh-đèn ấm; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-073.jpg",
+   "bytes": 426750,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-074",
+   "name": "Tĩnh máy khung cửa ánh sáng cửa sổ dịu đỉnh núi tuyết",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static doorway/lattice-window frame from hermitage interior with tea table and blank scroll to snow-covered mountain peak, soft diffused window light",
+   "notes": "Khung cửa tĩnh frame-in-frame, sáng cửa sổ dịu khuếch tán, đỉnh núi tuyết/sương/thông rõ; cuộn giấy trống chữ; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-074.jpg",
+   "bytes": 535335,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-075",
+   "name": "Góc thấp đèn thực cảnh ấm am tự trên núi",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Low-angle shot up mossy stone steps to mountain hermitage temple at dusk, warm practical lanterns in eaves/windows/stone lanterns",
+   "notes": "Góc thấp bậc đá tiền cảnh lớn, am tự trên núi, đèn thực cảnh ấm hắt đá/rêu tương phản trời chạng vạng; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-075.jpg",
+   "bytes": 831515,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-076",
+   "name": "Tĩnh máy khung cửa đèn neon phụ trợ cung điện hoàng thành",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Static symmetrical doorway frame with cyan neon auxiliary strip on inner edge, imperial palace hall/courtyard with warm lanterns and reflective marble at night",
+   "notes": "Khung cửa tĩnh đối xứng, viền neon cyan phụ trợ quanh khung, cung điện hoàng thành đèn ấm phản chiếu đá; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-076.jpg",
+   "bytes": 611724,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-077",
+   "name": "Toàn cảnh ánh sáng cửa sổ dịu am tự trên núi",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Wide establishing shot, soft diffuse window light glowing through lattice windows of mountain hermitage temple, misty peaks, pine, incense, distant robed figure",
+   "notes": "Toàn cảnh rõ, sáng cửa sổ dịu ấm, chiều sâu núi mây; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-077.jpg",
+   "bytes": 803717,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-078",
+   "name": "Góc thấp ánh sáng cửa sổ dịu hang động thần thú",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Low-angle from pool looking up at antlered divine beast on stone altar in cavern, soft diffuse light beams through natural rock window above",
+   "notes": "Góc thấp rõ, sáng dịu qua ô đá, thần thú nguyên bản chi tiết; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-078.jpg",
+   "bytes": 632104,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-079",
+   "name": "Qua vai rim light ngược sáng cầu đá cổ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Over-shoulder of swordsman looking across ancient arched stone bridge, golden backlight rim outlining hair/shoulder/robe, distant white-robed figure in mist",
+   "notes": "Qua vai + rim ngược sáng rõ, cầu đá cổ chi tiết; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-079.jpg",
+   "bytes": 532519,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CL-080",
+   "name": "Cận cảnh đèn neon phụ trợ đỉnh núi tuyết",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Close-up swordswoman in fur cloak on snowy peak, cyan-magenta neon tube fill light across face/fur, plain neon tubes visible, blurred pavilion/peaks",
+   "notes": "Cận cảnh rõ, neon phụ trợ cyan/magenta tương phản sáng tuyết lạnh, ống neon không chữ; không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-CL-080.jpg",
+   "bytes": 539510,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

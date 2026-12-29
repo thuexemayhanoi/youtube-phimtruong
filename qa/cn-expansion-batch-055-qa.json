@@ -1,0 +1,692 @@
+{
+ "batch": 55,
+ "ids": [
+  "CN-MO-271",
+  "CN-MO-272",
+  "CN-MO-273",
+  "CN-MO-274",
+  "CN-MO-275",
+  "CN-MO-276",
+  "CN-MO-277",
+  "CN-MO-278",
+  "CN-MO-279",
+  "CN-MO-280",
+  "CN-MO-281",
+  "CN-MO-282",
+  "CN-MO-283",
+  "CN-MO-284",
+  "CN-MO-285",
+  "CN-MO-286",
+  "CN-MO-287",
+  "CN-MO-288",
+  "CN-MO-289",
+  "CN-MO-290",
+  "CN-MO-291",
+  "CN-MO-292",
+  "CN-MO-293",
+  "CN-MO-294",
+  "CN-MO-295"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-055.zip",
+   "bytes": 4286872,
+   "sha256": "c0b79b089efe4ad241c8aa5f77b6913a58b2ba00c2ae2a21430cf42f8a302e87",
+   "drive_id": "13RTNCdRiuOpKI13qfijRFej7QebjdPXg",
+   "webViewLink": "https://drive.google.com/file/d/13RTNCdRiuOpKI13qfijRFej7QebjdPXg/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-MO-271",
+   "name": "Gảy cổ cầm bên suối thung lũng hoa mơ bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ cầm sư áo xanh nhạt bên suối hoa mơ: tay chờ trên dây / gảy đàn cánh hoa bay / nốt cuối nhắm mắt mỉm cười cánh hoa đọng trên đàn.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh 3 panel, tay trên dây đúng, không text/watermark. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-271.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "hands poised above guqin, actively plucking as petals swirl, final note eyes closed petals on instrument",
+    "prompt": "Elegant woman in sage hanfu plays guqin on stone slab beside stream in plum-blossom valley, petals falling, golden light, serene finish",
+    "camera": "slow dolly-in then gentle arc, 50mm shallow depth",
+    "lighting": "late-afternoon golden light through blossoms",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-272",
+   "name": "Thêu hoa bên cửa sổ thư viện môn phái bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ đệ tử áo xanh chàm thư viện môn phái: chọn chỉ hồng / kim xuyên lụa thêu mẫu đơn / giơ khung thêu ngắm trước cửa sổ.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh 3 panel, sách trống không chữ đọc được, không watermark. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-272.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "choosing pink thread, needle mid-stitch thread arc, holding finished peony hoop to window light",
+    "prompt": "Young sect disciple in indigo robe embroiders pink peony by lattice window in ancient sect library, scroll shelves, incense, dust motes, admires finished hoop",
+    "camera": "slow push-in to hands then tilt up, 50mm",
+    "lighting": "warm afternoon window key, soft shadows",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-273",
+   "name": "Ra chiêu phòng thủ cổng thành cổ bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych kiếm khách áo đen lót đỏ cổng thành cổ: thủ thế cảnh giác / vung kiếm gạt tên lửa hoa / thu thế bình tĩnh tên gãy dưới đất.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh 3 panel, hành động phòng thủ rõ, không text/watermark, không gore. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-273.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "alert guard stance, sweeping parry deflecting arrows with sparks, calm rooted stance broken arrows on ground",
+    "prompt": "Young swordsman in black robe with crimson lining defends ancient city gate, parries incoming arrows with jian sword, dust and sparks, settles into calm guard",
+    "camera": "tracking arc, slight low angle, 35mm",
+    "lighting": "golden-hour side light, dust in air",
+    "duration_s": 5,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-274",
+   "name": "Gảy cổ cầm bên suối bến đò sương sớm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych cận cảnh nữ nhạc công gảy cổ cầm bến đò sương sớm: tay sắp gảy/gảy nhắm mắt đắm chìm/nốt cuối ngước nhìn bình minh.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh 3 panel, tay đúng, sương+bình minh+thuyền, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-274.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "hands hover over guqin strings, plucking with eyes closed in mist, final note hand lifted toward sunrise",
+    "prompt": "Young female musician in sage hanfu plays guqin at misty dawn ferry dock, fingers pluck strings, mist swirls over stream, ends looking at sunrise",
+    "camera": "slow push-in on hands then tilt up to face, 85mm close detail",
+    "lighting": "golden dawn backlight, soft mist diffusion",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-275",
+   "name": "Đấu cờ trên đỉnh núi vườn đào tiên cảnh bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych hai lão tiên đấu cờ vây đỉnh núi tuyết vườn đào: cầm quân suy nghĩ/đặt quân đối thủ ngạc nhiên/cười vang trà bốc khói.",
+   "notes": "Cùng 2 nhân vật/trang phục/bối cảnh 3 panel, hành động rõ, tuyết+hoa đào+biển mây, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-275.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "holding stone thinking, placing decisive stone in snowfall, both laughing over finished board",
+    "prompt": "Two elderly xianxia cultivators play weiqi on snowy mountain peak peach garden in winter, decisive stone placement, snow falling, sea of clouds, both laugh",
+    "camera": "slow push-in then gentle arc, 50mm",
+    "lighting": "cold winter daylight, soft cloud bounce",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-276",
+   "name": "Múa kiếm dưới trăng thư viện môn phái bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych tối giản kiếm sĩ áo trắng múa kiếm dưới trăng sân thư viện môn phái: đứng tĩnh/quét kiếm ngang tay áo bay/kết thế kiếm hướng trăng.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh, bố cục tối giản nhiều khoảng trống, trăng tròn nhất quán, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-276.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "standing still sword lowered, flowing horizontal sweep sleeves trailing, finishing pose sword raised to moon",
+    "prompt": "Young swordsman in white hanfu performs minimalist sword dance under full moon in sect library courtyard, sleeves flowing, ends sword pointing to moon",
+    "camera": "static wide with slow arc, 35mm, generous negative space",
+    "lighting": "cool moonlight, faint warm lantern fill",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-277",
+   "name": "Pha trà trong tửu lâu lò rèn binh khí bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ chủ quán pha trà tửu lâu lò rèn binh khí ánh sáng sớm: rót nước sôi/mở nắp ấm ngửi hương/rót trà cao tay mỉm cười.",
+   "notes": "Cùng nhân vật/trang phục/bối cảnh, giá binh khí+lò rèn rõ, hơi trà+nắng sớm qua cửa sổ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-277.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "pouring hot water into clay teapot, lifting lid to smell aroma, high-arc pour into cup smiling",
+    "prompt": "Innkeeper woman brews tea in rustic tavern adjoining weapons forge at dawn, steam in window light, high arc tea pour, forge sparks blurred behind",
+    "camera": "slow dolly-in, slight arc to front, 50mm",
+    "lighting": "warm early morning window rays vs forge glow",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-278",
+   "name": "Leo vách đá bí cảnh thung lũng hoa mơ bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych tối giản nữ tu sĩ leo vách đá thung lũng hoa mơ: bám điểm đầu chân vách/leo giữa vách cánh hoa bay/kéo lên đỉnh dưới cành mơ nhìn thung lũng.",
+   "notes": "Cùng nhân vật/trang phục/vách đá, tư thế leo đúng, hoa mơ+sương thung lũng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-278.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "gripping first hold at cliff base, mid-cliff reaching upward petals drifting, pulling onto top ledge under plum branches",
+    "prompt": "Young female cultivator in teal-white hanfu climbs pale cliff in hidden plum-blossom valley, petals drift, reaches top ledge overlooking misty valley",
+    "camera": "slow vertical crane up following climb, 35mm",
+    "lighting": "soft morning daylight, hazy valley bounce",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-279",
+   "name": "Chèo thuyền qua sương bến đò sương sớm bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych thử nghiệm lão lái đò chèo thuyền qua sương sớm: đẩy thuyền rời bến/chèo giữa sông sương phát sáng/ra khỏi sương bình minh bờ bên kia.",
+   "notes": "Cùng nhân vật/trang phục/thuyền, sương mộng ảo nhưng photoreal, hành động rõ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-279.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "pushing boat from pier into dense fog, rowing mid-river rippling glowing misty water, emerging toward opposite shore at sunrise",
+    "prompt": "Elderly ferryman in straw hat rows wooden ferry through thick dawn fog, ethereal glowing mist, emerges into golden sunrise at opposite shore",
+    "camera": "slow tracking alongside boat then gentle pull-back, 35mm",
+    "lighting": "diffused golden dawn through fog, experimental ethereal glow",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-280",
+   "name": "Gảy cổ cầm bên suối bến đò sương sớm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych guqin at misty dawn ferry dock, BTS flag/scaffold edges; hands poised/plucking/lifted, head raised at end",
+   "notes": "Consistent face/costume/dock/boat; hands correct; BTS elements subtle; no text",
+   "file": "assets/cn-expansion/CN-MO-280.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin hands poised above guqin, middle plucking strings, end hands lifted head raised to misty water",
+    "prompt": "Woman in sage hanfu plays guqin on misty dawn ferry dock, gentle plucking then lifts hands and looks across water, mist drifting, boat gently bobbing",
+    "camera": "static medium shot, very slow push-in, eye-level",
+    "lighting": "soft pale dawn mist, diffused natural light",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-281",
+   "name": "Pha trà trong tửu lâu trạm dịch biên ải bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist triptych tea brewing in frontier relay tavern; lift lid/pour hot water/pour tea into cup",
+   "notes": "Consistent face/costume/props/window light; steam clear; minimalist; no text",
+   "file": "assets/cn-expansion/CN-MO-281.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin lifting teapot lid, middle pouring hot water with steam, end pouring tea into cup",
+    "prompt": "Man in indigo robe brews tea at wooden table in minimalist frontier tavern, steam curling in lattice-window light",
+    "camera": "static medium shot, slow lateral drift",
+    "lighting": "cold soft daylight through lattice window, warm earthen interior",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-282",
+   "name": "Cưỡi ngựa qua cầu đá trạm dịch biên ải bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych rider crossing arched stone bridge at frontier relay station, BTS flag/scaffold edges; approach/trot crest/descend looking back",
+   "notes": "Horse anatomy/legs sound, cloak flow clear, consistent rider/horse/bridge; BTS subtle; no text",
+   "file": "assets/cn-expansion/CN-MO-282.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin stepping onto bridge, middle trotting over crest cloak flowing, end descending far side looking back",
+    "prompt": "Swordsman in teal robe and dark cloak rides chestnut horse across arched stone bridge at frontier relay station, dust, cloak and mane flowing",
+    "camera": "tracking side shot then slight arc to rear three-quarter",
+    "lighting": "late afternoon dusty golden light",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-283",
+   "name": "Ra chiêu phòng thủ bến đò sương sớm bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Early-light triptych defensive sword move at misty ferry dock; alert stance/sweeping parry/stable guard, golden dawn rim",
+   "notes": "Consistent face/costume/dock/boat, grip and stance correct, dawn light strong; no text/opponent",
+   "file": "assets/cn-expansion/CN-MO-283.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "begin alert sword lowered, middle sweeping defensive parry robe/hair flowing, end stable diagonal guard",
+    "prompt": "Woman in rust-red wuxia robe performs defensive sword parry on wet misty ferry dock at golden dawn, mist droplets scattering, ends in stable guard",
+    "camera": "low-medium tracking arc, slight push-in on parry",
+    "lighting": "golden early morning sun through mist, warm rim light",
+    "duration_s": 5,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-284",
+   "name": "Pha trà trong tửu lâu chợ đêm giang hồ bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych nữ chủ quán pha trà tửu lâu chợ đêm hoàng hôn: rót nước sôi vào ấm đất/mở nắp ngửi hương nhắm mắt/rót trà vòng cao vào chén mỉm cười.",
+   "notes": "Cùng nhân vật/trang phục teal-nâu/bối cảnh tửu lâu+chợ đêm, đèn lồng+hoàng hôn+hơi trà rõ, tay đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-284.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "pouring hot water into clay teapot, lifting lid to smell aroma eyes closed, high-arc pour into porcelain cup smiling",
+    "prompt": "Innkeeper woman brews tea in jianghu tavern at night-market edge at sunset, steam curling through lantern light, high-arc tea pour, blurred market crowd behind",
+    "camera": "slow dolly-in with slight arc, 50mm, three-quarter framing",
+    "lighting": "warm sunset sky mixed with glowing paper lanterns, volumetric steam",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-285",
+   "name": "Châm cứu cứu người trạm dịch biên ải bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych góc ba phần tư nữ y sư châm cứu cứu dịch phu trạm dịch biên ải: bắt mạch/cắm kim bạc vào cẳng tay/bệnh nhân tỉnh dậy há miệng thở, đỡ vai.",
+   "notes": "Cùng hai nhân vật/trang phục/bối cảnh trạm dịch đá-gỗ, yên ngựa+hộp thuốc+cuộn kim, cửa sổ tháp canh tuyết lạnh vs đèn dầu ấm, kim rõ panel cuối, không text/gore. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-285.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "checking pulse, inserting silver acupuncture needle into forearm, patient gasping awake supported by physician",
+    "prompt": "Traveling physician woman performs acupuncture on unconscious frontier courier in border relay station, needle insertion in three-quarter view, patient revives gasping, oil lamp vs cold snowy window",
+    "camera": "slow push-in three-quarter angle, slight pan to patient face on revival, 50mm",
+    "lighting": "warm oil lamp key vs cold blue dusk window with watchtower",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-286",
+   "name": "Cưỡi ngựa qua cầu đá phố đèn lồng bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych góc ba phần tư kiếm khách cưỡi ngựa nâu qua cầu đá vòm phố đèn lồng chạng vạng: lên cầu/đỉnh cầu trot/xuống cầu vào phố đèn lồng ngoảnh cười.",
+   "notes": "Cùng kỵ sĩ/ngựa/trang phục indigo+kiếm sau lưng, cầu đá+kênh phản chiếu đèn lồng+thuyền rõ, giải phẫu ngựa đúng 4 chân. Hướng ngựa panel giữa ngược hai panel còn lại nhưng tiến trình lên-đỉnh-xuống rõ. Không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-286.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "horse stepping onto arched stone bridge, trotting at crest, descending into lantern street rider glancing back smiling",
+    "prompt": "Young swordsman rides dark bay horse across arched stone canal bridge in lantern town at blue-hour dusk, lantern reflections in water, robe and mane flowing",
+    "camera": "tracking three-quarter angle alongside bridge, slight crane up at crest, 35mm",
+    "lighting": "blue-hour dusk sky with warm red-amber lantern glow and canal reflections",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-287",
+   "name": "Chèo thuyền qua sương đỉnh núi tuyết bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych bản phục dựng màu ấm grain mịn: lão thuyền phu đẩy mái chèo rời bến sương/kéo chèo mạnh giữa hồ sương xoáy/thuyền lướt khỏi sương nắng vàng ngước nhìn đỉnh tuyết.",
+   "notes": "Cùng nhân vật râu bạc+áo tơi/thuyền gỗ/hồ núi, đỉnh tuyết lộ dần qua sương, thông+phản chiếu nước rõ, tay cầm chèo đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-287.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "pushing off dock into mist, strong rowing stroke mid-lake, gliding out of mist into golden light looking up at snowy peak",
+    "prompt": "Elderly boatman rows wooden sampan through layered mist on alpine lake below snow-capped peak, restored classic-film warm grade with fine grain, mist parting into dawn light",
+    "camera": "slow lateral tracking then gentle crane reveal of peak, 35mm",
+    "lighting": "soft dawn gold emerging through white mist, restored faded warm grade",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-288",
+   "name": "Châm cứu cứu người chợ đêm giang hồ bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych thường nhật: nữ y giả bắt mạch kiếm khách ngất trên chiếu chợ đêm/cận cảnh châm kim bạc vào ngực trần hộp kim mở/nạn nhân ngồi dậy tỉnh lại đám đông nhẹ nhõm.",
+   "notes": "Cùng nữ y giả áo xanh xám trâm gỗ + kiếm khách áo chàm/chợ đèn lồng, kim+hộp kim rõ, tay đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-288.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "kneeling pulse check beside collapsed swordsman, close acupuncture needle insertion, swordsman sitting up revived supported by physician",
+    "prompt": "Wandering female physician performs acupuncture to revive collapsed swordsman at lantern-lit jianghu night market, crowd gathering, steam from food stalls",
+    "camera": "medium wide push-in to needle close-up then pull back, 35mm",
+    "lighting": "warm lantern practicals against blue night market ambience",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-289",
+   "name": "Đấu cờ trên đỉnh núi vườn đào tiên cảnh bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych ánh sáng sớm: lão sư đặt quân đen mở ván cờ vây vườn đào đỉnh núi/đệ tử đặt quân trắng sư phụ ngạc nhiên/cả hai cười ván đầy quân nắng vàng biển mây.",
+   "notes": "Cùng lão sư râu trắng+đệ tử áo hồng đào/bàn đá+đình+hoa đào, tiến trình quân cờ rõ, tay đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-289.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "master placing first black stone, disciple placing white stone surprising master, both laughing over full board at sunrise",
+    "prompt": "Elderly master and young disciple play weiqi Go in mountaintop peach-blossom fairyland garden, petals drifting, sea of clouds and pavilion behind",
+    "camera": "slow arc around stone table, gentle push-in on stones, 35mm",
+    "lighting": "early dawn gold through peach branches, soft mist",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-290",
+   "name": "Gảy cổ cầm bên suối cổng thành cổ bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych cao cấp: thư sinh áo lụa xanh đêm thêu hạc nhắm mắt bên cổ cầm suối sương/gảy đàn hạc trắng cất cánh/nốt cuối ngước cổng thành nắng vàng lữ khách qua cầu.",
+   "notes": "Cùng nhân vật/trang phục lụa+cổ cầm+suối liễu+cổng thành, hạc+phản chiếu rõ, tay trên dây đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-290.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "eyes closed hands above guqin by misty stream, plucking strings as white crane takes off, final note looking up at sunlit city gate",
+    "prompt": "Elegant scholar-musician in midnight-blue silk plays guqin beside stream before ancient city gate, willows, crane, morning mist clearing to gold",
+    "camera": "slow lateral dolly then tilt up to gate, 35mm",
+    "lighting": "cool mist dawn transitioning to warm golden sunlight, premium grade",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-291",
+   "name": "Luyện đan canh lửa đỉnh núi tuyết bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych hậu trường: đệ tử áo xám choàng lông quạt lửa thêm củi lò đồng đỉnh tuyết (thấy chân máy/thùng phim)/canh hơi đan che mặt nóng/mở nắp vải quấn tay lộ đan vàng phát sáng bình minh.",
+   "notes": "Cùng nhân vật/áo choàng lông/lò đồng ba chân/lều đá tuyết, yếu tố hậu trường panel1 đúng bản, lửa-tuyết rõ, tay đúng, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-291.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "fanning furnace fire adding firewood, tending vent shielding from elixir vapor, lifting lid with cloth-wrapped hands revealing glowing pill",
+    "prompt": "Young alchemist tends bronze tripod furnace on snowy peak stone shelter, behind-the-scenes set elements, snow wind, herbs and firewood, dawn reveal",
+    "camera": "handheld behind-scenes feel, push-in on furnace lid, 35mm",
+    "lighting": "cold snow daylight vs warm furnace fire, golden dawn finale",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-292",
+   "name": "Đấu cờ trên đỉnh núi đỉnh núi tuyết bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych hiện trường đỉnh tuyết: lão giả cầm quân đen suy tư/nữ hiệp đặt quân trắng lão giả ngạc nhiên/hai người mỉm cười tôn trọng nắng xuyên mây.",
+   "notes": "Cùng hai nhân vật+trang phục lông/bàn cờ đá/chòi đỉnh tuyết biển mây, tay cầm quân đúng, biểu cảm tiến triển rõ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-292.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "elder holding black stone contemplating, woman placing white stone decisively elder surprised, both smiling respectfully in sunlight",
+    "prompt": "Two original wuxia masters play weiqi at snow summit pavilion above sea of clouds, decisive white stone, respectful concession smile, wind and drifting snow",
+    "camera": "slow push-in across board then gentle arc, 35mm",
+    "lighting": "bright cold daylight, sun breaking through clouds onto board",
+    "duration_s": 8,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-293",
+   "name": "Ra chiêu phòng thủ am tự trên núi bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych mùa đông sân am tự tuyết: thế thủ thấp cảnh giác/gạt kiếm chéo tung tuyết né tránh/thu thế đứng yên kiếm hạ.",
+   "notes": "Cùng nữ hiệp áo xám lam+áo lông trắng/kiếm/đèn đá+cây thông băng rủ, tay cầm kiếm+chân trụ đúng, tuyết tung rõ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-293.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "low defensive guard in snow, diagonal sword block with snow spray pivot, calm lowered-sword finish",
+    "prompt": "Original swordswoman performs defensive jian form in snowy mountain hermitage courtyard, breath vapor, snow spray on pivot, settling snow finish",
+    "camera": "lateral tracking arc around courtyard, 35mm",
+    "lighting": "cold blue-grey winter light with warm stone lantern glow",
+    "duration_s": 7,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-294",
+   "name": "Leo vách đá bí cảnh trạm dịch biên ải bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych phục dựng màu ấm: dịch phu bám vách đá ngước nhìn trạm dịch dưới/với tay giữa vách sỏi rơi/lên đỉnh cạnh thông nhìn ải biên mỉm cười.",
+   "notes": "Cùng nhân vật áo chàm+ống tre thư tín+túi vải/vách đá+trạm dịch biên ải, tay bám đá+chân tìm điểm tựa đúng, chiều cao+sương thung rõ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-294.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "gripping cliff base looking up, mid-cliff reach with falling pebbles, kneeling on summit ledge overlooking frontier pass",
+    "prompt": "Original courier-scout climbs secret cliff beside frontier relay station, pebbles falling mid-climb, summit reveal over pass in golden mist, restored warm film grade",
+    "camera": "vertical crane following climb then wide reveal, 35mm",
+    "lighting": "warm golden morning, restored faded grade with fine grain",
+    "duration_s": 9,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-295",
+   "name": "Thêu hoa bên cửa sổ am tự trên núi bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Triptych góc ba phần tư bên cửa sổ am tự: cúi đầu xỏ kim thêu mẫu đơn/kéo chỉ hồng dài bắt nắng/nâng khung thêu ngắm hoa cánh hoa bay.",
+   "notes": "Cùng nhân vật áo xanh ngọc+khung thêu tròn/cửa sổ song gỗ núi thông, tay cầm kim+chỉ đúng, mũi thêu+khói trầm rõ, không text. Static QA only, motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-295.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "needle piercing silk head bowed, pulling long pink thread arc in sunlight, lifting hoop to window light inspecting peony",
+    "prompt": "Original woman embroiders pink peony by lattice window in mountain hermitage, thread arc catching light, incense smoke, petals drifting past window",
+    "camera": "slow three-quarter arc push-in, 50mm",
+    "lighting": "soft warm window daylight, gentle incense haze",
+    "duration_s": 8,
+    "fps": 24
+   }
+  }
+ ]
+}

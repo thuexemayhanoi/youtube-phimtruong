@@ -1,0 +1,572 @@
+{
+ "batch": 59,
+ "ids": [
+  "CN-MO-371",
+  "CN-MO-372",
+  "CN-MO-373",
+  "CN-MO-374",
+  "CN-MO-375",
+  "CN-MO-376",
+  "CN-MO-377",
+  "CN-MO-378",
+  "CN-MO-379",
+  "CN-MO-380",
+  "CN-FX-021",
+  "CN-FX-022",
+  "CN-FX-023",
+  "CN-FX-024",
+  "CN-FX-025",
+  "CN-FX-026",
+  "CN-FX-027",
+  "CN-FX-028",
+  "CN-FX-029",
+  "CN-FX-030",
+  "CN-FX-031",
+  "CN-FX-032",
+  "CN-FX-033",
+  "CN-FX-034",
+  "CN-FX-035"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-059.zip",
+   "bytes": 4875270,
+   "sha256": "b20dc3db6d30ed34abd2b4b4d242a68848ec36c0f0565dfc066202223cd69441",
+   "drive_id": "1ldjcnMh5IYvarklSUR7Xhe37f01EFC_z",
+   "webViewLink": "https://drive.google.com/file/d/1ldjcnMh5IYvarklSUR7Xhe37f01EFC_z/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-MO-371",
+   "name": "Đấu cờ trên đỉnh núi am tự trên núi bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych photorealistic xianxia, three-quarter angle each panel: same grey-robed elder and sage-green-robed woman playing Go on summit terrace before mountain hermitage temple above sea of clouds; holding white stone in thought, placing decisive stone, elder conceding with clasped hands and smile.",
+   "notes": "Opened and visually inspected. Same two players/costumes/temple/board across panels, clear duel progression, no text/watermark/logo, plaques absent/blank. Static keyframe QA only; motion not passed.",
+   "file": "assets/cn-expansion/CN-MO-371.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-371.jpg",
+    "prompt": "Same two players at Go board on summit temple terrace: woman holds white stone studying position, places decisive stone as elder leans in, elder smiles and concedes with clasped hands while she nods; clouds drift, pine and robes stir in breeze.",
+    "camera": "Three-quarter angle throughout, slow arc from one side to the other ending wider; three keyframes as start/mid/end reference.",
+    "lighting": "Clear late-afternoon sunlight, sea of clouds below summit, soft warm highlights.",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-372",
+   "name": "Múa kiếm dưới trăng trạm dịch biên ải bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych sword dance under full moon, same swordswoman in indigo fur-trim winter hanfu, snowy frontier relay station, beginning spin and final pose",
+   "notes": "Opened and inspected; consistent character/costume/location, clear 3-phase action, no text/watermark/logo. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-372.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-372.jpg",
+    "prompt": "Same swordswoman performs a slow winter sword dance under full moon at snowy frontier relay station: raise jian, spin with robe and snow swirling, settle into low forward pose; keep face, indigo fur-trim costume and location consistent",
+    "camera": "Static triptych reference; for motion use slow lateral dolly, medium full shot",
+    "lighting": "Cold blue moonlight with warm lantern glow, falling snow",
+    "duration_s": 5,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-373",
+   "name": "Hộ tiêu qua rừng tối thung lũng hoa mơ bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych escort guard with lantern leading horse cart through dark plum-blossom valley at midnight: advance, halt signal, guide around bend",
+   "notes": "Opened and inspected; consistent guard/costume/cart/horse, plum valley night mood, no text/watermark/logo. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-373.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-373.jpg",
+    "prompt": "Same bearded escort guard leads horse cart with lantern through misty plum-blossom valley at midnight, stops with raised hand to listen, then guides cart toward valley exit; keep face, dark robe, cart and horse consistent",
+    "camera": "Slow tracking alongside path, medium shot, slight push-in on halt",
+    "lighting": "Deep blue night, warm lantern key, mist and falling petals",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-374",
+   "name": "Hộ tiêu qua rừng tối vườn đào tiên cảnh bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Archival-grade triptych woman escort guard with lantern leading horse cart through dark peach-blossom fairyland forest: enter, guard crate, cross stone bridge",
+   "notes": "Opened and inspected; consistent guard/costume/cart/horse, peach fairyland archival grade; faint illegible crate surface marks, no readable text/watermark/logo. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-374.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-374.jpg",
+    "prompt": "Same woman escort guard in sage-green robe leads horse cart with lantern through misty peach-blossom forest at night, pauses with hand on crate listening, then crosses small stone bridge toward moonlit clearing; keep face, costume, cart and horse consistent, archival faded grade",
+    "camera": "Slow tracking and gentle crane over bridge, medium-wide shot",
+    "lighting": "Moonlight through peach blossoms, warm lantern, soft archival teal-amber grade",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-375",
+   "name": "Ra chiêu phòng thủ am tự trên núi bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "On-location daylight triptych defensive martial move at mountain hermitage temple: guard raise, circular forearm deflection, rooted open-palm stance",
+   "notes": "Opened and inspected; consistent martial artist/costume/courtyard, clear 3-phase defense, no text/watermark/logo. Static QA only.",
+   "file": "assets/cn-expansion/CN-MO-375.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-375.jpg",
+    "prompt": "Same martial artist in slate-grey temple robe performs defensive sequence in mountain hermitage courtyard: shift back raising guard, circular forearm deflection sweeping sleeves and dust, settle into rooted open-palm stance; keep face, costume and courtyard consistent",
+    "camera": "Static medium full shot with slight slow push-in, on-location feel",
+    "lighting": "Natural morning sunlight, misty ridges, incense smoke",
+    "duration_s": 4,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-376",
+   "name": "Ra chiêu phòng thủ phố đèn lồng bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe đầu/giữa/cuối: kiếm khách áo xanh lam ra chiêu phòng thủ trên phố đèn lồng đỏ lúc chạng vạng, cùng nhân vật/trang phục/bối cảnh.",
+   "notes": "Mở xem trực tiếp: 3 panel rõ, cùng mặt/trang phục/phố đèn lồng, giải phẫu và tay cầm kiếm tốt, không text/watermark/logo. Motion chưa tạo.",
+   "file": "assets/cn-expansion/CN-MO-376.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-376.jpg (triptych đầu/giữa/cuối)",
+    "prompt": "Kiếm khách từ thế thủ hạ kiếm, xoay người gạt đỡ chéo lên cao với tay áo tung, rồi thu về thế thủ ổn định; giữ nguyên mặt, trang phục xanh lam và phố đèn lồng.",
+    "camera": "Static three-quarter full-body, slight push-in",
+    "lighting": "Dusk ambient with warm red lantern practicals",
+    "duration_s": 3,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-377",
+   "name": "Hộ tiêu qua rừng tối phố đèn lồng bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Triptych góc ba phần tư: hộ tiêu cầm đèn lồng đỏ dẫn xe hàng qua rừng tối, chắn bảo vệ, rồi tiến về phố đèn lồng xa.",
+   "notes": "Mở xem trực tiếp: cùng nhân vật/trang phục/xe hàng, rừng tối và phố đèn lồng ở panel cuối rõ, giải phẫu tốt, không text/watermark/logo. Motion chưa tạo.",
+   "file": "assets/cn-expansion/CN-MO-377.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-377.jpg (triptych đầu/giữa/cuối)",
+    "prompt": "Hộ tiêu giơ đèn lồng dẫn xe qua rừng tối, dừng chắn trước xe tay đặt chuôi đao khi nghe động, rồi tiếp tục đi về phía phố đèn lồng xa; giữ nguyên mặt/trang phục/xe.",
+    "camera": "Three-quarter tracking full-body, slow lateral dolly",
+    "lighting": "Deep blue night, warm red lantern key light, mist",
+    "duration_s": 5,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-378",
+   "name": "Leo vách đá bí cảnh cổng thành cổ bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych leo vách đá mùa mưa cạnh cổng thành cổ: bám dây ở chân vách, leo giữa vách, lên gờ đá gần tháp cổng.",
+   "notes": "Mở xem trực tiếp: cùng nữ hiệp áo đỏ thẫm, mưa/vách ướt/cổng thành rõ, tay bám dây hợp lý, không text/watermark/logo. Motion chưa tạo.",
+   "file": "assets/cn-expansion/CN-MO-378.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-378.jpg (triptych đầu/giữa/cuối)",
+    "prompt": "Nữ hiệp bám dây leo vách đá ướt trong mưa lớn cạnh cổng thành cổ, từ chân vách lên giữa vách rồi kéo người lên gờ đá; giữ nguyên mặt/trang phục/bối cảnh.",
+    "camera": "Side tracking full-body, slow tilt up following climb",
+    "lighting": "Overcast rainy-season storm light, mist, wet rock reflections",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-379",
+   "name": "Thêu hoa bên cửa sổ đỉnh núi tuyết bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: same embroiderer in celadon hanfu by lattice window of snow-peak hut, threading needle / pulling pink silk thread / lifting finished floral hoop to window light",
+   "notes": "Consistent face/costume/setting across 3 panels; natural hands; snowy pines and ridges outside; no text/watermark/logo. Static keyframe QA only, motion not verified.",
+   "file": "assets/cn-expansion/CN-MO-379.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-379.jpg",
+    "prompt": "Woman embroiders floral silk by snowy mountain window: thread needle, pull pink thread through hoop, lift hoop to light and smile softly; falling snow outside, candle flicker",
+    "camera": "Static medium shot, slight slow push-in, eye-level",
+    "lighting": "Cold window daylight mixed with warm oil-lamp glow",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-MO-380",
+   "name": "Pha trà trong tửu lâu vườn đào tiên cảnh bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Triptych keyframe: same indigo-robed tea master in peach-blossom tavern pavilion, lifting teapot lid / pouring golden tea / presenting steaming cup to camera",
+   "notes": "Consistent face/beard/costume/setting; waterfall and peach petals; blank scrolls, no text/watermark/logo. Static keyframe QA only, motion not verified.",
+   "file": "assets/cn-expansion/CN-MO-380.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY",
+   "motion_package": {
+    "keyframe": "assets/cn-expansion/CN-MO-380.jpg",
+    "prompt": "Tea master lifts celadon teapot lid through steam, pours thin arc of tea into porcelain cup, presents cup with both hands smiling; peach petals drift, waterfall mist behind",
+    "camera": "Static medium shot, gentle slow dolly-in, eye-level",
+    "lighting": "Soft golden afternoon light through peach blossoms",
+    "duration_s": 6,
+    "fps": 24
+   }
+  },
+  {
+   "id": "CN-FX-021",
+   "name": "Mưa kiếm hư cấu xa tửu lâu ven sông bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Rain of glowing fictional swords falling over river far from lantern-lit riverside tavern, splashes, twilight",
+   "notes": "Effect layer clear, sword trails and river impacts readable, tavern foreground, no text/watermark.",
+   "file": "assets/cn-expansion/CN-FX-021.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-022",
+   "name": "Bụi tuyết cuốn trạm dịch biên ải bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Swirling snow dust across frontier relay station courtyard, three-quarter angle, stable watchtower banners",
+   "notes": "Snow vortex layer clear in foreground/midground, cold light, no text/watermark.",
+   "file": "assets/cn-expansion/CN-FX-022.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-023",
+   "name": "Đom đóm rừng trúc cung điện hoàng thành bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Fireflies in bamboo forest palace garden at night, premium pavilion, pond reflections, mist",
+   "notes": "Firefly bokeh layers clear foreground to background, palace readable, no text/watermark.",
+   "file": "assets/cn-expansion/CN-FX-023.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-024",
+   "name": "Khói bếp làng cổ trạm dịch biên ải bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Kitchen smoke ribbons over ancient village and frontier relay station at dawn, golden light through mist",
+   "notes": "Smoke layers clear from multiple chimneys, dawn variant distinct, no text/watermark.",
+   "file": "assets/cn-expansion/CN-FX-024.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-025",
+   "name": "Kiếm khí xanh ngọc hang động thần thú bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Jade-green sword qi ribbons swirling in sacred beast cave with altar, pool, distant swordsman",
+   "notes": "FX layer dominant and clear, reflections on pool, carved pillars/beast statues, no text/watermark/logo. Distant figure anatomy fine.",
+   "file": "assets/cn-expansion/CN-FX-025.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-026",
+   "name": "Bụi tuyết cuốn am tự trên núi bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Swirling powder-snow vortices around mountain hermitage temple, monk sweeping steps, everyday calm",
+   "notes": "Snow-dust effect clear at eaves and courtyard, photoreal winter light. Tiny illegible plaque glyphs above door, not readable text; no watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-026.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-027",
+   "name": "Đom đóm rừng trúc trạm dịch biên ải bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Fireflies among snow-dusted bamboo beside frontier relay station watchtower and stables at winter dusk",
+   "notes": "Firefly FX layer dense and clear, warm lantern vs cold blue snow contrast, blank signboard, no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-027.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-028",
+   "name": "Đom đóm rừng trúc bí cảnh rừng trúc bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Three-quarter view of bamboo secret realm, ruined stone gate, stream stepping stones, firefly streams spiralling",
+   "notes": "Firefly streams form clear luminous spirals reflected in stream, three-quarter composition. Weathered carving on gate illegible, no readable text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-028.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-029",
+   "name": "Mây ngũ sắc cuộn vườn đào tiên cảnh bản thử nghiệm",
+   "qa_axes": {
+    "realism": 8,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Five-colored luminous cloud ribbons swirling through immortal peach garden, pavilion and stone bridge, dawn volumetric light",
+   "notes": "Mây ngũ sắc rõ lớp, cuộn qua vườn đào/hồ/cầu đá; hơi painterly nhưng điện ảnh, không text/watermark.",
+   "file": "assets/cn-expansion/CN-FX-029.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-030",
+   "name": "Kiếm khí xanh ngọc thư viện môn phái bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Jade-green sword qi arc sweeping through sect library bookshelves, pages flying, warm lanterns",
+   "notes": "Kiếm khí xanh ngọc rõ, tương tác giấy bay; thư viện chi tiết cao, không text đọc được.",
+   "file": "assets/cn-expansion/CN-FX-030.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-031",
+   "name": "Bụi tuyết cuốn bí cảnh rừng trúc bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Snow dust vortex ribbons curling through secret bamboo forest, stone path, pavilion, cold mist",
+   "notes": "Bụi tuyết cuốn xoáy rõ dọc lối đá rừng trúc; ánh sáng lạnh, chiều sâu tốt.",
+   "file": "assets/cn-expansion/CN-FX-031.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-032",
+   "name": "Kiếm khí xanh ngọc trạm dịch biên ải bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "Single thin jade-green sword qi arc over minimalist frontier relay station courtyard at dusk, watchtower",
+   "notes": "Tối giản đúng tên: một vệt kiếm khí mỏng, sân trạm dịch trống, tháp canh xa; không text.",
+   "file": "assets/cn-expansion/CN-FX-032.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-033",
+   "name": "Mưa kiếm hư cấu xa cung điện hoàng thành bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Mưa vệt kiếm sáng chéo bầu trời hoàng hôn xa trên hoàng thành lễ hội đèn lồng, cờ đỏ không chữ, đám đông xa.",
+   "notes": "Hiệu ứng vệt kiếm rất rõ, chiều sâu tốt; kiếm ở xa đọc như vệt sáng thiên thạch nhưng đúng quy mô mưa kiếm xa. Không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-033.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-034",
+   "name": "Mưa kiếm hư cấu xa tửu lâu ven sông bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Mưa kiếm phát sáng uốn cung xa trên sông cạnh tửu lâu gỗ ven sông, thuyền, liễu, phản chiếu mặt nước, trời âm u.",
+   "notes": "Kiếm và vệt sáng rõ, phản chiếu nước tốt, bối cảnh hiện trường ven sông chân thực. Không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-034.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-FX-035",
+   "name": "Kiếm khí xanh ngọc vườn đào tiên cảnh bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Cận cảnh dải kiếm khí xanh ngọc trong suốt quét qua vườn đào tiên cảnh, cánh hoa lớn tiền cảnh, đèn đá, sương sáng.",
+   "notes": "Chi tiết cánh hoa/giọt nước và lớp kiếm khí ngọc rõ, DOF điện ảnh. Không người, không text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-FX-035.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "batch": 23,
+ "ids": [
+  "CN-EN-061",
+  "CN-EN-062",
+  "CN-EN-063",
+  "CN-EN-064",
+  "CN-EN-065",
+  "CN-EN-066",
+  "CN-EN-067",
+  "CN-EN-068",
+  "CN-EN-069",
+  "CN-EN-070",
+  "CN-EN-071",
+  "CN-EN-072",
+  "CN-EN-073",
+  "CN-EN-074",
+  "CN-EN-075",
+  "CN-EN-076",
+  "CN-EN-077",
+  "CN-EN-078",
+  "CN-EN-079",
+  "CN-EN-080",
+  "CN-EN-081",
+  "CN-EN-082",
+  "CN-EN-083",
+  "CN-EN-084",
+  "CN-EN-085"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-023.zip",
+   "bytes": 5310305,
+   "sha256": "f72f58d035ed49590d108dac744478d9195c2bef185fb19a023d07b416936948",
+   "drive_id": "1D51FqSnO5gEZZWJwSxQgIFxFQjejfIgU",
+   "webViewLink": "https://drive.google.com/file/d/1D51FqSnO5gEZZWJwSxQgIFxFQjejfIgU/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-EN-061",
+   "name": "Đỉnh núi tuyết gió cuốn cánh hoa bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.3,
+   "status": "PASS",
+   "prompt_summary": "Snow peak daylight petals over sea of clouds",
+   "notes": "Photorealistic cinematic EN, no people/text/watermark/logo; visually QA checked",
+   "file": "assets/cn-expansion/CN-EN-061.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-062",
+   "name": "Bến đò sương sớm gió cuốn cánh hoa bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "Ferry landing mist petals at sunset",
+   "notes": "Photorealistic cinematic EN, no people/text/watermark/logo; visually QA checked",
+   "file": "assets/cn-expansion/CN-EN-062.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-063",
+   "name": "Bí cảnh rừng trúc ánh trăng rằm bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Bamboo secret realm under full moon, stone path/lanterns, misty pond, pavilion, fireflies",
+   "notes": "Mo xem: rung truc day, trang ram ro, duong da+den da+ho suong+luong dinh, khong nguoi/text. PASS.",
+   "file": "assets/cn-expansion/CN-EN-063.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-064",
+   "name": "Vườn đào tiên cảnh mây ngũ sắc xa bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Winter immortal peach garden, snow blossoms, stone bridge over frozen stream, distant five-color iridescent clouds",
+   "notes": "Mo xem: tuyet+hoa dao, cau da, suoi dong bang, may ngu sac xa anh cau vong mo, khong nguoi/text. PASS.",
+   "file": "assets/cn-expansion/CN-EN-064.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-065",
+   "name": "Trạm dịch biên ải hoàng hôn đỏ rực bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Minimalist frontier relay station, rammed-earth walls, bare tree, vast plain, distant fortress, fiery red sunset",
+   "notes": "Mo xem: tram dich toi gian trai khung, cay kho, thanh xa, hoang hon do ruc chiem bau troi, khong nguoi/text. PASS.",
+   "file": "assets/cn-expansion/CN-EN-065.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-066",
+   "name": "Lò rèn binh khí gió cuốn cánh hoa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Rainy-season weapon forge, glowing coals, anvil, sword/spear racks, rain streaks, wind-blown pink petals, puddle reflections",
+   "notes": "Mo xem: lo ren+de+kiem/giao ro, mua+mua canh hoa bay, phan chieu vung nuoc, khong nguoi/text. PASS.",
+   "file": "assets/cn-expansion/CN-EN-066.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-067",
+   "name": "Cổng thành cổ ánh trăng rằm bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist ancient city gate under full moon, empty stone road, pine silhouettes, mist, photorealistic cinematic EN plate, no people/text.",
+   "notes": "Clean symmetric composition, moon rim light on tiles, deep view through arch; no text/watermark/logo, no people.",
+   "file": "assets/cn-expansion/CN-EN-067.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-068",
+   "name": "Đỉnh núi tuyết gió cuốn cánh hoa bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Snowy peak, wind-blown pink petals, lone pine, distant pavilion, sea of clouds, dawn light, photorealistic cinematic EN plate, no people/text.",
+   "notes": "Dynamic petal motion blur, strong depth; petals slightly dense but matches experimental variant; no text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-068.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-069",
+   "name": "Bí cảnh rừng trúc gió cuốn cánh hoa bản đêm khuya",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Midnight secret bamboo forest, stone path, wind petals, fireflies, moon shafts, mist, distant pavilion, photorealistic cinematic EN plate, no people/text.",
+   "notes": "Layered bamboo depth, moonbeam + pavilion warm accent; petals subtle; no text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-069.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-070",
+   "name": "Hang động thần thú ánh trăng rằm bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Divine-beast cave, claw-marked rock, iridescent shed scales, dawn+moon shaft, crystals, reflective pool, photorealistic cinematic EN plate, no people/creature/text.",
+   "notes": "Early light + visible moon through opening, scales imply beast lair without creature; no text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-070.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-071",
+   "name": "Lò rèn binh khí gió cuốn cánh hoa bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Close-up weapon forge: glowing blade on anvil foreground, hammer/tongs, quench barrel steam, forge fire and weapon rack behind, wind-blown pink petals",
+   "notes": "Opened and inspected: true close-up detail, glowing blade/anvil textures sharp, petals vs sparks clear, depth to forge and blossom tree, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-071.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-072",
+   "name": "Đỉnh núi tuyết mưa phùn tháng ba bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Festival snowy mountain peak in March drizzle: summit pavilion, red/gold lanterns, plain ribbons on pines, offering tables, wet stone reflections, misty peaks",
+   "notes": "Opened and inspected: festival lanterns/ribbons/offerings clear, snow+drizzle+wet reflections coherent, layered misty depth, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-072.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-073",
+   "name": "Thư viện môn phái gió cuốn cánh hoa bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Everyday sect library interior: tall shelves plain books/scrolls, reading tables lamps tea brushes blank paper, lattice windows, petals drifting in",
+   "notes": "Opened and inspected: lived-in everyday detail, petals entering through lattice windows, deep hall perspective and daylight shafts, no people/readable text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-073.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-074",
+   "name": "Thung lũng hoa mơ gió cuốn cánh hoa bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Everyday apricot blossom valley: stone path, wooden bridge over clear stream, thatched tea hut, waterwheel, petals swept by wind, misty mountains",
+   "notes": "Opened and inspected: blossom valley depth excellent, stream/bridge/hut/waterwheel everyday details, petals throughout, no people/text/watermark.",
+   "file": "assets/cn-expansion/CN-EN-074.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-075",
+   "name": "Bến đò sương sớm hoàng hôn đỏ rực bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 8,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 10,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist misty ferry dock, wooden boat and pier, fiery red dawn/sunset sky reflected on calm river, layered mountains, no people",
+   "notes": "Opened and inspected: minimalist composition, early mist + vivid red sky both clear, boat/pier coherent, no text/watermark/logo/people.",
+   "file": "assets/cn-expansion/CN-EN-075.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-076",
+   "name": "Thư viện môn phái đèn lồng lễ hội bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Premium multi-level wuxia sect library, festival red/gold lanterns, scrolls and books, long tables, warm light vs teal shadow, no people",
+   "notes": "Opened and inspected: rich premium library, lantern festival clear, deep perspective, no readable text/watermark/logo/people.",
+   "file": "assets/cn-expansion/CN-EN-076.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-077",
+   "name": "Trạm dịch biên ải hoàng hôn đỏ rực bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 10,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Frontier courier relay station at mountain pass, stone-timber buildings, watchtower, dirt road, fiery red sunset, on-location realism, no people",
+   "notes": "Opened and inspected: relay station + watchtower + winding road coherent, fiery sunset, gritty location feel, no text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-EN-077.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-078",
+   "name": "Lò rèn binh khí ánh trăng rằm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Weapons forge in rainy season under full moon, glowing forge, anvil, bellows, sword/spear racks, quench barrels, wet reflective stone, rain streaks, no people",
+   "notes": "Opened and inspected: forge/weapons/rain/full moon all clear, warm-cool contrast strong, no text/watermark/logo/people.",
+   "file": "assets/cn-expansion/CN-EN-078.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-079",
+   "name": "Vườn đào tiên cảnh ánh trăng rằm bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Immortal peach garden under full moon, pavilion, arched bridge over misty pond, lanterns, stone path with petals, photorealistic cinematic EN plate, no people/text.",
+   "notes": "Full moon + warm lantern contrast, layered depth, on-location set feel; no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-079.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-080",
+   "name": "Bí cảnh rừng trúc tuyết đầu mùa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Hidden bamboo forest, first snow on leaves, rain streaks, mossy stone stairs into fog, stone lantern, puddles, photorealistic cinematic EN plate, no people/text.",
+   "notes": "Snow+rain co-exist clearly, wet surfaces and mist, strong depth; no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-080.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-081",
+   "name": "Thư viện môn phái hoàng hôn đỏ rực bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Minimalist sect library, sparse shelves with blank scrolls/books, long table, lattice windows with fiery red sunset, dust in light beams, photorealistic cinematic EN plate, no people/readable text.",
+   "notes": "Intense red sunset through lattice, clean sparse layout; minor extra props but still minimalist; no readable text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-081.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-082",
+   "name": "Hang động thần thú gió cuốn cánh hoa bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "Divine-beast cave mouth in rain, wind-swirl of petals into cavern, mossy stalactites, stream, faint golden glow deep inside, photorealistic cinematic EN plate, no people/beast/text.",
+   "notes": "Petals clearly wind-blown toward cave, rain + stream + inner glow imply lair without beast; no text/watermark/people.",
+   "file": "assets/cn-expansion/CN-EN-082.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-083",
+   "name": "Cung điện hoàng thành mưa phùn tháng ba bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Imperial palace in March drizzle, three-quarter view, golden roofs, marble bridges, wet reflections",
+   "notes": "PASS: cung điện hoàng thành góc 3/4, mưa phùn rõ, phản chiếu sân ướt, chiều sâu nhiều lớp, không text/watermark, người chỉ rất xa.",
+   "file": "assets/cn-expansion/CN-EN-083.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-084",
+   "name": "Am tự trên núi hoàng hôn đỏ rực bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Mountain nunnery temple at blazing red sunset, three-quarter view, pagoda, sea of clouds, incense smoke",
+   "notes": "PASS: am tự trên núi góc 3/4, hoàng hôn đỏ rực đúng tên, biển mây + khói hương, không người gần, không text.",
+   "file": "assets/cn-expansion/CN-EN-084.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-EN-085",
+   "name": "Vườn đào tiên cảnh mưa phùn tháng ba bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Celestial peach-blossom garden in March drizzle, rainy season, jade bridge, lotus pond, floating immortal mountains",
+   "notes": "PASS: vườn đào tiên cảnh mưa phùn mùa mưa, cầu ngọc/hồ sen/đình tạ, gợn mưa trên mặt nước, không người, không text.",
+   "file": "assets/cn-expansion/CN-EN-085.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

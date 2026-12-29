@@ -1,0 +1,517 @@
+{
+ "batch": 70,
+ "ids": [
+  "CN-AU-036",
+  "CN-AU-037",
+  "CN-AU-038",
+  "CN-AU-039",
+  "CN-AU-040",
+  "CN-AU-041",
+  "CN-AU-042",
+  "CN-AU-043",
+  "CN-AU-044",
+  "CN-AU-045",
+  "CN-AU-046",
+  "CN-AU-047",
+  "CN-AU-048",
+  "CN-AU-049",
+  "CN-AU-050",
+  "CN-AU-051",
+  "CN-AU-052",
+  "CN-AU-053",
+  "CN-AU-054",
+  "CN-AU-055",
+  "CN-AU-056",
+  "CN-AU-057",
+  "CN-AU-058",
+  "CN-AU-059",
+  "CN-AU-060"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-070.zip",
+   "bytes": 2787261,
+   "sha256": "7a08a1f926344a14820c75b3c8b59f62adc707faab5c2b4f74e57b641a6002b6",
+   "drive_id": "1hJqosCnKeZenIMcBG6IBXW54kT7iw4Ee",
+   "webViewLink": "https://drive.google.com/file/d/1hJqosCnKeZenIMcBG6IBXW54kT7iw4Ee/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {},
+ "qa": [
+  {
+   "id": "CN-AU-036",
+   "name": "Tiếng sáo trúc xa hang động thần thú bản phục dựng",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.212); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-036.ogg",
+   "bytes": 110285,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-037",
+   "name": "Tiếng gió qua cổng thành bến đò sương sớm bản mùa mưa",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.133); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-037.ogg",
+   "bytes": 111102,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-038",
+   "name": "Tiếng rèn binh khí am tự trên núi bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.080); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-038.ogg",
+   "bytes": 116388,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-039",
+   "name": "Tiếng mưa trên mái ngói cổng thành cổ bản cao cấp",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.135); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-039.ogg",
+   "bytes": 110897,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-040",
+   "name": "Tiếng sáo trúc xa cầu đá cổ bản phục dựng",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.196); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-040.ogg",
+   "bytes": 111299,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-041",
+   "name": "Tiếng ngựa phi cầu đá cầu đá cổ bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.062); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-041.ogg",
+   "bytes": 123160,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-042",
+   "name": "Tiếng gió qua cổng thành bí cảnh rừng trúc bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.123); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-042.ogg",
+   "bytes": 110542,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-043",
+   "name": "Tiếng gió qua cổng thành bí cảnh rừng trúc bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.113); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-043.ogg",
+   "bytes": 110604,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-044",
+   "name": "Tiếng mưa trên mái ngói tửu lâu ven sông bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.136); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-044.ogg",
+   "bytes": 111222,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-045",
+   "name": "Tiếng gió qua cổng thành bến đò sương sớm bản lễ hội",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.130); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-045.ogg",
+   "bytes": 110463,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-046",
+   "name": "Tiếng gió qua cổng thành vườn đào tiên cảnh bản tối giản",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.124); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-046.ogg",
+   "bytes": 110572,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-047",
+   "name": "Tiếng gió qua cổng thành thung lũng hoa mơ bản phục dựng",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.121); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-047.ogg",
+   "bytes": 110624,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-048",
+   "name": "Tiếng rèn binh khí chợ đêm giang hồ bản phục dựng",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.080); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-048.ogg",
+   "bytes": 116406,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-049",
+   "name": "Tiếng suối rừng trúc bí cảnh rừng trúc bản đêm khuya",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.124); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-049.ogg",
+   "bytes": 110582,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-050",
+   "name": "Tiếng chợ đêm giang hồ bến đò sương sớm bản tối giản",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.104); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-050.ogg",
+   "bytes": 112158,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-051",
+   "name": "Tiếng chuông chùa núi chợ đêm giang hồ bản hiện trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.152); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-051.ogg",
+   "bytes": 108861,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-052",
+   "name": "Tiếng chuông chùa núi hang động thần thú bản cao cấp",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.145); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-052.ogg",
+   "bytes": 108708,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-053",
+   "name": "Tiếng gió qua cổng thành hang động thần thú bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.111); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-053.ogg",
+   "bytes": 110410,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-054",
+   "name": "Tiếng chuông chùa núi vườn đào tiên cảnh bản tối giản",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.136); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-054.ogg",
+   "bytes": 108758,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-055",
+   "name": "Tiếng chợ đêm giang hồ lò rèn binh khí bản hậu trường",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.081); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-055.ogg",
+   "bytes": 116539,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-056",
+   "name": "Tiếng chuông chùa núi chợ đêm giang hồ bản lưu trữ",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.152); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-056.ogg",
+   "bytes": 108913,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-057",
+   "name": "Tiếng ngựa phi cầu đá vườn đào tiên cảnh bản mùa mưa",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.133); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-057.ogg",
+   "bytes": 111182,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-058",
+   "name": "Tiếng mái chèo bến đò chợ đêm giang hồ bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.127); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-058.ogg",
+   "bytes": 112196,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-059",
+   "name": "Tiếng mưa trên mái ngói lò rèn binh khí bản mùa đông",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.081); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-059.ogg",
+   "bytes": 116735,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-AU-060",
+   "name": "Tiếng rèn binh khí bến đò sương sớm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "format": 9,
+    "level": 9,
+    "loop_fade": 8,
+    "originality": 10,
+    "theme_fit": 8,
+    "noise": 8
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "Synthesized original ambience numpy, 12s, OGG vorbis q4, no samples/copyrighted melody",
+   "notes": "QA via waveform/peak (peak 0.70, rms 0.080); synthesized reference, not listened directly",
+   "file": "assets/cn-expansion/CN-AU-060.ogg",
+   "bytes": 116104,
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

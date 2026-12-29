@@ -1,0 +1,643 @@
+{
+ "batch": 38,
+ "ids": [
+  "CN-PR-186",
+  "CN-PR-187",
+  "CN-PR-188",
+  "CN-PR-189",
+  "CN-PR-190",
+  "CN-PR-191",
+  "CN-PR-192",
+  "CN-PR-193",
+  "CN-PR-194",
+  "CN-PR-195",
+  "CN-PR-196",
+  "CN-PR-197",
+  "CN-PR-198",
+  "CN-PR-199",
+  "CN-PR-200",
+  "CN-PR-201",
+  "CN-PR-202",
+  "CN-PR-203",
+  "CN-PR-204",
+  "CN-PR-205",
+  "CN-PR-206",
+  "CN-PR-207",
+  "CN-PR-208",
+  "CN-PR-209",
+  "CN-PR-210"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-038.zip",
+   "bytes": 5716105,
+   "sha256": "fb0374777eb343b23d8a4327c16530d4f74e9307cea61fd67c064ae7ae9f4165",
+   "drive_id": "1KNvggcFS2bcH5HMBNtWDppCPxAriFHJ_",
+   "webViewLink": "https://drive.google.com/file/d/1KNvggcFS2bcH5HMBNtWDppCPxAriFHJ_/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "CN-PR-186": {
+   "transparent": 0.661,
+   "opaque": 0.295,
+   "bytes": 84562,
+   "ok": true
+  },
+  "CN-PR-187": {
+   "transparent": 0.862,
+   "opaque": 0.078,
+   "bytes": 56826,
+   "ok": true
+  },
+  "CN-PR-188": {
+   "transparent": 0.697,
+   "opaque": 0.243,
+   "bytes": 108886,
+   "ok": true
+  },
+  "CN-PR-189": {
+   "transparent": 0.593,
+   "opaque": 0.34,
+   "bytes": 116154,
+   "ok": true
+  },
+  "CN-PR-190": {
+   "transparent": 0.795,
+   "opaque": 0.163,
+   "bytes": 63178,
+   "ok": true
+  },
+  "CN-PR-191": {
+   "transparent": 0.72,
+   "opaque": 0.238,
+   "bytes": 76508,
+   "ok": true
+  },
+  "CN-PR-192": {
+   "transparent": 0.855,
+   "opaque": 0.109,
+   "bytes": 67190,
+   "ok": true
+  },
+  "CN-PR-193": {
+   "transparent": 0.712,
+   "opaque": 0.221,
+   "bytes": 77258,
+   "ok": true
+  },
+  "CN-PR-194": {
+   "transparent": 0.527,
+   "opaque": 0.32,
+   "bytes": 148864,
+   "ok": true
+  },
+  "CN-PR-195": {
+   "transparent": 0.638,
+   "opaque": 0.192,
+   "bytes": 103650,
+   "ok": true
+  },
+  "CN-PR-196": {
+   "transparent": 0.878,
+   "opaque": 0.114,
+   "bytes": 32942,
+   "ok": true
+  },
+  "CN-PR-197": {
+   "transparent": 0.737,
+   "opaque": 0.218,
+   "bytes": 90684,
+   "ok": true
+  },
+  "CN-PR-198": {
+   "transparent": 0.943,
+   "opaque": 0.02,
+   "bytes": 30708,
+   "ok": false
+  },
+  "CN-PR-199": {
+   "transparent": 0.795,
+   "opaque": 0.145,
+   "bytes": 67682,
+   "ok": true
+  },
+  "CN-PR-200": {
+   "transparent": 0.503,
+   "opaque": 0.202,
+   "bytes": 141340,
+   "ok": true
+  },
+  "CN-PR-201": {
+   "transparent": 0.401,
+   "opaque": 0.253,
+   "bytes": 147898,
+   "ok": true
+  },
+  "CN-PR-202": {
+   "transparent": 0.713,
+   "opaque": 0.177,
+   "bytes": 91290,
+   "ok": true
+  },
+  "CN-PR-203": {
+   "transparent": 0.721,
+   "opaque": 0.239,
+   "bytes": 127672,
+   "ok": true
+  },
+  "CN-PR-204": {
+   "transparent": 0.709,
+   "opaque": 0.217,
+   "bytes": 128058,
+   "ok": true
+  },
+  "CN-PR-205": {
+   "transparent": 0.66,
+   "opaque": 0.135,
+   "bytes": 95134,
+   "ok": true
+  },
+  "CN-PR-206": {
+   "transparent": 0.733,
+   "opaque": 0.187,
+   "bytes": 91788,
+   "ok": true
+  },
+  "CN-PR-207": {
+   "transparent": 0.54,
+   "opaque": 0.407,
+   "bytes": 135646,
+   "ok": true
+  },
+  "CN-PR-208": {
+   "transparent": 0.582,
+   "opaque": 0.259,
+   "bytes": 104850,
+   "ok": true
+  },
+  "CN-PR-209": {
+   "transparent": 0.521,
+   "opaque": 0.356,
+   "bytes": 128024,
+   "ok": true
+  },
+  "CN-PR-210": {
+   "transparent": 0.524,
+   "opaque": 0.146,
+   "bytes": 146294,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "CN-PR-186",
+   "name": "Kiếm dài cổ satin đỏ thẫm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: ancient long sword deep crimson satin grip/scabbard bronze fittings tassel, front/dominant 3-4 diagonal/satin-bronze-steel detail, neutral studio",
+   "notes": "Opened xem: kiem+vo satin do tham tua rua nhat quan, panel giua goc 3/4 cheo ro; satin/dong/thep chi tiet. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-186.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-187",
+   "name": "Kiếm dài cổ gấm thêu chỉ vàng bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 8,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.5,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: ancient long sword brocade gold-thread cloud-wave embroidery grip/scabbard bronze fittings gold tassel, front/3-4/macro gold-thread detail, neutral studio",
+   "notes": "Opened xem: gam xanh tham theu chi vang van may-song, panel can canh macro ro; panel giua cat nhe mui kiem/duoivo - tru nhe. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-187.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-188",
+   "name": "Bình rượu hồ lô da hươu mềm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: soft deerskin gourd wine flask rainy-season damp leather water droplets stitched seams wooden stopper hemp cord woven strap, front/3-4/leather-droplet-stitch detail, neutral studio",
+   "notes": "Opened xem: ho lo da nau am uot giot nuoc mua, duong khau/nut go/day gai nhat quan; chi tiet da ro. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-188.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-189",
+   "name": "Trâm cài tóc ngọc lụa trắng tuyết bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: snow-white jade plum-blossom hairpin with white silk ribbon tassel, front/3-4/flower-silk close-up, neutral studio",
+   "notes": "Mo xem: ngoc trang trong, hoa mai khac sac net, lua trang tua rua mem nhat quan 3 panel. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-189.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-190",
+   "name": "Cổ cầm bảy dây vải gai thô nâu bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.67,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: dark lacquered seven-string guqin on coarse brown hemp cloth, front/3-4/string-bridge-hemp detail, neutral studio",
+   "notes": "Mo xem: go son den, vai gai nau so tho tua mep ro, day dan thang; lo thoang tren mat dan hoi la - tru nhe anatomy/consistency. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-190.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-191",
+   "name": "Bình rượu hồ lô lụa tím khói bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet close-detail: amber-brown double-gourd wine flask cork stopper smoky purple silk cord tassel, front/3-4/waist-knot close-up, neutral studio",
+   "notes": "Mo xem: ho lo nau bong, day lua tim khoi that nut tua rua chi tiet can sac, nhat quan 3 panel. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-191.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-192",
+   "name": "Sáo ngọc gấm thêu chỉ vàng bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet close-detail: pale celadon jade flute finger holes gold-thread brocade band tassel, front/3-4/brocade-jade close-up, neutral studio",
+   "notes": "Mo xem: sao ngoc xanh nhat lo bam tron, gam theu chi vang hoa sac net, nhat quan 3 panel. Khong text/logo.",
+   "file": "assets/cn-expansion/CN-PR-192.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-193",
+   "name": "Kim châm cứu bạc lụa tím khói bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: silver acupuncture needles in dark lacquer case lined with smoky purple silk, rolled purple silk wrap; front/three-quarter/macro",
+   "notes": "Needles, case and purple silk consistent across panels; macro silver handles and silk weave sharp. No people/text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-193.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-194",
+   "name": "Ấn tín môn phái da hươu mềm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: soft tan deerskin sect credential pouch with stitched edges, braided cord and dark bronze medallion with abstract geometric engraving; front/three-quarter/macro",
+   "notes": "Deerskin grain, stitching and bronze medallion consistent; engraving abstract only. No people/text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-194.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-195",
+   "name": "Sáo ngọc lụa trắng tuyết bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 8
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: pale white-green jade transverse flute with snow-white silk cord and tassel; front/three-quarter/macro",
+   "notes": "Jade translucency, finger holes and white silk tassel consistent; flute ends cropped in first two panels. No people/text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-195.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-196",
+   "name": "Hộp gỗ đựng bí kíp gấm đen hoa văn mây bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: dark wooden secret-manual box in black brocade with silver cloud patterns, brass fittings/clasp, cream silk lining; front/open three-quarter/macro",
+   "notes": "Box, cloud brocade and brass hardware consistent; macro brocade and clasp sharp. No people/text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-196.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-197",
+   "name": "Dây thừng leo núi gấm đen hoa văn mây bản thử nghiệm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: climbing rope wrapped black brocade silver cloud pattern, iron grappling hook, front/3-4/cloud-brocade stitch detail, neutral studio",
+   "notes": "Opened xem: gam den hoa van may bac ro 3 panel, soi tho va moc sat that; moc nhieu nganh hoi la - tru nhe anatomy. Khong text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-197.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-198",
+   "name": "Bản đồ da dê lụa trắng tuyết bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: goatskin map scroll snow-white silk border wooden rollers, ink mountains river dotted route no writing, front/3-4/brush-silk detail, neutral studio",
+   "notes": "Opened xem: da de nau nhat vien lua trang tuyet, net muc nui-song-duong cham chi tiet cao, nhat quan 3 panel. Khong chu/text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-198.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-199",
+   "name": "Trâm cài tóc ngọc vải lanh nhuộm chàm bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.2,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: premium pale jade hairpin carved flower-cloud head, indigo linen wrap and tassel jade bead, front/3-4/carving detail, neutral studio",
+   "notes": "Opened xem: ngoc xanh nhat trong bong, khac hoa-may tinh, vai lanh nhuom cham xanh dam tua rua nhat quan. Khong text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-199.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-200",
+   "name": "Chuông đồng nhỏ vải gai thô nâu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: small minimalist aged bronze bell plain patina, rough brown hemp cord and strap, front/3-4/hemp-bronze detail, neutral studio",
+   "notes": "Opened xem: dong gia patina toi gian khong hoa van, vai gai nau tho so ro, nhat quan 3 panel. Khong text/watermark.",
+   "file": "assets/cn-expansion/CN-PR-200.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-201",
+   "name": "Khiên gỗ sơn mài satin đỏ thẫm bản lưu trữ",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: round wooden shield deep crimson satin lacquer, bronze boss/rivets, leather strap, front/3-4/detail, neutral studio",
+   "notes": "Opened xem: son mai do tham satin, van go va dong patina ro, 3 panel nhat quan, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-201.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-202",
+   "name": "Ô giấy dầu lụa tím khói bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 8,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.8,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: oil-paper umbrella smoky purple silk canopy bamboo ribs tassel, dawn light, front/3-4/detail",
+   "notes": "Opened xem: lua tim khoi mo sang som, nan tre va duong khau ro; panel 1 mep o bi cat nhe o hai ben, tru nhe consistency. Khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-202.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-203",
+   "name": "Ấn tín môn phái vải gai thô nâu bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: sect token rough brown hemp cloth wooden core knotted cord, sunset light, front/3-4/weave detail, blank no writing",
+   "notes": "Opened xem: vai gai tho nau, soi xu va nut day ro, anh hoang hon dung ban, mat tron khong chu, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-203.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-204",
+   "name": "Ấn tín môn phái vải lanh nhuộm chàm bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: sect token indigo-dyed linen wooden core braided cord, sunset light, front/3-4/weave detail, blank no writing",
+   "notes": "Opened xem: lanh nhuom cham phai mau tu nhien, duong khau va day tet ro, anh hoang hon dung ban, mat tron khong chu, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-204.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-205",
+   "name": "Sáo ngọc vải gai thô nâu bản phục dựng",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: restored celadon jade flute bound with coarse brown hemp cord and tassel, front/3-4/jade-and-hemp close detail, no writing",
+   "notes": "Opened xem: ngoc xanh nhat van da that, lo sao ro, day gai nau tho va tua dong nhat 3 panel, ban phuc dung dung, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-205.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-206",
+   "name": "Mặt nạ lễ hội satin đỏ thẫm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: deep crimson satin festival half-mask gold cloud embroidery, rain droplets wet sheen, front/3-4/satin close detail",
+   "notes": "Opened xem: satin do tham bong uot mua ro, theu may vang sac, giot mua dong nhat 3 panel, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-206.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-207",
+   "name": "Bản đồ da dê satin đỏ thẫm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: goatskin map abstract ink mountains river dotted path on deep crimson satin backing, front/3-4/close detail, no letters",
+   "notes": "Opened xem: da de gia co van that, net muc nui song khong chu, vien satin do tham, panel can canh dung ban, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-207.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-208",
+   "name": "Quạt xếp ngọc vải lanh nhuộm chàm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: folding fan celadon jade ribs indigo-dyed linen leaf gradient tassel, front/three-quarter/jade-pivot-linen close detail, plain no writing",
+   "notes": "Opened xem: nan ngoc xanh nhat, lanh nhuom cham loang mau that, panel giua goc ba phan tu ro, mep trai hoi sat khung, khong text doc duoc/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-208.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-209",
+   "name": "Bình rượu hồ lô lụa tím khói bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: double-gourd wine flask wrapped in smoky purple silk with braided cord and tassel, front/three-quarter/silk-knot detail, neutral studio",
+   "notes": "Mo xem: ho lo lacquer nau, lua tim khoi quan cheo, day tet va tua rua nhat quan 3 panel, panel giua goc ba phan tu, chi tiet soi lua ro, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-209.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-PR-210",
+   "name": "Trâm cài tóc ngọc vải bố xám bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "3-panel prop sheet: premium carved pale jade cloud-scroll hairpin with gray burlap wrap and tassel, front/three-quarter/jade-burlap detail, neutral studio",
+   "notes": "Mo xem: tram ngoc trang xanh khac van may cao cap, vai bo xam tho tuong phan, tua rua nhat quan, van ngoc va soi vai bo ro o panel can, khong text/watermark/logo.",
+   "file": "assets/cn-expansion/CN-PR-210.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}

@@ -1,0 +1,650 @@
+{
+ "batch": 16,
+ "ids": [
+  "CN-CO-146",
+  "CN-CO-147",
+  "CN-CO-148",
+  "CN-CO-149",
+  "CN-CO-150",
+  "CN-CO-151",
+  "CN-CO-152",
+  "CN-CO-153",
+  "CN-CO-154",
+  "CN-CO-155",
+  "CN-CO-156",
+  "CN-CO-157",
+  "CN-CO-158",
+  "CN-CO-159",
+  "CN-CO-160",
+  "CN-CO-161",
+  "CN-CO-162",
+  "CN-CO-163",
+  "CN-CO-164",
+  "CN-CO-165",
+  "CN-CO-166",
+  "CN-CO-167",
+  "CN-CO-168",
+  "CN-CO-169",
+  "CN-CO-170"
+ ],
+ "zips": [
+  {
+   "name": "cn1800-batch-016-part1.zip",
+   "bytes": 6494921,
+   "sha256": "4dfe0be0a74aa215920a12f9372592fe5007fd4a6d57cb423fd7acdec695a91a",
+   "drive_id": "1V6SQ7OyzV-513lwtSmIBqLlOxQrwTyvQ",
+   "webViewLink": "https://drive.google.com/file/d/1V6SQ7OyzV-513lwtSmIBqLlOxQrwTyvQ/view?usp=drivesdk"
+  },
+  {
+   "name": "cn1800-batch-016-part2.zip",
+   "bytes": 404180,
+   "sha256": "2e2f0558e3ec76b3f2da54e89a53ec07b4bb0a222bc8461b3d59661cab56f9a8",
+   "drive_id": "1BoNgtpPpQGHyy7xHeNENIA8JlvRTD5pk",
+   "webViewLink": "https://drive.google.com/file/d/1BoNgtpPpQGHyy7xHeNENIA8JlvRTD5pk/view?usp=drivesdk"
+  }
+ ],
+ "alpha_stats": {
+  "CN-CO-146": {
+   "transparent": 0.296,
+   "opaque": 0.654,
+   "bytes": 231844,
+   "ok": true
+  },
+  "CN-CO-147": {
+   "transparent": 0.356,
+   "opaque": 0.573,
+   "bytes": 166034,
+   "ok": true
+  },
+  "CN-CO-148": {
+   "transparent": 0.339,
+   "opaque": 0.611,
+   "bytes": 156332,
+   "ok": true
+  },
+  "CN-CO-149": {
+   "transparent": 0.403,
+   "opaque": 0.532,
+   "bytes": 173806,
+   "ok": true
+  },
+  "CN-CO-150": {
+   "transparent": 0.358,
+   "opaque": 0.596,
+   "bytes": 136702,
+   "ok": true
+  },
+  "CN-CO-151": {
+   "transparent": 0.471,
+   "opaque": 0.475,
+   "bytes": 141924,
+   "ok": true
+  },
+  "CN-CO-152": {
+   "transparent": 0.504,
+   "opaque": 0.429,
+   "bytes": 113836,
+   "ok": true
+  },
+  "CN-CO-153": {
+   "transparent": 0.532,
+   "opaque": 0.432,
+   "bytes": 122244,
+   "ok": true
+  },
+  "CN-CO-154": {
+   "transparent": 0.499,
+   "opaque": 0.446,
+   "bytes": 207730,
+   "ok": true
+  },
+  "CN-CO-155": {
+   "transparent": 0.472,
+   "opaque": 0.486,
+   "bytes": 140564,
+   "ok": true
+  },
+  "CN-CO-156": {
+   "transparent": 0.587,
+   "opaque": 0.363,
+   "bytes": 128894,
+   "ok": true
+  },
+  "CN-CO-157": {
+   "transparent": 0.294,
+   "opaque": 0.623,
+   "bytes": 182584,
+   "ok": true
+  },
+  "CN-CO-158": {
+   "transparent": 0.592,
+   "opaque": 0.361,
+   "bytes": 122180,
+   "ok": true
+  },
+  "CN-CO-159": {
+   "transparent": 0.587,
+   "opaque": 0.378,
+   "bytes": 92630,
+   "ok": true
+  },
+  "CN-CO-160": {
+   "transparent": 0.606,
+   "opaque": 0.359,
+   "bytes": 119148,
+   "ok": true
+  },
+  "CN-CO-161": {
+   "transparent": 0.608,
+   "opaque": 0.354,
+   "bytes": 130500,
+   "ok": true
+  },
+  "CN-CO-162": {
+   "transparent": 0.661,
+   "opaque": 0.306,
+   "bytes": 77126,
+   "ok": true
+  },
+  "CN-CO-163": {
+   "transparent": 0.529,
+   "opaque": 0.435,
+   "bytes": 109544,
+   "ok": true
+  },
+  "CN-CO-164": {
+   "transparent": 0.364,
+   "opaque": 0.484,
+   "bytes": 195134,
+   "ok": true
+  },
+  "CN-CO-165": {
+   "transparent": 0.441,
+   "opaque": 0.521,
+   "bytes": 129464,
+   "ok": true
+  },
+  "CN-CO-166": {
+   "transparent": 0.567,
+   "opaque": 0.345,
+   "bytes": 109786,
+   "ok": true
+  },
+  "CN-CO-167": {
+   "transparent": 0.518,
+   "opaque": 0.407,
+   "bytes": 141244,
+   "ok": true
+  },
+  "CN-CO-168": {
+   "transparent": 0.542,
+   "opaque": 0.418,
+   "bytes": 137672,
+   "ok": true
+  },
+  "CN-CO-169": {
+   "transparent": 0.322,
+   "opaque": 0.626,
+   "bytes": 131636,
+   "ok": true
+  },
+  "CN-CO-170": {
+   "transparent": 0.497,
+   "opaque": 0.423,
+   "bytes": 132598,
+   "ok": true
+  }
+ },
+ "qa": [
+  {
+   "id": "CN-CO-146",
+   "name": "Lễ phục chưởng môn gấm thêu chỉ vàng bản mùa đông",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9.5
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin front/3-4/back + detail inset: winter sect-leader ceremonial crimson/charcoal brocade robe, gold mountain-cloud embroidery, white fox-fur trim, jade pendant.",
+   "notes": "Rich brocade/gold relief, fur texture, consistent views; no text/logo/person.",
+   "file": "assets/cn-expansion/CN-CO-146.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-147",
+   "name": "Lễ phục chưởng môn da hươu mềm bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin sect leader everyday ceremonial robe in soft tan deerskin with sage trim, front/three-quarter/back views plus leather texture close-up, neutral studio",
+   "notes": "Ba góc ghost mannequin nhất quán, da hươu và thêu mây chi tiết, không chữ/logo.",
+   "file": "assets/cn-expansion/CN-CO-147.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-148",
+   "name": "Áo tiên nữ tay rộng gấm thêu chỉ vàng bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin minimalist fairy gown, wide sleeves, ivory-blush brocade with gold-thread floral embroidery, three views plus embroidery close-up",
+   "notes": "Tay rộng và voan hồng chảy đẹp, thêu chỉ vàng rõ ở cận cảnh, ba góc nhất quán.",
+   "file": "assets/cn-expansion/CN-CO-148.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-149",
+   "name": "Giáp nhẹ biên ải lụa trắng tuyết bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin festival frontier light armor over snow-white silk, silver lamellar, fur trim, red tassels, three views plus armor close-up",
+   "notes": "Giáp bạc, lông trắng, lụa và tua đỏ chi tiết cao, ba góc nhất quán.",
+   "file": "assets/cn-expansion/CN-CO-149.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-150",
+   "name": "Áo đạo sĩ cổ chéo satin đỏ thẫm bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin rainy-season Taoist cross-collar robe in deep crimson satin with hooded capelet, water droplets, three views plus satin close-up",
+   "notes": "Satin đỏ thẫm bóng ẩm, giọt nước và thêu trúc rõ; nền hơi tối nhưng vẫn đọc tốt chi tiết.",
+   "file": "assets/cn-expansion/CN-CO-150.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-151",
+   "name": "Áo cưới cổ trang vải gai thô nâu bản hiện trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost-mannequin front/three-quarter/back views plus hemp weave close-up of a rustic brown coarse-hemp ancient wedding robe with faded rust-red embroidery.",
+   "notes": "Consistent design across views; realistic coarse hemp, worn hems, no text.",
+   "file": "assets/cn-expansion/CN-CO-151.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-152",
+   "name": "Áo ngắn hộ tiêu da hươu mềm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost-mannequin front/three-quarter/back views plus leather, collar and buckle close-ups of a soft deerskin escort-guard short jacket.",
+   "notes": "Consistent design; realistic deerskin grain, stitching, belt; no text.",
+   "file": "assets/cn-expansion/CN-CO-152.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-153",
+   "name": "Lễ phục chưởng môn lụa tím khói bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Ghost-mannequin front/three-quarter/back views plus silk close-up of a premium smoky-purple silk sect-leader ceremonial robe with silver cloud brocade.",
+   "notes": "Elegant consistent design; realistic silk sheen and brocade; minor stand leg visible.",
+   "file": "assets/cn-expansion/CN-CO-153.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-154",
+   "name": "Áo mưa cỏ giang hồ lụa tím khói bản lễ hội",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Ghost-mannequin front/three-quarter/back views plus close-up of a festive jianghu straw rain cape with smoky-purple silk lining, ribbons and straw hat.",
+   "notes": "Consistent design; detailed straw layers and silk/gold trim; no text.",
+   "file": "assets/cn-expansion/CN-CO-154.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-155",
+   "name": "Áo tiên nữ tay rộng gấm đen hoa văn mây bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin front/3-4/back black brocade wide-sleeve fairy robe, cloud patterns, silver sash, rain bead trim, material close-ups, neutral studio",
+   "notes": "Consistent across views, cloud brocade and rain beads clear, no text/logo",
+   "file": "assets/cn-expansion/CN-CO-155.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-156",
+   "name": "Giáp nhẹ biên ải vải lanh nhuộm chàm bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin front/3-4/back indigo linen quilted frontier light armor, leather straps brass buckles, material close-ups, neutral studio",
+   "notes": "Quilting, linen weave and leather detail realistic, consistent",
+   "file": "assets/cn-expansion/CN-CO-156.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-157",
+   "name": "Trường bào kiếm khách satin đỏ thẫm bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin front/3-4/back deep crimson satin swordsman robe, amber sunset gradient hem/cuffs, dark sash, material close-up, neutral studio",
+   "notes": "Satin sheen and sunset gradient consistent, embroidery clear",
+   "file": "assets/cn-expansion/CN-CO-157.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-158",
+   "name": "Giáp nhẹ biên ải lụa tím khói bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 10,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin front/3-4/back smoky purple silk quilted frontier light armor, leather straps silver buckles, large macro material panels, neutral studio",
+   "notes": "Macro silk/quilting/buckle detail excellent, consistent views",
+   "file": "assets/cn-expansion/CN-CO-158.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-159",
+   "name": "Váy lụa dự tiệc cung đình da hươu mềm bản chi tiết cận cảnh",
+   "qa_axes": {
+    "realism": 9.5,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9.5,
+    "camera_light": 9,
+    "reuse": 9.5
+   },
+   "qa_total": 9.33,
+   "status": "PASS",
+   "prompt_summary": "Ivory-gold palace banquet silk gown with soft deerskin belt, ghost mannequin front/back plus material close-ups",
+   "notes": "Front/back views consistent; close-ups clearly show silk, deerskin grain, pearl-gold embroidery; no text/watermark.",
+   "file": "assets/cn-expansion/CN-CO-159.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-160",
+   "name": "Trang phục luyện đan satin đỏ thẫm bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9.5,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9.5,
+    "camera_light": 9.5,
+    "reuse": 9.5
+   },
+   "qa_total": 9.42,
+   "status": "PASS",
+   "prompt_summary": "Deep crimson satin alchemy robe with flame embroidery and jade pendant, sunset rim light, ghost mannequin multi-angle",
+   "notes": "Satin sheen and sunset rim light excellent; flame embroidery and jade pendant consistent across views and close-ups.",
+   "file": "assets/cn-expansion/CN-CO-160.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-161",
+   "name": "Áo cưới cổ trang lụa xanh ngọc bản hoàng hôn",
+   "qa_axes": {
+    "realism": 9.5,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9.5,
+    "camera_light": 9.5,
+    "reuse": 9.5
+   },
+   "qa_total": 9.42,
+   "status": "PASS",
+   "prompt_summary": "Jade-green silk ancient wedding robe with gold phoenix embroidery and red sash, sunset light, ghost mannequin front/back plus close-ups",
+   "notes": "Front/back train and red sash consistent; gold embroidery detail sharp in close-ups; warm sunset lighting.",
+   "file": "assets/cn-expansion/CN-CO-161.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-162",
+   "name": "Trường sam thư sinh da hươu mềm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9.5,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9.5
+   },
+   "qa_total": 9.17,
+   "status": "PASS",
+   "prompt_summary": "Sage and tan deerskin scholar changshan with book pouch and ink landscape hem, backstage workshop, ghost mannequin multi-angle",
+   "notes": "Deerskin grain, stitching, book pouch and ink landscape close-ups clear; minor extra backstage strip at right edge.",
+   "file": "assets/cn-expansion/CN-CO-162.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-163",
+   "name": "Áo đạo sĩ cổ chéo vải gai thô nâu bản tối giản",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Minimalist brown coarse hemp cross-collar Taoist robe, ghost mannequin front/three-quarter/back plus hemp weave close-ups, neutral studio.",
+   "notes": "Clean three-view sheet, coarse hemp texture and stitching clearly readable, consistent robe across views, no text/logo.",
+   "file": "assets/cn-expansion/CN-CO-163.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-164",
+   "name": "Giáp nhẹ biên ải da hươu mềm bản góc ba phần tư",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8.5,
+    "consistency": 9,
+    "camera_light": 8.5,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Light frontier deerskin lamellar armor with fur shoulder guards, hero three-quarter center flanked by front/back, lacing close-up inset.",
+   "notes": "Hero 3/4 view as named, soft deerskin plates and fur trim photoreal, consistent set across views, no text/logo.",
+   "file": "assets/cn-expansion/CN-CO-164.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-165",
+   "name": "Áo đạo sĩ cổ chéo da hươu mềm bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 8.5,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.92,
+   "status": "PASS",
+   "prompt_summary": "Soft pale deerskin cross-collar Taoist robe with braided leather sash, dawn golden light variant, three views plus grain close-up.",
+   "notes": "Early-morning golden raking light achieved, deerskin grain readable in inset, consistent robe, no text/logo.",
+   "file": "assets/cn-expansion/CN-CO-165.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-166",
+   "name": "Áo ngắn hộ tiêu lụa trắng tuyết bản biến thể ánh sáng sớm",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Snow-white silk short escort-guard jacket with frog buttons and navy sash/trousers, dawn golden light, three views plus silk close-ups.",
+   "notes": "White silk cloud-jacquard sheen and frog buttons crisp under dawn light, consistent outfit, no text/logo.",
+   "file": "assets/cn-expansion/CN-CO-166.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-167",
+   "name": "Giáp nhẹ biên ải lụa trắng tuyết bản mùa mưa",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin rainy-season white silk frontier light armor, front/three-quarter/back plus wet material close-ups",
+   "notes": "Consistent lamellar, cloak and teal sash across views; rain droplets visible; no text.",
+   "file": "assets/cn-expansion/CN-CO-167.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-168",
+   "name": "Trang phục luyện đan gấm thêu chỉ vàng bản thường nhật",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin everyday alchemy robe, ivory-sage brocade gold flame-herb embroidery, front/three-quarter/back plus close-ups",
+   "notes": "Consistent embroidery, brown cuffs, belt pouches; no text.",
+   "file": "assets/cn-expansion/CN-CO-168.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-169",
+   "name": "Trường sam thư sinh gấm đen hoa văn mây bản cao cấp",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 9,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 9.0,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin premium black brocade scholar changshan with tonal cloud jacquard, front/three-quarter/back plus close-ups",
+   "notes": "Cloud pattern and frog buttons consistent; dark fabric still readable; no text.",
+   "file": "assets/cn-expansion/CN-CO-169.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  },
+  {
+   "id": "CN-CO-170",
+   "name": "Váy lụa dự tiệc cung đình vải lanh nhuộm chàm bản hậu trường",
+   "qa_axes": {
+    "realism": 9,
+    "detail": 9,
+    "anatomy": 8,
+    "consistency": 9,
+    "camera_light": 9,
+    "reuse": 9
+   },
+   "qa_total": 8.83,
+   "status": "PASS",
+   "prompt_summary": "Ghost mannequin indigo linen and silk palace banquet dress, front/three-quarter/back plus material close-up",
+   "notes": "Layered sheer overdress and silver floral trim consistent; anatomy axis reflects garment form; no text.",
+   "file": "assets/cn-expansion/CN-CO-170.jpg",
+   "motion_status": "MOTION-HOLD/KEYFRAME-READY"
+  }
+ ]
+}
