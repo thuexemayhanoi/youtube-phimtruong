@@ -26,3 +26,4 @@ ID lượt 4: CN-AU-011..110 (đủ mọi số trong dải).
 
 ID lượt 5: CN-CH-281..290, CN-CO-031..045 (đủ mọi số trong dải).
 - 2026-12-29 (chiều): đã thay bản tách nền CN-CH-283, CN-CH-288 bằng bản mới đủ giáo và gậy.
+- 2026-12-29 (20h): chủ repo duyệt, đã thay 13 âm thanh bằng bản sửa ở batch 073: CN-AU-011, 027, 037, 055, 057, 059, 069, 071, 078, 085, 097, 104, 106. SHA-256 khớp 13/13. Hết giữ lại batch 073. Bản cũ còn trong lịch sử git.

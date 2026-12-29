@@ -1,19 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude",
-   "batch": "uk036-073+cn-au13",
-   "ids": [
-    "UK-PR-136..380",
-    "UK-MO-041..380",
-    "UK-FX-021..180",
-    "UK-CL-001..080",
-    "UK-AU-011..110",
-    "CN-AU x13 ban sua"
-   ],
-   "at": 1798549146.0136592
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -122,6 +108,20 @@
    ],
    "note": "da push va xac minh",
    "done": "2026-12-29 16:12"
+  },
+  {
+   "agent": "claude",
+   "batch": "uk036-073+cn-au13",
+   "ids": [
+    "UK-PR-136..380",
+    "UK-MO-041..380",
+    "UK-FX-021..180",
+    "UK-CL-001..080",
+    "UK-AU-011..110",
+    "CN-AU x13 ban sua"
+   ],
+   "note": "UK đủ 1.800 ID/2.660 file; thay 13 AU của CN. Đã xác minh từ bản clone mới.",
+   "done": "2026-12-29 20:02"
   }
  ]
 }
