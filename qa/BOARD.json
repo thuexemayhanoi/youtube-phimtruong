@@ -1,16 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude",
-   "batch": "uk001-020+alpha-redo+daiviet-p01",
-   "ids": [
-    "KR-CN-alpha-redo",
-    "UK-expansion-batch-001-020",
-    "VN-WC-P01-35"
-   ],
-   "at": 1798531070.5844889
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -96,6 +85,17 @@
    ],
    "note": "Đưa 2.660 file KR từ Drive kr1800-tam lên assets/kr-expansion/. SHA-256 khớp 2.660/2.660, ảnh mở được 1280x720. Không chấm lại điểm QA nội dung.",
    "done": "2026-12-29 11:13"
+  },
+  {
+   "agent": "claude",
+   "batch": "uk001-020+alpha-redo+daiviet-p01",
+   "ids": [
+    "KR-CN-alpha-redo",
+    "UK-expansion-batch-001-020",
+    "VN-WC-P01-35"
+   ],
+   "note": "UK 499 ID/998 file, thay 150 alpha KR/CN, Đại Việt P01 16 ID/27 file. Còn thiếu UK-CH-091; giữ lại CH/FX/VO của Đại Việt.",
+   "done": "2026-12-29 15:01"
   }
  ]
 }
