@@ -1,0 +1,71 @@
+{
+  "id": "VN-WC-VO-0001",
+  "type": "voice_profile",
+  "project": "P01 – Đức Thánh Trần – Hưng Đạo Đại Vương (Đại Việt Chiến Quốc)",
+  "film_code": "P01",
+  "film_title_vi": "Đức Thánh Trần – Hưng Đạo Đại Vương",
+  "lead_character_vi": "Trần Quốc Tuấn",
+  "era_vi": "Trần (E04)",
+  "role_vi": "Giọng vai chính",
+  "character_vi": "Trần Quốc Tuấn (vai chính, P01 – Đức Thánh Trần – Hưng Đạo Đại Vương)",
+  "matrix_asset_name_vi": "P01 – Trần Quốc Tuấn: Giọng vai chính",
+  "age_range_vi": "Nam, 50–60 tuổi (gợi ý tuyển chọn cho vai chính ở độ chín của một thống soái)",
+  "voice_region_vi": "Bắc Bộ chuẩn, thiên Thăng Long – Hải Dương nhẹ; rõ chữ, không thổ âm nặng",
+  "timbre_vi": "Trầm, dày, điềm tĩnh và có uy; vang tự nhiên khi ra lệnh, ấm và kiềm chế khi bàn việc nhà, việc nước",
+  "rhythm_vi": "Chậm, chắc, ít lời; ngắt nghỉ có chủ ý trước quyết định, nhấn vào động từ và điểm then chốt",
+  "pitch_suggestion_vi": "Trầm trung nam (gợi ý tuyển chọn, không cố định cao độ)",
+  "delivery_notes_vi": [
+    "Uy tín đến từ sự điềm tĩnh, không gằn giọng hay hét",
+    "Khi lo cho quân dân: hạ giọng, chậm lại, vẫn dứt khoát",
+    "Phân biệt rõ ba trạng thái: triều nghị, quân lệnh, tâm sự riêng"
+  ],
+  "sample_lines_vi": [
+    "Việc nước đang gấp, ta không thể lấy tình riêng mà làm chậm quân cơ.",
+    "Các tướng nghe rõ: giữ sông, giữ trại, và giữ lòng dân cho thật bền.",
+    "Thắng một trận chưa đủ; phải để mai sau dân còn yên mà cày cấy."
+  ],
+  "sample_lines_note_vi": "Ba câu đọc thử nguyên bản viết riêng cho đúng vai Matrix của hồ sơ này, dùng khi tuyển chọn/thu thử; không trích từ tác phẩm có sẵn.",
+  "wav_sample_status": "HOLD",
+  "wav_sample_hold_reason_vi": "Chưa có giọng được phép sử dụng (chưa tuyển diễn viên, chưa có văn bản cho phép ghi âm/sử dụng giọng), nên không tạo mẫu WAV. Khi có giọng được phép mới thu mẫu WAV 48 kHz và kiểm khẩu hình theo Matrix.",
+  "imitation_policy_vi": "Không nhái giọng người thật, không mô phỏng giọng nhân vật lịch sử hay diễn viên cụ thể; chỉ mô tả đặc tính giọng chung cho tuyển chọn.",
+  "casting_notes_vi": "Ưu tiên diễn viên thoại cổ trang có khả năng giữ uy trong câu ngắn; thử cả cảnh ra lệnh ngoài trời và cảnh nói khẽ trong phủ đệ. Chỉ mô tả đặc tính giọng chung, không mô phỏng bất kỳ người thật hay nhân vật lịch sử cụ thể nào.",
+  "future_recording_spec": {
+    "format": "WAV PCM 24-bit",
+    "sample_rate_hz": 48000,
+    "channels": "mono",
+    "room": "Phòng thu yên tĩnh, không vang; khoảng cách micro ổn định",
+    "deliverables_vi": "Mỗi câu đọc thử ít nhất 2 bản thu, kèm room tone 10 giây; kiểm khẩu hình khi ghép hình",
+    "rights_vi": "Chỉ thu và sử dụng sau khi có thỏa thuận bằng văn bản với diễn viên về phạm vi sử dụng giọng."
+  },
+  "matrix_source": {
+    "repo": "thuexemayhanoi/youtube-phimtruong",
+    "path": "docs/projects/daiviet-chien-quoc/DAI-VIET-CHIEN-QUOC-MASTER-MATRIX-20-PHIM-7000-TAI-SAN.xlsx",
+    "sheet": "BO_SUNG_2000",
+    "row": 1652,
+    "asset_id": "VN-WC-VO-0001",
+    "stage": "V4",
+    "scope": "E04",
+    "era_variant": "Trần",
+    "film_use": "P01",
+    "group": "VO",
+    "asset_name_vi": "P01 – Trần Quốc Tuấn: Giọng vai chính",
+    "brief_vi": "Hồ sơ casting/voice gốc hoặc có quyền; tiếng Việt rõ, ngữ điệu điện ảnh phù hợp nhân vật, tuổi và vùng. Không nhái giọng người thật; không gộp các câu thoại thành asset giả. Chuẩn bị mẫu WAV và kiểm khẩu hình.",
+    "required_format_vi": "Hồ sơ giọng JSON/TXT + mẫu WAV được phép, 48 kHz",
+    "file_sha_blob": "16409b4b2c3ed0e7e041cd4e9f084c4540e508cb",
+    "retrieved_via": "GitHub MCP get_file_contents, 2026-12-29"
+  },
+  "previous_profile": {
+    "path": "~/workspace/phimtruong/daiviet/dot5/assets/vn-daiviet/VN-WC-VO-0001.json",
+    "previous_id": "VO-0001",
+    "previous_role_vi": "Tướng quân",
+    "note_vi": "Hồ sơ cũ sai vai so với Matrix; hồ sơ này làm lại đúng vai Matrix, không giữ câu đọc thử cũ."
+  },
+  "qa": {
+    "role_matches_matrix": true,
+    "profile_complete": true,
+    "sample_lines_count": 3,
+    "wav_sample": "HOLD — chưa có giọng được phép",
+    "listening_qa": "chưa nghe (không có mẫu WAV để nghe)",
+    "lip_sync_qa": "chưa kiểm (chưa có mẫu WAV/hình để kiểm khẩu hình)"
+  }
+}
