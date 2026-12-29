@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude",
+   "batch": "kr1800-binary-push",
+   "ids": [
+    "KR-expansion-1800"
+   ],
+   "at": 1798517418.9939482
+  }
+ ],
  "log": [
   {
    "agent": "codex",
