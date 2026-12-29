@@ -1,14 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude",
-   "batch": "kr1800-binary-push",
-   "ids": [
-    "KR-expansion-1800"
-   ],
-   "at": 1798517418.9939482
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -85,6 +76,15 @@
    ],
    "note": "Đưa 2.660 file thật (1.700 WebP + 860 alpha + 100 OGG) từ Drive us1800-tam-nho lên assets/us-expansion/. SHA-256 khớp 2.660/2.660, 2.560 ảnh mở được 1280x720. Không chấm lại điểm QA nội dung.",
    "done": "2026-12-29 00:13"
+  },
+  {
+   "agent": "claude",
+   "batch": "kr1800-binary-push",
+   "ids": [
+    "KR-expansion-1800"
+   ],
+   "note": "Đưa 2.660 file KR từ Drive kr1800-tam lên assets/kr-expansion/. SHA-256 khớp 2.660/2.660, ảnh mở được 1280x720. Không chấm lại điểm QA nội dung.",
+   "done": "2026-12-29 11:13"
   }
  ]
 }
