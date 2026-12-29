@@ -1,17 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude",
-   "batch": "uk-push-021-035",
-   "ids": [
-    "UK-CO-271",
-    "UK-EN-031",
-    "UK-PR-041",
-    "VN-WC-CH-0001"
-   ],
-   "at": 1798535490.9908001
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -108,6 +96,18 @@
    ],
    "note": "UK 499 ID/998 file, thay 150 alpha KR/CN, Đại Việt P01 16 ID/27 file. Còn thiếu UK-CH-091; giữ lại CH/FX/VO của Đại Việt.",
    "done": "2026-12-29 15:01"
+  },
+  {
+   "agent": "claude",
+   "batch": "uk-push-021-035",
+   "ids": [
+    "UK-CO-271",
+    "UK-EN-031",
+    "UK-PR-041",
+    "VN-WC-CH-0001"
+   ],
+   "note": "da push va xac minh",
+   "done": "2026-12-29 16:12"
   }
  ]
 }

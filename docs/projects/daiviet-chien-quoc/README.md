@@ -2,10 +2,8 @@
 
 **Cập nhật 29/12/2026:** chủ repo duyệt làm trước 35 ID riêng của P01, dễ trước khó sau, theo [LENH-MUSE-P01.md](LENH-MUSE-P01.md). 6.965 ID còn lại vẫn tạm dừng, chờ chủ repo chốt khuôn mặt và trang phục.
 
-**Đã có trên GitHub (29/12/2026, chiều):** 16/35 ID tại `assets/vn-daiviet/`: EN-0001..0003, PR-0001..0005, CT-0001..0006, AU-0001..0002 (AU chưa ai nghe kiểm). Còn giữ lại:
-- CH-0001: có 3 phương án A/B/C trên Drive, chờ chủ repo chọn. CH-0002..0005 và FX-0002 làm sau khi chọn.
-- FX-0001, 0003, 0004: mới có ảnh khung đầu và cuối, chưa có clip chuyển động.
-- VO-0001..0010: vai trong hồ sơ không khớp tên trong Matrix (ví dụ VO-0003 là "Quan văn phụ" nhưng hồ sơ ghi "Sứ giả"), cần xếp lại đúng mã.
+**Đã có trên GitHub (29/12/2026, tối):** 31/35 ID tại `assets/vn-daiviet/`: EN-0001..0003, PR-0001..0005, CT-0001..0006, CH-0001..0005 (khuôn mặt A), AU-0001..0002 (chưa ai nghe kiểm), VO-0001..0010 (hồ sơ đúng vai, chưa có mẫu giọng WAV). Còn giữ lại:
+- FX-0001..0004: mới có ảnh khung đầu và cuối trên Drive, chưa có clip chuyển động.
 
 **Trạng thái phần còn lại: PAUSED / PLANNING ONLY.** Chủ repo yêu cầu lưu để khi rảnh mới làm. Không tự kích hoạt sản xuất, render hoặc mua dịch vụ.
 

@@ -25,3 +25,4 @@ ID lượt 3: CN-EN-211..290, CN-PR-041..380, CN-MO-041..380, CN-FX-021..180, CN
 ID lượt 4: CN-AU-011..110 (đủ mọi số trong dải).
 
 ID lượt 5: CN-CH-281..290, CN-CO-031..045 (đủ mọi số trong dải).
+- 2026-12-29 (chiều): đã thay bản tách nền CN-CH-283, CN-CH-288 bằng bản mới đủ giáo và gậy.
