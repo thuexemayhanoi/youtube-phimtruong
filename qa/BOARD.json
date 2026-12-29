@@ -1,5 +1,19 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude",
+   "batch": "uk036-073+cn-au13",
+   "ids": [
+    "UK-PR-136..380",
+    "UK-MO-041..380",
+    "UK-FX-021..180",
+    "UK-CL-001..080",
+    "UK-AU-011..110",
+    "CN-AU x13 ban sua"
+   ],
+   "at": 1798549146.0136592
+  }
+ ],
  "log": [
   {
    "agent": "codex",
