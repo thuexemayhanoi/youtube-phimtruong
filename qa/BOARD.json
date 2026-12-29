@@ -1,5 +1,16 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude",
+   "batch": "uk001-020+alpha-redo+daiviet-p01",
+   "ids": [
+    "KR-CN-alpha-redo",
+    "UK-expansion-batch-001-020",
+    "VN-WC-P01-35"
+   ],
+   "at": 1798531070.5844889
+  }
+ ],
  "log": [
   {
    "agent": "codex",
