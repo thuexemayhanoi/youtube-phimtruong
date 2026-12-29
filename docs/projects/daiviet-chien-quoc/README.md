@@ -1,6 +1,8 @@
 # Đại Việt Chiến Quốc — kế hoạch đã lưu
 
-**Trạng thái: PAUSED / PLANNING ONLY.** Chủ repo yêu cầu lưu để khi rảnh mới làm. Không tự kích hoạt sản xuất, render hoặc mua dịch vụ.
+**Cập nhật 29/12/2026:** chủ repo duyệt làm trước 35 ID riêng của P01, dễ trước khó sau, theo [LENH-MUSE-P01.md](LENH-MUSE-P01.md). 6.965 ID còn lại vẫn tạm dừng, chờ chủ repo chốt khuôn mặt và trang phục.
+
+**Trạng thái phần còn lại: PAUSED / PLANNING ONLY.** Chủ repo yêu cầu lưu để khi rảnh mới làm. Không tự kích hoạt sản xuất, render hoặc mua dịch vụ.
 
 - Master Matrix: [DAI-VIET-CHIEN-QUOC-MASTER-MATRIX-20-PHIM-7000-TAI-SAN.xlsx](DAI-VIET-CHIEN-QUOC-MASTER-MATRIX-20-PHIM-7000-TAI-SAN.xlsx). Git blob SHA: 16409b4b2c3ed0e7e041cd4e9f084c4540e508cb; 881.187 byte.
 - 20 phim anh hùng lịch sử hư cấu, 45 phút/phim, tổng 900 phút. Pilot P01 Đức Thánh Trần – Hưng Đạo Đại Vương.
