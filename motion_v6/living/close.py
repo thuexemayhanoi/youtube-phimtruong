@@ -75,7 +75,7 @@ class Actor(S.Actor):
             yield rgb, al * m, d
 
 
-def compose(actor, rig, a, track, back, frame, camera, air, look=None):
+def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None):
     """Like V5's shot.close, but the body is a rig. Yields for every picture:
     picture before the grade, outline, head (both 0..1), hall behind him."""
     n = len(a["perf"]["pitch"])
@@ -100,6 +100,8 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None):
     slow = np.stack([act.spring(gaussian_filter1d(jaw[:, q], 0.8), 1.9, 0.42) for q in (0, 1)], 1)
     long = float(np.clip(((actor.tip - chin) / fh - 0.10) / 0.60, 0.25, 1))
     pivot = actor.eyes + [0, 0.35 * fh]
+    if arm:
+        arm.solve(fk)
     for i in range(n):
         rgb, al = buf[i]
         buf[i] = None
@@ -112,6 +114,18 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None):
         # The robe, moved by the bones.
         u, v = rig.back(d[i], qx, qy)
         robe, ra = look_(actor.robe, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(actor.robe_a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+        zone = np.zeros((H, W), np.float32)
+        if arm and arm.on[i] > 0:
+            o = float(arm.on[i])
+            robe = robe * (1 - o) + look_(arm.rgb, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1) * o
+            ra = ra * (1 - o) + look_(arm.a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1) * o
+            pic, aa = arm.draw(i, lambda px, py: ((px * frame.s + frame.o[0] - ox) * z + ox + cx, (py * frame.s + frame.o[1] - oy) * z + oy + cy))
+            fall = cv2.GaussianBlur(np.roll(aa, (round(0.10 * fh * frame.s), round(-0.05 * fh * frame.s * f)), (0, 1)), (0, 0), 0.09 * fh * frame.s)
+            robe = robe * (1 - 0.40 * o * fall)[..., None]  # its shadow on chest and belt
+            zone = np.maximum(aa, look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)) * o
+            ao = aa * o
+            both = ao + ra * (1 - ao)
+            robe, ra = (pic * o + robe * (ra * (1 - ao))[..., None]) / np.maximum(both, 1e-3)[..., None], both
         # The head, carried by the neck.
         mx, my = (qx - pivot[0] - go[i, 0]) / size[i] + pivot[0], (qy - pivot[1] - go[i, 1]) / size[i] + pivot[1]
         reach = np.clip((my - chin) / max(1.0, actor.tip - chin), 0, 1)
@@ -128,7 +142,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None):
         inner = np.clip(1 - S._blur(al, 9), 0, 1)[..., None] * al[..., None]
         c = 1 - (1 - c) * (1 - S._blur(bg, 22) * inner * look["wrap"] * 1.6)
         c = c * (1 + 0.45 * float(air.fire[i].mean()) + 0.25 * float(air.fire[i, 2, 2]))
-        yield c * al[..., None] + bg * (1 - al[..., None]), al, hd, bg, (cx, cy)
+        yield c * al[..., None] + bg * (1 - al[..., None]), al, hd, bg, (cx, cy), zone
 
 
 def _plate(actor, x):
@@ -252,7 +266,10 @@ def dye(y, x, w, hold=0.65, warm=0.35):
     L = ly * np.clip(sx / sy, 0.45, 2.2) ** hold
     tint = bx / sx[..., None]
     own = np.clip((y + 4e-3) / (ly + 4e-3)[..., None] / (by / sy[..., None]), 0.6, 1.6)  # how a fold differs in hue from the cloth around it
-    c = tint * own ** warm
+    # Where the photograph itself is two colours (sash on robe, hand on sash), so may he be.
+    c0 = (x + 4e-3) / (lx + 4e-3)[..., None] / tint
+    two = cv2.GaussianBlur(np.clip(abs(np.log(c0.clip(0.05, 20))).max(2) / 0.45 - 0.35, 0, 1).astype(np.float32), (0, 0), 6)
+    c = tint * own ** (warm + (1 - warm) * two)[..., None]
     c = c / (c @ lum)[..., None]
     return (L[..., None] * c).clip(0, 1)
 

@@ -36,6 +36,66 @@ class Walker(walk.Walker):
         else:
             self.m = gait.stand(self.m, shift, twist)
 
+    UPPER = ("ribs", "spine", "l-clavicle", "r-clavicle", "l-shoulder", "r-shoulder", "l-elbow", "r-elbow", "l-twist", "r-twist", "l-hand", "r-hand", "l-finger", "r-finger", "neck", "head")
+
+    def pose(self, t):
+        """V5's pose, but: he finishes turning away with chest and head only, for the
+        foot he stands on cannot turn with him; and his arms swing like those of an
+        older man in a heavy robe, from the shoulder, with the elbow nearly quiet."""
+        late, self.late = self.late, None
+        try:
+            p = super().pose(t)
+        finally:
+            self.late = late
+        PV = self.PIVOT
+        at = lambda k: p[k][0] @ PV[k] + p[k][1]
+
+        def turn(keys, q, c):
+            for k in p:
+                if k.startswith(keys):
+                    p[k] = q @ p[k][0], q @ (p[k][1] - c) + c
+
+        C = p["spine-3"][0]
+        for s in "lr":
+            arm = tuple(f"{s}-{k}" for k in ("shoulder", "elbow", "twist", "hand", "finger"))
+            a, e, h = at(s + "-shoulder"), at(s + "-elbow"), at(s + "-hand")
+            u, f = (e - a) / np.linalg.norm(e - a), (h - e) / np.linalg.norm(h - e)
+            swing = np.degrees(np.arctan2(u @ C[:, 2], -u @ C[:, 1]))
+            axis = np.cross(u, f)
+            bend = np.degrees(np.arctan2(np.linalg.norm(axis), u @ f))
+            if bend > 1:
+                turn(arm[1:], walk.Rot.from_rotvec(-np.radians((1 - self.SWING[1]) * bend) * axis / np.linalg.norm(axis)).as_matrix(), e)
+            turn(arm, walk.Rot.from_rotvec(np.radians((1 - self.SWING[0]) * (swing - 4)) * C[:, 0]).as_matrix(), a)
+        if self.late and t < 1.3:
+            chest, head = self.late
+            turn(self.UPPER, walk._about(chest * (1 - walk._soft(t / 1.1))), at("ribs"))
+            turn(("head",), walk._about((head - chest) * (1 - walk._soft((t - 0.1) / 1.1))), at("neck") if "neck" in p else at("head"))
+        return p
+
+    SWING = (0.55, 0.60)  # what is left of the recorded swing: shoulder, elbow
+
+    def plant(self):
+        """V5 moved the whole man so that the ball of the foot stands still, also while
+        he lands on the heel and the ball is still on its way down. Here the point he
+        stands on is the lowest one of the sole, heel first, ball last."""
+        feet = self.feet()
+        n = len(self.frames)
+        drift, on = np.zeros((n, 3)), np.full(n, 1e-3)
+        for heel, ball in feet.values():
+            c = measure.phases(heel, ball, self.fps)["any"]
+            both = (c & np.roll(c, 1)).astype(float)
+            both[0] = 0
+            w = 1 / (1 + np.exp((ball[:, 1] - heel[:, 1]) / 0.006))[:, None]
+            v = np.zeros((n, 3))
+            v[1:] = (1 - w[1:]) * np.diff(heel, axis=0) + w[1:] * np.diff(ball, axis=0)
+            drift += v * both[:, None]
+            on += both
+        path = -np.cumsum(gaussian_filter1d(drift / on[:, None], 0.8, axis=0), axis=0) * [1, 0, 1]
+        for f, by in zip(self.frames, path):
+            for k in f.keys() - {"pose"}:
+                f[k] = (f[k] + by).astype("f4")
+            f["pose"] = {k: (r, o + by) for k, (r, o) in f["pose"].items()}
+
     def feet(self):
         """Heel and ball of the dressed, broadened man in every picture."""
         PV = self.PIVOT
@@ -83,13 +143,21 @@ def staged(sp, total, lead):
     w = Walker(sp["clip"], total / FPS, FPS, start=begin, shift=sp.get("shift", 1.12), twist=sp.get("twist", 1.12), turn=turn, stout=c.get("stout", 1.2), glance=glance)
     w.n = total
     w.dress(seed=sp["seed"] % 97)
-    st = Stage(K._set(sp, sp["set_spec"].get("haze", 0), walked=True), dict(robe=c["robe"], sash=c["sash"]), lens=1230.0, yaw=-13.0 * side, eye=222.0, light=0.80, soft=3.2, tail=False)
-    if sp.get("tripod"):  # a camera that never moves: whatever slips now, slips on the floor
+    if sp.get("tripod"):
+        # A camera that never moves: whatever slips now, slips on the floor. It stands where
+        # the hall was photographed from, so the floor needs no clearing: nothing hides it.
+        t = dict(far=4.6, aside=0.35, lens=1300.0, eye=305.0) | sp["tripod"]
+        place = sp["set_spec"]
+        hall = walk.Set3D(K.HERE.parent / t["photo"], place["horizon"], place["vanish"], haze=0.12) if t.get("photo") else K._set(sp, 0.12)
+        st = Stage(hall, dict(robe=c["robe"], sash=c["sash"]), lens=t["lens"], yaw=0.0, eye=t["eye"], light=0.80, soft=3.2, tail=False)
+        st.u0 = walk.W / 2 + (hall.cx - 640) * t["lens"] / hall.f
         hips = w.hips(w.frames[0])
-        cam = np.repeat(np.array([[hips[0] + 0.80 * side, 1.30, hips[2] - sp["tripod"]]]), total, 0)
+        cam = np.repeat(np.array([[hips[0] + t["aside"] * side, hall.eye, hips[2] - t["far"]]]), total, 0)
+        st.origin = cam[0] - np.array([0, hall.eye, 0])
     else:
+        st = Stage(K._set(sp, sp["set_spec"].get("haze", 0), walked=True), dict(robe=c["robe"], sash=c["sash"]), lens=1230.0, yaw=-13.0 * side, eye=222.0, light=0.80, soft=3.2, tail=False)
         cam = walk.camera(w, 4.05, 4.2, side=0.80 * side, seed=sp["seed"])
-    st.origin = cam[0] - np.array([0.48 * side, 1.30, 0.95])
+        st.origin = cam[0] - np.array([0.48 * side, 1.30, 0.95])
     st.wear(w, cam[0], back, flip=side != back.get("faces", 1))
     st.under = [[] for _ in range(total)]
     for heel, ball in w.feet().values():
@@ -110,7 +178,7 @@ def contact(sp, w, st, cam, lead):
         c = measure.phases(heel, ball, FPS)
         see = lambda p: [[round(float(v), 2) for v in st.pixel(q, cam[lead + i])[:2]] for i, q in enumerate(p)]
         note[s] = dict(heel_on=c["heel"].astype(int).tolist(), ball_on=c["toe"].astype(int).tolist(), heel_px=see(heel), ball_px=see(ball),
-                       slip_mm=[[int(a), int(b), round(1000 * float(d), 2)] for part, on in ((heel, c["heel"]), (ball, c["toe"])) for a, b, d in measure.slip(part[:, [0, 2]], on)],
+                       slip_mm=[[int(a), int(b), round(1000 * float(d), 2)] for a, b, d in measure.skid(heel, ball, FPS)],
                        lands=[round(float(a) / FPS, 3) for a, b in measure.runs(c["any"]) if a > 0])
     note["camera"] = [[round(float(v), 5) for v in q] for q in cam[lead:lead + n]]
     note["lens"] = dict(f=st.f, u0=st.u0, v0=st.v0, turn=list(st.cs), size=[walk.W, walk.H])

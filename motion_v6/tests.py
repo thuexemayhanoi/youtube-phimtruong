@@ -150,17 +150,134 @@ def test_v5_plan_is_untouched_and_every_shot_has_a_body():
             assert [q[0] for q in v] == sorted(q[0] for q in v) and v[-1][0] <= s["seconds"] + 1e-6, (s["id"], v)
 
 
+def shots(path):
+    """The shots as the engine plays them, with what a V6 script adds."""
+    script = plan.read(path)
+    out = plan.direct(script, CAST, SETS, lambda text, who, mood: 0.28 * len(text.split()))
+    for sh, q in zip(out, [q for sc in script["scenes"] for q in sc["shots"]]):
+        sh.update(q.get("v6", {}))
+    return out
+
+
+FILM = HERE.parent / "motion_v5" / "scripts" / "hung-dao-15s.json"
+
+
 def test_the_face_keeps_its_limits():
-    LEN = lambda text, who, mood: 0.28 * len(text.split())
-    for path in [HERE.parent / "motion_v5" / "scripts" / "hung-dao-15s.json", *sorted((HERE / "scripts").glob("*.json"))]:
-        for s in plan.direct(plan.read(path), CAST, SETS, LEN):
+    for path in [FILM, *sorted((HERE / "scripts").glob("*.json"))]:
+        for s in shots(path):
             if s["kind"] == "close":
                 p = act.perform(dict(mood=s["mood"], beats=s["beats"], facing=s["facing"]), s["frames"], None, None, s["seed"])["perf"]
                 yaw = p["yaw"] * s["facing"]
                 assert yaw.max() <= 6.8 and yaw.min() >= -18.8, (path.name, s["id"], yaw.min(), yaw.max())
 
 
+# ---------------------------------------------------------------- hand and arm
+class Still:
+    """A plate without a photograph: enough for the joints to be laid over it."""
+
+    def __init__(self):
+        self.h, self.w, self.face_h, self.chin_y = 720, 640, 104.7, 214.6
+        self.a = np.zeros((720, 640), np.float32)
+        self.a[20:, 90:470] = 1
+        self.p = NS(pts=np.array([[340.0, 110.0], [340.0, 214.6]]))
+
+
+def reach(facing=1, n=120):
+    from living import hand
+    rig = body.Rig(Still(), facing, waist_at=533)
+    j = {k: np.zeros((n, 3)) for k in ("pelvis", "waist", "ribs", "chest", "l_clav", "r_clav", "l_arm", "r_arm", "neck", "skull")}
+    g = hand.Gesture(rig, play.GESTURE, (340 + 85 * facing, 542), n)
+    return g, g.solve(body.forward(j, np.zeros((n, 3))))
+
+
+def test_the_arm_says_stop_and_no_bone_grows():
+    for facing in (1, -1):
+        g, L = reach(facing)
+        T = play.GESTURE
+        k = lambda t: round(t * 24)
+        for a, b, want in ((L["sh"], L["elbow"], L["l"][0]), (L["elbow"], L["wrist"], L["l"][1])):
+            d = np.linalg.norm(b - a, axis=1)
+            assert abs(d - want).max() < 1e-6, (facing, d.min(), d.max())
+        up = L["wrist"][:, 1]
+        assert up[k(T["top"])] - up[0] > 0.20 and abs(up[-1] - up[0]) < 0.01
+        palm, tips = L["turn"][k(2.2)][:, 1], L["turn"][k(2.2)][:, 0]
+        assert palm[2] > 0.95 and tips[1] > 0.95  # palm out, fingers up
+        assert up[k(T["leave"] - 0.2)] - up[0] < 1e-6  # nothing lifts before its time
+        flex = np.degrees(np.arccos(np.clip(np.einsum("nk,nk->n", *(v / np.linalg.norm(v, axis=1, keepdims=True) for v in (L["elbow"] - L["sh"], L["wrist"] - L["elbow"]))), -1, 1)))
+        assert flex.min() > 3 and flex.max() < 145, (flex.min(), flex.max())  # an elbow neither locks nor folds through
+
+
+def test_the_fingers_stay_five_and_the_hand_stays_whole():
+    g, L = reach()
+    from living import hand
+    v0, at0 = g.hand.skin(L["elbow"][0], L["wrist"][0], L["turn"][0], L["open"][0], g.long)
+    size = lambda at: np.linalg.norm(at["finger-3-1"] - at["hand"])
+    for i in range(0, 120, 7):
+        v, at = g.hand.skin(L["elbow"][i], L["wrist"][i], L["turn"][i], L["open"][i], g.long)
+        assert np.isfinite(v).all() and abs(size(at) - size(at0)) < 1e-9
+        tips = np.array([at[f"finger-{k}-3"] for k in (2, 3, 4, 5)])
+        gaps = np.linalg.norm(np.diff(tips, axis=0), axis=1)
+        assert gaps.min() > 0.008 and gaps.max() < 0.045, (i, gaps)  # beside each other, not through each other
+    assert len({k.rsplit("-", 1)[0] for k in g.hand.fingers}) == 5
+
+
+def test_the_wide_sleeve_hangs_and_comes_late():
+    g, L = reach()
+    cloth, _ = g.sleeve()
+    k = round(2.4 * 24)
+    cuff = cloth[:, -36:]
+    drop = lambda i: L["wrist"][i][1] - cuff[i][:, 1].min()
+    assert 0.12 < drop(k) < 0.35, drop(k)
+    low = cuff[np.arange(120), cuff[..., 1].argmin(1)][:, 1]
+    lift = np.gradient(low), np.gradient(L["wrist"][:, 1])
+    a, b = round(0.8 * 24), round(1.9 * 24)
+    assert lift[0][a:b].argmax() >= lift[1][a:b].argmax()  # linen follows, it does not lead
+
+
+def test_nothing_old_is_ever_reused():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("studio_v6", HERE / "studio.py")
+    st = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(st)
+    a = NS(script=str(FILM), quality="final", models="/khong/co", tts="", jobs=1, retries=0, shots=None, no_music=True, plan=True, out=None, auto=True)
+    v6, v5 = st.Studio(a), st._v5_studio(a)
+    for sh in shots(FILM):
+        if sh.get("say"):
+            continue
+        sh.pop("voice", None)
+        one = v6.spec(dict(sh))
+        assert one["key"] == v6.spec(dict(sh))["key"]
+        assert one["key"] != v5.spec(dict(sh))["key"] and "motion_v6" in one["out"]
+        seen = {one["key"]}
+        for change in (dict(seed=sh["seed"] + 1), dict(frames=sh["frames"] + 1), dict(clip="100s-di-nhanh") if sh["kind"] == "walk" else dict(mood="buồn"), dict(joints={"chest.bow": [[0, 1]]})):
+            seen.add(v6.spec(dict(sh, **change))["key"])
+        assert len(seen) == 5, sh["id"]
+        keep, st.VERSION = st.VERSION, "v6.khac"
+        try:
+            assert v6.spec(dict(sh))["key"] not in seen
+        finally:
+            st.VERSION = keep
+
+
 # --------------------------------------------------------------------- the feet
+def test_a_boot_may_roll_but_not_slide():
+    n, fps = 24, 24
+    t = np.linspace(0, 1, n)
+    pitch = np.radians(np.interp(t, [0, 0.25, 0.65, 1], [18, 0, 0, -24]))  # heel first, flat, then over the ball
+    along = 0.19
+    heel, ball = np.zeros((n, 3)), np.zeros((n, 3))
+    for i, a in enumerate(pitch):
+        if a >= 0:
+            ball[i] = [0, along * np.sin(a), along * np.cos(a)]
+        else:
+            ball[i] = [0, 0, along]
+            heel[i] = [0, along * np.sin(-a), along - along * np.cos(a)]
+    rolling = max(d for *_, d in measure.skid(heel, ball, fps))
+    push = np.outer(np.clip((t - 0.3) / 0.3, 0, 1) * 0.02, [0, 0, 1])
+    assert rolling < 0.003, rolling
+    assert max(d for *_, d in measure.skid(heel + push, ball + push, fps)) > 0.007
+
+
 def steps(n=96, fps=24, wrong=0.0):
     """A made-up foot: stands, rolls over the toe, swings, lands on the heel."""
     t = np.arange(n) / fps

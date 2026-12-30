@@ -37,15 +37,21 @@ def guide(sp, nets):
     x, y, z = ang["cam"]
     near = sp["size"] == "close"
     lens, blur = ang["focal"] * (1.32 if near else 1.0), 12 if near else 6
-    back = lambda i: hall.view((x - 0.12 * i / n * sp["facing"], y, z + (0.18 if near else 0.10) * i / n), ang["yaw"], lens * (1 + 0.012 * i / n), (W, H)).clip(0, 1)
+    go = 0 if sp["camera"].get("tripod") else 1
+    back = lambda i: hall.view((x - go * 0.12 * i / n * sp["facing"], y, z + go * (0.18 if near else 0.10) * i / n), ang["yaw"], lens * (1 + go * 0.012 * i / n), (W, H)).clip(0, 1)
+    arm = None
+    if sp.get("gesture") == "stop":
+        from . import hand
+
+        arm = hand.Act(actor, rig, play.GESTURE, p.get("waist", WAIST.get(p["file"])), n, (W, H))
     air = Air(n, sp["seed"] + 7)
     look = dict(blur=blur, seed=sp["seed"], smoke=0.16, front=K._shoulder(sp, n))
-    out = dict(im=[], al=[], hd=[], bg=[], mv=[])
-    for im, al, hd, bg, mv in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look):
-        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg)):
+    out = dict(im=[], al=[], hd=[], bg=[], ar=[], mv=[])
+    for im, al, hd, bg, mv, ar in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look, arm):
+        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg), ("ar", ar)):
             out[k].append((q.clip(0, 1) * 255 + 0.5).astype(np.uint8))
         out["mv"].append(mv)
-    return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks)
+    return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks, arm=arm)
 
 
 WAIST = {"hung-dao-medium": 533, "lao-than-medium": 500}  # row of the sash on the still
@@ -60,7 +66,7 @@ def close(sp, out):
     n, q = sp["frames"], sp["painter"]
     t_guide = time.time() - t0
     t0 = time.time()
-    cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"])
+    cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"], (g["ar"], q.get("arm", 0.88)) if k["arm"] else None)
     kept = Path(out).parents[1] / "paint" / f"{C.key(g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
     K._free()
     film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])

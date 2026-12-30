@@ -117,6 +117,9 @@ class Studio(base.Studio):
                 assert len(out) == len(extra), "cảnh dài bị cắt đôi thì không ghép được phần v6"
                 for sh, q in zip(out, extra):
                     sh.update(q.get("v6", {}))
+                at = 0
+                for sh in out:  # shots may have changed length
+                    sh["start"], at = at, at + sh["frames"]
             return out
 
         plan.direct = direct
@@ -124,6 +127,10 @@ class Studio(base.Studio):
             return super().run()
         finally:
             plan.direct = real
+
+
+def _v5_studio(a):
+    return base.Studio(a)
 
 
 def main():

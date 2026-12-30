@@ -54,6 +54,22 @@ def slip(points, on, least=3):
     return out
 
 
+def skid(heel, ball, fps):
+    """How far a foot slides while it carries him, metres, for every contact.
+    A boot that rolls from heel to toe is not sliding, though each point of it
+    moves: what must stand still is the lowest place of the sole at that moment."""
+    heel, ball = np.asarray(heel, float), np.asarray(ball, float)
+    w = 1 / (1 + np.exp((ball[:, 1] - heel[:, 1]) / 0.006))[:, None]
+    v = np.zeros((len(heel), 3))
+    v[1:] = (1 - w[1:]) * np.diff(heel, axis=0) + w[1:] * np.diff(ball, axis=0)
+    out = []
+    for a, b in runs(phases(heel, ball, fps)["any"], 3):
+        q = np.cumsum(v[a + 1:b], 0)[:, [0, 2]]
+        q = np.vstack([[0, 0], q])
+        out.append((a, b, float(np.linalg.norm(q - np.median(q, 0), axis=1).max())))
+    return out
+
+
 def tracked_slip(film, spots, floor, on, height=512, box=17, search=11):
     """Slip measured on the finished picture, camera taken out.
 
