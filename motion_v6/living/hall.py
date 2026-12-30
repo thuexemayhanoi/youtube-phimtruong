@@ -169,4 +169,5 @@ def load(box, place, side):
         return box
     im, d = cv2.imread(str(f)), json.loads(f.with_suffix(".json").read_text())
     outline = cv2.imread(str(f.with_suffix(".png")), 0)  # of the columns; webp forgets colours under a mask of its own
+    outline = cv2.erode(outline, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))  # a line of lit floor came along with every foot
     return Painted(box, im[..., ::-1].astype(np.float32) / 255, d["cam"], d["yaw"], d["focal"], d["centre"], d["stands"], outline)

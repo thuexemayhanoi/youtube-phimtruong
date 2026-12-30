@@ -299,6 +299,101 @@ def test_the_staged_hand_stays_whatever_the_painter_does():
     assert np.isclose(cap[0, 10, 23], 0.35) and np.isclose(cap[0, 15, 15], 0.8)
 
 
+def test_his_folds_on_the_threads_and_colour_of_the_photograph():
+    from living import close as C
+
+    rng = np.random.default_rng(1)
+    thread = cv2.GaussianBlur(rng.normal(0, 1, (300, 400)), (0, 0), 0.7)[..., None]
+    linen = np.float32([0.09, 0.10, 0.14]) * (1 + 0.35 * thread)
+    fold = 1 + 0.5 * np.sin(np.arange(400) / 14.0)[None, :, None]
+    brush = (np.float32([0.05, 0.09, 0.22]) * fold * np.ones((300, 1, 1))).astype(np.float32)  # smooth, and bluer than the robe is
+    y = C.weave(brush, linen.astype(np.float32), np.ones((300, 400), np.float32))
+    lum = np.float32([0.3, 0.59, 0.11])
+    high = lambda q: (lambda l: l - cv2.GaussianBlur(l, (0, 0), 2.4))(np.log((q @ lum).astype(np.float32) + 0.012))
+    assert np.corrcoef(high(y).ravel(), high(linen).ravel())[0, 1] > 0.95 and high(y).std() > 0.8 * high(linen).std(), "mất sợi vải"
+    assert np.corrcoef((y @ lum).mean(0), fold[0, :, 0])[0, 1] > 0.95, "mất nếp"
+    assert abs(np.log((y[..., 2] / y[..., 0]).mean() / (linen[..., 2] / linen[..., 0]).mean())) < 0.05, "ngả xanh"
+
+
+def test_he_ends_where_he_was_staged():
+    """Crumbs of light along a painted shoulder, haze beside it, hall where cloth should be."""
+    from living import close as C
+
+    n = np.zeros((1, C.H, C.W), np.uint8)
+    im, al = np.full((1, C.H, C.W, 3), (60, 34, 20), np.uint8), n.copy()
+    al[0, 200:, 400:800] = 255
+    im[0, 200:, 400:800] = (24, 28, 40)
+    g = dict(im=im, al=al, hd=n, bg=np.full_like(im, (60, 34, 20)), pm=n, ow=n, ar=n, mv=np.zeros((1, 2)))
+    film = np.stack([cv2.resize(im[0], (C.W, C.PH))])
+    film[0, 190:200, 400:800:7], film[0, 300:600, 800:830] = (230, 220, 200), (40, 46, 70)
+    film[0, 640:, 500:560] = (60, 34, 20)  # he let the robe end above the lower edge
+    k = dict(air=NS(haze=lambda q, *a: q, motes=lambda q, i: q), look=dict(smoke=0))
+    who = cv2.resize(al[0], (C.W, C.H)).astype(np.float32)[None] / 255
+    who[0, 650:, 490:570] = 0
+    y = next(C.unite(film, g, k, who)) * 255
+    assert np.abs(y[:, 803:] - im[0][:, 803:]).max() < 2, "quầng ngoài mép áo"
+    assert np.abs(y[196:206, 420:780] - im[0][196:206, 420:780]).max() < 6, "vụn sáng ở mép vai"
+    assert (y[660:, 490:570, 2] > y[660:, 490:570, 0]).all(), "hở nền dưới vạt áo"
+
+
+def test_the_robe_goes_on_below_the_still():
+    from living import close as C
+
+    q = np.random.default_rng(0).random((100, 40, 3)).astype(np.float32)
+    r = C.longer(q)
+    assert len(r) == 116 and (r[:100] == q).all() and (r[100] == q[98]).all() and (r[110] == q[88]).all()
+
+
+def test_no_moss_in_his_nape():
+    from living import close as C
+
+    moss, skin, white, gold = (np.float32([[q]]) for q in ((0.50, 0.48, 0.12), (0.60, 0.38, 0.25), (0.62, 0.60, 0.55), (0.70, 0.50, 0.20)))
+    assert C.ungreen(moss)[0, 0, 1] < 0.39
+    for q in (skin, white, gold):
+        assert np.abs(C.ungreen(q) - q).max() < 0.02
+    brow = C.ungreen(np.float32([[[0.45, 0.47, 0.48]]]), True)[0, 0]
+    assert brow[2] < 0.85 * brow[0] and np.abs(C.ungreen(skin, True) - skin).max() < 0.02
+
+
+def test_the_first_picture_is_painted_like_the_others():
+    from living import close as C
+
+    v = np.arange(20)
+    assert C.lead(v)[:4].tolist() == [4, 3, 2, 1] and (C.lead(v)[C.LEAD:] == v).all()
+
+
+def test_he_looks_away_where_the_line_rests_and_does_not_throw_his_head():
+    from living import play
+
+    said = [[0.0, "_"], [0.04, "b"], [0.2, "m"], [0.85, "_:"], [0.98, "_"], [1.02, "t"], [1.4, "_|"], [1.41, "a"], [2.1, "_"]]
+    at = play.pause(said, 0.42)
+    assert abs(at - 1.27) < 1e-6 and play.pause([[0, "_"], [0.1, "a"], [0.5, "_"]], 0.4) is None
+    b = dict(pitch=[[0, 5], [0.42, -1.5], [1.5, 3], [3, 4]], gaze_y=[[0, -5], [0.2, 1], [3, -4]])
+    sh = dict(say="x", voice_at=0.42, mood="lo lắng", seconds=3.0, pause=at)
+    new = play.face_beats(sh, b)
+    assert b["pitch"][0] == [0, 5], "sửa nhầm vào kế hoạch của V5"
+    assert 0 < new["pitch"][0][1] - new["pitch"][1][1] < 0.5 * 6.5 and new["pitch"][1][0] > 0.42
+    t = [q[0] for q in new["gaze_y"]]
+    assert t == sorted(t) and np.interp(at + 0.15, t, [q[1] for q in new["gaze_y"]]) < np.interp(at + 0.15, *zip(*b["gaze_y"])) - 6
+    assert play.face_beats(dict(sh, voice_at=0.0), b) == b  # a line that began in the shot before
+
+
+def test_the_walker_keeps_the_staged_outline():
+    from living import walkshot as W
+
+    h, w = 352, 640
+    plan, film, who = np.zeros((1, h, w, 9), np.uint8), np.full((1, h, w, 3), (60, 34, 20), np.uint8), np.zeros((1, h // 2, w // 2), np.float32)
+    plan[0, 60:300, 200:400, 3] = 255
+    plan[0, ..., :3] = (60, 34, 20)
+    plan[0, 60:300, 200:400, :3] = (20, 30, 55)
+    film[0, 60:300, 215:400] = (24, 27, 36)  # narrower than staged on one side
+    film[0, 60:300, 400:425] = (44, 42, 60)  # and a haze on the other
+    who[0, 30:150, 107:212] = 1
+    y, a = W.within(film, plan, who)
+    assert a[0, 60:140, 206:].max() < 0.02 and a[0, 60:140, 103:197].min() > 0.98
+    assert np.abs(y[0, 100:260, 202:214].astype(int) - (24, 27, 36)).max() < 8, "chỗ thiếu không được lấp bằng vải của chính bức vẽ"
+
+
 def test_no_hall_is_seen_through_his_neck():
     from living import close as C
 
@@ -405,7 +500,7 @@ def test_every_file_a_shot_is_made_of_is_in_its_name():
     real = st.base.sha
     st.base.sha = lambda *q: seen.extend(x.name for x in q if isinstance(x, Path)) or real(*q)
     try:
-        for path, want in ((FILM, {"close": {"cutout.py", "video.py", "close.py", "body.py", "clips.py", "100s-dung-tho.npz"}, "walk": {"cloth.py", "cutout.py", "gait.py", "cmu-82-08.npz", "hung-dao-back.webp"}}),
+        for path, want in ((FILM, {"close": {"cutout.py", "video.py", "close.py", "body.py", "clips.py", "100s-dung-tho.npz", "hung-dao-medium-ao.webp"}, "walk": {"cloth.py", "cutout.py", "gait.py", "cmu-82-08.npz", "hung-dao-back.webp"}}),
                            (HERE / "scripts" / "v6-bai-thu.json", {"close": {"hand.py", "video.py"}, "walk": {"cloth.py", "cmu-82-08.npz", "100s-dung-tho.npz", "hung-dao-back.webp", "VN-WC-EN-0001.webp"}})):
             for sh in shots(path):
                 if sh.get("say") or sh.get("hears"):

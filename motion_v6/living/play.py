@@ -4,6 +4,8 @@ lengths are V5's and are not touched here, or a comparison would mean nothing.
 Joint keys are seconds and degrees. Order inside one action: eyes, breath, chest
 or hand, words; coming back starts from below."""
 
+import numpy as np
+
 
 # V5 walks by 100STYLE's "Proud": there hips and chest turn as one block (+0.86) and
 # the hands come a third of a second late. CMU 82-08 is a man who stands, sets off
@@ -14,6 +16,41 @@ WALK = ("cmu-82-08", 9.22)
 GESTURE = dict(leave=0.85, top=1.55, drop=2.95, home=4.05)  # seconds: hand leaves the belt, stands, sinks, is back
 WAIST = {"hung-dao-medium": 533, "lao-than-medium": 500}  # row of the sash on the still
 NEEDS = GESTURE["home"] + 0.55  # a shot must be this long, or it ends with the hand in the air
+
+
+def pause(phones, start, least=0.09):
+    """Second of the shot at which the longest rest inside the line begins, or None.
+    phones: [(second, sound)], rests begin with "_"."""
+    rests, at = [], None
+    for t, ph in phones:
+        if str(ph).startswith("_"):
+            at = t if at is None else at
+        elif at is not None:
+            rests, at = rests + [(t - at, at)], None
+    long, at = max(rests[1:], default=(0, 0))  # the first one is the silence before the line
+    return start + at if long >= least else None
+
+
+def face_beats(sh, beats):
+    """V5's plan for the face, with what a judge missed in it. A man who draws breath to
+    speak does not throw his head back for it: shoulders and chest do that, the head
+    follows a little. And a worried man looks away once, where the line stops for breath."""
+    b = {k: [list(q) for q in v] for k, v in beats.items()}
+    a = sh.get("voice_at", 0.0) if sh.get("say") else None
+    if a is None or a <= 0 or sh.get("gesture"):
+        return b
+    p = b.get("pitch")
+    if p and len(p) > 2 and p[0][1] > p[1][1]:
+        p[0][1] = p[1][1] + 0.45 * (p[0][1] - p[1][1])
+        p[1][0] = min(p[1][0] + 0.15, 0.5 * (p[1][0] + p[2][0]))
+    stop = sh.get("pause")  # second at which the words stop for a moment
+    if stop and sh.get("mood") in ("lo lắng", "buồn"):
+        for k, d in (("gaze_y", -9.0), ("gaze_x", -5.0)):
+            v = b.setdefault(k, [[0, 0], [sh["seconds"], 0]])
+            at = float(np.interp(stop, [q[0] for q in v], [q[1] for q in v]))
+            v += [[stop - 0.10, at], [stop + 0.06, at + d], [stop + 0.24, at + d], [stop + 0.40, at]]
+            v.sort()
+    return b
 
 
 def body_keys(sh):
@@ -51,9 +88,9 @@ def body_keys(sh):
         lift, e = 2.0, 1.15
         k = {"l_clav.up": [(first, 1.5), (soon(0.12, a - 0.05), 6.5), (a + 0.35, 4.5), (z, -1.0), (late(z + 0.5), -2.5)],
              "r_clav.up": [(first, 1.0), (soon(0.18, a + 0.02), 5.0), (a + 0.45, 3.0), (z + 0.05, -2.0), (late(z + 0.6), -3.0)],
-             "chest.bow": [(first, 2.0), (soon(0.12, a), -2.5), (a + 0.6, 1.5), (z, 3.5), (late(z + 0.5), 5.0)],
-             "ribs.bow": [(first, 1.0), (soon(0.2, a + 0.05), -1.5), (a + 0.8, 2.0), (late(z + 0.4), 3.5)],
-             "waist.bow": [(first, 0.0), (a + 0.2, 0.0), (a + 1.0, 2.5), (z, 1.5), (last, 0.5)],
+             "chest.bow": [(first, 0.6), (soon(0.12, a + 0.10), -0.9), (a + 0.9, 0.4), (z, 1.6), (late(z + 0.5), 2.8)],
+             "ribs.bow": [(first, 0.3), (soon(0.2, a + 0.12), -0.5), (a + 1.0, 0.5), (late(z + 0.4), 1.6)],
+             "waist.bow": [(first, 0.0), (a + 0.2, 0.0), (a + 1.2, 0.9), (z, 0.7), (last, 0.2)],
              "chest.turn": [(first, 0), (a + 0.3, 2.0 * sh["facing"]), (z, -1.5 * sh["facing"]), (last, 0)],
              "weight_side": [(first, 0.006), (a + 0.4, -0.010), (z, 0.004), (last, 0.010)]}
     elif a is not None:
@@ -61,9 +98,9 @@ def body_keys(sh):
         # shoulders widen and stay down; the last words settle into the floor.
         e = 0.95
         mid = (a + z) / 2
-        k = {"chest.bow": [(first, 2.5), (soon(0.2, a - 0.10), -4.0), (mid, 0.5), (z, 2.5), (late(z + 0.6), 0.0)],
-             "ribs.bow": [(first, 1.5), (soon(0.2, a - 0.05), -2.5), (mid, 1.0), (z, 2.0), (late(z + 0.7), 0.5)],
-             "waist.bow": [(first, -0.5), (a, -1.0), (a + 0.7, 2.0), (z, 2.5), (late(z + 0.8), 0.5)],
+        k = {"chest.bow": [(first, 0.8), (soon(0.2, a - 0.10), -2.4), (mid, 0.5), (z, 1.8), (late(z + 0.6), 0.0)],
+             "ribs.bow": [(first, 0.4), (soon(0.2, a - 0.05), -1.4), (mid, 0.8), (z, 1.4), (late(z + 0.7), 0.4)],
+             "waist.bow": [(first, -0.5), (a, -0.8), (a + 0.7, 1.4), (z, 1.8), (late(z + 0.8), 0.4)],
              "l_clav.up": [(first, 0), (soon(0.2, a - 0.08), 4.5), (a + 0.5, 0.5), (mid, 1.5), (z, -2.0), (last, -1.5)],
              "r_clav.up": [(first, 0), (soon(0.25, a - 0.02), 3.5), (a + 0.6, -0.5), (mid + 0.1, 2.5), (z, -2.5), (last, -1.5)],
              "l_clav.back": [(first, 0), (a, 3.5), (mid, 0.5), (z, 1.5), (last, 1.0)],

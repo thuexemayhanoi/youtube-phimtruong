@@ -69,6 +69,7 @@ class Studio(base.Studio):
             if s.get("gesture"):
                 files += [HERE.parent / "motion_v2" / "rig.py", HERE.parent / "motion_v2" / "actor.npz"]
             c, place = s["cast_spec"], s["set_spec"]
+            files += (HERE / "cast").glob(f"{c['plates'][s['size']]['file']}-ao.webp")  # his robe without his head
             size = "Close-up" if s["size"] == "close" else "Medium shot from head to waist"
             doing = sh.get("shows") or ("speaks quietly, worried, his chest rising and sinking" if s.get("say") and s["mood"] in ("lo lắng", "buồn") else
                                         "speaks firmly, his chest filling and his shoulders settling" if s.get("say") else

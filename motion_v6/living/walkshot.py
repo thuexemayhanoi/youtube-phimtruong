@@ -351,13 +351,52 @@ def tidy(film, plan, marks):
     return out
 
 
+def within(film, plan, who):
+    """The painted man in the staged outline. -> film, who.
+
+    His own edge was never quite there: a bluish haze beside the shoulder, a flap of the
+    staged robe where he had made him narrower, crumbs along the hem. The staged edge is
+    one line that moves as the body does. What the painter left empty within it is filled
+    with his own cloth from right beside it. Hair stays as soft as he painted it."""
+    dot = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+    lum = np.float32([0.3, 0.59, 0.11])
+    out, outline = np.empty_like(film), np.empty_like(who)
+    for i, (f, g, a) in enumerate(zip(film, plan, who)):
+        h, w = f.shape[:2]
+        y, a = f.astype(np.float32) / 255, cv2.resize(np.asarray(a, np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+        m = np.asarray(g[..., 3], np.float32) / 255
+        crown_ = cv2.dilate(np.asarray(g[..., 6]), dot(5)).astype(np.float32) / 255  # head and hair: both outlines may count
+        m = np.clip((cv2.GaussianBlur(m, (0, 0), 1.8) - 0.5) * 2.2 + 0.5, 0, 1)  # the steps of a mesh
+        q, l = np.asarray(g[..., :3], np.float32) / 255, y @ lum
+        sash = ((q[..., 0] - q[..., 2]) > 0.6 * (q @ lum) + 0.02) & (m > 0.5) & (crown_ < 0.1)
+        cloth = ((y[..., 0] - y[..., 2]) < 0.10 * (l + 0.05)) | (l < 0.03) | (cv2.dilate(sash.astype(np.uint8), dot(15)) > 0)
+        inside = cv2.distanceTransform((m > 0.9).astype(np.uint8), cv2.DIST_L2, 5)
+        sure = cv2.erode((((a > 0.7) & cloth & (inside > 0)) | (inside > 16)).astype(np.uint8), dot(9))  # hall shows through at his edge only
+        k, lab, st, _ = cv2.connectedComponentsWithStats(sure)
+        if k > 1:
+            sure = np.isin(lab, 1 + np.flatnonzero(st[1:, 4] > 150)).astype(np.uint8)
+        s = sure.astype(np.float32)
+        acc, have = y * s[..., None], s.copy()
+        for q in (3, 7, 15, 31):
+            v = cv2.GaussianBlur(s, (0, 0), q)
+            need = np.clip(1 - have, 0, 1) * (v > 4e-3)
+            acc += cv2.GaussianBlur(y * s[..., None], (0, 0), q) / np.maximum(v, 4e-3)[..., None] * need[..., None]
+            have = np.minimum(1, have + need)
+        far = cv2.distanceTransform(1 - sure, cv2.DIST_L2, 5)
+        z = np.clip((far - 1) / 5, 0, 1) * np.clip(m * 1.5, 0, 1) * (1 - crown_) * (have > 0.5)
+        y = y * (1 - z[..., None]) + acc * z[..., None]
+        out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
+        outline[i] = cv2.resize(m * (1 - crown_) + np.maximum(np.minimum(a, cv2.dilate(m, dot(5))), m) * crown_, outline.shape[2:0:-1], interpolation=cv2.INTER_AREA)
+    return out, outline
+
+
 def beside(film, plan, who):
     """Away from him the staged picture itself: it moves with the camera and with nothing else."""
     out = np.empty_like(film)
     for i, (f, g, a) in enumerate(zip(film, plan, who)):
         a = cv2.resize(np.asarray(a, np.float32), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR)
         a = np.maximum(a, np.asarray(g[..., 3], np.float32) / 255)
-        m = cv2.GaussianBlur(cv2.dilate(a, np.ones((9, 9), np.uint8)).clip(0, 1), (0, 0), 2.5)[..., None]
+        m = cv2.GaussianBlur(cv2.dilate(a, np.ones((3, 3), np.uint8)).clip(0, 1), (0, 0), 0.8)[..., None]
         out[i] = (f * m + np.asarray(g[..., :3], np.float32) * (1 - m) + 0.5).clip(0, 255).astype(np.uint8)
     return out
 
@@ -461,7 +500,8 @@ def walking(sp, out):
         p.stdin.close()
         p.wait()
         crown.marks = marks
-        if not sp_.get("tripod") and halls.file(sp_["set"], sp_["facing"]).exists():
+        film, who = within(film, plan, who)
+        if sp_.get("tripod") or halls.file(sp_["set"], sp_["facing"]).exists():  # a photograph or a hall painted once
             film = beside(film, plan, who)
         yield from keep[2](tidy(film, plan, marks), plan, who, marks, sp_)
 

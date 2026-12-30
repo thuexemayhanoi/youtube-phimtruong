@@ -103,7 +103,7 @@ def chain(n, perf, breath, mood, facing, seed=0, speech=None, beat=None, keys=No
     for k, share, wait, hz in (("chest", 0.11, 0.10, 1.9), ("ribs", 0.08, 0.17, 1.6), ("waist", 0.06, 0.23, 1.35), ("pelvis", -0.03, 0.27, 1.2)):
         j[k][:, 0] += settle(late(slow, wait, 0.05) * share, hz, 0.78)
     # -- a turn of the head pulls the far shoulder along
-    for k, share, wait in (("chest", 0.16, 0.14), ("ribs", 0.10, 0.20), ("waist", 0.05, 0.26)):
+    for k, share, wait in (("chest", 0.20, 0.10), ("ribs", 0.13, 0.17), ("waist", 0.06, 0.24)):
         j[k][:, 1] += settle(late(head[:, 1], wait, 0.08) * share, 1.4, 0.8)
     # -- breath: ribs open, collarbones rise, the back straightens a little, the head is carried up
     b = breath - np.mean(breath)
@@ -291,9 +291,6 @@ class Rig:
             k = (1 + v[..., 2] / self.D) / s0
             out[i, ..., 0] = (v[..., 0] * k - rest[..., 0]) * self.ppm
             out[i, ..., 1] = -(v[..., 1] * k - rest[..., 1]) * self.ppm * self.tall
-        # The still ends below the belt: there he must not be lifted into view.
-        end = ramp(self.actor.h + 0.0, self.actor.h * 0.80, self.py)
-        out[..., 1] = np.where(out[..., 1] < 0, out[..., 1] * end, out[..., 1])
         return self._cloth(out, hz, damp)
 
     def _cloth(self, d, hz, damp, sub=4):
