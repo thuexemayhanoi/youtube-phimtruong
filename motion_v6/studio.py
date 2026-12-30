@@ -44,7 +44,12 @@ class Studio(base.Studio):
             (self.work / d).mkdir(parents=True, exist_ok=True)
 
     def spec(self, sh):
-        s = super().spec(sh)
+        if sh["kind"] == "walk" and sh.get("clip") == "st-di-rung" and sh["seconds"] <= 4.4:
+            sh = dict(sh, clip=play.WALK[0], clip_start=play.WALK[1])  # a sounder recording, long enough for this shot
+        s = super().spec(dict(sh, clip="st-di-rung") if sh.get("clip", "").startswith("v6:") else sh)
+        if sh["kind"] == "walk":
+            s["clip"] = sh["clip"]
+            s.setdefault("free", dict(cloth=1.0, hall=0.40))
         files = sorted((HERE / "living").glob("*.py"))
         if s["kind"] == "close":
             files.append(V5 / "engine" / "video.py")

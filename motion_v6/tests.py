@@ -194,6 +194,63 @@ def test_a_sliding_boot_is_caught():
         assert (w > 0.012) == bad, (wrong, w)
 
 
+def test_three_steps_then_he_stands_and_nothing_slides():
+    from living import gait
+
+    m = gait.step_and_stop()
+    feet = gait.soles(m)
+    steps_ = 0
+    for s in "lr":
+        c = m.report["touch"][s]
+        for part, on in zip(feet[s], (c["heel"], c["toe"])):
+            assert max(q[2] for q in measure.slip(part[:, [0, 2]], on)) < 0.003  # metres
+            assert part[:, 1].min() > -0.004  # nor does he sink into the floor
+        steps_ += len(measure.runs(c["any"])) - 1
+    assert steps_ == 3
+    hips = m.pos["pelvis"]
+    v = np.linalg.norm(np.gradient(hips[:, [0, 2]], 1 / m.fps, axis=0), axis=1)
+    assert v[:12].max() < 0.12 and v[-45:].max() < 0.05 and v.max() > 0.5
+    leg = lambda s: (np.linalg.norm(m.pos[s + "-knee"] - m.pos[s + "-upper-leg"], axis=1), np.linalg.norm(m.pos[s + "-ankle"] - m.pos[s + "-knee"], axis=1))
+    assert max(np.ptp(q) for s in "lr" for q in leg(s)) < 1e-4  # joined, but still his own legs
+
+
+def test_weight_goes_over_the_leg_that_carries():
+    from living import gait
+    from clips import load
+
+    m = gait.stand(gait.cut(load("st-di-rung"), 1.0, 5.0), 1.12, 1.12)
+    go = m.pos["pelvis"][-1] - m.pos["pelvis"][0]
+    side = np.cross([0, 1.0, 0], go / np.linalg.norm(go))
+    c = {s: m.report["touch"][s]["any"] for s in "lr"}
+    one = {s: c[s] & ~c["r" if s == "l" else "l"] for s in "lr"}
+    x = m.pos["pelvis"] @ side
+    from scipy.ndimage import gaussian_filter1d
+    x = x - gaussian_filter1d(x, 0.5 * m.fps)
+    left = np.sign((m.pos["l-ankle"] - m.pos["r-ankle"]).mean(0) @ side)
+    assert left * (x[one["l"]].mean() - x[one["r"]].mean()) > 0.01  # metres towards the standing foot
+
+
+def test_arms_go_against_the_legs():
+    from living import gait
+    from clips import load
+
+    raw = gait.cut(load("st-di-rung"), 0.8, 5.2)
+    assert gait.phase(raw)[0] > -0.2  # the fault of the recording V5 walks by: a third of a second late
+    assert gait.phase(gait.in_step(raw)[0])[0] < -0.6
+    sound = gait.cut(load("cmu-09-12"), 0.3, 5.0)
+    assert gait.in_step(sound)[1] == 0.0  # a sound one is left alone
+
+
+def test_hips_and_shoulders_do_not_turn_as_one_block():
+    from living import gait
+    from clips import load
+
+    before = gait.counter(gait.cut(load("st-di-rung"), 0.8, 5.2))
+    clip, start = play.WALK
+    now = gait.counter(gait.stand(gait.cut(load(clip), start, start + 4.3), 1.12, 1.12))
+    assert before > 0.7 and now < 0.35, (before, now)
+
+
 def picture_walk(slide, n=20, pan=3.0):
     """A dark boot on a patterned floor under a moving camera."""
     r = np.random.default_rng(1)
@@ -269,6 +326,62 @@ def test_a_flashing_sash_is_caught():
     assert measure.flashes(f, m) == []
     f[20:22, 40:50, 40:120] = (110, 18, 14)
     assert measure.flashes(f, m) == [20, 21]
+
+
+def _lean(m):
+    from living import gait
+    T = gait._tools()
+    n = len(m.pos["pelvis"])
+    F = np.stack([(m.rot["pelvis"][i] @ T["FWD"]) * [1, 0, 1] for i in range(n)])
+    S = np.cross([0, 1, 0], F / np.linalg.norm(F, axis=1, keepdims=True))
+    v = m.pos["neck"] - m.pos["pelvis"]
+    return np.degrees(np.arctan2((v * S).sum(1), v[:, 1]))
+
+
+def test_he_stops_upright_and_his_feet_do_not_know():
+    from living import gait
+    T = gait._tools()
+    raw = T["load"]("st-di-rung")
+    fixed = gait.upright(raw)
+    assert abs(_lean(raw)).max() > 6 and abs(_lean(fixed)).max() < 3.6
+    for s in "lr":
+        assert abs(raw.pos[s + "-ankle"] - fixed.pos[s + "-ankle"]).max() < 1e-9
+    assert abs(_lean(gait.step_and_stop())).max() < 3.6
+
+
+def test_the_painter_may_fold_the_cloth_but_not_dye_it():
+    from living import close as C
+    rng = np.random.default_rng(3)
+    w = np.zeros((C.H, C.W), np.float32)
+    w[200:700, 300:900] = 1
+    navy = np.ones((C.H, C.W, 3), np.float32) * np.float32([0.10, 0.14, 0.24])
+    fold = 1 + 0.4 * np.sin(np.arange(C.W) / 9.0)[None, :, None]
+    gold = np.float32([0.40, 0.30, 0.16]) * fold * np.ones((C.H, 1, 1), np.float32)
+    y = C.dye(gold.astype(np.float32), navy, w)[260:640, 360:840]
+    hue = y.mean((0, 1)) / y.mean()
+    assert abs(hue - np.float32([0.10, 0.14, 0.24]) / 0.16).max() < 0.12, hue
+    assert y[..., 1].std() / y[..., 1].mean() > 0.2  # the folds are still there
+
+
+def test_the_painter_works_in_a_window_and_leaves_the_rest():
+    import torch
+
+    from living import close as C
+
+    cap = np.full((3, 22, 40), 0.1, np.float32)
+    cap[:, 8:20, 4:12] = 0.8
+    t, b, l, r = C.window(cap, 0.1)
+    assert t <= 6 and b == 22 and l <= 2 and r >= 14 and (b - t) * (r - l) < 0.4 * 22 * 40
+    z = torch.randn(1, 48, 3, 44, 80)
+
+    class Painter:
+        def sample(self, text, shape, seed, first, guide, strength, steps, cap, log):
+            assert tuple(guide.shape[2:]) == tuple(shape) and cap.shape == (shape[0], shape[1] // 2, shape[2] // 2) and first.shape[2] == 1
+            return guide + 5
+
+    x = C.sample(Painter(), None, z, z[:, :, :1], cap, 0, (800, 522), lambda *_: None, 0.1)
+    on = (x != z).any(1)[0]
+    assert on[:, 2 * t:2 * b, 2 * l:2 * r].all() and int(on.sum()) == 3 * 4 * (b - t) * (r - l)
 
 
 def test_a_frozen_picture_is_caught_and_stillness_is_not():

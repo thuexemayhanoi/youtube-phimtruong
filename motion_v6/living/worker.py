@@ -25,7 +25,7 @@ def guide(sp, nets):
     speaks = v is not None and not sp.get("hears")
     joy = act.Joy(sp["models"]) if speaks else None
     a = act.perform(dict(mood=sp["mood"], beats=sp["beats"], facing=sp["facing"], mouth=c.get("mouth", 1.0), listen=None if speaks else v), n, v if speaks else None, joy, sp["seed"])
-    actor = S.Actor(nets, K._plate(c, sp["size"], sp["facing"]))
+    actor = C.Actor(nets, K._plate(c, sp["size"], sp["facing"]))
     fr = S.Framing(actor, **sp["framing"])
     p = c["plates"][sp["size"]]
     rig = body.Rig(actor, sp["facing"], waist_at=p.get("waist", WAIST.get(p["file"])))
@@ -63,7 +63,7 @@ def close(sp, out):
     cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"])
     kept = Path(out).parents[1] / "paint" / f"{C.key(g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
     K._free()
-    film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True))
+    film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])
     t_paint = time.time() - t0
     t0 = time.time()
     w = K.Out(out)

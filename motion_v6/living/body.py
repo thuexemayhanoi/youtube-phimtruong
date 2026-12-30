@@ -100,7 +100,7 @@ def chain(n, perf, breath, mood, facing, seed=0, speech=None, beat=None, keys=No
     # -- the bow travels down the back: neck, chest, ribs, waist, each later and less;
     # coming up it starts from below and settles.
     slow = gaussian_filter1d(pitch, 2.5)
-    for k, share, wait, hz in (("chest", 0.20, 0.10, 1.9), ("ribs", 0.17, 0.17, 1.6), ("waist", 0.13, 0.23, 1.35), ("pelvis", -0.05, 0.27, 1.2)):
+    for k, share, wait, hz in (("chest", 0.11, 0.10, 1.9), ("ribs", 0.08, 0.17, 1.6), ("waist", 0.06, 0.23, 1.35), ("pelvis", -0.03, 0.27, 1.2)):
         j[k][:, 0] += settle(late(slow, wait, 0.05) * share, hz, 0.78)
     # -- a turn of the head pulls the far shoulder along
     for k, share, wait in (("chest", 0.16, 0.14), ("ribs", 0.10, 0.20), ("waist", 0.05, 0.26)):
@@ -255,38 +255,45 @@ class Rig:
             w[s + "_clav"] = chest * girdle
             chest = chest * (1 - girdle)
         w["chest"] = chest
-        w["neck"] = up * ramp(1.475, 1.415, y)
-        w["head"] = up - w["neck"]
+        w["neck"] = up  # the skull is a picture of its own, in front of the collar: see skull()
         tot = sum(w.values())
         return {k: (v / tot).astype(np.float32) for k, v in w.items()}
 
+    def skull(self, fk):
+        """Where the head goes in every picture: plate pixels (n, 2) and how much
+        nearer it comes (n,). Its turning is the face network's business."""
+        P, n = self.P, len(fk["skull"][1])
+        centre = P["skull"] + np.array([0, 0.075, 0.035])  # middle of the head
+        R, p = fk["skull"]
+        go = (np.einsum("nij,j->ni", R, centre - P["skull"]) + p - centre) @ self.B.T
+        z0 = float((self.B @ (centre - P["neck"]))[2])
+        size = (1 + (z0 + go[:, 2]) / self.D) / (1 + z0 / self.D)
+        assert len(go) == n
+        return go[:, :2] * [self.ppm, -self.ppm], size
+
     def moves(self, fk, breath, hz=1.5, damp=0.42):
-        """Displacement of every net point in every picture, plate pixels, (n, gh, gw, 2).
-        The skull only travels here: its turning is the face network's business."""
+        """Displacement of every net point of the body in every picture, plate
+        pixels, (n, gh, gw, 2)."""
         n = len(breath)
         P, q0 = self.P, self.own
         flat = lambda q: q @ self.B.T
         rest = flat(q0 - P["neck"])
         s0 = 1 + rest[..., 2] / self.D
         out = np.empty((n, self.gh, self.gw, 2), np.float32)
-        centre = P["skull"] + np.array([0, 0.075, 0.035])  # middle of the head
         b = breath - np.mean(breath)
         for i in range(n):
             q = np.zeros_like(q0)
             for k, w in self.w.items():
-                if k == "head":
-                    R, p = fk["skull"]
-                    go = R[i] @ (centre - P["skull"]) + p[i] - centre
-                    v = q0 + go
-                else:
-                    R, p = fk[k]
-                    v = (q0 - P[k]) @ R[i].T + p[i]
-                q += w[..., None] * v
+                R, p = fk[k]
+                q += w[..., None] * ((q0 - P[k]) @ R[i].T + p[i])
             q += 0.011 * b[i] * self.air
             v = flat(q - P["neck"])
             k = (1 + v[..., 2] / self.D) / s0
             out[i, ..., 0] = (v[..., 0] * k - rest[..., 0]) * self.ppm
             out[i, ..., 1] = -(v[..., 1] * k - rest[..., 1]) * self.ppm * self.tall
+        # The still ends below the belt: there he must not be lifted into view.
+        end = ramp(self.actor.h + 0.0, self.actor.h * 0.80, self.py)
+        out[..., 1] = np.where(out[..., 1] < 0, out[..., 1] * end, out[..., 1])
         return self._cloth(out, hz, damp)
 
     def _cloth(self, d, hz, damp, sub=4):

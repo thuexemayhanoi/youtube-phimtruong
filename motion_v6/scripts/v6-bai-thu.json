@@ -1,0 +1,15 @@
+{
+  "title": "Motion V6, ba bài thử T01 đến T03",
+  "scenes": [
+    {
+      "set": "dai-dien",
+      "shots": [
+        {"who": "Hưng Đạo", "do": "giơ một tay ra hiệu dừng rồi hạ xuống", "mood": "uy nghiêm", "seconds": 5,
+         "v6": {"gesture": "stop", "camera": {"push": 0, "slide": 0, "rise": 0}, "size": "medium"}},
+        {"who": "Hưng Đạo", "do": "bước đi", "seconds": 4,
+         "v6": {"clip": "v6:ba-buoc-roi-dung", "tripod": 5.0, "seconds": 6.0, "frames": 144, "turn": null, "glance": [[0, 0], [6, 0]]}},
+        {"who": "Lão thần", "say": "Dạ, thần xin tuân lệnh.", "mood": "bình thản", "seconds": 5}
+      ]
+    }
+  ]
+}

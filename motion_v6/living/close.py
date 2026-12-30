@@ -26,6 +26,55 @@ W, H = 1280, 720
 PH = 704  # the painter works in steps of 32
 
 
+class Actor(S.Actor):
+    """V5's actor in two layers: a robe with a neck in it, and a head that hangs in
+    front of the collar. Bowing, the beard now goes over the cloth."""
+
+    def __init__(self, nets, plate):
+        super().__init__(nets, plate)
+        fh, t = self.face_h, _plate(self, self.torso)
+        self.t = t.clip(0, 1)
+        # A rim of lamplight along the collar is not hair: only what hangs together
+        # with the skull in more than a thread belongs to the head.
+        dot = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(d)) | 1, max(3, int(d)) | 1))
+        on = ((1 - self.t) * self.a > 0.5).astype(np.uint8)
+        core = cv2.morphologyEx(on, cv2.MORPH_OPEN, dot(0.10 * fh))
+        k, lab, st, _ = cv2.connectedComponentsWithStats(core)
+        core = (lab == 1 + int(st[1:, 4].argmax())).astype(np.uint8) if k > 1 else core
+        self.mine = cv2.GaussianBlur(cv2.dilate(core, dot(0.09 * fh)).astype(np.float32), (0, 0), 0.012 * fh).clip(0, 1)
+        # Under jaw and beard, where the still shows nothing: neck in the shade, collar.
+        rows = np.arange(self.h)
+        gone = ((1 - self.t) * self.a * self.mine > 0.04).astype(np.uint8)
+        gone = cv2.dilate(gone, np.ones((5, 5), np.uint8))
+        high = np.clip((self.chin_y - 0.42 * fh - rows) / (0.10 * fh), 0, 1)[:, None].astype(np.float32)  # 1 where there is only head
+        k = max(1, round(self.h / 700))
+        few = lambda q, f=cv2.INTER_AREA: cv2.resize(q, (self.w // k, self.h // k), interpolation=f)
+        # The hall's green must not be drawn in at the outline: fill from solid cloth and skin only.
+        hole = np.maximum(gone, (self.a < 0.9).astype(np.uint8))
+        solid = few(1 - hole.astype(np.float32))
+        acc, have = few(self.rgb) * solid[..., None], solid.copy()
+        for q in (2, 5, 12, 30, 80):
+            v = cv2.GaussianBlur(solid, (0, 0), q)
+            need = np.clip(1 - have, 0, 1) * (v > 2e-3)
+            acc += cv2.GaussianBlur(few(self.rgb) * solid[..., None], (0, 0), q) / np.maximum(v, 2e-3)[..., None] * need[..., None]
+            have = np.minimum(1, have + need)
+        fill = cv2.resize(acc, (self.w, self.h), interpolation=cv2.INTER_LINEAR)
+        dark = 1 - 0.45 * np.clip((self.tip + 0.05 * fh - rows) / (0.35 * fh), 0, 1)[:, None, None]  # the jaw's shadow
+        g = cv2.GaussianBlur(gone.astype(np.float32), (0, 0), 1.5)[..., None]
+        self.robe = (self.rgb * (1 - g) + fill * dark * g).astype(np.float32)
+        self.robe_a = (self.a * (1 - g[..., 0] * high)).astype(np.float32)
+
+    def layers(self, perf):
+        """-> head (premultiplied by nothing), its own outline, chin shift."""
+        for rgb, al, d in self.frames(perf):
+            # Whatever differs from the still is head; what does not, by the torso mask.
+            new = np.clip((np.abs(rgb - self.rgb).max(2) - 0.05) / 0.06, 0, 1) * (self.t > 0.02)
+            new = cv2.GaussianBlur(cv2.morphologyEx(new, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+            m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
+            m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
+            yield rgb, al * m, d
+
+
 def compose(actor, rig, a, track, back, frame, camera, air, look=None):
     """Like V5's shot.close, but the body is a rig. Yields for every picture:
     picture before the grade, outline, head (both 0..1), hall behind him."""
@@ -35,24 +84,22 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None):
     push = push * push * (3 - 2 * push) * 0.35 + push * 0.65
     rng = np.random.default_rng(look.get("seed", 3))
     hand = gaussian_filter1d(rng.normal(0, 1, (n + 60, 2)), 9, axis=0)[30:30 + n]
-    hand = hand / hand.std(0) * [1.3, 0.9]
+    hand = hand / hand.std(0) * [1.3, 0.9] * (0 if camera.get("tripod") else 1)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     buf, chins = [], []
-    for rgb, al, d in actor.frames(a["perf"]):
+    for rgb, al, d in actor.layers(a["perf"]):
         buf.append(((rgb * 65535).astype(np.uint16), (al * 255).astype(np.uint8))), chins.append(d)
     chins = np.array(chins)
     j, sway, log = track
-    d = rig.moves(body.forward(j, sway), a["breath"])
-    # A beard hangs from the jaw: late, and more so towards its tip.
+    fk = body.forward(j, sway)
+    d = rig.moves(fk, a["breath"])
+    go, size = rig.skull(fk)
     fh, ex, chin, f = actor.face_h, actor.eyes[0], actor.chin_y, a["facing"]
-    g = rig.GRID
-    at = (int(chin / g), int(np.clip(actor.p.pts[:, 0].mean() / g, 0, rig.gw - 1)))
-    jaw = chins + d[:, at[0], at[1]]
+    # A beard hangs from the jaw: late, and more so towards its tip.
+    jaw = chins + go
     slow = np.stack([act.spring(gaussian_filter1d(jaw[:, q], 0.8), 1.9, 0.42) for q in (0, 1)], 1)
     long = float(np.clip(((actor.tip - chin) / fh - 0.10) / 0.60, 0.25, 1))
-    head = np.clip(1 - _plate(actor, actor.torso) * 1.0, 0, 1)
-    head[int(min(actor.h, actor.tip + 0.04 * fh)):] = 0
-    head = (head * 255).astype(np.uint8)
+    pivot = actor.eyes + [0, 0.35 * fh]
     for i in range(n):
         rgb, al = buf[i]
         buf[i] = None
@@ -61,21 +108,27 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None):
         ox, oy = frame.o + actor.eyes * frame.s
         qx = ((xx - ox - cx) / z + ox - frame.o[0]) / frame.s
         qy = ((yy - oy - cy) / z + oy - frame.o[1]) / frame.s
-        mx, my = rig.back(d[i], qx, qy)
+        look_ = lambda q, u, v, e, to: cv2.remap(q, u.astype(np.float32), v.astype(np.float32), cv2.INTER_CUBIC, borderMode=e).astype(np.float32) / to
+        # The robe, moved by the bones.
+        u, v = rig.back(d[i], qx, qy)
+        robe, ra = look_(actor.robe, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(actor.robe_a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+        # The head, carried by the neck.
+        mx, my = (qx - pivot[0] - go[i, 0]) / size[i] + pivot[0], (qy - pivot[1] - go[i, 1]) / size[i] + pivot[1]
         reach = np.clip((my - chin) / max(1.0, actor.tip - chin), 0, 1)
-        hang = np.clip((my - chin + 0.10 * fh) / (0.30 * fh), 0, 1) ** 1.3 * np.exp(-((mx - ex - 0.10 * fh * f) / (0.28 * fh)) ** 2) * np.clip((actor.tip + 0.22 * fh - my) / (0.22 * fh), 0, 1)
+        hang = np.clip((my - chin + 0.10 * fh) / (0.30 * fh), 0, 1) ** 1.3 * np.exp(-((mx - ex - 0.10 * fh * f) / (0.28 * fh)) ** 2)
         led = np.interp(my, np.arange(actor.h), actor.led)
         swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - 0.35 * reach)) for q in (0, 1)]
-        mx, my = (mx - swing[0]).astype(np.float32), (my - swing[1]).astype(np.float32)
-        c = cv2.remap(rgb, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 65535
-        al = cv2.remap(al, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(np.float32) / 255
-        hd = cv2.remap(head, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(np.float32) / 255
+        mx, my = mx - swing[0], my - swing[1]
+        c, hd = look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
+        shade = 1 - 0.38 * np.clip(cv2.GaussianBlur(np.roll(hd, round(0.10 * fh * frame.s), 0), (0, 0), 0.05 * fh * frame.s) - hd, 0, 1)  # the jaw's shadow falls on the collar and goes with it
+        al = hd + ra * (1 - hd)
+        c = (c * hd[..., None] + robe * (shade * ra * (1 - hd))[..., None]) / np.maximum(al, 1e-3)[..., None]
         bg = S.bokeh(air.lamps(back(i), i), look["blur"])
         bg = air.haze(bg * look["set_gain"], i, look["smoke"], 1.6)
         inner = np.clip(1 - S._blur(al, 9), 0, 1)[..., None] * al[..., None]
         c = 1 - (1 - c) * (1 - S._blur(bg, 22) * inner * look["wrap"] * 1.6)
         c = c * (1 + 0.45 * float(air.fire[i].mean()) + 0.25 * float(air.fire[i, 2, 2]))
-        yield c * al[..., None] + bg * (1 - al[..., None]), al, hd * al, bg, (cx, cy)
+        yield c * al[..., None] + bg * (1 - al[..., None]), al, hd, bg, (cx, cy)
 
 
 def _plate(actor, x):
@@ -84,7 +137,7 @@ def _plate(actor, x):
     inside = cv2.warpAffine(np.ones_like(x, np.float32), inv, (actor.w, actor.h))
     y = cv2.warpAffine(x.astype(np.float32), inv, (actor.w, actor.h), flags=cv2.INTER_LINEAR)
     low = (np.arange(actor.h)[:, None] > actor.chin_y).astype(np.float32)
-    return y * inside + low * (1 - inside)
+    return y + low * (1 - inside)  # y is weighted by `inside` already
 
 
 def over(im, i, bg, move, air, look):
@@ -102,7 +155,7 @@ def freedom(alpha, head, cloth=0.80, hall=0.12, skin=0.0, more=None):
     from engine import video
 
     n = len(alpha)
-    fit = lambda x: np.stack([cv2.resize(q, (W, PH), interpolation=cv2.INTER_AREA) for q in x])
+    fit = lambda x: np.stack([cv2.resize(q, (W, PH), interpolation=cv2.INTER_AREA) for q in [*x] + [x[-1]] * ((-(n - 1)) % 4)])  # 4k+1 pictures, as paint() makes them
     a, h = fit(alpha), fit(head)
     ring = np.stack([cv2.dilate(q, np.ones((41, 41), np.uint8)) for q in a])
     body_ = video.tokens(ring, 0.10)
@@ -114,7 +167,39 @@ def freedom(alpha, head, cloth=0.80, hall=0.12, skin=0.0, more=None):
     return np.where(face, skin, cap).astype(np.float32)
 
 
-def paint(models, guide, first, cap, text, seed, steps, kept, log=print):
+def window(cap, hall, pad=2, least=(12, 14)):
+    """The smallest window (tokens: top, bottom, left, right) that holds everything
+    the painter may change, with some of the hall around it to go by. Outside it he
+    would only copy, and copying costs as much as painting."""
+    f, h, w = cap.shape
+    on = (cap > hall + 1e-6).any(0)
+    ys, xs = np.flatnonzero(on.any(1)), np.flatnonzero(on.any(0))
+    def fit(a, b, n, m):
+        a, b = max(0, a - pad), min(n, b + 1 + pad)
+        while b - a < min(m, n):
+            a, b = max(0, a - 1), min(n, b + 1)
+        return int(a), int(b)
+    return (*fit(ys[0], ys[-1], h, least[0]), *fit(xs[0], xs[-1], w, least[1]))
+
+
+def sample(painter, text, z, look, cap, seed, steps, log, hall=0.0, span=31):
+    """The painter at work in that window; the rest of the latent is the guide's own."""
+    import torch
+
+    t, b, l, r = window(cap, hall)
+    at = (Ellipsis, slice(2 * t, 2 * b), slice(2 * l, 2 * r))
+    log(f"  cửa sổ {32 * (r - l)}x{32 * (b - t)} trong {32 * cap.shape[2]}x{32 * cap.shape[1]}")
+    out, small, first, limit = z.clone(), z[at], look[at], cap[:, t:b, l:r]
+    parts, k = [], 0
+    while k < small.shape[2] - 1:
+        g = small[:, :, k:k + span]
+        parts.append(painter.sample(text, g.shape[2:], seed, first=first if k == 0 else parts[-1][:, :, -1:], guide=g, strength=steps[0] / 1000, steps=steps, cap=limit[k:k + span], log=log))
+        k += g.shape[2] - 1
+    out[at] = torch.cat([parts[0]] + [p[:, :, 1:] for p in parts[1:]], 2)
+    return out
+
+
+def paint(models, guide, first, cap, text, seed, steps, kept, log=print, hall=0.0):
     """guide: (n, 720, 1280, 3) uint8. The slowest step by far, so it is kept."""
     import torch
 
@@ -130,13 +215,7 @@ def paint(models, guide, first, cap, text, seed, steps, kept, log=print):
         look = light.encode(small[:1] if first is None else cv2.resize(first, (W, PH), interpolation=cv2.INTER_AREA)[None])
         del small
         painter = video.Painter(models)
-        parts, k, span = [], 0, 31
-        while k < z.shape[2] - 1:
-            g = z[:, :, k:k + span]
-            x = painter.sample(text, g.shape[2:], seed, first=look if k == 0 else parts[-1][:, :, -1:], guide=g, strength=steps[0] / 1000, steps=steps, cap=cap[k:k + span], log=log)
-            parts.append(x)
-            k += g.shape[2] - 1
-        x = torch.cat([parts[0]] + [p[:, :, 1:] for p in parts[1:]], 2)
+        x = sample(painter, text, z, look, cap, seed, steps, log, hall)
         Path(kept).parent.mkdir(parents=True, exist_ok=True)
         torch.save(x, str(kept) + ".part")
         Path(str(kept) + ".part").replace(kept)
@@ -152,23 +231,44 @@ def key(*what):
     return h.hexdigest()[:16]
 
 
+def dye(y, x, w, hold=0.65, warm=0.35):
+    """The painter may fold the cloth anew; he may not dye it. Folds, their light and
+    shade are his, the broad colour and most of the broad light are the photograph's.
+    `w`: where there is cloth."""
+    few = lambda q: cv2.resize(q, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    ws = few(w)
+    ws = cv2.erode(ws, np.ones((3, 3), np.uint8)) + 1e-3
+    d = cv2.GaussianBlur(ws, (0, 0), 7)
+
+    def low(q):
+        q = few(q)
+        r = cv2.GaussianBlur(q * (ws if q.ndim == 2 else ws[..., None]), (0, 0), 7) / (d if q.ndim == 2 else d[..., None])
+        return cv2.resize(r, (W, H), interpolation=cv2.INTER_LINEAR)
+
+    lum = np.float32([0.3, 0.59, 0.11])
+    ly, lx = (y @ lum).clip(1e-3), (x @ lum).clip(1e-3)
+    by, bx = low(y) + 4e-3, low(x) + 4e-3
+    sy, sx = by @ lum, bx @ lum
+    L = ly * np.clip(sx / sy, 0.45, 2.2) ** hold
+    tint = bx / sx[..., None]
+    own = np.clip((y + 4e-3) / (ly + 4e-3)[..., None] / (by / sy[..., None]), 0.6, 1.6)  # how a fold differs in hue from the cloth around it
+    c = tint * own ** warm
+    c = c / (c @ lum)[..., None]
+    return (L[..., None] * c).clip(0, 1)
+
+
 def unite(film, g, k):
     """The painter's cloth, the photograph's head and the hall, in one light."""
     air, look = k["air"], k["look"]
     n = len(film)
-    lum = np.float32([0.3, 0.59, 0.11])
     big = lambda q: cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC)
-    gain = []
-    for i in range(n):  # his tones on the cloth, against those of the guide
-        m = (g["al"][i] > 200) & (g["hd"][i] < 20)
-        a, b = (x[::4, ::4][m[::4, ::4]].astype(np.float32) / 255 for x in (big(film[i]), g["im"][i]))
-        gain.append(np.clip((b.mean(0) + 0.01) / (a.mean(0) + 0.01), 0.7, 1.4) if len(a) > 50 else np.ones(3))
-    gain = gaussian_filter1d(np.array(gain, np.float32), 4, axis=0, mode="nearest")
     for i in range(n):
-        y = big(film[i]).astype(np.float32) / 255 * gain[i]
-        y = y + 0.35 * (y - cv2.GaussianBlur(y, (0, 0), 1.5))
         x = g["im"][i].astype(np.float32) / 255
         al, hd = g["al"][i].astype(np.float32) / 255, g["hd"][i].astype(np.float32) / 255
+        y = big(film[i]).astype(np.float32) / 255
+        cloth = (al * (1 - hd)).clip(0, 1)
+        y = y * (1 - cloth[..., None]) + dye(y, x, cloth) * cloth[..., None]
+        y = y + 0.35 * (y - cv2.GaussianBlur(y, (0, 0), 1.5))
         him = cv2.GaussianBlur(cv2.dilate(al, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))), (0, 0), 7)
         keep = cv2.GaussianBlur(cv2.dilate(hd, np.ones((5, 5), np.uint8)), (0, 0), 3.0)
         m = (him * (1 - keep.clip(0, 1)))[..., None]

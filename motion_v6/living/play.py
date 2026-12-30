@@ -5,13 +5,39 @@ Joint keys are seconds and degrees. Order inside one action: eyes, breath, chest
 or hand, words; coming back starts from below."""
 
 
+# V5 walks by 100STYLE's "Proud": there hips and chest turn as one block (+0.86) and
+# the hands come a third of a second late. CMU 82-08 is a man who stands, sets off
+# and walks straight: hands against feet -0.79, hips and chest apart (+0.12).
+WALK = ("cmu-82-08", 9.22)
+
+
+GESTURE = dict(leave=0.85, top=1.55, drop=2.95, home=4.05)  # seconds: hand leaves the belt, stands, sinks, is back
+
+
 def body_keys(sh):
     """-> (joint keys for body.chain, shoulders drawn up, energy, recording)"""
     s, mood = sh["seconds"], sh.get("mood", "bình thản")
     a = sh.get("voice_at", 0.0) if sh.get("say") else None
     z = a + sh["voice_len"] if a is not None else None
     k, lift, e, clip = {}, 0.0, 1.0, "100s-dung-tho"
-    if a is not None and mood in ("lo lắng", "buồn"):
+    if sh.get("gesture") == "stop":
+        # One hand says stop. It begins in the feet: weight goes to the other leg and the
+        # chest turns a little away (0.25 s before the hand leaves), the shoulder brings
+        # the elbow, the elbow the hand; at the top everything stops at once, holds on
+        # one breath, and sinks back slower than it came.
+        f = sh["facing"]
+        up, top, down, home = GESTURE["leave"], GESTURE["top"], GESTURE["drop"], GESTURE["home"]
+        far = "l" if f > 0 else "r"
+        near = "r" if f > 0 else "l"
+        k = {"weight_side": [(0, 0), (up - 0.25, -0.010 * f), (top, -0.022 * f), (down, -0.018 * f), (home + 0.4, 0.004 * f), (s, 0)],
+             "chest.turn": [(0, 0), (up - 0.10, -1.8 * f), (top, 4.5 * -f), (top + 0.25, 3.6 * -f), (down, 3.4 * -f), (home, 1.0 * f), (s, 0)],
+             "ribs.turn": [(0, 0), (up, 0), (top, 2.0 * -f), (down, 1.6 * -f), (home + 0.2, 0.4 * f), (s, 0)],
+             "chest.bow": [(0, 0), (up, -1.8), (top, 1.5), (top + 0.3, 0.6), (down, 0.4), (home, 1.6), (s, 0.4)],
+             far + "_clav.up": [(0, 0), (up, 1.5), (top, 9.0), (top + 0.3, 7.5), (down, 7.0), (home, -1.5), (s, 0)],
+             far + "_clav.back": [(0, 0), (up, 2.5), (top, -5.0), (down, -4.0), (home, 1.0), (s, 0)],
+             near + "_clav.up": [(0, 0), (up, 0.5), (top + 0.1, -2.5), (down, -2.0), (home, 0.5), (s, 0)]}
+        e = 0.8
+    elif a is not None and mood in ("lo lắng", "buồn"):
         # Worry: the shoulders come up with the breath before he dares to speak,
         # sink as the words leave him, and he shrinks a little when it is said.
         lift, e = 2.0, 1.15
@@ -40,9 +66,9 @@ def body_keys(sh):
     elif "cúi" in (sh.get("do") or "") or "suy nghĩ" in (sh.get("do") or ""):
         # He takes it in: the air goes out, the chest sinks after the head. Then he
         # makes up his mind from below: ribs fill, shoulders open, the head last.
-        k = {"chest.bow": [(0, -1.0), (0.12 * s, -1.0), (0.52 * s, 5.0), (0.62 * s, 5.0), (0.86 * s, -3.0), (s, -1.5)],
-             "ribs.bow": [(0, -0.5), (0.16 * s, -0.5), (0.56 * s, 4.0), (0.62 * s, 3.5), (0.84 * s, -2.5), (s, -1.0)],
-             "waist.bow": [(0, 0), (0.22 * s, 0), (0.58 * s, 2.5), (0.82 * s, -1.0), (s, 0)],
+        k = {"chest.bow": [(0, -0.6), (0.12 * s, -0.6), (0.52 * s, 2.4), (0.62 * s, 2.4), (0.86 * s, -2.2), (s, -1.2)],
+             "ribs.bow": [(0, -0.3), (0.16 * s, -0.3), (0.56 * s, 1.8), (0.62 * s, 1.6), (0.84 * s, -1.6), (s, -0.8)],
+             "waist.bow": [(0, 0), (0.22 * s, 0), (0.58 * s, 1.0), (0.82 * s, -0.6), (s, 0)],
              "l_clav.up": [(0, 1.0), (0.45 * s, -3.5), (0.62 * s, -3.0), (0.84 * s, 4.5), (s, 1.5)],
              "r_clav.up": [(0, 0.5), (0.50 * s, -4.5), (0.64 * s, -4.0), (0.88 * s, 3.5), (s, 1.0)],
              "l_clav.back": [(0, 0), (0.52 * s, -5.0), (0.64 * s, -4.5), (0.88 * s, 4.0), (s, 2.5)],

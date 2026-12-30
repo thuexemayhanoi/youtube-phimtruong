@@ -73,6 +73,54 @@ def join(a, i, b, j, seconds=0.5):
     return build(fps, rot, np.concatenate([a.pos["pelvis"][:i], root]), T, plant)
 
 
+ARMS = ("shoulder", "elbow", "hand")
+
+
+def phase(m):
+    """How well the arms go against the legs, and how late they are.
+    -> (correlation now, best correlation, seconds the hands come late)
+    A person who walks shows -0.65 to -0.85 (three CMU recordings)."""
+    go = gaussian_filter1d(np.gradient(m.pos["pelvis"], axis=0) * [1, 0, 1], 0.4 * m.fps, axis=0, mode="nearest")
+    go = go / (np.linalg.norm(go, axis=1, keepdims=True) + 1e-9)
+    d = lambda k: (lambda v: v - v.mean())(np.sum((m.pos["l-" + k] - m.pos["r-" + k]) * go, 1))
+    h, k = d("hand"), d("ankle")
+    top = round(0.36 * m.fps)
+    r = [(float(np.corrcoef(h[max(0, q):len(h) + min(0, q)], k[max(0, -q):len(k) + min(0, -q)])[0, 1]), q) for q in range(-top, top + 1)]
+    best = min(r)
+    return float(np.corrcoef(h, k)[0, 1]), best[0], best[1] / m.fps
+
+
+def counter(m):
+    """Do hips and chest turn as one block (+1) or against each other (-1)? The way
+    he is heading is taken out first."""
+    def yaw(k):
+        y = np.unwrap(np.arctan2(*(m.rot[k] @ np.array([0, 0, 1.0]))[:, [0, 2]].T))
+        return y - gaussian_filter1d(y, 0.55 * m.fps)
+
+    return float(np.corrcoef(yaw("pelvis"), yaw("spine-3"))[0, 1])
+
+
+def in_step(m, lead=0.06):
+    """Bring late arms back into step with the legs. The arms are still the recorded
+    ones, joint by joint; only their clock is set, so that a hand goes forward with
+    the other foot, `lead` seconds before it as in the recordings that are sound."""
+    T = _tools()
+    now, best, late = phase(m)
+    if now < -0.60 or best > -0.55:
+        return m, 0.0
+    q, by = local(m, T), late + lead
+    t = np.arange(len(m))
+    at = np.clip(t + by * m.fps, 0, len(m) - 1)
+    i = np.minimum(at.astype(int), len(m) - 2)
+    u = (at - i)[:, None]
+    for s in "lr":
+        for k in ARMS:
+            r = Rot.from_matrix(q[f"{s}-{k}"])
+            step = (r[i].inv() * r[i + 1]).as_rotvec()
+            q[f"{s}-{k}"] = (r[i] * Rot.from_rotvec(step * u)).as_matrix()
+    return build(m.fps, q, m.pos["pelvis"], T, m.planted), by
+
+
 def cut(m, start, end):
     T = _tools()
     a, b = round(start * m.fps), round(end * m.fps)
@@ -91,10 +139,12 @@ def soles(m, T=None):
     return out
 
 
-def stand(m, shift=1.0, twist=1.0):
-    """Set a motion on its feet. shift > 1 brings the hips further over the leg that
+def stand(m, shift=1.0, twist=1.0, sync=True):
+    """Set a motion on its feet. sync: arms against legs, see in_step. shift > 1 brings the hips further over the leg that
     carries, twist > 1 lets hips and shoulders turn more against each other."""
     T = _tools()
+    if sync:
+        m, _ = in_step(m)
     PV, unit, basis, bind = T["PIVOT"], T["unit"], T["basis"], T["bind"]()
     n, fps = len(m), m.fps
     R = {k: v.copy() for k, v in m.rot.items()}
@@ -188,6 +238,33 @@ def stand(m, shift=1.0, twist=1.0):
     return out
 
 
+def upright(m, limit=2.5, head=3.0):
+    """A man coming to rest leans over the standing leg by two or three degrees, not by
+    eight. What the recording leans beyond that is taken out above the hips, a third in
+    each part of the spine, so hips, legs and feet stay where they were recorded; the
+    neck then keeps the head as level as it was. Side lean only: bowing is acting."""
+    T = _tools()
+    n = len(m.pos["pelvis"])
+    F = np.stack([(m.rot["pelvis"][i] @ T["FWD"]) * [1, 0, 1] for i in range(n)])
+    F /= np.linalg.norm(F, axis=1, keepdims=True)
+    S = np.cross(UP, F)
+    over = lambda x, lim: gaussian_filter1d(x - np.clip(x, -lim, lim), 0.12 * m.fps, mode="nearest")
+    lean = lambda v: np.degrees(np.arctan2((v * S).sum(1), (v * UP).sum(1)))
+    roll = lambda e: Rot.from_rotvec(np.radians(e)[:, None] * np.asarray(T["FWD"], float)).as_matrix()
+    loc = local(m, T)
+    spine = [k for k in ("waist", "ribs", "spine-3") if k in loc]
+    out = m
+    for _ in range(4):  # rolling the ribs moves the neck less than rolling the waist
+        e = over(lean(out.pos["neck"] - out.pos["pelvis"]), limit)
+        for k in spine:
+            loc[k] = roll(e / len(spine)) @ loc[k]
+        out = build(m.fps, loc, m.pos["pelvis"], T, m.planted)
+    up = lambda q: np.einsum("nij,j->ni", q.rot["head"] if "head" in q.rot else q.rot["neck"], UP)
+    h = over(lean(up(out)) - np.clip(lean(up(m)), -head, head), 0.0)
+    loc["neck"] = roll(h) @ loc["neck"]
+    return build(m.fps, loc, m.pos["pelvis"], T, m.planted)
+
+
 def step_and_stop(seconds=6.0, wait=1.25):
     """T02: he stands, takes three steps, stops and settles. A person of the CMU
     recordings sets off, a person of 100STYLE arrives and goes on standing."""
@@ -197,6 +274,6 @@ def step_and_stop(seconds=6.0, wait=1.25):
     m = join(cut(a, go - wait, 9.72), round((9.55 - go + wait) * a.fps), b, round(5.16 * b.fps), 0.45)  # right foot has landed, the left one leaves
     end = len(m) - 5
     m = join(m, end, c, round(2.0 * c.fps), 0.8)
-    m = cut(m, 0, seconds + 0.6)
-    m = stand(m)
-    return stand(m, shift=1.10, twist=1.10)
+    m = upright(cut(m, 0, seconds + 0.6))
+    m = stand(m, sync=False)
+    return stand(m, shift=1.10, twist=1.10, sync=False)
