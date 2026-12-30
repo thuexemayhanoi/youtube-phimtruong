@@ -82,13 +82,23 @@ class Actor(S.Actor):
         ahead = 1.0 if chin > np.average(np.arange(self.w), weights=(self.mine * self.a).sum(0)) else -1.0
         front = np.clip(1 + ahead * (np.arange(self.w) - chin) / (0.35 * fh), 0, 1)[None]  # the nape stays: there hair hangs over it
         slim = (1 - np.clip((deep - 0.09) / 0.07, 0, 1)) * front
-        # Behind him the collar ends the robe: what was filled in above it stuck out as a
-        # black flap as soon as he bowed.
+        # Behind him the collar ends the robe, and from its top the neck slants up to the hair.
+        # What was filled in outside that line, where hair had hung, stuck out as a black flap
+        # as soon as he bowed. Coming from behind, whatever is met before the first cloth is it.
         worn = (self.t > 0.6) & (self.a > 0.6) & (gone == 0) & (np.abs(np.arange(self.w) - chin)[None] < 0.9 * fh)
-        edge = np.flatnonzero(worn.sum(1) > 0.03 * fh)
-        edge = float(edge[0]) if len(edge) else self.chin_y
-        nape = np.clip((edge - 0.02 * fh - rows) / (0.05 * fh), 0, 1)[:, None] * (1 - front)
+        worn = cv2.dilate(cv2.morphologyEx(worn.astype(np.uint8), cv2.MORPH_OPEN, dot(0.03 * fh)), dot(0.03 * fh))
+        far = ahead * np.arange(self.w)
+        back = np.where(worn > 0, far[None], np.inf).min(1)  # per row: how far back his cloth reaches
+        top = int(np.flatnonzero(np.isfinite(back))[0]) if np.isfinite(back).any() else int(self.chin_y)
+        for r in range(min(self.h - 2, top + int(0.18 * fh)), top - 1, -1):
+            back[r] = min(back[r], back[r + 1] + 1.0)  # no step between collar and neck
+        back[:top] = back[top] + 0.6 * (top - rows[:top])
+        inside = (far[None] >= back[:, None]).astype(np.float32)
+        nape = cv2.GaussianBlur(1 - inside, (0, 0), 0.008 * fh) * (1 - front)
         self.robe_a = (self.a * (1 - g[..., 0] * np.maximum.reduce([high * np.ones_like(slim), slim, nape]))).astype(np.float32)
+        on = (self.robe_a > 0.4).astype(np.uint8)  # a sliver of neck left standing beside the ear
+        thorn = cv2.dilate(on - cv2.morphologyEx(on, cv2.MORPH_OPEN, dot(0.05 * fh)), np.ones((3, 3), np.uint8)) * (rows < self.chin_y)[:, None]
+        self.robe_a = self.robe_a * (1 - cv2.GaussianBlur(thorn.astype(np.float32), (0, 0), 0.8).clip(0, 1))
 
         # The skin of the neck, seen or filled in: it is his own and no cloth. Left to the
         # painter it became a hole through which one saw the red hall.
@@ -123,6 +133,24 @@ class Actor(S.Actor):
             m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
             m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
             yield rgb, al * m, d
+
+
+def sewn(hd, ra, big):
+    """No hole where head and robe meet. Head and collar move apart by a few pixels as he
+    turns; a gap shut in on all sides between them is neck, never hall. big: how large a
+    gap may be, pixels across; an arm held away from the body leaves a larger one, and
+    through that the hall is really seen."""
+    gap = ((hd + ra * (1 - hd)) < 0.92).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(gap, connectivity=8)
+    near = cv2.dilate((hd > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    H_, W_ = gap.shape
+    shut = [j for j in range(1, k) if st[j, 0] > 0 and st[j, 1] > 0 and st[j, 0] + st[j, 2] < W_ and st[j, 1] + st[j, 3] < H_
+            and 40 < st[j, 4] < big * big and near[lab == j].any()]
+    m = np.isin(lab, shut)
+    if not m.any():
+        return ra
+    m = cv2.dilate(m.astype(np.float32), np.ones((5, 5), np.uint8))
+    return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8))
 
 
 def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None):
@@ -193,6 +221,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - 0.35 * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
+        ra = sewn(hd, ra, 0.22 * fh * frame.s)
         shade = 1 - 0.38 * np.clip(cv2.GaussianBlur(np.roll(hd, round(0.10 * fh * frame.s), 0), (0, 0), 0.05 * fh * frame.s) - hd, 0, 1)  # the jaw's shadow falls on the collar and goes with it
         al = hd + ra * (1 - hd)
         c = (c * hd[..., None] + robe * (shade * ra * (1 - hd))[..., None]) / np.maximum(al, 1e-3)[..., None]
@@ -464,6 +493,11 @@ def unite(film, g, k, who=None):
             sure = cv2.erode((al > 0.6).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))) * (y.max(2) < 0.13) * (abs(y - bg).max(2) > 0.04)
             sure = cv2.morphologyEx(sure.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
             m = np.maximum(m, cv2.GaussianBlur(sure.astype(np.float32), (0, 0), 2.0))
+        # Close to the head the robe ends where it was staged: between hair and collar he
+        # put up a flap of cloth of his own.
+        by = cv2.GaussianBlur(cv2.dilate((hd > 0.5).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))), (0, 0), 8)
+        m = np.minimum(m, 1 - by * (1 - cv2.GaussianBlur(cv2.dilate((al > 0.6).astype(np.float32), np.ones((5, 5), np.uint8)), (0, 0), 1.2)))
+        m = np.maximum(m, al * (hd > 0.5))
         arm = np.maximum(g["ar"][i], g["pm"][i]).astype(np.float32) / 255
         if arm.max() > 0.5:
             # An arm that moves he paints a finger's breadth beside the staged one: a second

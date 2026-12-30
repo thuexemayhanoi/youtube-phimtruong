@@ -299,6 +299,20 @@ def test_the_staged_hand_stays_whatever_the_painter_does():
     assert np.isclose(cap[0, 10, 23], 0.35) and np.isclose(cap[0, 15, 15], 0.8)
 
 
+def test_no_hall_is_seen_through_his_neck():
+    from living import close as C
+
+    hd, ra = np.zeros((300, 400), np.float32), np.zeros((300, 400), np.float32)
+    hd[40:160, 140:260], ra[170:300, 60:340] = 1, 1
+    ra[120:180, 150:180] = ra[120:180, 215:250] = 1  # neck left and right of a gap below the ear
+    ra[200:290, 280:320] = 0  # and the hall between arm and body, a large gap
+    out = C.sewn(hd, ra, 60)
+    al = hd + out * (1 - hd)
+    assert al[165, 200] > 0.98, "lỗ hở giữa đầu và cổ"
+    assert al[245, 300] < 0.02, "khoảng trống thật dưới cánh tay bị lấp"
+    assert al[100, 300] < 0.02 and al[165, 270] < 0.02, "lấp ra ngoài đường viền"  # an open notch at the nape stays open
+
+
 def test_the_boots_stay_where_they_were_staged_whatever_the_painter_does():
     from living import walkshot as S
 
