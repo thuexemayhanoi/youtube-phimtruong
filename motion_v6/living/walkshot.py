@@ -16,7 +16,7 @@ from scipy.ndimage import gaussian_filter1d
 from engine import walk, worker as K
 from engine.act import FPS
 
-from . import gait, measure
+from . import boots, gait, measure
 
 MADE = {"v6:ba-buoc-roi-dung": gait.step_and_stop}
 
@@ -184,9 +184,30 @@ class Stage(walk.Stage):
     under the part that carries, gone as soon as that part leaves the ground."""
 
     under = None  # per picture: [(world point, weight 0..1)]
+    size, pair, shoes = (walk.W, walk.H), None, {}
+
+    def draw(self, walker, fr, cam):
+        """V5's figure without his bare feet, and boots in their place."""
+        x, y, _ = walker.V.T
+        foot = (y < 0.44) & (abs(x) < 0.36)
+        body = fr["body"].copy()
+        for s, side in (("l", 1), ("r", -1)):  # each foot folded up into one point inside its boot
+            body[foot & (x * side > 0)] = walker.boot(fr, s, self.PIVOT_(walker, s))
+        bare = super().draw(walker, dict(fr, body=body), cam)
+        self.pair = self.pair or boots.Pair(self.ctx, self.gl)
+        self.pair.draw(self, walker, fr, cam)
+        a = self._read()
+        self.shoe = (a[..., 3] * (np.abs(a - bare).max(2) > 0.004) * 255).astype(np.uint8)  # what is seen of them
+        return a
+
+    @staticmethod
+    def PIVOT_(walker, s):
+        return walker.PIVOT[s + "-ankle"]
 
     def frame(self, walker, i, cam, empty=False):
         out = super().frame(walker, i, cam, empty)
+        if not empty:
+            self.shoes[i] = self.shoe
         if self.under is None or empty:
             return out
         lay = np.zeros((walk.H, walk.W), np.float32)
@@ -246,6 +267,12 @@ def staged(sp, total, lead):
 def contact(sp, w, st, cam, lead):
     """Write down where every boot stands and when, for sound and for the checks."""
     n, note = sp["frames"], {}
+
+    def hem(i, q):  # the row where his robe ends, over a point of a boot
+        u, v, _ = st.pixel(np.asarray(w.frames[i]["skirt"], float).T, np.asarray(cam[i])[:, None])
+        near = abs(u - st.pixel(q, cam[i])[0]) < 14
+        return round(float(v[near].max()), 1) if near.any() else 0.0
+
     for s, (heel, ball) in w.feet().items():
         # Contact is read from the whole walk, also from what comes before the cut: a foot
         # that is just leaving in the first pictures cannot be told from those alone.
@@ -254,30 +281,154 @@ def contact(sp, w, st, cam, lead):
         see = lambda p: [[round(float(v), 2) for v in st.pixel(q, cam[lead + i])[:2]] for i, q in enumerate(p)]
         note[s] = dict(heel_on=c["heel"].astype(int).tolist(), ball_on=c["toe"].astype(int).tolist(), heel_px=see(heel), ball_px=see(ball),
                        slip_mm=[[int(a), int(b), round(1000 * float(d), 2)] for a, b, d in measure.skid(heel, ball, FPS, c["any"])],
+                       hem_px=[hem(lead + i, (heel if c["heel"][i] and not c["toe"][i] else ball)[i]) for i in range(n)],
                        lands=[round(float(a) / FPS, 3) for a, b in measure.runs(c["any"]) if a > 0])
+    # Where the sash is: the check looks there and nowhere else.
+    note["belt"] = []
+    for i in range(lead, lead + n):
+        m, hips = st.marks(w, i, cam[i]), w.hips(w.frames[i])
+        a, b = sorted(float(st.pixel(np.asarray(hips) + [d, 0, 0], cam[i])[0]) for d in (-0.13, 0.13))
+        note["belt"].append([round(q, 1) for q in (a, m[1] * walk.H, b, m[2] * walk.H)])
     note["camera"] = [[round(float(v), 5) for v in q] for q in cam[lead:lead + n]]
     note["lens"] = dict(f=st.f, u0=st.u0, v0=st.v0, turn=list(st.cs), size=[walk.W, walk.H])
     Path(sp["out"]).with_suffix(".feet.json").write_text(json.dumps(note))
 
 
-def near_him(outline, size):
-    """Him and a hand's breadth around him, as large as the picture the painter gets: a
-    preview is painted smaller than it is staged."""
-    return np.stack([cv2.resize(cv2.dilate(np.asarray(q), np.ones((25, 25), np.uint8)), tuple(size), interpolation=cv2.INTER_AREA) for q in outline])
+LEAD = 4  # V5 drops that many pictures at the start
+
+
+def leash(outline, size, free, head):
+    """How far the painter may go, for every token (32 pixels, 4 pictures).
+
+    outline: (n, H, W) where the staged man is. free: cloth, foot, hall, each 0..1.
+    head: tokens where his head is, with their own limit; others 1. With all of the man
+    and a hand's breadth around him set free, legs grew 65 pixels longer than staged and
+    the boots stood nowhere near the spots they are locked to. So there is room for a
+    swinging sleeve at the sides and above, none below the soles, and little at the feet."""
+    from engine import video
+
+    n = len(outline)
+    fit = lambda q: cv2.resize(q, tuple(size), interpolation=cv2.INTER_AREA)
+    him, feet = [], []
+    for q in outline:
+        q = np.asarray(q)
+        q = cv2.dilate(cv2.dilate(q, np.ones((1, 51), np.uint8)), np.ones((25, 1), np.uint8), anchor=(0, 0))
+        rows = np.flatnonzero((q > 127).any(1))
+        f = np.zeros_like(q)
+        if len(rows):
+            f[int(rows[-1] - 0.085 * np.ptp(rows)):rows[-1] + 1] = 255
+        him.append(fit(q)), feet.append(fit(np.minimum(q, f)))
+    him, feet = video.tokens(np.stack(him), 0.10), video.tokens(np.stack(feet), 0.03)
+    cap = np.where(feet, free["foot"], np.where(him, free["cloth"], free["hall"]))
+    return np.where(head < 1, np.minimum(head, cap), cap).astype(np.float32)
+
+
+def tidy(film, plan, marks):
+    """What the painter likes too much: boots like mirrors, folds as black as holes. The
+    first shine only as far as old leather does, the second stay cloth in the shade."""
+    lum = np.float32([0.3, 0.59, 0.11])
+    v = np.arange(film.shape[1], dtype=np.float32)[:, None] / film.shape[1]
+    out = np.empty_like(film)
+    for i, (f, g) in enumerate(zip(film, plan)):
+        y = f.astype(np.float32) / 255
+        him = cv2.GaussianBlur(cv2.dilate(np.asarray(g[..., 3]), np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 2)
+        hem = np.clip((v - marks[i][3] + 0.005) / 0.015, 0, 1)
+        l = y @ lum
+        dull = np.where(l > 0.09, 0.09 + 0.09 * np.tanh((l - 0.09) / 0.22), l)
+        boots = (him * hem)[..., None]
+        leather = dull[..., None] * (0.6 * np.float32([1.04, 1.0, 0.95]) + 0.4 * y / np.maximum(l, 0.01)[..., None])
+        y = y * (1 - boots) + leather * boots
+        robe = him * (1 - hem) * np.clip((v - marks[i][0]) / 0.02, 0, 1) * (np.asarray(g[..., 6]) < 60)
+        least = 0.55 * cv2.GaussianBlur(np.asarray(g[..., :3]).astype(np.float32) / 255 @ lum, (0, 0), 6)
+        lift = np.where(l < 1.6 * least, least + 0.6 * least * np.exp(np.minimum(l - 1.6 * least, 0) / (0.6 * least + 1e-4)), l)
+        hue = cv2.GaussianBlur(np.asarray(g[..., :3]).astype(np.float32) / 255, (0, 0), 6)
+        hue = hue / (hue @ lum + 1e-3)[..., None]
+        y = y + ((lift - l) * robe)[..., None] * hue
+        out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
+    return out
+
+
+def floor(take, plan, shoes, marks):
+    """From the hem down the staged picture counts: boots, their shadow and the carpet they
+    stand on. The painter's own boots were a smear a few pixels off. He keeps the robe: where
+    his hem hangs lower than the staged one it is cut there, where it ends higher the staged
+    cloth shows until it is reached."""
+    H_, W_ = plan.shape[1:3]
+    rows = np.arange(H_, dtype=np.float32)[:, None]
+    lum = np.float32([0.3, 0.59, 0.11])
+    for (y, a), g, shoe, at in zip(take, plan, shoes, marks):
+        him = np.asarray(g[..., 3])
+        skirt = (him > 127) & (shoe < 64) & (rows > (at[2] + 0.3 * (at[3] - at[2])) * H_)
+        shoe = cv2.morphologyEx(shoe, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))  # hairlines along his outline are no boot
+        cols = skirt.any(0)
+        if cols.any():
+            hem = np.full(W_, -1.0, np.float32)
+            hem[cols] = H_ - 1 - skirt[::-1, cols].argmax(0)
+            # Beside the hem the edge of the robe leans: a column that ends up there, steeply above
+            # its neighbours, ends in the edge and not in the hem.
+            at_ = np.flatnonzero(cols & (hem > np.median(hem[cols]) - 50))
+            i, j = 0, len(at_)
+            while i + 6 < j and hem[at_[i + 6]] - hem[at_[i]] > 12:
+                i += 1
+            while j - 7 > i and hem[at_[j - 7]] - hem[at_[j - 1]] > 12:
+                j -= 1
+            at_ = at_[i:j]
+            cols = np.isin(np.arange(W_), at_)
+            wide = (np.arange(W_) > at_[0] - 60) & (np.arange(W_) < at_[-1] + 60)
+            hem = np.interp(np.arange(W_), at_, hem[cols]).astype(np.float32)
+            hem = np.maximum(hem, cv2.GaussianBlur(hem[None], (0, 0), 5)[0] + 1)  # folds of a mesh end in steps, linen does not
+            sole = np.flatnonzero((shoe > 64).any(1))
+            low = (sole[-1] if len(sole) else hem.max()) + 30
+            l = y @ lum
+            blue = cv2.GaussianBlur(((y[..., 2] - y[..., 0]) / (l + 0.02)).astype(np.float32), (0, 0), 1.0)
+            under = (rows > hem[None]) & (rows < low)
+            # No cloth of his: hall, or something black that is not his blue. Lamplight on
+            # the edge of the robe is grey, and it is cloth.
+            none = (a < 0.5) | ((l < 0.05) & (blue < 0.10))
+            gap = (rows <= hem[None]) & (rows > hem[None] - 40) & none & cols[None]
+            gap = cv2.morphologyEx(gap.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+            z = (under & wide[None]) | gap | (cv2.dilate(shoe, np.ones((9, 9), np.uint8)) > 64) & (rows > hem[None] - 12) & ~(skirt & ~none)
+            z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.2) * np.clip((low - rows) / 20, 0, 1)
+            y = y * (1 - z[..., None]) + np.asarray(g[..., :3]).astype(np.float32) / 255 * z[..., None]
+            a = a * (1 - z) + him.astype(np.float32) / 255 * z
+        yield y, a
+
+
+def locks(take, plan):
+    """The loose hair on his neck, from the still too. Left to the painter it was thin
+    enough to see the hall through, and looked like a beard put on from behind."""
+    lum = np.float32([0.3, 0.59, 0.11])
+    for (y, a), g in zip(take, plan):
+        t = (np.asarray(g[..., 6]).astype(np.float32) - np.asarray(g[..., 8]).astype(np.float32)).clip(0, 255) / 255
+        if t.max() > 0.5:
+            q = np.asarray(g[..., :3]).astype(np.float32) / 255
+            hair = np.clip((0.17 - q @ lum) / 0.05, 0, 1) * np.clip((0.07 - (q[..., 0] - q[..., 2])) / 0.03, 0, 1)  # not the ear, not the cheek
+            m = cv2.GaussianBlur(t * hair, (0, 0), 0.7)
+            y = y * (1 - m[..., None]) + (q * 0.85) * m[..., None]
+            a = np.maximum(a, m)
+        yield y, a
 
 
 def walking(sp, out):
     """V5's worker.walking with the parts above put in, then put back."""
     from engine import video
 
-    keep = K.staged, K._paint, K.finish
+    keep = K.staged, K._paint, K.finish, K.crown
+    shoes = {}  # per picture of the staging: what is seen of his boots
+
+    def staged_(sp_, total, lead):
+        w, st, cam = staged(sp_, total, lead)
+        st.shoes = shoes
+        return w, st, cam
+
+    def crown(take, who, plan):
+        return floor(locks(keep[3](take, who, plan), plan), plan, [shoes[LEAD + i] for i in range(len(plan))], crown.marks)
     free = sp.get("free")
 
     def paint(sp_, video_, z, kept, look=None, cap=None):
         if free is not None and cap is not None:  # cap came in as: head = hold, everything else = 1
             g = np.load(Path(out).with_suffix(".tmp.npy"), mmap_mode="r")
-            him = video.tokens(near_him(g[..., 3], sp_["paint_size"]), 0.10)
-            cap = np.where(cap < 1, cap, np.where(him, free["cloth"], free["hall"])).astype(np.float32)
+            cap = leash(g[..., 3], sp_["paint_size"], free, cap)
         import torch
 
         from . import close as C
@@ -295,9 +446,10 @@ def walking(sp, out):
             p.stdin.write(np.ascontiguousarray(q[..., :3]).tobytes())
         p.stdin.close()
         p.wait()
-        yield from keep[2](film, plan, who, marks, sp_)
+        crown.marks = marks
+        yield from keep[2](tidy(film, plan, marks), plan, who, marks, sp_)
 
-    K.staged, K._paint, K.finish = staged, paint if free else keep[1], finish
+    K.staged, K._paint, K.finish, K.crown = staged_, paint if free else keep[1], finish, crown
     try:
         # V5 names the painting it keeps after guide, prompt and seed. What V6 lets the
         # painter do has to be in that name too; the prompt is used for nothing else there.
@@ -305,7 +457,7 @@ def walking(sp, out):
 
         m = K.walking(dict(sp, prompt=sp["prompt"] + C.key(sp["models"], free)) if free is not None else sp, out)
     finally:
-        K.staged, K._paint, K.finish = keep
+        K.staged, K._paint, K.finish, K.crown = keep
     feet = json.loads(Path(out).with_suffix(".feet.json").read_text())
     # A footstep is heard when the heel meets the floor in the picture.
     m["steps"] = sorted([t, s, 1.0] for s in "lr" for t in feet[s]["lands"])

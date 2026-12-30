@@ -46,9 +46,9 @@ def guide(sp, nets):
         arm = hand.Act(actor, rig, play.GESTURE, p.get("waist", play.WAIST.get(p["file"])), n, (W, H))
     air = Air(n, sp["seed"] + 7)
     look = dict(blur=blur, seed=sp["seed"], smoke=0.16, front=K._shoulder(sp, n))
-    out = dict(im=[], al=[], hd=[], bg=[], ar=[], ow=[], mv=[])
-    for im, al, hd, bg, mv, ar, ow in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look, arm):
-        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg), ("ar", ar), ("ow", ow)):
+    out = dict(im=[], al=[], hd=[], bg=[], ar=[], ow=[], pm=[], mv=[])
+    for im, al, hd, bg, mv, ar, ow, pm in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look, arm):
+        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg), ("ar", ar), ("ow", ow), ("pm", pm)):
             out[k].append((q.clip(0, 1) * 255 + 0.5).astype(np.uint8))
         out["mv"].append(mv)
     return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks, arm=arm)
@@ -65,7 +65,7 @@ def close(sp, out):
     n, q = sp["frames"], sp["painter"]
     t_guide = time.time() - t0
     t0 = time.time()
-    cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"], (g["ar"], q.get("arm", 0.88)) if k["arm"] else None)
+    cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"], (g["ar"], q.get("arm", 0.88)) if k["arm"] else None, g["pm"], q.get("hand", 0.35))
     kept = Path(out).parents[1] / "paint" / f"{C.key(sp['models'], g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
     K._free()
     film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])

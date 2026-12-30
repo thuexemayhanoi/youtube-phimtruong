@@ -123,7 +123,7 @@ def tracked_slip(film, spots, floor, on, height=512, box=12, search=14, lift=10)
     return out
 
 
-def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14):
+def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14, hem=None):
     """How far the painter let a standing boot wander from where it was staged.
 
     The staged walk (guide) has feet locked to the floor to a tenth of a millimetre and
@@ -131,7 +131,8 @@ def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14):
     that hides it, moves against the guide while it stands is slip added by painting.
     Both pictures show the same thing at the same moment: rolling heels, a camera on the
     move and a swinging hem do not count as slip, as they would when a patch is followed
-    through time. -> like tracked_slip"""
+    through time. hem: the row where the robe ends above that spot; what lies over it is
+    cloth, which the painter may move, and no boot. -> like tracked_slip"""
     H, W = film.shape[1:3]
     k = H / 720
     rx, ry, s, up = round(box[0] * k), round(box[1] * k), round(search * k), lift * k
@@ -143,8 +144,13 @@ def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14):
         for i in range(a, b):
             x, y = round(spots[i][0]), round(spots[i][1] - up)
             x0, x1, y0, y1 = max(s, x - rx), min(W - s, x + rx), max(s, y - ry), min(H - s, y + ry)
-            if x1 - x0 < rx or y1 - y0 < ry:
+            if hem is not None:
+                if spots[i][1] < hem[i] + 4 * k:
+                    continue  # the robe hangs over the foot: only carpet to be seen, and that proves nothing
+                y0 = max(y0, round(hem[i] + 2 * k))
+            if x1 - x0 < rx or y1 - y0 < (ry if hem is None else 10 * k):
                 continue
+            y0, y1 = int(y0), int(y1)
             ref = g(guide[i])[y0:y1, x0:x1]
             if ref.std() < 2.0:
                 continue
@@ -155,7 +161,7 @@ def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14):
             out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung hoặc không đủ chi tiết"))
             continue
         # A slide lasts; one picture in which grain wins over leather does not count.
-        off = median_filter(np.array(off), (min(5, len(off) | 1), 1), mode="nearest")
+        off = median_filter(np.array(off), (min(5, len(off) | 1), 1), mode="mirror")
         worst = np.linalg.norm(off - np.median(off, 0), axis=1).max()
         out.append(dict(a=int(a), b=int(b), px=round(float(worst) * height / H, 2), sure=round(float(np.percentile(sure, 20)), 2)))
     return out

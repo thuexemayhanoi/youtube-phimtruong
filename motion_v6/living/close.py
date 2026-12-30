@@ -20,7 +20,7 @@ from scipy.ndimage import gaussian_filter1d
 from engine import act, qa, shot as S, walk
 from engine.act import FPS
 
-from . import VERSION, body
+from . import VERSION, body, hand as hand_
 
 W, H = 1280, 720
 PH = 704  # the painter works in steps of 32
@@ -111,6 +111,7 @@ class Actor(S.Actor):
         sash = (((self.rgb[..., 0] - self.rgb[..., 2]) / (rl + 0.02) > 1.25) & (self.a > 0.6) & (rows > self.chin_y + 1.0 * fh)[:, None]).astype(np.uint8)
         sash = cv2.morphologyEx(cv2.morphologyEx(sash, cv2.MORPH_OPEN, dot(0.04 * fh)), cv2.MORPH_CLOSE, dot(0.12 * fh))
         self.own = np.maximum((hand > 0.5).astype(np.float32), sash.astype(np.float32))
+        self.hand = cv2.GaussianBlur(cv2.morphologyEx((hand > 0.4).astype(np.uint8), cv2.MORPH_OPEN, dot(0.05 * fh)).astype(np.float32), (0, 0), 0.8)
         self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
 
     def layers(self, perf):
@@ -165,21 +166,25 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         robe, ra = look_(actor.robe, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(actor.robe_a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         neck = look_(actor.neck, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         own = look_(actor.own, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+        palm = look_(actor.hand, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         zone = np.zeros((H, W), np.float32)
         if arm and arm.on[i] > 0:
             o = float(arm.on[i])
-            robe = robe * (1 - o) + look_(arm.rgb, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1) * o
-            ra = ra * (1 - o) + look_(arm.a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1) * o
-            pic, aa = arm.draw(i, lambda px, py: ((px * frame.s + frame.o[0] - ox) * z + ox + cx, (py * frame.s + frame.o[1] - oy) * z + oy + cy))
+            was, wa, wp, wo = robe, ra, palm, own
+            robe, ra = look_(arm.rgb, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(arm.a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+            pic, aa, palm = arm.draw(i, lambda px, py: ((px * frame.s + frame.o[0] - ox) * z + ox + cx, (py * frame.s + frame.o[1] - oy) * z + oy + cy))
             fall = cv2.GaussianBlur(np.roll(aa, (round(0.10 * fh * frame.s), round(-0.05 * fh * frame.s * f)), (0, 1)), (0, 0), 0.09 * fh * frame.s)
-            robe = robe * (1 - 0.40 * o * fall)[..., None]  # its shadow on chest and belt
-            left = look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1) * o  # the belt his hand has left
-            skin = np.maximum(own * (1 - np.maximum(aa * o, left * (robe[..., 0] - robe[..., 2] < 0.10))), aa * o * ((pic[..., 0] - pic[..., 2]) / (pic @ np.float32([0.3, 0.59, 0.11]) + 0.02) > 0.75))
-            own = skin.astype(np.float32)
-            zone = np.maximum(aa, look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)) * o
-            ao = aa * o
-            both = ao + ra * (1 - ao)
-            robe, ra = (pic * o + robe * (ra * (1 - ao))[..., None]) / np.maximum(both, 1e-3)[..., None], both
+            robe = robe * (1 - 0.40 * fall)[..., None]  # its shadow on chest and belt
+            left = look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)  # the belt his hand has left
+            own = np.maximum(own * (1 - np.maximum(aa, left * (robe[..., 0] - robe[..., 2] < 0.10))), palm).astype(np.float32)
+            zone = np.maximum(aa, left) * o
+            both = aa + ra * (1 - aa)
+            robe, ra = (pic + robe * (ra * (1 - aa))[..., None]) / np.maximum(both, 1e-3)[..., None], both
+            if o < 1:  # one arm turns into the other; the hall is never seen through either
+                ma = hand_.morph(wa, ra, o)
+                k0, k1 = ((1 - o) * wa)[..., None], (o * ra)[..., None]
+                robe = (was * k0 + robe * k1) / np.maximum(k0 + k1, 1e-3)
+                ra, palm, own = ma, wp * (1 - o) + palm * o, wo * (1 - o) + own * o
         # The head, carried by the neck.
         mx, my = (qx - pivot[0] - go[i, 0]) / size[i] + pivot[0], (qy - pivot[1] - go[i, 1]) / size[i] + pivot[1]
         reach = np.clip((my - chin) / max(1.0, actor.tip - chin), 0, 1)
@@ -196,7 +201,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         inner = np.clip(1 - S._blur(al, 9), 0, 1)[..., None] * al[..., None]
         c = 1 - (1 - c) * (1 - S._blur(bg, 22) * inner * look["wrap"] * 1.6)
         c = c * (1 + 0.45 * float(air.fire[i].mean()) + 0.25 * float(air.fire[i, 2, 2]))
-        yield c * al[..., None] + bg * (1 - al[..., None]), al, np.maximum(hd, neck * al), bg, (cx, cy), zone, own * al
+        yield c * al[..., None] + bg * (1 - al[..., None]), al, np.maximum(hd, neck * al), bg, (cx, cy), zone, own * al, palm * (1 - hd) * al
 
 
 def _plate(actor, x, beard=None):
@@ -278,10 +283,12 @@ def over(im, i, bg, move, air, look):
     return air.motes(air.haze(im, i, look["smoke"] * 0.22, 2.6, bg), i).astype(np.float32)
 
 
-def freedom(alpha, head, cloth=0.80, hall=0.12, skin=0.0, more=None):
+def freedom(alpha, head, cloth=0.80, hall=0.12, skin=0.0, more=None, hands=None, hand=0.35):
     """How far the painter may go, for each of his tokens (32 x 32 pixels, four
     pictures): cloth much, hall little, head not at all. more: (mask, value)
-    places that must be made up from nothing, like a hand that comes into view."""
+    places that must be made up from nothing, like the sleeve of an arm that rises.
+    hands: where they are. Set free there he gave a moving hand no fingers at all, so it
+    stays the one that was staged, and he only paints the cloth around it to fit."""
     from engine import video
 
     n = len(alpha)
@@ -294,6 +301,8 @@ def freedom(alpha, head, cloth=0.80, hall=0.12, skin=0.0, more=None):
     if more is not None:
         m, v = more
         cap = np.where(video.tokens(fit(m), 0.05), np.maximum(cap, v), cap)
+    if hands is not None:
+        cap = np.where(video.tokens(fit(hands), 0.20), np.minimum(cap, hand), cap)
     return np.where(face, skin, cap).astype(np.float32)
 
 
@@ -372,25 +381,33 @@ def key(models, *what):
     return h.hexdigest()[:16]
 
 
-def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15, own=None):
+def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15, own=None, hands=None):
     """The painter may fold the cloth anew; he may not dye it. Folds, their light and
     shade are his, the broad colour and most of the broad light are the photograph's.
-    `w`: where there is cloth. own: where hands and sash are. bite: how much deeper his folds may be than those of
+    `w`: where there is cloth. own: where hands and sash are, hands: only those. bite: how much deeper his folds may be than those of
     the photograph; left to himself he makes satin of linen."""
     few = lambda q: cv2.resize(q, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
-    ws = few(w)
-    ws = cv2.erode(ws, np.ones((3, 3), np.uint8)) + 1e-3
-    d = cv2.GaussianBlur(ws, (0, 0), 7)
+    thin = lambda q: cv2.erode(few(q), np.ones((3, 3), np.uint8)) + 1e-3
 
-    def low(q):
-        q = few(q)
-        r = cv2.GaussianBlur(q * (ws if q.ndim == 2 else ws[..., None]), (0, 0), 7) / (d if q.ndim == 2 else d[..., None])
-        return cv2.resize(r, (W, H), interpolation=cv2.INTER_LINEAR)
+    def low(q, ws):
+        r = cv2.GaussianBlur(few(q) * ws[..., None], (0, 0), 7) / cv2.GaussianBlur(ws, (0, 0), 7)[..., None]
+        return cv2.resize(r, (W, H), interpolation=cv2.INTER_LINEAR) + 4e-3
 
     lum = np.float32([0.3, 0.59, 0.11])
+    if hands is not None:  # a hand is no cloth: its brown ran into the cuff beside it
+        w = w * (1 - cv2.dilate(hands, np.ones((7, 7), np.uint8)))
     ly, lx = (y @ lum).clip(1e-3), (x @ lum).clip(1e-3)
-    by, bx = low(y) + 4e-3, low(x) + 4e-3
+    if own is None:
+        ws = thin(w)
+        by, bx = low(y, ws), low(x, ws)
+    else:  # linen and sash each have a colour of their own, so each is measured by itself
+        red = cv2.dilate((own > 0.5).astype(np.float32), np.ones((5, 5), np.uint8))
+        a, b = thin(w * (1 - red)), thin(w * (own > 0.5))
+        k = cv2.GaussianBlur(cv2.dilate(red, np.ones((9, 9), np.uint8)), (0, 0), 3) * np.clip(((y[..., 0] - y[..., 2]) / (ly + 0.02) - 0.35) / 0.35, 0, 1)
+        k = (k * (cv2.resize(cv2.GaussianBlur(b, (0, 0), 7), (W, H)) > 0.02))[..., None]
+        by, bx = (low(q, a) * (1 - k) + low(q, b) * k for q in (y, x))
     sy, sx = by @ lum, bx @ lum
+    lx = lx * w + sx * (1 - w)  # beyond his outline the photograph shows the hall, which says nothing about cloth
     deep = lambda l, b: float(np.sqrt((np.log(l / b).clip(-1.5, 1.5) ** 2 * w).sum() / (w.sum() + 1)))
     k = float(np.clip(bite * deep(lx, sx) / (deep(ly, sy) + 1e-6), 0.45, 1.0))
     L = sy * np.clip(ly / sy, 0.05, 20) ** k * np.clip(sx / sy, 0.35, 2.8) ** hold
@@ -441,15 +458,32 @@ def unite(film, g, k, who=None):
     for i in range(len(film)):
         x, bg = (g[q][i].astype(np.float32) / 255 for q in ("im", "bg"))
         al, hd = g["al"][i].astype(np.float32) / 255, g["hd"][i].astype(np.float32) / 255
-        y = big(film[i]).astype(np.float32) / 255
+        y, pm = big(film[i]).astype(np.float32) / 255, g["pm"][i].astype(np.float32) / 255
         m = al if who is None else np.clip(cv2.resize(np.asarray(who[i], np.float32), (W, H), interpolation=cv2.INTER_LINEAR), 0, 1)
         if who is not None:  # deep inside the drawn man nobody sees the hall, however dark the inside of a sleeve
             sure = cv2.erode((al > 0.6).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))) * (y.max(2) < 0.13) * (abs(y - bg).max(2) > 0.04)
             sure = cv2.morphologyEx(sure.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
             m = np.maximum(m, cv2.GaussianBlur(sure.astype(np.float32), (0, 0), 2.0))
+        arm = np.maximum(g["ar"][i], g["pm"][i]).astype(np.float32) / 255
+        if arm.max() > 0.5:
+            # An arm that moves he paints a finger's breadth beside the staged one: a second
+            # hand looked out from behind the first, and the sleeve lost its hem from one
+            # picture to the next. So here the staged outline counts. Within it the linen is
+            # his; where he put skin or hall instead, the staged cloth stays.
+            dot = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+            edge = lambda q, d, soft: cv2.GaussianBlur(cv2.dilate(np.asarray(q, np.float32), dot(d)), (0, 0), soft)
+            near = edge(arm > 0.3, 81, 9)
+            ly = y @ np.float32([0.3, 0.59, 0.11])
+            red = (y[..., 0] - y[..., 2]) / (ly + 0.02)
+            linen = cv2.morphologyEx((((red < 0.05) | (ly < 0.035) | (g["ow"][i] > 128)) & (m > 0.9)).astype(np.uint8), cv2.MORPH_OPEN, dot(9))
+            swap = np.maximum(edge(linen < 1, 7, 2), edge(pm > 0.3, 9, 3))[..., None].clip(0, 1) * near[..., None]
+            m = m * (1 - near) + al * near
+            y = y * (1 - swap) + x * swap
         cloth = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5) * (1 - hd), 0, 1)
-        y = y * (1 - cloth[..., None]) + dye(y, x, np.minimum(cloth, cv2.erode(np.minimum(m, al), np.ones((5, 5), np.uint8))), own=g["ow"][i].astype(np.float32) / 255) * cloth[..., None]
+        y = y * (1 - cloth[..., None]) + dye(y, x, np.minimum(cloth, cv2.erode(np.minimum(m, al), np.ones((5, 5), np.uint8))), own=g["ow"][i].astype(np.float32) / 255, hands=pm) * cloth[..., None]
         y = y + 0.30 * (y - cv2.GaussianBlur(y, (0, 0), 1.5))
+        # The hand is the staged one: five fingers in every picture.
+        y, m = y * (1 - pm[..., None]) + x * pm[..., None], np.maximum(m, pm)
         keep = cv2.GaussianBlur(cv2.dilate(hd, np.ones((5, 5), np.uint8)), (0, 0), 3.0).clip(0, 1)[..., None]
         im = bg * (1 - m[..., None]) + y * m[..., None]
         yield over((im * (1 - keep) + x * keep).clip(0, 1), i, bg, tuple(g["mv"][i]), air, look)

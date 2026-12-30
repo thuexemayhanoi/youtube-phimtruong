@@ -86,6 +86,12 @@ def sash(v, note):
     k, cut = shown(note, v.shape[2], v.shape[1])
     out = np.full(len(v), np.nan)
     for i, f in enumerate(v):
+        if "belt" in note:
+            (x0, y0), (x1, y1) = in_film(np.reshape(note["belt"][i], (2, 2)), note, v.shape[2], v.shape[1])
+            r = f[max(0, int(y0) + 2):int(y1) - 2, max(0, int(x0)):int(x1)].reshape(-1, 3).astype(np.float32)
+            if len(r):
+                out[i] = np.percentile(r[:, 0], 75)
+            continue
         at = []
         for foot in (note["l"], note["r"]):
             spot, on = standing(foot)
@@ -132,7 +138,10 @@ def steps_heard(x, sr, down, near=0.15):
     rise, out = _rise(x, sr), []
     for t in down:
         a, b = max(0, int((t - near) * 200)), int((t + near) * 200) + 1
-        i = a + int(np.argmax(rise[a:b]))
+        # A boot knocks twice, heel and then ball: the first clear knock is the one.
+        i = a + int(np.argmax(rise[a:b] >= 0.6 * rise[a:b].max()))
+        while i + 1 < b and rise[i + 1] > rise[i]:
+            i += 1
         out.append(dict(seen=round(t, 3), heard=round(i / 200, 3), frames30=round((i / 200 - t) * 30, 2), clear=round(float(rise[i] / (np.median(rise[max(0, a - 200):b + 200]) + 0.05)), 1)))
     return out
 
@@ -218,7 +227,9 @@ def check(film, work):
                 spot, on = standing(note[side])
                 spot = in_film(spot, note, v.shape[2], v.shape[1])
                 if guide is not None:
-                    found = measure.drift(v, guide, spot, on)
+                    hem = note[side].get("hem_px")
+                    hem = None if hem is None else in_film(np.column_stack([np.zeros(len(hem)), hem]), note, v.shape[2], v.shape[1])[:, 1]
+                    found = measure.drift(v, guide, spot, on, hem=hem)
                     for q in found:  # what staging itself let slide, seen from where the camera is, comes on top
                         q["staged_px"] = staged_slip(note, side, q["a"], q["b"])
                         q["px"] = q["px"] and round(q["px"] + q["staged_px"], 2)

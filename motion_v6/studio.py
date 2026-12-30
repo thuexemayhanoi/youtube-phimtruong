@@ -58,8 +58,10 @@ class Studio(base.Studio):
         s = super().spec(dict(sh, clip="st-di-rung") if sh.get("clip", "").startswith("v6:") else sh)
         if sh["kind"] == "walk":
             s["clip"] = sh["clip"]
-            s.setdefault("free", dict(cloth=1.0, hall=0.40))
-        files = sorted((HERE / "living").glob("*.py"))
+            s.setdefault("free", dict(cloth=1.0, foot=0.25, hall=0.12))
+        # A new walk must not have the close shots made again, nor the other way round.
+        other = {"close": ("walkshot.py", "gait.py", "boots.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
+        files = [f for f in sorted((HERE / "living").glob("*.py")) if f.name not in other]
         V4 = HERE.parent / "motion_v4"
         files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "data" / "100s-dung-tho.npz"]
         if s["kind"] == "close":
@@ -141,10 +143,31 @@ class Studio(base.Studio):
     def finish(self, specs, out):
         """V5's editing; a film that uses CMU's recordings says so."""
         m = super().finish(specs, out)
+        if m["sound"]["true_peak"] > -1.2:
+            m = self.quieter(m, out)
         if any(s.get("clip", "").startswith(("cmu-", "v6:")) for s in specs):
             part = out.with_suffix(".part.mp4")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-map", "0", "-c", "copy", "-movflags", "+faststart", "-metadata", "comment=" + CREDIT, str(part)], check=True)
             part.replace(out)
+        return m
+
+    def quieter(self, m, out):
+        """Boots that land on time land harder, and the peaks came out over the limit. The
+        same mix once more, same loudness, with more room above it."""
+        from engine import qa
+
+        raw = self.work / "mix.wav"
+        goal = "loudnorm=I=-15.7:TP=-2:LRA=11"
+        probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af", goal + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+        j = json.loads(probe[probe.rfind("{"):probe.rfind("}") + 1])
+        norm = goal + f":linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}"
+        part = out.with_suffix(".part.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(raw), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", norm + ",alimiter=limit=0.80:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", "-map_metadata", "0", str(part)], check=True)
+        part.replace(out)
+        m["sound"] = qa.sound(out)
+        good = -18 < m["sound"]["lufs"] < -14 and m["sound"]["true_peak"] <= -0.9
+        m["faults"] = [q for q in m["faults"] if q != "âm lượng ngoài chuẩn"] + ([] if good else ["âm lượng ngoài chuẩn"])
         return m
 
     def run(self):

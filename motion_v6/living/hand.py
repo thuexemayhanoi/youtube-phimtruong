@@ -17,13 +17,25 @@ from scipy.spatial.transform import Rotation as Rot, Slerp
 
 FPS = 24
 UP = np.array([0, 1.0, 0])
+SHUTTER = 0.5  # open for half the time of a picture, as in the cinema
 
 VERT = """#version 330
-in vec3 p; in vec3 n; in vec3 c; out vec3 vn; out vec3 vc; uniform vec2 size;
-void main(){ vn=n; vc=c; gl_Position=vec4(2*p.x/size.x-1, 1-2*p.y/size.y, -p.z*0.5, 1); }"""
+in vec3 p; in vec3 n; in vec3 c; in vec3 r; out vec3 vn; out vec3 vc; out vec3 vr; uniform vec2 size;
+void main(){ vn=n; vc=c; vr=r; gl_Position=vec4(2*p.x/size.x-1, 1-2*p.y/size.y, -p.z*0.5, 1); }"""
 FRAG = """#version 330
-in vec3 vn; in vec3 vc; out vec4 o; uniform vec3 key; uniform vec3 rim; uniform vec3 warm; uniform vec3 cool;
-void main(){ vec3 n=normalize(vn); float inside=1.0; if(!gl_FrontFacing){n=-n; inside=0.30;}
+in vec3 vn; in vec3 vc; in vec3 vr; out vec4 o; uniform vec3 key; uniform vec3 rim; uniform vec3 warm; uniform vec3 cool; uniform float skin; uniform float flat_;
+float h3(vec3 q){ return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453); }
+float noise(vec3 q){ vec3 i=floor(q),f=fract(q); f=f*f*(3-2*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+void main(){ if(flat_>=0.0){ o=vec4(flat_,flat_,flat_,1); return; }
+ vec3 n=normalize(vn); float inside=1.0; if(!gl_FrontFacing){n=-n; inside=0.30;}
+ if(skin>0.5){ // light enters skin and comes out red a little further on; pores and veins keep it from looking like clay
+  float a=noise(vr*140.0)-0.5, b=noise(vr*620.0)-0.5; n=normalize(n+0.10*vec3(b,noise(vr*620.0+7.0)-0.5,0));
+  float d=dot(n,key), w=max((d+0.25)/1.25,0.0), e=max(d,0.0), r=pow(max(dot(n,rim),0.0),2.5);
+  vec3 c=vc*(1.0+0.16*a+0.16*b)*mix(vec3(1),vec3(1.03,0.97,0.95),clamp(a*2.0+0.5,0.0,1.0));
+  float s=pow(max(dot(n,normalize(key+vec3(0,0,1))),0.0),26.0);
+  vec3 l=cool*(0.24+0.16*n.y)+cool*vec3(1.04,0.93,0.84)*w*1.05+vec3(0.14,0.045,0.025)*(w-e)+warm*0.75*r;
+  o=vec4(c*l+vec3(0.055,0.050,0.044)*s*(0.7+b),1); return; }
  float k=max(dot(n,key),0.0), r=pow(max(dot(n,rim),0.0),3.0);
  vec3 l=cool*(0.42+0.30*n.y)+cool*0.95*k+warm*0.55*r; o=vec4(vc*l*inside,1); }"""
 
@@ -124,12 +136,14 @@ class Hand:
             a = 0.0
             if k in self.bent:
                 # A finger curls the way it is bent at rest: towards the palm, on either hand.
-                a = -self.bent[k] * open_[int(j) - 1] + np.sign(self.bent[k]) * 38.0 * (1 - open_[int(j) - 1]) ** 2
+                a = -self.bent[k] * open_[int(j) - 1] + np.sign(self.bent[k]) * 74.0 * (1 - open_[int(j) - 1]) ** 2
             L = Rot.from_rotvec(self.knuckle * np.radians(a)).as_matrix()
             if j == "1":
-                L = L @ Rot.from_rotvec(self.palm * np.radians(-self.fan[f] * (0.55 + 0.35 * (1 - open_[0])))).as_matrix()
+                L = L @ Rot.from_rotvec(self.palm * np.radians(-self.fan[f] * (0.55 + 0.55 * (1 - open_[0])))).as_matrix()
             if f.endswith("-1") and j == "1":  # the thumb lies along the palm
-                L = Rot.from_rotvec(self.bind[:, 0] * np.radians(self.sg * 14 * open_[0])).as_matrix()
+                # It opens away from the index finger. Turned the other way it lay across
+                # the palm of his stop signal, nail to the front.
+                L = Rot.from_rotvec(self.bind[:, 0] * np.radians(-self.sg * 45 * open_[0])).as_matrix()
             R[k] = R[up] @ L
             at[k] = at[up] + R[up] @ (P[k] - P[up])
         out = np.zeros_like(self.V)
@@ -155,7 +169,7 @@ class Gesture:
         row = np.clip(round(rest[1] / rig.GRID), 0, rig.gh - 1)
         self.tall = float(rig.tall[row, 0])
         self.long = 1 + 0.75 * (self.tall - 1)
-        self.rest = self._on_plate(rest, 0.215)
+        self.px, self.rest = np.array(rest, float), self._on_plate(rest, 0.215)
         self.log = {}
 
     def _on_plate(self, px, z):
@@ -174,6 +188,16 @@ class Gesture:
         q = v @ r.B.T
         k = 1 + q[..., 2] / r.D
         return np.stack([r.neck[0] + q[..., 0] * k * r.ppm, r.neck[1] - q[..., 1] * k * r.ppm, q[..., 2]], -1)
+
+    def settle(self, fk):
+        """Lay the drawn hand where the photograph's is: its middle, not its wrist."""
+        for _ in range(2):
+            L = self.solve(fk)
+            v, at = self.hand.skin(L["elbow"][0], L["wrist"][0], L["turn"][0], L["open"][0], self.long)
+            mid = self.pixel(v[self.hand.w[:, 2:].sum(1) > 0.5])[:, :2].mean(0)
+            self.px = self.px + (self.goal - mid)
+            self.rest = self._on_plate(self.px, 0.215)
+        return self.solve(fk)
 
     def solve(self, fk):
         """Every joint in every picture."""
@@ -206,7 +230,7 @@ class Gesture:
         # The elbow leads the hand by a sixth of a second.
         lead = np.interp(t + 0.16, t, t)
         pole = np.stack([np.interp(lead, t, pole[:, k]) for k in range(3)], 1)
-        fingers = np.stack([np.clip(np.interp(t - q, [a, a + 0.5 * (b - a), b + 0.04, c, c + 0.4 * (d - c), d], [0.10, 0.25, 0.94, 0.88, 0.45, 0.10]), 0, 1) for q in (0, 0.035, 0.07)], 1)
+        fingers = np.stack([np.clip(np.interp(t - q, [a, a + 0.5 * (b - a), b + 0.04, c, c + 0.4 * (d - c), d], [0.0, 0.22, 0.94, 0.88, 0.40, 0.0]), 0, 1) for q in (0, 0.035, 0.07)], 1)
         l1, l2 = self.hand.up * self.long, self.hand.fore * self.long
         e, h = map(np.array, zip(*(two_bones(sh[i], w[i], pole[i], l1, l2) for i in range(n))))
         self.log = dict(sh=sh, elbow=e, wrist=h, turn=turn, open=fingers, up=up, l=(l1, l2), t=t)
@@ -222,7 +246,7 @@ class Gesture:
         u = np.where(soft, u * u * (3 - 2 * u), u)
         return when[i] + u * (when[i + 1] - when[i])
 
-    def on(self, fade=4):
+    def on(self, fade=2):
         """0 while the photograph's own arm is seen, 1 while this one is."""
         t = np.arange(self.n) / FPS
         a, d = self.T["leave"] - 0.12, self.T["home"] + 0.10
@@ -269,7 +293,7 @@ class Gesture:
         side = unit(np.cross(G, down))
         th = np.linspace(0, 2 * np.pi, around, endpoint=False)
         ct, st = np.cos(th), np.sin(th)
-        wide = 0.078 - 0.022 * s
+        wide = (0.078 - 0.022 * s) * (0.45 + 0.55 * np.clip(s / 0.14, 0, 1) ** 0.6)  # it grows out of the shoulder and does not sit on it
         rng = np.random.default_rng(11)
         ph = rng.uniform(0, 6.28, 5)
         bend = np.clip(np.einsum("nk,nk->n", unit(L["elbow"] - L["sh"]), unit(L["wrist"] - L["elbow"])), -1, 1)
@@ -280,14 +304,16 @@ class Gesture:
         for i in range(n):
             low = np.maximum(-st, 0) ** 0.85
             top = np.maximum(st, 0)
-            fold = 1 + 0.16 * ridge + 0.20 * bend[i] * gather
+            fold = 1 + (0.16 * ridge + 0.20 * bend[i] * gather) * (1 - 0.8 * np.clip((s - 0.70) / 0.25, 0, 1))[:, None]  # a hem is sewn: it hangs in one line
             v_ = tip[i] - C[i]
             out[i] = (C[i][:, None] + side[i][:, None] * (wide[:, None] * ct[None] * (1 - 0.35 * low[None]) * fold)[..., None]
-                      - unit(v_)[:, None] * ((0.072 - 0.024 * s)[:, None] * top[None] * fold)[..., None] + v_[:, None] * (low[None] * fold)[..., None])
+                      - unit(v_)[:, None] * (((0.072 - 0.024 * s) * (0.35 + 0.65 * np.clip(s / 0.14, 0, 1) ** 0.6))[:, None] * top[None] * fold)[..., None] + v_[:, None] * (low[None] * fold)[..., None])
         a = np.arange((rings - 1) * around).reshape(rings - 1, around)
         b = np.roll(a, -1, 1)
         q = np.stack([a, b, a + around, b, b + around, a + around], -1).reshape(-1, 3)
-        return out.reshape(n, -1, 3), q
+        # Sewn shut at the shoulder, or one looks into a black tube there.
+        lid = np.stack([np.zeros(around - 2, int), np.arange(2, around), np.arange(1, around - 1)], 1)
+        return out.reshape(n, -1, 3), np.vstack([q, lid])
 
 
 class Easel:
@@ -307,22 +333,26 @@ class Easel:
         self.prog["warm"].value = (1.0, 0.72, 0.42)
         self.prog["cool"].value = (0.96, 1.0, 1.06)
 
-    def draw(self, parts, B):
-        """parts: (points as seen: x, y, depth; the same in his axes; triangles; colour)."""
+    def draw(self, parts, B, mask=False):
+        """parts: (points as seen: x, y, depth; the same in his axes; triangles; colour;
+        for skin: where every point lies on the resting hand, or None).
+        mask: not the picture, but 1 where there is skin."""
         self.ms.use()
         self.ctx.enable(self.gl.DEPTH_TEST)
         self.ctx.disable(self.gl.CULL_FACE)
         self.ctx.front_face = "ccw"
         self.ms.clear(0, 0, 0, 0)
-        for seen, own, tri, col in parts:
+        for seen, own, tri, col, rest in parts:
+            self.prog["skin"].value = float(rest is not None)
+            self.prog["flat_"].value = float(rest is not None) if mask else -1.0
             fn = np.cross(own[tri[:, 1]] - own[tri[:, 0]], own[tri[:, 2]] - own[tri[:, 0]])
             nn = np.zeros_like(own)
             for k in range(3):
                 np.add.at(nn, tri[:, k], fn)
             nn = unit(nn) @ B.T
-            q = np.hstack([seen, nn, np.broadcast_to(np.asarray(col, float), seen.shape)]).astype("f4")
+            q = np.hstack([seen, nn, np.broadcast_to(np.asarray(col, float), seen.shape), np.zeros_like(own) if rest is None else rest]).astype("f4")
             b, i = self.ctx.buffer(q.tobytes()), self.ctx.buffer(np.asarray(tri, "i4").tobytes())
-            va = self.ctx.vertex_array(self.prog, [(b, "3f 3f 3f", "p", "n", "c")], i)
+            va = self.ctx.vertex_array(self.prog, [(b, "3f 3f 3f 3f", "p", "n", "c", "r")], i)
             va.render(self.gl.TRIANGLES)
             for x in (va, b, i):
                 x.release()
@@ -341,7 +371,7 @@ def vacate(actor, rig, hand, waist):
     out = np.clip(((cols[None] - edge[:, None]) * f) / 5 + 0.5, 0, 1) * np.clip((rows - n[1] - 0.45 * fh) / (0.30 * fh), 0, 1)[:, None]
     ys, xs = np.nonzero(hand > 0.5)
     grown = cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (23, 23)))
-    x0 = (xs.min() if f > 0 else xs.max()) - 9 * f
+    x0 = (xs.min() if f > 0 else xs.max()) - 22 * f  # the tips of his fingers shine and the mask misses them
     # Belt and robe go on behind the hand and the cuff: mirrored about the near side of the hand.
     seam = np.clip((cols - x0) * f / 6, 0, 1)[None] * np.clip((rows - (ys.min() - 0.55 * fh)) / (0.25 * fh), 0, 1)[:, None]
     seam = np.maximum(seam * (1 - out), 0) * (cols[None] * f < (edge * f)[:, None] + 8)
@@ -373,33 +403,65 @@ class Act:
     """The gesture as compose() needs it: per picture the arm as drawn, and how far
     the photograph's own arm has made way for it."""
 
-    SKIN = np.array([0.40, 0.235, 0.145])
+    SKIN = np.array([0.40, 0.262, 0.172])
 
     def __init__(self, actor, rig, times, waist, n, size):
         self.actor, self.rig = actor, rig
         mid, m = on_belt(actor, waist, rig.f)
         self.g = Gesture(rig, times, mid, n)
+        ys, xs = np.nonzero(m)
+        self.g.goal = np.array([(xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2])
+        H = self.g.hand
+        tip = H.w[:, [i for i, b in enumerate(H.bones) if b.endswith("-3")]].sum(1)
+        fn = np.cross(H.V[H.tri[:, 1]] - H.V[H.tri[:, 0]], H.V[H.tri[:, 2]] - H.V[H.tri[:, 0]])
+        nn = np.zeros_like(H.V)
+        for k in range(3):
+            np.add.at(nn, H.tri[:, k], fn)
+        inner = np.clip(0.5 + 0.9 * (unit(nn) @ H.palm), 0, 1)[:, None]  # palms are paler than backs
+        self.skin = self.SKIN * (1 - inner + inner * [1.06, 1.08, 1.10]) * (1 - tip[:, None] * [-0.03, 0.05, 0.06])
         self.rgb, self.a, self.gone = vacate(actor, rig, m, waist)
         k = (actor.a > 0.9) & (np.arange(actor.h)[:, None] > rig.neck[1] + 0.8 * actor.face_h) & (np.arange(actor.h)[:, None] < waist - 0.5 * actor.face_h)
         self.linen = np.median(actor.rgb[k], 0)
         self.size, self.easel = size, None
 
     def solve(self, fk):
-        self.log = self.g.solve(fk)
+        self.log = self.g.settle(fk)
         self.cloth, self.tri = self.g.sleeve()
         self.on = self.g.on()
         return self
 
-    def draw(self, i, to_picture):
-        """-> colour (premultiplied), outline."""
-        if self.easel is None:
-            self.easel = Easel(*self.size)
+    def _parts(self, i, to_picture):
         g, L = self.g, self.log
         v, _ = g.hand.skin(L["elbow"][i], L["wrist"][i], L["turn"][i], L["open"][i], g.long)
-        parts = []
-        for own, tri, col in ((v, g.hand.tri, self.SKIN), (self.cloth[i], self.tri, self.linen * 1.30)):
+        out = []
+        for own in (v, self.cloth[i]):
             seen = g.pixel(own)
             seen[:, 0], seen[:, 1] = to_picture(seen[:, 0], seen[:, 1])
-            parts.append((seen, own, tri, col))
-        q = self.easel.draw(parts, self.rig.B)
-        return q[..., :3], q[..., 3]
+            out.append((seen, own))
+        return out
+
+    def draw(self, i, to_picture):
+        """-> colour (premultiplied), outline, and where in it there is hand. What moves
+        fast is drawn as a camera sees it: over the time its shutter is open."""
+        if self.easel is None:
+            self.easel = Easel(*self.size)
+        g = self.g
+        now, last, then = (self._parts(min(max(0, i + k), g.n - 1), to_picture) for k in (0, -1, 1))
+        far = max(np.abs(b[0][0][:, :2] - a[0][0][:, :2]).max() for a, b in ((last, now), (now, then)))
+        turns = int(np.clip(np.ceil(far * SHUTTER / 2.5), 1, 9))
+        pic, a, hand = 0, 0, 0
+        for u in (np.arange(turns) + 0.5) / turns - 0.5 if turns > 1 else [0.0]:
+            to, k = (then if u > 0 else last), abs(u) * SHUTTER
+            parts = [(p[0] + k * (q[0] - p[0]), p[1], tri, col, rest) for p, q, tri, col, rest in
+                     zip(now, to, (g.hand.tri, self.tri), (self.skin, self.linen * 1.30), (g.hand.V, None))]
+            q = self.easel.draw(parts, self.rig.B)
+            pic, a = pic + q[..., :3] / turns, a + q[..., 3] / turns
+            hand = hand + self.easel.draw(parts, self.rig.B, mask=True)[..., 0] / turns
+        return pic, a, hand
+
+
+def morph(a, b, u):
+    """An outline on its way from one shape to another: never see-through."""
+    dist = lambda q: cv2.distanceTransform((q > 0.5).astype(np.uint8), cv2.DIST_L2, 5) - cv2.distanceTransform((q <= 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    m = np.clip(((1 - u) * dist(a) + u * dist(b)) / 1.6 + 0.5, 0, 1)
+    return np.where(abs(a - b) < 0.02, a, m).astype(np.float32)

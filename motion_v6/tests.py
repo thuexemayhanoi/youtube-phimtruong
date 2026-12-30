@@ -236,7 +236,99 @@ def test_fingers_close_towards_the_palm_on_either_hand():
         for k in (2, 3, 4, 5):
             u = hand.unit(at[f"finger-{k}-3"] - at[f"finger-{k}-1"])
             a = np.degrees(np.arctan2(u @ turn[:, 1], u @ turn[:, 0]))  # out of the hand's plane, palm side positive
-            assert 20 < a < 100, (facing, k, a)
+            # At rest it is the fist of the photograph. Knuckle 90 and middle joint 100 degrees is as far
+            # as a hand closes, which puts the line from knuckle to last joint at about 130.
+            assert 20 < a < 130, (facing, k, a)
+
+
+def test_the_thumb_opens_to_the_side_and_not_over_the_palm():
+    for facing in (1, -1):
+        g, L = reach(facing)
+        i = round(2.2 * 24)
+        v, at = g.hand.skin(L["elbow"][i], L["wrist"][i], L["turn"][i], L["open"][i], g.long)
+        tip, first, last = at["finger-1-3"], at["finger-2-1"], at["finger-5-1"]
+        across = (first - last) / np.linalg.norm(first - last)
+        assert (tip - first) @ across > 0.02, facing  # beyond the index finger, away from the little one
+        assert abs((tip - first) @ L["turn"][i][:, 1]) < 0.05, facing
+
+
+def test_one_arm_turns_into_the_other_without_a_ghost():
+    from living import hand
+
+    a, b = np.zeros((200, 300), np.float32), np.zeros((200, 300), np.float32)
+    a[50:180, 60:180], b[50:180, 60:140] = 1, 1
+    wide = [hand.morph(a, b, u) for u in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    for m in wide:
+        assert ((m > 0.05) & (m < 0.95)).mean() < 0.02  # an edge, no half-transparent sleeve
+    assert all(np.diff([m.sum() for m in wide]) <= 0) and np.allclose(wide[0], a, atol=0.35) and np.allclose(wide[-1], b, atol=0.35)
+
+
+def test_a_fast_hand_is_blurred_and_a_still_one_is_sharp():
+    from living import hand
+
+    n, act_ = 5, object.__new__(hand.Act)
+    act_.g = NS(n=n, hand=NS(tri=np.array([[0, 1, 2]]), V=np.zeros((3, 3))))
+    act_.tri, act_.skin, act_.linen, act_.size = np.array([[0, 1, 2]]), np.ones((3, 3)), np.ones(3), (64, 64)
+    act_.rig, seen = NS(B=np.eye(3)), []
+    act_.easel = NS(draw=lambda parts, B, mask=False: seen.append(parts[0][0][:, 0].copy()) or np.ones((4, 4, 4)))
+    for speed, least, most in ((0.0, 1, 1), (12.0, 3, 9)):
+        act_._parts = lambda i, to, v=speed: [(np.zeros((3, 3)) + [v * i, 0, 0], np.zeros((3, 3)))] * 2
+        seen.clear()
+        pic, a, palm = act_.draw(2, None)
+        assert least <= len(seen) / 2 <= most and np.isclose(a, 1).all(), (speed, len(seen))
+        assert np.ptp(seen) <= hand.SHUTTER * speed + 1e-6 and np.isclose(np.mean(seen), 2 * speed)
+
+
+def test_the_staged_hand_stays_whatever_the_painter_does():
+    from living import close as C
+
+    n = np.zeros((1, C.H, C.W), np.uint8)
+    im = np.full((1, C.H, C.W, 3), 40, np.uint8)
+    al, pm = n.copy(), n.copy()
+    al[0, 200:600, 400:800], pm[0, 300:360, 700:780] = 255, 255
+    im[0, 200:600, 400:800], im[0, 300:360, 700:780] = (20, 30, 52), (150, 95, 62)
+    g = dict(im=im, al=al, hd=n, bg=np.full_like(im, 40), pm=pm, ow=pm, ar=al, mv=np.zeros((1, 2)))
+    film = np.stack([cv2.resize(im[0], (C.W, C.PH))])
+    film[0, 280:370, 690:790] = (20, 30, 52)  # he painted linen over it
+    k = dict(air=NS(haze=lambda q, *a: q, motes=lambda q, i: q), look=dict(smoke=0))
+    y = next(C.unite(film, g, k, al.astype(np.float32) / 255))
+    assert np.abs(y[310:350, 710:770] - np.float32([150, 95, 62]) / 255).max() < 0.02
+    cuff = y[310:350, 660:690]
+    assert (cuff[..., 2] > cuff[..., 0]).all(), "màu da loang sang tay áo"
+    cap = C.freedom(al, n, 0.8, 0.12, hands=pm)
+    assert np.isclose(cap[0, 10, 23], 0.35) and np.isclose(cap[0, 15, 15], 0.8)
+
+
+def test_the_boots_stay_where_they_were_staged_whatever_the_painter_does():
+    from living import walkshot as S
+
+    H, W = 704, 1280
+    g = np.zeros((1, H, W, 9), np.uint8)
+    g[..., :3] = (90, 40, 25)  # carpet
+    g[0, 200:560, 560:720, :3], g[0, 200:560, 560:720, 3] = (20, 30, 52), 255  # robe
+    g[0, 560:620, 610:650, :3], g[0, 560:620, 610:650, 3] = (40, 33, 24), 255  # boot
+    shoe = np.zeros((H, W), np.uint8)
+    shoe[560:620, 610:650] = 255
+    y = g[0, ..., :3].astype(np.float32) / 255
+    y[545:640, 600:670] = np.float32([150, 150, 150]) / 255  # he smeared the boot nine pixels to the right
+    y[545:558, 600:670] = np.float32([20, 30, 52]) / 255
+    robe = y[300:500, 580:700].copy()
+    at = (640 / W, 560 / W, 200 / H, 560 / H)
+    out, a = next(S.floor([(y, g[0, ..., 3].astype(np.float32) / 255)], g, [shoe], [at]))
+    assert np.abs(out[570:612, 616:644] - np.float32([40, 33, 24]) / 255).max() < 0.02, "ủng không phải ủng đã dàn dựng"
+    assert np.abs(out[570:612, 656:668] - np.float32([90, 40, 25]) / 255).max() < 0.02, "vệt nhòe của họa sĩ còn trên thảm"
+    assert np.abs(out[300:500, 580:700] - robe).max() < 1e-3, "áo bị đụng tới"
+    # Where the robe's edge leans inwards nothing may be drawn beside it.
+    g2 = g.copy()
+    for r in range(200, 560):
+        x = 560 + (r - 200) // 12
+        g2[0, r, 540:x, :3], g2[0, r, 540:x, 3] = (90, 40, 25), 0
+    y2 = g2[0, ..., :3].astype(np.float32) / 255
+    y2[200:560, 560:596] = np.float32([90, 40, 25]) / 255  # his robe is a little narrower
+    a2 = g2[0, ..., 3].astype(np.float32) / 255
+    a2[200:560, 560:596] = 0
+    out, _ = next(S.floor([(y2.copy(), a2.copy())], g2, [shoe], [at]))
+    assert np.abs(out[230:500] - y2[230:500]).max() < 1e-3, "vệt mảnh bên mép áo"
 
 
 def test_the_wide_sleeve_hangs_and_comes_late():
@@ -321,13 +413,67 @@ def test_a_painting_is_named_after_its_painter():
         assert C.key("/khong/co", dict(cloth=1.0, hall=0.4)) != one
     finally:
         C.window = keep
-    from engine import video
 
-    him = np.zeros((5, 704, 1280), np.uint8)
-    him[:, 200:500, 600:700] = 255
-    for size in ([1280, 704], [832, 480]):  # a preview, too, finds him where he is
-        t = video.tokens(walkshot.near_him(him, size), 0.10)
-        assert t.shape[1:] == (size[1] // 32, size[0] // 32) and 0 < t.mean() < 0.3, t.shape
+def test_boots_stand_where_the_feet_are_locked():
+    from living import boots, walkshot
+
+    w = walkshot.Walker("cmu-82-08", 1.5, 24, start=9.0)
+    w.dress(sub=4)
+    note = w.feet()
+    for s in "lr":
+        V, tri, at = boots.shape(w.PIVOT, s)
+        assert tri.max() < len(V) and np.ptp(V[:, 2]) < 0.30 and np.ptp(V[:, 0]) < 0.16  # a boot, not a boat
+        x = np.stack([boots.stand(w, f, s, V) for f in w.frames])
+        assert x[..., 1].min() > -0.0045, "đế ủng lún dưới sàn"
+        heel, ball = note[s]
+        h = np.argmin(np.linalg.norm(V - [w.PIVOT[s + "-ankle"][0], 0, -0.045], axis=1))
+        gap = np.linalg.norm(x[:, h] - heel, axis=1)
+        assert gap.max() < 0.035 and np.ptp(gap) < 0.012, gap.round(3)  # the same spot of the sole all along
+        slide = [np.ptp(x[a:b, h][:, [0, 2]], 0).max() for a, b in measure.runs(measure.phases(heel, ball, 24)["flat"]) if b - a > 2]
+        assert slide and max(slide) < 0.006, slide
+
+
+def test_the_painter_may_not_lengthen_his_legs():
+    from living import walkshot
+
+    him = np.zeros((9, 704, 1280), np.uint8)
+    him[:, 100:640, 600:700] = 255
+    free = dict(cloth=1.0, foot=0.25, hall=0.12)
+    for w, h in ((1280, 704), (832, 480)):  # a preview is painted smaller than it is staged
+        shape = (3, h // 32, w // 32)
+        head = np.ones(shape, np.float32)
+        head[:, : round(shape[1] * 150 / 704), :] = 0.3
+        cap = walkshot.leash(him, [w, h], free, head)
+        assert cap.shape == shape
+        at = lambda x, y: cap[1, int(y / 704 * shape[1]), int(x / 1280 * shape[2])]
+        assert np.isclose(at(650, 400), 1.0) and np.isclose(at(650, 120), 0.3) and np.isclose(at(650, 625), 0.25)
+        assert np.isclose(at(650, 690), 0.12) and np.isclose(at(200, 400), 0.12), "dưới đế ủng và ngoài sảnh phải giữ nguyên"
+
+
+def test_hair_on_his_neck_is_not_seen_through():
+    from living import walkshot
+
+    g = np.zeros((1, 704, 1280, 9), np.uint8)
+    g[..., :3] = 20
+    g[0, 100:200, 600:660, 6] = 255  # his head
+    g[0, 100:140, 600:660, 8] = 255  # of it the headcloth
+    g[0, 150:170, 650:660, :3] = (150, 95, 60)  # an ear
+    y, a = next(walkshot.locks([(np.full((704, 1280, 3), 0.5, np.float32), np.zeros((704, 1280), np.float32))], g))
+    assert y[180, 630].max() < 0.1 and a[180, 630] > 0.95 and np.isclose(y[160, 656], 0.5).all() and np.isclose(y[300, 630], 0.5).all()
+
+
+def test_boots_are_leather_and_folds_are_cloth():
+    from living import walkshot
+
+    plan = np.zeros((1, 704, 1280, 9), np.uint8)
+    plan[0, 100:640, 500:760, 3] = 255
+    plan[0, ..., :3] = (20, 24, 44)
+    film = np.full((1, 704, 1280, 3), 40, np.uint8)
+    film[0, 600:630, 560:580] = 230  # a mirror on his boot
+    film[0, 300:500, 600:640] = 0  # a fold without any light
+    y = walkshot.tidy(film, plan, [[0.2, 0.45, 0.5, 0.82]])[0].astype(float)
+    assert y[610:620, 565:575].max() < 60 and 6 < y[380:420, 610:630].mean() < 40
+    assert (y[:80] == 40).all() and abs(y[350:450, 680:720] - 40).max() < 3  # the hall and well-lit cloth are left alone
 
 
 def test_nothing_old_is_ever_reused():
@@ -551,6 +697,16 @@ def test_what_the_painter_lets_slide_is_measured_in_pixels():
         q = measure.drift(np.stack(film), np.stack(guide), spot, on)[0]
         true = pull * (n - 1) / 2 * 512 / 720
         assert q["sure"] > 0.55 and abs(q["px"] - true) < 0.45, (pull, true, q)
+    # One bad picture at the very start is grain; the last third sliding away is a slip.
+    still = np.stack(guide)
+    pop, late = still.copy(), still.copy()
+    pop[0] = np.roll(still[0], 7, 1)
+    for i in range(n):
+        late[i] = np.roll(still[i], max(0, i - 2 * n // 3), 1)
+    assert measure.drift(pop, still, spot, on)[0]["px"] < 0.3
+    assert measure.drift(late, still, spot, on)[0]["px"] > 2.0
+    # A foot under the robe is not seen, so it is not measured, good or bad.
+    assert measure.drift(late, still, spot, on, hem=np.full(n, 620.0))[0]["px"] is None
     q = measure.drift(np.zeros((n, H, W, 3), np.uint8), np.zeros((n, H, W, 3), np.uint8), spot, on)[0]
     assert q["px"] is None  # a black picture proves nothing
 
@@ -684,6 +840,17 @@ def test_a_row_of_steps_late_or_missing_is_noticed():
         q = check.walk_heard(small(x), sr, down)
         assert q["sure"] > 5.5 and abs(q["frames30"] - 30 * late) < 1, (late, q)
     assert check.walk_heard(small(bed), sr, down)["sure"] < 5.5
+
+
+def test_the_toe_that_follows_is_not_taken_for_the_heel():
+    import check
+
+    sr, r = 16000, np.random.default_rng(0)
+    x = r.normal(0, 0.002, 2 * sr)
+    for t, much in ((0.8, 0.10), (0.92, 0.16)):  # heel, then the louder ball of the foot
+        k = np.exp(-np.arange(800) / 90) * np.sin(np.arange(800) * 0.25)
+        x[int(t * sr):int(t * sr) + 800] += much * k
+    assert abs(check.steps_heard(x, sr, [0.8])[0]["frames30"]) < 1
 
 
 def test_what_was_not_seen_is_not_called_good():
