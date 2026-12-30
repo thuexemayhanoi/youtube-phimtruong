@@ -1,5 +1,21 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude-v6",
+   "batch": "motion-v6-natural-body",
+   "ids": [
+    "V6-ENGINE",
+    "V6-S01",
+    "V6-S02",
+    "V6-S03",
+    "V6-S04",
+    "V6-T01",
+    "V6-T02",
+    "V6-T03"
+   ],
+   "at": 1798624829.925895
+  }
+ ],
  "log": [
   {
    "agent": "codex",
