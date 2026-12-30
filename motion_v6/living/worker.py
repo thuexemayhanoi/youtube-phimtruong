@@ -1,0 +1,92 @@
+"""One shot in its own process: python -m living.worker spec.json"""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+from scipy.ndimage import gaussian_filter1d
+
+from . import body, close as C, measure, play, walkshot
+from engine import act, qa, shot as S, worker as K
+from engine.act import FPS
+
+W, H = 1280, 720
+
+
+def guide(sp, nets):
+    """Steps 1 and 2: the acted, moving man in his hall, before anybody paints."""
+    from engine.air import Air
+
+    c, n = sp["cast_spec"], sp["frames"]
+    v = K._voice(sp)
+    speaks = v is not None and not sp.get("hears")
+    joy = act.Joy(sp["models"]) if speaks else None
+    a = act.perform(dict(mood=sp["mood"], beats=sp["beats"], facing=sp["facing"], mouth=c.get("mouth", 1.0), listen=None if speaks else v), n, v if speaks else None, joy, sp["seed"])
+    actor = S.Actor(nets, K._plate(c, sp["size"], sp["facing"]))
+    fr = S.Framing(actor, **sp["framing"])
+    p = c["plates"][sp["size"]]
+    rig = body.Rig(actor, sp["facing"], waist_at=p.get("waist", WAIST.get(p["file"])))
+    keys, lift, energy, clip = play.body_keys(sp)
+    loud = act.loudness(v["wav"], v["sr"], n, v["start"]) if speaks else None
+    said = (v["start"], v["start"] + len(v["wav"]) / v["sr"]) if speaks else None
+    track = body.chain(n, a["perf"], a["breath"], sp["mood"], sp["facing"], sp["seed"], said, gaussian_filter1d(loud, 2.2) if speaks else None, keys, clip, energy, lift)
+    hall, ang = K._set(sp), sp["set_spec"]["angles"][str(sp["facing"])]
+    x, y, z = ang["cam"]
+    near = sp["size"] == "close"
+    lens, blur = ang["focal"] * (1.32 if near else 1.0), 12 if near else 6
+    back = lambda i: hall.view((x - 0.12 * i / n * sp["facing"], y, z + (0.18 if near else 0.10) * i / n), ang["yaw"], lens * (1 + 0.012 * i / n), (W, H)).clip(0, 1)
+    air = Air(n, sp["seed"] + 7)
+    look = dict(blur=blur, seed=sp["seed"], smoke=0.16, front=K._shoulder(sp, n))
+    out = dict(im=[], al=[], hd=[], bg=[], mv=[])
+    for im, al, hd, bg, mv in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look):
+        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg)):
+            out[k].append((q.clip(0, 1) * 255 + 0.5).astype(np.uint8))
+        out["mv"].append(mv)
+    return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks)
+
+
+WAIST = {"hung-dao-medium": 533, "lao-than-medium": 500}  # row of the sash on the still
+
+
+def close(sp, out):
+    from engine import face
+
+    t0 = time.time()
+    nets = face.Networks(sp["models"])
+    g, k = guide(sp, nets)
+    n, q = sp["frames"], sp["painter"]
+    t_guide = time.time() - t0
+    t0 = time.time()
+    cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"])
+    kept = Path(out).parents[1] / "paint" / f"{C.key(g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
+    K._free()
+    film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True))
+    t_paint = time.time() - t0
+    t0 = time.time()
+    w = K.Out(out)
+    for i, im in enumerate(C.unite(film, g, k)):
+        w.add(S.grade(im, sp["start"] + i))
+    film = w.done()
+    actor, fr = k["actor"], k["fr"]
+    ex, ey = actor.eyes * fr.s + fr.o
+    fh = actor.face_h * fr.s
+    robe = (g["al"].astype(np.float32) / 255) * (1 - g["hd"].astype(np.float32) / 255)
+    m = dict(picture=qa.picture(film), face=qa.face(nets, film, (ex, ey + 0.15 * fh, 0.85 * fh), actor.p, sp["models"], k["loud"], 1 if k["speaks"] else 2)[0],
+             acting=k["act"]["log"], joints_near_limit=k["track"][2], cloth=measure.cloth_life(film, robe), stuck=measure.stuck(film),
+             device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), finish_s=round(time.time() - t0, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
+    return m
+
+
+if __name__ == "__main__":
+    spec = json.loads(Path(sys.argv[1]).read_text())
+    out = Path(spec["out"])
+    m = dict(close=close, walk=walkshot.walking)[spec["kind"]](spec, out)
+    m["faults"] = qa.verdict(spec["kind"], m)
+    import resource
+
+    m["peak_ram_gb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
+    out.with_suffix(".json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
+    print(json.dumps(m["faults"], ensure_ascii=False))

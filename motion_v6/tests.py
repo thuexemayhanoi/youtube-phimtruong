@@ -1,0 +1,297 @@
+"""Kiểm tra V6, không cần tải mô hình: python3 motion_v6/tests.py
+
+Mỗi bộ phát hiện lỗi được thử hai chiều: để yên thì im, cố ý đưa lỗi vào thì phải kêu."""
+
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import cv2
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from living import body, measure, play  # noqa: E402
+from engine import act, plan  # noqa: E402  (V5)
+
+CAST = json.loads((HERE.parent / "motion_v5" / "cast" / "cast.json").read_text())
+SETS = json.loads((HERE.parent / "motion_v5" / "sets" / "sets.json").read_text())
+N = 72
+
+
+def bow(n=N):
+    s = n / 24
+    return act.ease([(0, 1.5), (0.09 * s, 1.5), (0.42 * s, 20), (0.60 * s, 20.5), (0.88 * s, -1.0), (s, -1.5)], n)
+
+
+def play_bow(pitch=None, seed=3, **k):
+    p = bow() if pitch is None else pitch
+    n = len(p)
+    return body.chain(n, dict(pitch=p, yaw=0 * p, roll=0 * p), act.breath(n, (), 1), None, k.pop("facing", 1), seed, **k)
+
+
+def man(w=640, h=720, fh=80):
+    """An outline to hang the rig on: head, neck, shoulders, sleeves."""
+    a = np.zeros((h, w), np.float32)
+    cv2.ellipse(a, (330, 130), (52, 70), 0, 0, 360, 1, -1)
+    cv2.rectangle(a, (295, 180), (355, 230), 1, -1)
+    cv2.fillPoly(a, [np.int32([[300, 220], [350, 220], [430, 260], [500, 640], [520, 719], [130, 719], [150, 640], [215, 260]])], 1)
+    return NS(h=h, w=w, a=a, face_h=float(fh), chin_y=190.0, p=NS(pts=np.array([[340.0, 110.0], [345.0, 190.0]])))
+
+
+# ------------------------------------------------------------------- the joints
+def test_joint_axes_turn_the_way_their_names_say():
+    z = {k: np.zeros((4, 3)) for k in body.BONES}
+    P = body.pivots()
+    j = {k: v.copy() for k, v in z.items()}
+    j["waist"][:, 0] = 10  # bow
+    assert body.forward(j, np.zeros((4, 3)))["skull"][1][0, 2] > P["skull"][2] + 0.05  # head goes forward
+    j = {k: v.copy() for k, v in z.items()}
+    j["l_clav"][:, 2], j["r_clav"][:, 2] = 10, -10  # both shoulders up
+    f = body.forward(j, np.zeros((4, 3)))
+    assert all(f[s + "_arm"][1][0, 1] > P[s + "_arm"][1] + 0.01 for s in "lr")
+    j = {k: v.copy() for k, v in z.items()}
+    j["chest"][:, 1] = 10  # turn to his left
+    f = body.forward(j, np.zeros((4, 3)))
+    assert f["l_arm"][1][0, 2] < P["l_arm"][2] and f["r_arm"][1][0, 2] > P["r_arm"][2]
+
+
+def test_bones_keep_their_length_and_joints_their_limits():
+    for seed in range(4):
+        j, sway, _ = play_bow(seed=seed, energy=1.4, keys={"chest.bow": [(0, 0), (1, 60), (3, 0)], "l_clav.up": [(0, 0), (1, 70), (3, 0)]})
+        assert measure.lengths(body.forward(j, sway)) < 0.001
+        for k in body.BONES:
+            assert (np.abs(j[k]) <= np.array(body.LIMIT[k]) + 1e-6).all(), k
+
+
+def test_a_bow_travels_down_the_back_and_settles():
+    a, sa, _ = play_bow(clip="100s-dung-tho")
+    b, sb, _ = play_bow(0 * bow())
+    d = {k: (a[k] - b[k])[:, 0] for k in ("neck", "chest", "ribs", "waist")}
+    when = [np.argmax(np.abs(d[k][:44]) > 0.5 * np.abs(d[k][:44]).max()) for k in ("neck", "chest", "ribs", "waist")]
+    assert when == sorted(when) and when[-1] - when[0] >= 3, when
+    assert all(np.abs(v[-3:]).max() < 0.45 * np.abs(v).max() for v in d.values())
+    sp = np.abs(np.diff(d["chest"])) * 24
+    assert sp[-4:].max() < 0.55 * sp.max()  # he slows down, he does not stop dead
+
+
+def test_the_shoulders_are_not_mirrors():
+    apart = []
+    for seed in range(8):
+        j, _, _ = play_bow(0 * bow(), seed=seed)
+        l, r = j["l_clav"][:, 2], -j["r_clav"][:, 2]
+        apart.append(np.ptp(l - r) / max(np.ptp(l), np.ptp(r)))
+    assert np.median(apart) > 0.42 and min(apart) > 0.15, np.round(apart, 2)  # 0.42 is the least that recorded people show
+
+
+def test_he_never_repeats_himself():
+    j, sway, _ = play_bow(np.zeros(24 * 12))
+    x = j["chest"][:, 0] - j["chest"][:, 0].mean()
+    c = np.correlate(x, x, "full")[len(x) - 1:] / (x @ x)
+    assert c[24:].max() < 0.72  # a loop or a sine would come back near 1
+    assert np.abs(np.diff(x, 2)).max() < 0.35  # nor does he tremble
+
+
+def test_the_still_stays_whole_where_nothing_moves():
+    r = body.Rig(man(), 1)
+    z = {k: np.zeros((3, 3)) for k in body.BONES}
+    d = r.moves(body.forward(z, np.zeros((3, 3))), np.zeros(3))
+    assert np.abs(d).max() < 1e-3
+    assert all(np.isfinite(v).all() for v in r.w.values()) and abs(sum(r.w.values()) - 1).max() < 1e-5
+
+
+def test_the_way_back_undoes_the_way_there():
+    r = body.Rig(man(), 1)
+    j, sway, _ = play_bow()
+    d = r.moves(body.forward(j, sway), act.breath(N, (), 1))[30]
+    x, y = np.meshgrid(np.arange(150, 500, 25, np.float32), np.arange(80, 700, 25, np.float32))
+    at = lambda u, v: cv2.remap(d, u / r.GRID, v / r.GRID, cv2.INTER_LINEAR)
+    s = at(x, y)
+    u, v = r.back(d, x + s[..., 0], y + s[..., 1])
+    assert np.percentile(np.hypot(u - x, v - y), 95) < 1.0
+    assert np.abs(d).max() > 8  # and it was a real movement
+
+
+def test_the_two_sides_of_the_set_are_alike():
+    a, sa, _ = play_bow(0 * bow() + 5, facing=1)
+    b, sb, _ = play_bow(0 * bow() + 5, facing=-1)
+    for k in ("chest", "neck"):
+        assert np.allclose(a[k][:, 0], b[k][:, 0], atol=0.6)
+
+
+# -------------------------------------------------------------------- secondary
+def test_sleeves_lag_and_the_collar_does_not():
+    r = body.Rig(man(), 1)
+    j, sway, _ = play_bow()
+    f = body.forward(j, sway)
+    d = np.zeros((N, r.gh, r.gw, 2), np.float32)
+    d[:, :, :, 0] = act.ease([(0, 0), (0.5, 0), (1.0, 30), (3, 30)], N)[:, None, None]
+    c = r._cloth(d, 1.5, 0.42)
+    free = np.unravel_index(np.argmax(r.loose), r.loose.shape)
+    held = int((190 + 0.24 * 80) / r.GRID), int(325 / r.GRID)
+    late = lambda q: np.argmax(q > 15)
+    assert late(c[(slice(None), *free, 0)]) >= late(d[(slice(None), *free, 0)]) + 2
+    assert abs(late(c[(slice(None), *held, 0)]) - late(d[(slice(None), *held, 0)])) <= 1
+    assert c[(slice(None), *free, 0)].max() > 30.5  # swings past, then settles
+    assert abs(c[(slice(-3, None), *free, 0)].mean() - 30) < 2
+
+
+# ----------------------------------------------------------------- plan and time
+def test_v5_plan_is_untouched_and_every_shot_has_a_body():
+    LEN = lambda text, who, mood: 0.28 * len(text.split())
+    a = plan.direct(plan.read(HERE.parent / "motion_v5" / "scripts" / "hung-dao-15s.json"), CAST, SETS, LEN)
+    before = json.dumps(a, sort_keys=True)
+    done = [play.body_keys(s) for s in a if s["kind"] == "close"]
+    assert json.dumps(a, sort_keys=True) == before
+    assert len({json.dumps(k, sort_keys=True) for k, *_ in done}) == len(done)  # no one performance for every scene
+    for (k, *_), s in zip(done, a):
+        for v in k.values():
+            assert [q[0] for q in v] == sorted(q[0] for q in v) and v[-1][0] <= s["seconds"] + 1e-6, (s["id"], v)
+
+
+def test_the_face_keeps_its_limits():
+    LEN = lambda text, who, mood: 0.28 * len(text.split())
+    for path in [HERE.parent / "motion_v5" / "scripts" / "hung-dao-15s.json", *sorted((HERE / "scripts").glob("*.json"))]:
+        for s in plan.direct(plan.read(path), CAST, SETS, LEN):
+            if s["kind"] == "close":
+                p = act.perform(dict(mood=s["mood"], beats=s["beats"], facing=s["facing"]), s["frames"], None, None, s["seed"])["perf"]
+                yaw = p["yaw"] * s["facing"]
+                assert yaw.max() <= 6.8 and yaw.min() >= -18.8, (path.name, s["id"], yaw.min(), yaw.max())
+
+
+# --------------------------------------------------------------------- the feet
+def steps(n=96, fps=24, wrong=0.0):
+    """A made-up foot: stands, rolls over the toe, swings, lands on the heel."""
+    t = np.arange(n) / fps
+    x, y, h, ty, tx = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+    p = (t / 1.1) % 1
+    k = np.floor(t / 1.1)
+    s = np.clip((p - 0.62) / 0.38, 0, 1)
+    go = s * s * (3 - 2 * s)
+    tx = 1.3 * (k + go) + wrong * np.clip(p / 0.55, 0, 1) * (p < 0.62)
+    ty = 0.09 * np.sin(np.pi * s) ** 2
+    up = np.clip((p - 0.42) / 0.20, 0, 1) * (p < 0.62) + (p >= 0.62) * np.clip(1 - (p - 0.62) / 0.30, 0, 1)
+    h = 0.14 * np.sin(np.radians(50) * up) + ty
+    heel = np.stack([0 * t, h, tx - 0.18 * np.cos(np.radians(50) * up)], 1)
+    return heel, np.stack([0 * t, ty, tx], 1), p
+
+
+def test_contact_goes_from_heel_to_toe():
+    heel, toe, p = steps()
+    c = measure.phases(heel, toe, 24)
+    lift = [b for a, b in measure.runs(c["heel"])]
+    off = [b for a, b in measure.runs(c["toe"])]
+    assert all(any(0 < o - l < 9 for o in off) for l in lift[:-1])  # the heel leaves first
+    assert 0.4 < c["any"].mean() < 0.8
+
+
+def test_a_sliding_boot_is_caught():
+    for wrong, bad in ((0.0, False), (0.06, True)):
+        heel, toe, _ = steps(wrong=wrong)
+        c = measure.phases(heel, toe, 24)
+        w = max(q[2] for q in measure.slip(toe[:, [0, 2]], c["toe"]))
+        assert (w > 0.012) == bad, (wrong, w)
+
+
+def picture_walk(slide, n=20, pan=3.0):
+    """A dark boot on a patterned floor under a moving camera."""
+    r = np.random.default_rng(1)
+    floor = cv2.GaussianBlur(r.integers(0, 255, (360, 900), np.uint8), (0, 0), 2.0)
+    floor = cv2.normalize(floor, None, 70, 190, cv2.NORM_MINMAX)
+    boot = cv2.GaussianBlur(r.integers(0, 255, (40, 50), np.uint8), (0, 0), 1.6)
+    boot = cv2.normalize(boot, None, 5, 90, cv2.NORM_MINMAX)
+    film, spots = [], []
+    for i in range(n):
+        f = floor.copy()
+        x = 300 + slide * i
+        X = np.float32([[1, 0, x], [0, 1, 220]])
+        q = cv2.warpAffine(boot, X, (900, 360), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        m = cv2.warpAffine(np.full_like(boot, 255), X, (900, 360))
+        f = np.where(m > 127, q, f)
+        view = cv2.warpAffine(f, np.float32([[1, 0, -pan * i], [0, 1, 0]]), (640, 360), flags=cv2.INTER_LINEAR)
+        film.append(np.repeat(view[..., None], 3, 2)), spots.append((325 - pan * i, 240))
+    return np.stack(film), np.array(spots, float), lambda i, j, p: (p[0] - pan * (j - i), p[1])
+
+
+def test_slip_is_seen_in_the_picture_with_the_camera_moving():
+    on = np.r_[False, np.ones(18, bool), False]
+    good = measure.tracked_slip(*picture_walk(0.0), on)[0]
+    bad = measure.tracked_slip(*picture_walk(0.5), on)[0]
+    assert good["px"] < 1.0 and good["sure"] > 0.8 and bad["px"] > 4.0
+    dark = np.zeros((20, 360, 640, 3), np.uint8)
+    assert measure.tracked_slip(dark, np.full((20, 2), 200.0), lambda i, j, p: p, on)[0]["px"] is None  # not visible is not "no slip"
+
+
+def test_footsteps_out_of_time_are_caught():
+    down = [0.5, 1.05, 1.62]
+    assert max(map(abs, measure.footfalls([0.52, 1.04, 1.63], down))) <= 1
+    assert max(map(abs, measure.footfalls([0.62, 1.04, 1.63], down))) > 2
+
+
+# -------------------------------------------------------------- lips, cloth, sash
+def test_a_lip_that_pops_is_caught_and_a_consonant_is_not():
+    ev = [[0.0, "_"], [0.1, "m"], [0.2, "a"], [0.42, "b"], [0.50, "a"], [0.8, "m"], [0.9, "_"]]
+    m = act.mouth(ev, 48, 0.3, 1.4)
+    lip = m["open"] * (1 - m["closed"])
+    assert measure.jerks(lip) == []
+    x = lip.copy()
+    x[20] += 0.35
+    assert 20 in measure.jerks(x)
+
+
+def robe_film(fold, n=40):
+    yy, xx = np.mgrid[0:360, 0:640].astype(np.float32)
+    r = np.random.default_rng(2)
+    weave = cv2.GaussianBlur(r.normal(0, 1, (360, 760)).astype(np.float32), (0, 0), 1.5)
+    out = []
+    for i in range(n):
+        s = 1.2 * i
+        a = 90 + 22 * np.sin((xx - s) / 13 + (fold * 0.10 * i) * np.sin((yy + 40) / 60)) + 14 * np.sin((xx - s) / 31 + fold * 0.05 * i)
+        k = int(s)
+        a = a + 14 * weave[:, 100 - k:740 - k]
+        out.append(np.repeat(a.clip(0, 255).astype(np.uint8)[..., None], 3, 2))
+    return np.stack(out)
+
+
+def test_a_robe_that_only_slides_is_caught():
+    m = np.zeros((40, 360, 640), np.float32)
+    m[:, 40:320, 120:520] = 1
+    dead, alive = (measure.cloth_life(robe_film(f), m)["folds"] for f in (0.0, 1.0))
+    assert alive > 2 * dead, (dead, alive)
+
+
+def test_a_flashing_sash_is_caught():
+    f = np.full((40, 90, 160, 3), 12, np.uint8)
+    f[:, 40:50, 40:120] = (60, 10, 8)
+    m = np.zeros((40, 90, 160), np.float32)
+    m[:, 40:50, 40:120] = 1
+    assert measure.flashes(f, m) == []
+    f[20:22, 40:50, 40:120] = (110, 18, 14)
+    assert measure.flashes(f, m) == [20, 21]
+
+
+def test_a_frozen_picture_is_caught_and_stillness_is_not():
+    r = np.random.default_rng(0)
+    base = np.full((20, 180, 320, 3), 90, np.uint8)
+    film = np.clip(base + r.normal(0, 3, base.shape), 0, 255).astype(np.uint8)
+    assert measure.stuck(film) == []
+    film[10] = film[9]
+    assert measure.stuck(film) == [10]
+
+
+def main():
+    bad = 0
+    for k, f in list(globals().items()):
+        if k.startswith("test_"):
+            try:
+                f()
+                print("đạt ", k)
+            except Exception as e:  # noqa: BLE001
+                bad += 1
+                print("LỖI ", k, type(e).__name__, e)
+    return bad > 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
