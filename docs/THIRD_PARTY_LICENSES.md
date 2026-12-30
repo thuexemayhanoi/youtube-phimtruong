@@ -65,7 +65,7 @@ Các mục trên nói không nhập mã ngoài; điều đó vẫn đúng với 
 
 Hai script trên đã đọc hết mã: không gọi mạng, chỉ gọi ffmpeg/ffprobe. Quyết định cho từng file trong 312 SKILL.md: [`qa/SOURCE_SKILL_AUDIT.csv`](../qa/SOURCE_SKILL_AUDIT.csv). File bị loại được xét theo tên và mô tả, không đọc hết nội dung.
 
-Cài ngoài, không commit: NumPy, SciPy (BSD), OpenCV (Apache-2.0), Pillow (HPND), ONNX Runtime (MIT), FFmpeg (GPL khi có libx264), Depth Anything V2 **Small** ONNX (Apache-2.0, SHA-256 `fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d`), VieNeu-TTS v3 Turbo (Apache-2.0). Bản Depth Anything V2 Large phi thương mại, không dùng.
+Cài ngoài, không commit: NumPy, SciPy (BSD), OpenCV (Apache-2.0), Pillow (HPND), ONNX Runtime (MIT), FFmpeg (GPL khi có libx264), Depth Anything V2 **Small** ONNX (Apache-2.0, SHA-256 `fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d`), VieNeu-TTS v3 Turbo (Apache-2.0), VieNeu-TTS-Rust v0.2.8 (Apache-2.0; hướng cảm xúc từ ViSEC, CC-BY-4.0). Bản Depth Anything V2 Large phi thương mại, không dùng.
 
 Đối chiếu lại 28/12/2026: 10/10 nguồn vẫn ở đúng commit đã ghim, không có gì mới để nhập.
 

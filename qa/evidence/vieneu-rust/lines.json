@@ -1,0 +1,128 @@
+[
+ {
+  "id": "SC01-B01-L01",
+  "text": "Thuở đất Văn Lang còn tựa lưng vào núi và mở cửa ra sông, mỗi mùa nước đến đều mang theo cả lúa tốt lẫn nỗi lo.",
+  "voice": "Ngọc Linh",
+  "role": "Dẫn chuyện",
+  "emotion": "neutral",
+  "slot": 9.46,
+  "strength": 0.7
+ },
+ {
+  "id": "SC25-B05-L02",
+  "text": "Ta cũng còn đất dưới chân. Nếu chúng ta cứ thế này, người ở giữa sẽ không còn gì!",
+  "voice": "Thiện Minh",
+  "role": "Sơn Tinh",
+  "emotion": "gian",
+  "slot": 6.67,
+  "strength": 0.7
+ },
+ {
+  "id": "SC25-B02-L01",
+  "text": "Ngươi đưa đất lên bao nhiêu, ta sẽ đưa nước lên bấy nhiêu!",
+  "voice": "Minh Đức",
+  "role": "Thủy Tinh",
+  "emotion": "gian",
+  "slot": 4.54,
+  "strength": 0.7
+ },
+ {
+  "id": "SC26-B06-L01",
+  "text": "Ta… tưởng đã mất ngươi.",
+  "voice": "Minh Đức",
+  "role": "Thủy Tinh",
+  "emotion": "buon",
+  "slot": 1.75,
+  "strength": 0.7
+ },
+ {
+  "id": "SC11-B03-L01",
+  "text": "Con sợ người bị bỏ lại bắt cả vùng đất này chịu chung nỗi đau.",
+  "voice": "Ngọc Huyền",
+  "role": "Mỵ Nương",
+  "emotion": "buon",
+  "slot": 5.25,
+  "strength": 0.7
+ },
+ {
+  "id": "SC11-B02-L01",
+  "text": "Ngày trẻ, ta từng nhìn nước cuốn cả làng. Ta chỉ mong con có mái nhà trên cao.",
+  "voice": "Thiền Tâm Đức",
+  "role": "Vua Hùng",
+  "emotion": "buon",
+  "slot": 6.29,
+  "strength": 0.7
+ },
+ {
+  "id": "SC11-B04-L01",
+  "text": "Bệ hạ, lễ vật và nơi đón khách đã sắp xếp xong.",
+  "voice": "Quốc Tuấn",
+  "role": "Lễ quan",
+  "emotion": "neutral",
+  "slot": 4.21,
+  "strength": 0.7
+ },
+ {
+  "id": "SC22-B03-L01",
+  "text": "Thóc và đuốc mang qua cửa bên núi, bệ hạ!",
+  "voice": "Đức Trí",
+  "role": "Sứ giả",
+  "emotion": "gap_gap",
+  "slot": 3.5,
+  "strength": 0.7
+ },
+ {
+  "id": "SC21-B02-L02",
+  "text": "Bờ đang đứng! Nước đã đổi hướng!",
+  "voice": "Hải Đăng",
+  "role": "Tùy tướng Sơn Tinh",
+  "emotion": "gap_gap",
+  "slot": 2.46,
+  "strength": 0.7
+ },
+ {
+  "id": "SC23-B01-L02",
+  "text": "Chủ nhân, tôi đã thấy nhà sàn chìm gần hết. Người đang gọi trên thuyền!",
+  "voice": "Xuân Vĩnh",
+  "role": "Tùy tướng Thủy Tinh",
+  "emotion": "gap_gap",
+  "slot": 5.25,
+  "strength": 0.7
+ },
+ {
+  "id": "SC09-B02-L01",
+  "text": "Nước lên rồi! Chỗ đất ấy mấy hôm nay nứt cả tay.",
+  "voice": "Phạm Tuyên",
+  "role": "Dân làng nam",
+  "emotion": "gap_gap",
+  "slot": 4.21,
+  "strength": 0.7
+ },
+ {
+  "id": "SC20-B03-L01",
+  "text": "Công chúa! Đường đứt mất rồi!",
+  "voice": "Mai Anh",
+  "role": "Dân làng nữ",
+  "emotion": "gap_gap",
+  "slot": 2.08,
+  "strength": 0.7
+ },
+ {
+  "id": "SC19-B02-L01",
+  "text": "Nước lên! Bỏ đồ dưới bến, người ở nhà thấp đi ngay! Gọi nhà bên cạnh!",
+  "voice": "Adam",
+  "role": "Lính hộ vệ",
+  "emotion": "gap_gap",
+  "slot": 5.58,
+  "strength": 0.7
+ },
+ {
+  "id": "SC23-B01-L01",
+  "text": "Chưa đủ. Thành trên núi vẫn còn cao. Nước hãy dâng đến tận chân thành!",
+  "voice": "Minh Đức",
+  "role": "Thủy Tinh",
+  "emotion": "gian",
+  "slot": 5.29,
+  "strength": 0.7
+ }
+]

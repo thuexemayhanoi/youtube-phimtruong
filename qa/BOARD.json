@@ -1,14 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "claude",
-   "batch": "vieneu-tts-rust",
-   "ids": [
-    "VIENEU-TTS-RUST"
-   ],
-   "at": 1798649465.4766228
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -131,6 +122,15 @@
    ],
    "note": "UK đủ 1.800 ID/2.660 file; thay 13 AU của CN. Đã xác minh từ bản clone mới.",
    "done": "2026-12-29 20:02"
+  },
+  {
+   "agent": "claude",
+   "batch": "vieneu-tts-rust",
+   "ids": [
+    "VIENEU-TTS-RUST"
+   ],
+   "note": "VieNeu-TTS-Rust 0.2.8: script cài + đọc thoại, thử 14 câu STTT. Kỹ thuật đạt, HOLD chờ người nghe. Nhánh claude/vieneu-tts-rust, xem docs/VIENEU_TTS_RUST.md",
+   "done": "2026-12-31 00:02"
   }
  ]
 }

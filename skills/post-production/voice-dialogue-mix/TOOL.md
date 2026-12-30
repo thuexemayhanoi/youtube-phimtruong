@@ -51,3 +51,24 @@ python3 skills/post-production/voice-dialogue-mix/scripts/mix_master.py mix.json
 **Đầu ra:** WAV, LUFS, true peak.
 
 **Nguồn:** mốc loudness từ export-checklist (MIT), mã tự viết.
+
+## `vieneu_rust.py`
+
+Đọc lời thoại tiếng Việt trên CPU, có cảm xúc giận và gấp gáp. **HOLD:** kỹ thuật đạt, chưa có người nghe duyệt. Dùng khi câu thoại cần cảm xúc mà bộ giọng cũ đọc phẳng.
+
+**Đầu vào:** `lines.json` gồm `id`, `text`, `voice`; tùy chọn `emotion`, `strength`, `slot`.
+
+1. `setup` một lần mỗi máy.
+2. `lines` để tạo WAV từng câu.
+3. Chạy `voice_check.py` với `--slot`, rồi nghe từng câu.
+
+Luật: `strength` tối đa 1, nên bắt đầu ở 0,7. Không dùng 8 giọng chưa rõ nguồn. Không đổi engine giữa phim cho cùng một nhân vật.
+
+```bash
+python3 skills/post-production/voice-dialogue-mix/scripts/vieneu_rust.py setup
+python3 skills/post-production/voice-dialogue-mix/scripts/vieneu_rust.py lines lines.json --out thoai/
+```
+
+**Đầu ra:** `<id>.wav` 48 kHz, `report.json`. Số đo và luật đầy đủ: [`docs/VIENEU_TTS_RUST.md`](../../../docs/VIENEU_TTS_RUST.md).
+
+**Nguồn:** VieNeu-TTS-Rust v0.2.8 (Apache-2.0), cài ngoài; script tự viết.

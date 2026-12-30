@@ -1,0 +1,582 @@
+{
+ "ngay": "2026-12-31",
+ "may": "2 vCPU x86_64 AVX-512, 8 GB RAM, không GPU",
+ "engine": "VieNeu-TTS-Rust 0.2.8",
+ "seed": 2026,
+ "asr": "whisper large-v3-turbo int8",
+ "cer_%": {
+  "moi_base": 1.14,
+  "moi_base_cam_xuc_0.7": 0.89,
+  "moi_q8": 0.89,
+  "cu_int8": 1.27,
+  "cu_fp32": 1.4
+ },
+ "rtf": {
+  "moi_base": 0.84,
+  "moi_base_cam_xuc_0.7": 0.77,
+  "moi_q8": 0.53
+ },
+ "ca_luot_14_cau_giay": {
+  "moi_base": 42.4,
+  "moi_q8": 26.5,
+  "cu_int8": 34.2,
+  "cu_fp32": 52.6
+ },
+ "ram_dinh_mb": {
+  "moi_base": 721,
+  "moi_q8": 514,
+  "cu_int8": 860,
+  "cu_fp32": 1444
+ },
+ "voice_check_dat": "14/14 ở cả ba bản mới",
+ "nguoi_nghe": "CHƯA",
+ "giai_thich": "f0_st: lệch cao độ (nửa cung) so với bản mới đọc thường; sim: độ giống giọng so với bản mới đọc thường",
+ "cau": [
+  {
+   "id": "SC01-B01-L01",
+   "voice": "Ngọc Linh",
+   "emotion": "neutral",
+   "slot": 9.46,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 7.2,
+    "dur": 6.43,
+    "rms": -18.3,
+    "peak": -5.4,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 0.0,
+    "range_st": 7.2,
+    "dur": 6.43,
+    "rms": -18.3,
+    "peak": -5.4,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.0,
+    "range_st": 7.2,
+    "dur": 6.43,
+    "rms": -18.3,
+    "peak": -5.4,
+    "sim": 1.0
+   },
+   "cu_fp32": {
+    "f0_st": -0.78,
+    "range_st": 6.7,
+    "dur": 6.09,
+    "rms": -18.5,
+    "peak": -5.6,
+    "sim": 0.914
+   },
+   "asr_cam_xuc": "Cửa đất văn lang còn tựa lưng vào núi và mở cửa ra sông, mỗi mùa nước đến đều mang theo cả lúa tốt lẫn nỗi lo."
+  },
+  {
+   "id": "SC25-B05-L02",
+   "voice": "Thiện Minh",
+   "emotion": "gian",
+   "slot": 6.67,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 11.6,
+    "dur": 4.49,
+    "rms": -19.5,
+    "peak": -1.4,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 2.92,
+    "range_st": 13.1,
+    "dur": 4.1,
+    "rms": -19.3,
+    "peak": -3.7,
+    "sim": 0.864
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 4.43,
+    "range_st": 15.0,
+    "dur": 4.21,
+    "rms": -19.5,
+    "peak": -3.1,
+    "sim": 0.796
+   },
+   "cu_fp32": {
+    "f0_st": 0.3,
+    "range_st": 11.6,
+    "dur": 4.15,
+    "rms": -19.0,
+    "peak": -2.6,
+    "sim": 0.916
+   },
+   "asr_cam_xuc": "Ta cũng còn đất dưới chân.  Nếu chúng ta cứ thế này, người ở giữa sẽ không còn gì."
+  },
+  {
+   "id": "SC25-B02-L01",
+   "voice": "Minh Đức",
+   "emotion": "gian",
+   "slot": 4.54,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 7.6,
+    "dur": 3.38,
+    "rms": -18.5,
+    "peak": -5.2,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 2.37,
+    "range_st": 7.6,
+    "dur": 3.23,
+    "rms": -19.1,
+    "peak": -7.4,
+    "sim": 0.894
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 3.88,
+    "range_st": 7.0,
+    "dur": 3.15,
+    "rms": -18.8,
+    "peak": -6.0,
+    "sim": 0.85
+   },
+   "cu_fp32": {
+    "f0_st": -0.14,
+    "range_st": 8.8,
+    "dur": 3.33,
+    "rms": -18.9,
+    "peak": -6.3,
+    "sim": 0.901
+   },
+   "asr_cam_xuc": "Người đưa đất lên bao nhiêu, ta sẽ đưa nước lên bấy nhiêu."
+  },
+  {
+   "id": "SC26-B06-L01",
+   "voice": "Minh Đức",
+   "emotion": "buon",
+   "slot": 1.75,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 13.5,
+    "dur": 1.37,
+    "rms": -19.1,
+    "peak": -4.4,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": -3.5,
+    "range_st": 13.3,
+    "dur": 1.6,
+    "rms": -19.6,
+    "peak": -6.0,
+    "sim": 0.825
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": -2.4,
+    "range_st": 15.1,
+    "dur": 1.54,
+    "rms": -19.1,
+    "peak": -4.4,
+    "sim": 0.762
+   },
+   "cu_fp32": {
+    "f0_st": -0.13,
+    "range_st": 9.4,
+    "dur": 1.34,
+    "rms": -19.0,
+    "peak": -6.0,
+    "sim": 0.821
+   },
+   "asr_cam_xuc": "Ta tưởng đã mất người."
+  },
+  {
+   "id": "SC11-B03-L01",
+   "voice": "Ngọc Huyền",
+   "emotion": "buon",
+   "slot": 5.25,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 7.3,
+    "dur": 2.83,
+    "rms": -19.4,
+    "peak": -5.2,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": -0.35,
+    "range_st": 7.4,
+    "dur": 3.04,
+    "rms": -19.6,
+    "peak": -4.4,
+    "sim": 0.842
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.7,
+    "range_st": 8.5,
+    "dur": 3.22,
+    "rms": -19.3,
+    "peak": -2.9,
+    "sim": 0.841
+   },
+   "cu_fp32": {
+    "f0_st": 1.25,
+    "range_st": 8.3,
+    "dur": 3.09,
+    "rms": -18.7,
+    "peak": -4.0,
+    "sim": 0.886
+   },
+   "asr_cam_xuc": "Con sợ người bị bỏ lại bắt cả vùng đất này chịu chung nỗi đau"
+  },
+  {
+   "id": "SC11-B02-L01",
+   "voice": "Thiền Tâm Đức",
+   "emotion": "buon",
+   "slot": 6.29,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 10.7,
+    "dur": 5.63,
+    "rms": -18.8,
+    "peak": -1.2,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": -0.21,
+    "range_st": 11.1,
+    "dur": 5.6,
+    "rms": -19.4,
+    "peak": -1.1,
+    "sim": 0.921
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.18,
+    "range_st": 10.3,
+    "dur": 5.61,
+    "rms": -19.5,
+    "peak": -1.6,
+    "sim": 0.896
+   },
+   "cu_fp32": {
+    "f0_st": -0.03,
+    "range_st": 11.9,
+    "dur": 5.58,
+    "rms": -18.7,
+    "peak": -2.2,
+    "sim": 0.923
+   },
+   "asr_cam_xuc": "Ngày trẻ, ta từng nhìn nước cuốn cả làng, ta chỉ mong con có mái nhà trên cao."
+  },
+  {
+   "id": "SC11-B04-L01",
+   "voice": "Quốc Tuấn",
+   "emotion": "neutral",
+   "slot": 4.21,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 10.9,
+    "dur": 2.59,
+    "rms": -19.9,
+    "peak": -4.6,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 0.0,
+    "range_st": 10.9,
+    "dur": 2.59,
+    "rms": -19.9,
+    "peak": -4.6,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.0,
+    "range_st": 10.9,
+    "dur": 2.59,
+    "rms": -19.9,
+    "peak": -4.6,
+    "sim": 1.0
+   },
+   "cu_fp32": {
+    "f0_st": 0.15,
+    "range_st": 11.1,
+    "dur": 2.63,
+    "rms": -18.9,
+    "peak": -3.9,
+    "sim": 0.912
+   },
+   "asr_cam_xuc": "Bề hạ lễ vật và nơi đón khách đã sắp xếp xong."
+  },
+  {
+   "id": "SC22-B03-L01",
+   "voice": "Đức Trí",
+   "emotion": "gap_gap",
+   "slot": 3.5,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 10.2,
+    "dur": 3.17,
+    "rms": -20.9,
+    "peak": -4.2,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 0.48,
+    "range_st": 7.3,
+    "dur": 2.97,
+    "rms": -20.4,
+    "peak": -4.2,
+    "sim": 0.859
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.98,
+    "range_st": 13.5,
+    "dur": 2.99,
+    "rms": -20.7,
+    "peak": -5.2,
+    "sim": 0.874
+   },
+   "cu_fp32": {
+    "f0_st": 0.71,
+    "range_st": 12.5,
+    "dur": 3.26,
+    "rms": -19.8,
+    "peak": -3.5,
+    "sim": 0.863
+   },
+   "asr_cam_xuc": "Thóc và đuốc mang qua cửa bên núi, bệ hạ."
+  },
+  {
+   "id": "SC21-B02-L02",
+   "voice": "Hải Đăng",
+   "emotion": "gap_gap",
+   "slot": 2.46,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 8.1,
+    "dur": 1.48,
+    "rms": -20.3,
+    "peak": -5.7,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": -0.24,
+    "range_st": 8.4,
+    "dur": 1.55,
+    "rms": -19.9,
+    "peak": -6.5,
+    "sim": 0.836
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": -0.33,
+    "range_st": 9.1,
+    "dur": 1.46,
+    "rms": -20.6,
+    "peak": -6.0,
+    "sim": 0.661
+   },
+   "cu_fp32": {
+    "f0_st": 1.02,
+    "range_st": 8.3,
+    "dur": 1.52,
+    "rms": -20.0,
+    "peak": -5.9,
+    "sim": 0.724
+   },
+   "asr_cam_xuc": "Bờ đang đứng, nước đã đổi hướng."
+  },
+  {
+   "id": "SC23-B01-L02",
+   "voice": "Xuân Vĩnh",
+   "emotion": "gap_gap",
+   "slot": 5.25,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 6.6,
+    "dur": 4.02,
+    "rms": -19.9,
+    "peak": -3.4,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 0.63,
+    "range_st": 5.7,
+    "dur": 3.53,
+    "rms": -19.6,
+    "peak": -4.3,
+    "sim": 0.899
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 0.9,
+    "range_st": 6.2,
+    "dur": 3.14,
+    "rms": -19.5,
+    "peak": -5.3,
+    "sim": 0.86
+   },
+   "cu_fp32": {
+    "f0_st": 0.33,
+    "range_st": 5.5,
+    "dur": 3.85,
+    "rms": -19.1,
+    "peak": -4.5,
+    "sim": 0.835
+   },
+   "asr_cam_xuc": "Chủ nhân, tôi đã thấy nhà sàn chìm gần hết, người đang gọi trên thuyền."
+  },
+  {
+   "id": "SC09-B02-L01",
+   "voice": "Phạm Tuyên",
+   "emotion": "gap_gap",
+   "slot": 4.21,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 9.7,
+    "dur": 2.68,
+    "rms": -19.2,
+    "peak": -3.5,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 2.08,
+    "range_st": 10.1,
+    "dur": 2.58,
+    "rms": -20.0,
+    "peak": -4.2,
+    "sim": 0.841
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 4.91,
+    "range_st": 9.8,
+    "dur": 2.43,
+    "rms": -19.0,
+    "peak": -3.3,
+    "sim": 0.819
+   },
+   "cu_fp32": {
+    "f0_st": 0.37,
+    "range_st": 9.8,
+    "dur": 2.8,
+    "rms": -19.6,
+    "peak": -4.5,
+    "sim": 0.863
+   },
+   "asr_cam_xuc": "Nước lên rồi, chỗ đất ấy mấy hôm nay nứt cả tay."
+  },
+  {
+   "id": "SC20-B03-L01",
+   "voice": "Mai Anh",
+   "emotion": "gap_gap",
+   "slot": 2.08,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 12.0,
+    "dur": 1.65,
+    "rms": -19.3,
+    "peak": -4.5,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 2.47,
+    "range_st": 12.3,
+    "dur": 1.79,
+    "rms": -18.8,
+    "peak": -4.0,
+    "sim": 0.89
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 3.04,
+    "range_st": 10.2,
+    "dur": 1.68,
+    "rms": -18.7,
+    "peak": -4.4,
+    "sim": 0.858
+   },
+   "cu_fp32": {
+    "f0_st": 0.15,
+    "range_st": 12.0,
+    "dur": 1.79,
+    "rms": -18.4,
+    "peak": -2.9,
+    "sim": 0.827
+   },
+   "asr_cam_xuc": "Công chúa, đường đứt mất rồi."
+  },
+  {
+   "id": "SC19-B02-L01",
+   "voice": "Adam",
+   "emotion": "gap_gap",
+   "slot": 5.58,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 8.2,
+    "dur": 3.86,
+    "rms": -19.3,
+    "peak": -2.9,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 1.52,
+    "range_st": 10.9,
+    "dur": 3.75,
+    "rms": -19.7,
+    "peak": -4.0,
+    "sim": 0.929
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 2.45,
+    "range_st": 12.3,
+    "dur": 3.36,
+    "rms": -19.8,
+    "peak": -4.8,
+    "sim": 0.827
+   },
+   "cu_fp32": {
+    "f0_st": -0.64,
+    "range_st": 8.8,
+    "dur": 3.64,
+    "rms": -18.1,
+    "peak": -2.0,
+    "sim": 0.923
+   },
+   "asr_cam_xuc": "Nước lên, bỏ đồ dưới bến, người ở nhà thấp đi ngay, gọi nhà bên cạnh."
+  },
+  {
+   "id": "SC23-B01-L01",
+   "voice": "Minh Đức",
+   "emotion": "gian",
+   "slot": 5.29,
+   "moi_thuong": {
+    "f0_st": 0.0,
+    "range_st": 11.8,
+    "dur": 4.53,
+    "rms": -20.1,
+    "peak": -6.2,
+    "sim": 1.0
+   },
+   "moi_cam_xuc_0.7": {
+    "f0_st": 2.35,
+    "range_st": 13.2,
+    "dur": 4.42,
+    "rms": -20.5,
+    "peak": -7.7,
+    "sim": 0.91
+   },
+   "moi_cam_xuc_1.0": {
+    "f0_st": 2.79,
+    "range_st": 13.4,
+    "dur": 4.1,
+    "rms": -20.1,
+    "peak": -6.8,
+    "sim": 0.867
+   },
+   "cu_fp32": {
+    "f0_st": -0.15,
+    "range_st": 14.3,
+    "dur": 4.52,
+    "rms": -20.0,
+    "peak": -6.2,
+    "sim": 0.89
+   },
+   "asr_cam_xuc": "Chưa đủ, thành trên núi vẫn còn cao.  Nước hãy dâng đến tận chân thành."
+  }
+ ]
+}
