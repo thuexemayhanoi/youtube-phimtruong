@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "claude",
+   "batch": "vieneu-tts-rust",
+   "ids": [
+    "VIENEU-TTS-RUST"
+   ],
+   "at": 1798649465.4766228
+  }
+ ],
  "log": [
   {
    "agent": "codex",
