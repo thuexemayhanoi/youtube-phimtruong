@@ -493,10 +493,11 @@ def unite(film, g, k, who=None):
             sure = cv2.erode((al > 0.6).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))) * (y.max(2) < 0.13) * (abs(y - bg).max(2) > 0.04)
             sure = cv2.morphologyEx(sure.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
             m = np.maximum(m, cv2.GaussianBlur(sure.astype(np.float32), (0, 0), 2.0))
-        # Close to the head the robe ends where it was staged: between hair and collar he
-        # put up a flap of cloth of his own.
-        by = cv2.GaussianBlur(cv2.dilate((hd > 0.5).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))), (0, 0), 8)
-        m = np.minimum(m, 1 - by * (1 - cv2.GaussianBlur(cv2.dilate((al > 0.6).astype(np.float32), np.ones((5, 5), np.uint8)), (0, 0), 1.2)))
+        # Beside the neck the robe ends where it was staged, and the farther from the head the
+        # more he may add: between hair and collar he put up a flap of cloth of his own.
+        out = cv2.distanceTransform((al < 0.6).astype(np.uint8), cv2.DIST_L2, 5)
+        room = (2 + 0.05 * cv2.distanceTransform((hd < 0.5).astype(np.uint8), cv2.DIST_L2, 5)).clip(0, 14)
+        m = np.minimum(m, cv2.GaussianBlur(np.clip((room - out) / 1.5 + 0.5, 0, 1), (0, 0), 0.8))
         m = np.maximum(m, al * (hd > 0.5))
         arm = np.maximum(g["ar"][i], g["pm"][i]).astype(np.float32) / 255
         if arm.max() > 0.5:
