@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """So sánh mù: python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc [--seed 7]
+Một phim:   python3 motion_v6/ab.py --one phim.mp4 thu-muc   (đọc danh sách cảnh từ phim.qa.json)
 
 Hai phim được nén lại y hệt nhau, chung một đường tiếng, đặt tên A và B theo xúc xắc.
 Người chấm chỉ nhận thư mục; tệp dap-an.json nằm ngoài thư mục đó. Mỗi cảnh có thêm bản
@@ -37,7 +38,26 @@ CROPS = dict(S01=dict(ao=(700, 330, 580, 390), mat=(420, 420, 560, 90)), S02=dic
              S03=dict(ao=(760, 330, 0, 390), mat=(440, 440, 250, 110)), S04=dict(chan=(420, 240, 430, 480), lung=(420, 420, 430, 80)))
 
 
+CROPS |= dict(T01=dict(tay=(520, 520, 660, 130), vai=(560, 420, 330, 160)), T02=dict(chan=(300, 220, 360, 490), nguoi=(360, 620, 340, 90)),
+              T03=dict(ao=(700, 420, 500, 300), mat=(320, 320, 600, 60)))
+
+
+def alone(film, box):
+    at, shots = 0.0, []
+    for s in json.loads(Path(film).with_suffix(".qa.json").read_text())["shots"]:
+        shots.append((s["id"], at, at + s["seconds"]))
+        at += s["seconds"]
+    pack(film, film, box, "phim", shots, CROPS)
+    print("Xong:", box, [q[0] for q in shots])
+
+
 def main():
+    import sys
+
+    if sys.argv[1:2] == ["--one"]:
+        box = Path(sys.argv[3])
+        box.mkdir(parents=True, exist_ok=True)
+        return alone(sys.argv[2], box)
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("old"), p.add_argument("new"), p.add_argument("box")
     p.add_argument("--seed", type=int, default=None)
