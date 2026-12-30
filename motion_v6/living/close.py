@@ -32,9 +32,14 @@ class Actor(S.Actor):
 
     def __init__(self, nets, plate):
         super().__init__(nets, plate)
-        fh = self.face_h
+        fh, still = self.face_h, plate["torso"].astype(np.float32) / 255
+        pale, tip = _pale(self)
+        if self.tip - self.chin_y < 0.45 * fh and tip > self.tip + 0.2 * fh:  # a white beard which the still's own mask took for cloth
+            still, self.tip = still * (1 - pale), tip
+            keep = cv2.warpAffine(pale, self.Mk, (self.S, self.S), flags=cv2.INTER_LINEAR)
+            self.torso = self.torso * (1 - np.clip(keep * 1.4, 0, 1))
         self.long = self.tip - self.chin_y > 0.45 * fh  # does the beard hang over the robe?
-        t = _plate(self, self.torso, plate["torso"].astype(np.float32) / 255 if self.long else None)
+        t = _plate(self, self.torso, still if self.long else None)
         self.t = t.clip(0, 1)
         # A rim of lamplight along the collar is not hair: only what hangs together
         # with the skull in more than a thread belongs to the head.
@@ -78,6 +83,20 @@ class Actor(S.Actor):
         slim = (1 - np.clip((deep - 0.09) / 0.07, 0, 1)) * front
         self.robe_a = (self.a * (1 - g[..., 0] * np.maximum(high, slim))).astype(np.float32)
 
+        # The skin of the neck, seen or filled in: it is his own and no cloth. Left to the
+        # painter it became a hole through which one saw the red hall.
+        near = np.zeros((self.h, self.w), bool)
+        near[int(self.chin_y - 0.45 * fh):int(self.chin_y + 0.75 * fh), max(0, int(chin - 0.75 * fh)):int(chin + 0.75 * fh)] = True
+        lum = self.robe @ np.float32([0.3, 0.59, 0.11])
+        warm = (self.robe[..., 0] - self.robe[..., 2]) / (lum + 0.02)
+        m = cv2.morphologyEx((near & (cv2.GaussianBlur(warm, (0, 0), 1.5) > 0.98) & (self.robe_a > 0.3)).astype(np.uint8), cv2.MORPH_OPEN, dot(0.03 * fh))
+        k, lab, st, _ = cv2.connectedComponentsWithStats(m)
+        m = (lab == 1 + int(st[1:, 4].argmax())).astype(np.uint8) if k > 1 else m
+        low = int(np.flatnonzero(m.any(1))[-1]) if m.any() else 0
+        m = np.maximum(m, gone * near * (rows <= low)[:, None] * (self.robe_a > 0.3)).astype(np.uint8)  # and what lies in the shade of jaw and beard
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, dot(0.08 * fh))
+        self.neck = cv2.GaussianBlur(cv2.erode(m, dot(0.012 * fh)).astype(np.float32), (0, 0), 0.006 * fh)
+
     def layers(self, perf):
         """-> head (premultiplied by nothing), its own outline, chin shift."""
         for rgb, al, d in self.frames(perf):
@@ -91,7 +110,7 @@ class Actor(S.Actor):
 
 def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None):
     """Like V5's shot.close, but the body is a rig. Yields for every picture:
-    picture before the grade, outline, head (both 0..1), hall behind him."""
+    picture before the grade, outline, head and neck (both 0..1), hall behind him."""
     n = len(a["perf"]["pitch"])
     look = dict(blur=11, wrap=0.35, set_gain=0.80, smoke=0.16) | (look or {})
     push = np.linspace(0, 1, n)
@@ -128,6 +147,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         # The robe, moved by the bones.
         u, v = rig.back(d[i], qx, qy)
         robe, ra = look_(actor.robe, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(actor.robe_a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+        neck = look_(actor.neck, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         zone = np.zeros((H, W), np.float32)
         if arm and arm.on[i] > 0:
             o = float(arm.on[i])
@@ -156,7 +176,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         inner = np.clip(1 - S._blur(al, 9), 0, 1)[..., None] * al[..., None]
         c = 1 - (1 - c) * (1 - S._blur(bg, 22) * inner * look["wrap"] * 1.6)
         c = c * (1 + 0.45 * float(air.fire[i].mean()) + 0.25 * float(air.fire[i, 2, 2]))
-        yield c * al[..., None] + bg * (1 - al[..., None]), al, hd, bg, (cx, cy), zone
+        yield c * al[..., None] + bg * (1 - al[..., None]), al, np.maximum(hd, neck * al), bg, (cx, cy), zone
 
 
 def _plate(actor, x, beard=None):
@@ -171,6 +191,35 @@ def _plate(actor, x, beard=None):
         side = np.clip((np.abs(np.arange(actor.w) - mid) / actor.face_h - 0.30) / 0.08, 0, 1)[None].astype(np.float32)
         low = low * np.maximum(beard, side)
     return y + low * (1 - inside)  # y is weighted by `inside` already
+
+
+def _pale(actor):
+    """A white beard over darker cloth, told from it by its colour. -> mask, its lowest row."""
+    fh, chin, y0 = actor.face_h, float(actor.p.pts[actor.p.pts[:, 1].argmax(), 0]), int(actor.chin_y)
+    none = np.zeros((actor.h, actor.w), np.float32)
+    y1 = min(actor.h, int(y0 + 0.85 * fh))
+    lum = actor.rgb @ np.float32([0.3, 0.59, 0.11])
+    yy, xx = np.mgrid[0:actor.h, 0:actor.w].astype(np.float32)
+    far = np.abs(xx - chin) / fh
+    robe = np.median(lum[y0 + int(0.5 * fh):y1][(far[y0 + int(0.5 * fh):y1] > 0.45) & (far[y0 + int(0.5 * fh):y1] < 1.0) & (actor.a[y0 + int(0.5 * fh):y1] > 0.9)])
+    beard = np.median(lum[y0 - int(0.10 * fh):y0 + 1][far[y0 - int(0.10 * fh):y0 + 1] < 0.12])
+    if beard < 1.7 * robe:
+        return none, 0.0  # a dark beard is not told by its brightness
+    red = (actor.rgb[..., 0] - actor.rgb[..., 2]) / (lum + 0.02)  # skin is redder than white hair
+    u = np.clip((yy - y0) / fh, -0.2, 1.1)
+    room = np.clip((0.30 - 0.26 * u - far) / 0.05, 0, 1) * (yy < y1) * (yy > y0 - 0.1 * fh)
+    k = max(3, int(0.05 * fh) | 1)
+    near = cv2.GaussianBlur(cv2.dilate(lum, np.ones((3, 3), np.uint8)), (0, 0), 0.012 * fh)
+    m = np.clip((near - 1.6 * robe) / (0.5 * robe), 0, 1) * np.clip((1.05 - red) / 0.2, 0, 1) * room
+    m = cv2.morphologyEx(m.astype(np.float32), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+    n, lab = cv2.connectedComponents((m > 0.35).astype(np.uint8))
+    top = np.unique(lab[y0 - int(0.05 * fh):y0 + int(0.12 * fh)])
+    on = np.isin(lab, top[top > 0])
+    if not on.any():
+        return none, 0.0
+    wide = on.sum(1) > 0.03 * fh
+    m = m * cv2.dilate(on.astype(np.uint8), np.ones((3, 3), np.uint8))
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6), float(np.flatnonzero(wide)[-1])
 
 
 def over(im, i, bg, move, air, look):
