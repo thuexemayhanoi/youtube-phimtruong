@@ -10,6 +10,7 @@ two engines can never hand each other an old picture."""
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -52,7 +53,15 @@ class Studio(base.Studio):
         for d in ("voice", "text", "shots", "paint"):
             (self.work / d).mkdir(parents=True, exist_ok=True)
 
+    def voice(self, text, who, mood):
+        for f in (HERE / "voices").glob("*.*"):  # lines of V6's own scripts, spoken once and kept here
+            if not (self.work / "voice" / f.name).exists():
+                shutil.copy(f, self.work / "voice" / f.name)
+        return super().voice(text, who, mood)
+
     def spec(self, sh):
+        if sh["kind"] == "walk" and "back" not in self.cast[sh["who"]]["plates"]:
+            raise SystemExit(f"Cảnh {sh['id']}: {self.cast[sh['who']]['name']} chưa có ảnh nhìn từ sau lưng nên V6 không dựng được cảnh đi. Làm ảnh đó bằng motion_v5/cast/make_back.py, hoặc dựng bằng V5.")
         if sh["kind"] == "walk" and sh.get("clip") == "st-di-rung" and sh["seconds"] <= 4.4:
             sh = dict(sh, clip=play.WALK[0], clip_start=play.WALK[1])  # a sounder recording, long enough for this shot
         s = super().spec(dict(sh, clip="st-di-rung") if sh.get("clip", "").startswith("v6:") else sh)
@@ -63,17 +72,19 @@ class Studio(base.Studio):
         other = {"close": ("walkshot.py", "gait.py", "boots.py", "hall.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
         files = [f for f in sorted((HERE / "living").glob("*.py")) if f.name not in other]
         V4 = HERE.parent / "motion_v4"
-        files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "data" / "100s-dung-tho.npz"]
+        files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "retarget.py", V4 / "live.py", V4 / "data" / "100s-dung-tho.npz"]
+        files += [HERE.parent / "motion_v2" / "rig.py", HERE.parent / "motion_v2" / "actor.npz"]
         if s["kind"] == "close":
             files += [V5 / "engine" / "video.py", V5 / "engine" / "cutout.py", V4 / "data" / f"{play.body_keys(sh)[3]}.npz"]
-            if s.get("gesture"):
-                files += [HERE.parent / "motion_v2" / "rig.py", HERE.parent / "motion_v2" / "actor.npz"]
             c, place = s["cast_spec"], s["set_spec"]
             files += (HERE / "cast").glob(f"{c['plates'][s['size']]['file']}-ao.webp")  # his robe without his head
             size = "Close-up" if s["size"] == "close" else "Medium shot from head to waist"
             doing = sh.get("shows") or ("speaks quietly, worried, his chest rising and sinking" if s.get("say") and s["mood"] in ("lo lắng", "buồn") else
                                         "speaks firmly, his chest filling and his shoulders settling" if s.get("say") else
-                                        "bows his head in thought, his chest sinking, then draws a deep breath and lifts his head, his shoulders opening")
+                                        "lifts one hand off his belt to shoulder height, open palm facing forward, holds it, then slowly lowers it back" if s.get("gesture") else
+                                        "bows his head in thought, his chest sinking, then draws a deep breath and lifts his head, his shoulders opening" if all(play.bows(sh.get("do"))) else
+                                        "bows his head, his chest sinking, and stays bowed" if play.bows(sh.get("do"))[0] else
+                                        "stands and listens, breathing slowly, his chest and shoulders rising and sinking a little")
             if s.get("gesture"):  # an arm that was never in the photograph: one more step, more freedom, only there
                 s.setdefault("painter", dict(steps=[880, 757, 522], cloth=0.78, hall=0.12, skin=0.0, arm=0.88))
             s.setdefault("painter", dict(steps=[800, 522], cloth=0.80, hall=0.12, skin=0.0))
@@ -81,8 +92,8 @@ class Studio(base.Studio):
         else:
             files.append(V4 / "data" / "cmu-82-08.npz")
             files += sorted((HERE / "sets").glob(f"{sh['set']}-*.*"))
-            if s.get("tripod", {}).get("photo"):
-                files.append(HERE.parent / s["tripod"]["photo"])
+            if s.get("tripod") is not None:
+                files.append(HERE.parent / s["tripod"]["photo"] if s["tripod"].get("photo") else V5 / "sets" / s["set_spec"]["plate"])
             if s["clip"].startswith("v6:"):
                 s["prompt"] = s["prompt"].replace("turns away and walks", "stands, takes three steps and stops, walking").replace("The camera follows slowly behind him.", "The camera stands still.")
         plain = {k: v for k, v in s.items() if k not in ("id", "models", "start", "voice", "key", "out", "text")}
@@ -128,6 +139,7 @@ class Studio(base.Studio):
                 continue
             self.log["made"].append(f"{s['id']} {s['kind']}")
             for take in range(self.a.retries + 1):
+                Path(s["out"]).with_suffix(".json").unlink(missing_ok=True)  # a take cut short must not pass for the one before it
                 f, t0 = Path(s["out"]).with_suffix(".spec.json"), time.time()
                 f.write_text(json.dumps(dict(s, seed=s["seed"] + 1000 * take), ensure_ascii=False))
                 base.say(f"  {s['id']} {s['kind']}: dựng {s['frames']} khung" + (f" (lần {take + 1})" if take else ""))
@@ -186,6 +198,8 @@ class Studio(base.Studio):
                 assert len(out) == len(extra), "cảnh dài bị cắt đôi thì không ghép được phần v6"
                 for sh, q in zip(out, extra):
                     sh.update(q.get("v6", {}))
+                    if "beats" in q.get("v6", {}):
+                        sh["own_beats"] = True
                     if sh.get("gesture"):
                         self.room_for_a_hand(sh, q["v6"])
                 at = 0

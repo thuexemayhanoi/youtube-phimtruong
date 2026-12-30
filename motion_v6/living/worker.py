@@ -69,7 +69,7 @@ def close(sp, out):
     cap = C.freedom(C.lead(g["al"]), C.lead(g["hd"]), q["cloth"], q["hall"], q["skin"], (C.lead(g["ar"]), q.get("arm", 0.88)) if k["arm"] else None, C.lead(g["pm"]), q.get("hand", 0.35))
     kept = Path(out).parents[1] / "paint" / f"{C.key(sp['models'], C.lead(g['im']), cap, sp['prompt'], sp['seed'], q)}.pt"
     K._free()
-    film = C.paint(sp["models"], C.lead(g["im"]), None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])[C.LEAD:]
+    film = C.paint(sp["models"], C.lead(g["im"]), None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])[C.lead_in(n):]
     t_paint = time.time() - t0
     t0 = time.time()
     who = C.outlines(film, g, sp["models"])

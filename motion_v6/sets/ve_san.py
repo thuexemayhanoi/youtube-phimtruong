@@ -1,8 +1,10 @@
 """Vẽ lại tấm đại điện trống cho cảnh đi: python3 motion_v6/sets/ve_san.py [--out thư-mục]
 
-Chạy một lần khi có địa điểm mới, xem bằng mắt rồi cất vào kho. Cần khoảng 11 GB RAM và 3 phút
-(lần đầu thêm 1 phút đọc lời mô tả). Ra ba tệp: ảnh .webp, đường viền cột .png; số đo cột, lan can
-và thảm nằm trong .json, đo bằng tay trên chính tấm ảnh đó."""
+Cần khoảng 11 GB RAM và 3 phút (lần đầu thêm 1 phút đọc lời mô tả). Địa điểm mới làm theo thứ tự:
+1. Viết tay sets/<tên>.json: máy quay đứng đâu (cam, yaw, focal, centre), "stands": {}.
+2. Chạy lệnh này với --name <tên>. Chưa có khung cột trong CUT thì chỉ ra ảnh .webp, chưa có viền.
+3. Xem ảnh, đo cột, lan can, thảm vào "stands", ghi khung từng cột vào CUT ở dưới.
+4. Chạy lại với --cut để cắt viền cột .png, không vẽ lại. Đủ ba tệp thì cảnh đi mới dùng sảnh này."""
 
 import argparse
 import json
@@ -102,7 +104,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--name", default="dai-dien-trai")
     p.add_argument("--out", type=Path, default=HERE)
+    p.add_argument("--cut", action="store_true", help="chỉ cắt lại viền cột từ ảnh đã có")
     a = p.parse_args()
+    if a.cut:
+        cv2.imwrite(str(a.out / f"{a.name}.png"), outline(cv2.imread(str(a.out / f"{a.name}.webp")), CUT[a.name]))
+        return print("Xong:", a.out / f"{a.name}.png")
+    if not (HERE / f"{a.name}.json").exists():
+        raise SystemExit(f"Thiếu {a.name}.json. Xem thứ tự làm ở đầu tệp này.")
     models = str(VENV.parent / "models")
     d = json.loads((HERE / f"{a.name}.json").read_text())
     place = json.loads((K.HERE / "sets" / "sets.json").read_text())[a.name.rpartition("-")[0]]
@@ -115,8 +123,9 @@ def main():
     im = still(models, text, view, ground(box, *look)[0], SEED)
     text.unlink()
     cv2.imwrite(str(a.out / f"{a.name}.webp"), im.astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 94])
-    cv2.imwrite(str(a.out / f"{a.name}.png"), outline(im.astype(np.uint8), CUT[a.name]))
-    print("Xong:", a.out / a.name)
+    if a.name in CUT:
+        cv2.imwrite(str(a.out / f"{a.name}.png"), outline(im.astype(np.uint8), CUT[a.name]))
+    print("Xong:", a.out / a.name, "" if a.name in CUT else "| chưa có viền cột: đo cột, ghi vào CUT rồi chạy lại với --cut")
 
 
 if __name__ == "__main__":

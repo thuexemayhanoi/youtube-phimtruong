@@ -199,8 +199,8 @@ def check(film, work):
         if r["frozen"]:
             bad(f"{s['id']}: hình đứng ở khung {r['frozen'][:6]}")
         cloth = s.get("cloth")
-        if s.get("kind") == "close" and not isinstance(cloth, dict):
-            blind(f"{s['id']}: nếp vải")
+        if not isinstance(cloth, dict):  # of a walk only the swing of the hem is noted, for the sound
+            blind(f"{s['id']}: nếp vải" + (" (cảnh đi, phải xem bằng mắt)" if s.get("kind") == "walk" else ""))
         if isinstance(cloth, dict):  # measured while the shot was made: the film alone does not say where the robe is
             r["cloth"] = cloth
             if cloth.get("folds") is None:

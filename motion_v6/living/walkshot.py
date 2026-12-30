@@ -5,6 +5,7 @@ recording may be joined from two and set down again (gait.py), the camera may
 stand still, contact comes from heel and ball, and the painter's freedom is given
 place by place: robe much, hall little, head and hands hardly."""
 
+import inspect
 import json
 import subprocess
 from pathlib import Path
@@ -224,6 +225,12 @@ class Stage(walk.Stage):
         return out * (1 - 0.72 * near * free)[..., None]
 
 
+def length(clip):
+    from clips import load
+
+    return load(clip).seconds
+
+
 def staged(sp, total, lead):
     """V5's staging, with a walker of ours and, if asked, a camera on a tripod."""
     from PIL import Image
@@ -233,12 +240,14 @@ def staged(sp, total, lead):
     back = dict(back, rgba=np.asarray(Image.open(K.HERE / "cast" / f"{back['file']}.webp").convert("RGBA")))
     made = sp["clip"] in MADE
     begin = 0.0 if made else walk.passing(sp["clip"], max(0.0, sp.get("clip_start", 0.0) - lead / FPS))
+    if not made:  # a recording that ends before the shot does would leave him standing in mid-step
+        begin = float(np.clip(begin, 0.0, max(0.0, length(sp["clip"]) - total / FPS)))
     glance = lambda t: side * float(np.interp(t, *zip(*sp.get("glance", [(0, 0)]))))
     turn = [side * v for v in sp["turn"]] if sp.get("turn") else None
     w = Walker(sp["clip"], total / FPS, FPS, start=begin, shift=sp.get("shift", 1.12), twist=sp.get("twist", 1.12), turn=turn, stout=c.get("stout", 1.2), glance=glance)
     w.n = total
     w.dress(seed=sp["seed"] % 97)
-    if sp.get("tripod"):
+    if sp.get("tripod") is not None:
         # A camera that never moves: whatever slips now, slips on the floor. It stands where
         # the hall was photographed from, so the floor needs no clearing: nothing hides it.
         t = dict(far=4.6, aside=0.35, lens=1300.0, eye=305.0) | sp["tripod"]
@@ -253,7 +262,7 @@ def staged(sp, total, lead):
         st = Stage(K._set(sp, sp["set_spec"].get("haze", 0), walked=True), dict(robe=c["robe"], sash=c["sash"]), lens=1230.0, yaw=-13.0 * side, eye=222.0, light=0.80, soft=3.2, tail=False)
         cam = walk.camera(w, 4.05, 4.2, side=0.80 * side, seed=sp["seed"])
         st.origin = cam[0] - np.array([0.48 * side, 1.30, 0.95])
-        if halls.file(sp["set"], side).exists():
+        if halls.ready(sp["set"], side):
             st.hall, st.soft = halls.load(st.hall, sp["set"], side), 1.4  # sharp by itself, so less lens on it
     st.wear(w, cam[0], back, flip=side != back.get("faces", 1))
     st.under = [[] for _ in range(total)]
@@ -442,7 +451,12 @@ def floor(take, plan, shoes, marks):
             gap = cv2.morphologyEx(gap.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
             z = (under & wide[None]) | gap | (cv2.dilate(shoe, np.ones((9, 9), np.uint8)) > 64) & (rows > hem[None] - 12) & ~(skirt & ~none)
             z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.2) * np.clip((low - rows) / 20, 0, 1)
-            y = y * (1 - z[..., None]) + np.asarray(g[..., :3]).astype(np.float32) / 255 * z[..., None]
+            q = np.asarray(g[..., :3]).astype(np.float32) / 255
+            on, b = shoe > 200, q @ lum
+            if on.sum() > 50:  # the haze of the hall lay on his boots and made them mud: leather has a light and a dark side
+                k = np.clip(b / np.percentile(b[on], 85), 0.25, 1.4) ** 1.1
+                q = q * (1 + (1.1 * k - 1) * cv2.GaussianBlur(shoe.astype(np.float32) / 255, (0, 0), 0.7))[..., None]
+            y = y * (1 - z[..., None]) + q * z[..., None]
             a = a * (1 - z) + him.astype(np.float32) / 255 * z
         yield y, a
 
@@ -501,7 +515,7 @@ def walking(sp, out):
         p.wait()
         crown.marks = marks
         film, who = within(film, plan, who)
-        if sp_.get("tripod") or halls.file(sp_["set"], sp_["facing"]).exists():  # a photograph or a hall painted once
+        if sp_.get("tripod") is not None or halls.ready(sp_["set"], sp_["facing"]):  # a photograph or a hall painted once
             film = beside(film, plan, who)
         yield from keep[2](tidy(film, plan, marks), plan, who, marks, sp_)
 
@@ -511,7 +525,7 @@ def walking(sp, out):
         # painter do has to be in that name too; the prompt is used for nothing else there.
         from . import close as C
 
-        m = K.walking(dict(sp, prompt=sp["prompt"] + C.key(sp["models"], free)) if free is not None else sp, out)
+        m = K.walking(dict(sp, prompt=sp["prompt"] + C.key(sp["models"], free, inspect.getsource(leash))) if free is not None else sp, out)
     finally:
         K.staged, K._paint, K.finish, K.crown = keep
     feet = json.loads(Path(out).with_suffix(".feet.json").read_text())

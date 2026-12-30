@@ -9,6 +9,7 @@ V6 dùng lại toàn bộ mô hình, giọng và ảnh của V5, xem [motion_v5/
 | Cánh tay và bàn tay (T01) | Thân người MakeHuman của V4 | CC0 | Khung xương và khối cho cánh tay giơ lên |
 | Vẽ vải ở cảnh cận | FastWan2.2-TI2V-5B, cùng tệp V5 đang dùng cho cảnh đi | Apache-2.0 | Vẽ lại nếp vải theo chuyển động của thân |
 | Cổ và ve áo sau râu (`cast/*-ao.webp`), sảnh trống của S04 (`sets/dai-dien-trai.*`) | FastWan2.2-TI2V-5B vẽ thêm lên ảnh Muse đã có trong repo, chạy trên máy này bằng `cast/ve_ao.py` và `sets/ve_san.py` | Mô hình Apache-2.0; ảnh gốc theo điều khoản Muse, xem cuối trang | Phần ảnh gốc không có |
+| Câu thoại của T03 (`voices/`) | VieNeu-TTS đọc trên máy, như hai câu của V5 | Apache-2.0 | Chạy được bài thử khi chưa cài giọng |
 | Đọc số pha âm cho eSpeak | `espeakng-loader` 0.2.4 | GPL-3.0, chỉ gọi như công cụ | Đúng gói V2 đã ghim |
 
 Khung xương thân trên, hơi thở, cách dồn trọng lượng, khóa bàn chân, tay áo và các bộ dò lỗi do V6 tự viết, không chép mã của ai.

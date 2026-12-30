@@ -359,7 +359,10 @@ def test_the_first_picture_is_painted_like_the_others():
     from living import close as C
 
     v = np.arange(20)
-    assert C.lead(v)[:4].tolist() == [4, 3, 2, 1] and (C.lead(v)[C.LEAD:] == v).all()
+    assert C.lead(v)[:4].tolist() == [4, 3, 2, 1] and (C.lead(v)[C.lead_in(len(v)):] == v).all()
+    for n in range(24, 121):  # up to five seconds are painted in one go: 31 steps of four pictures and the first
+        q = C.lead(np.arange(n))
+        assert -(-(len(q) - 1) // 4) + 1 <= 31 and 1 <= C.lead_in(n) and (q[C.lead_in(n):] == np.arange(n)).all(), n
 
 
 def test_he_looks_away_where_the_line_rests_and_does_not_throw_his_head():
@@ -375,7 +378,8 @@ def test_he_looks_away_where_the_line_rests_and_does_not_throw_his_head():
     assert 0 < new["pitch"][0][1] - new["pitch"][1][1] < 0.5 * 6.5 and new["pitch"][1][0] > 0.42
     t = [q[0] for q in new["gaze_y"]]
     assert t == sorted(t) and np.interp(at + 0.15, t, [q[1] for q in new["gaze_y"]]) < np.interp(at + 0.15, *zip(*b["gaze_y"])) - 6
-    assert play.face_beats(dict(sh, voice_at=0.0), b) == b  # a line that began in the shot before
+    late = play.face_beats(dict(sh, voice_at=-1.0), b)  # a line that began in the shot before: no breath, no glance
+    assert late["gaze_y"] == [[0.2, 1], [3, -4]] and "gaze_x" not in late, late
 
 
 def test_the_walker_keeps_the_staged_outline():
@@ -464,6 +468,66 @@ def test_a_line_cut_into_shots_does_not_jerk_him():
         for at, s in ((-6.6, 2.4), (0.35, 5.6), (-3.0, 3.0), (0.35, 11.0)):
             assert fastest(mood, at, s, 9.0) <= 1.02 * usual, (mood, at)
 
+    def head(mood, at, s, long):
+        sh = dict(seconds=s, mood=mood, say="...", voice_at=at, voice_len=long, facing=1)
+        b = play.face_beats(sh, plan.talk_beats(mood, at, at + long, s))
+        return max(np.abs(np.diff(act.ease(b[k], round(s * 24)))).max() for k in ("pitch", "yaw"))
+
+    for mood in ("cương quyết", "tức giận", "lo lắng", "bình thản"):
+        usual = head(mood, 0.45, 4.0, 2.5)
+        for at, s, long in ((-5.57, 2.4, 7.0), (0.45, 4.6, 7.0), (-3.0, 3.0, 9.0)):
+            assert head(mood, at, s, long) <= max(1.1 * usual, 0.5), (mood, at, head(mood, at, s, long), usual)
+
+
+def test_what_is_written_by_hand_is_played_as_written():
+    sh = next(q for q in shots(HERE / "scripts" / "v6-bai-thu.json") if q.get("say"))
+    mine = json.loads((HERE / "scripts" / "v6-bai-thu.json").read_text())["scenes"][0]["shots"][2]["v6"]["beats"]
+    b = play.face_beats(dict(sh, mood="lo lắng", pause=3.0, own_beats=True), mine)
+    assert all([list(q) for q in b[k]] == [list(q) for q in mine[k]] for k in mine) and set(b) == set(mine)
+
+
+def test_the_body_reads_the_same_words_as_the_face():
+    for do in ("Cúi đầu", "trầm ngâm", "suy tư", "cúi đầu", "Cúi đầu suy nghĩ rồi ngẩng mặt", "gật", "lắc đầu", "nghe"):
+        s = 3.0
+        sh = dict(seconds=s, mood="bình thản", do=do, facing=1)
+        pitch = act.ease(plan.beats_for(do, "bình thản", s)["pitch"], 72)
+        chest = act.ease(play.body_keys(sh)[0].get("chest.bow", [(0, 0)]), 72)
+        assert (pitch.max() > 15) == (chest.max() > 1.5) == play.bows(do)[0], do
+        assert (pitch[-1] > 10) == (chest[-1] > 1.5) == (play.bows(do) == (True, False)), do
+
+
+def test_a_pale_neck_is_not_a_beard():
+    """The same cloth and chin; once with a white beard below it, once with bare fair skin."""
+    from living import close as C
+
+    fh, h, w = 200, 900, 700
+    skin, white = np.float32([0.55, 0.40, 0.31]), np.float32([0.50, 0.46, 0.40])
+    for tone, below, is_beard in ((skin, skin, False), (np.float32([0.62, 0.50, 0.42]), skin, False), (np.float32([0.62, 0.36, 0.17]), white, True)):
+        im = np.full((h, w, 3), 0.05, np.float32)
+        im[80:300, 270:430] = tone
+        im[295:440, 310:390] = below
+        a = NS(face_h=float(fh), chin_y=300.0, h=h, w=w, rgb=im, a=np.ones((h, w), np.float32), eyes=np.float32([350, 180]), p=NS(pts=np.float32([[350, 300], [350, 120]])))
+        assert (C._pale(a)[1] > 0) == is_beard, tone
+
+
+def test_a_man_without_a_picture_from_behind_is_told_before_the_work_begins():
+    st, a = studio()
+    sh = dict(next(q for q in shots(FILM) if q["kind"] == "walk"), who="lao-than")
+    try:
+        st.Studio(a).spec(sh)
+    except SystemExit as e:
+        assert "sau lưng" in str(e)
+    else:
+        raise AssertionError("không báo gì")
+
+
+def test_what_the_painter_is_told_is_what_he_sees():
+    st, a = studio()
+    v6, sh = st.Studio(a), next(q for q in shots(FILM) if q["kind"] == "close" and not q.get("say"))
+    said = lambda **k: v6.spec(dict(sh, **k))["prompt"]
+    assert "lifts his head" in said() and "listens" in said(do="nghe") and "bows" not in said(do="nghe")
+    assert "stays bowed" in said(do="Cúi đầu") and "open palm" in said(do="nghe", gesture="stop")
+
 
 def studio(script=None):
     import importlib.util
@@ -500,14 +564,22 @@ def test_every_file_a_shot_is_made_of_is_in_its_name():
     real = st.base.sha
     st.base.sha = lambda *q: seen.extend(x.name for x in q if isinstance(x, Path)) or real(*q)
     try:
-        for path, want in ((FILM, {"close": {"cutout.py", "video.py", "close.py", "body.py", "clips.py", "100s-dung-tho.npz", "hung-dao-medium-ao.webp"}, "walk": {"cloth.py", "cutout.py", "gait.py", "cmu-82-08.npz", "hung-dao-back.webp"}}),
-                           (HERE / "scripts" / "v6-bai-thu.json", {"close": {"hand.py", "video.py"}, "walk": {"cloth.py", "cmu-82-08.npz", "100s-dung-tho.npz", "hung-dao-back.webp", "VN-WC-EN-0001.webp"}})):
+        body_ = {"rig.py", "actor.npz", "retarget.py", "clips.py", "100s-dung-tho.npz"}
+        close_ = body_ | {"cutout.py", "video.py", "close.py", "body.py", "hand.py"}
+        walk_ = body_ | {"cloth.py", "cutout.py", "gait.py", "boots.py", "live.py", "cmu-82-08.npz", "hung-dao-back.webp"}
+        v6.voice = lambda *q: dict(text=q[0], wav=str(HERE / "voices" / "7e06a6ab1b5ca856.wav"))
+        n = 0
+        for path, more in ((FILM, {"walk": {"dai-dien-trai.webp", "dai-dien-trai.png", "dai-dien-trai.json"}}), (HERE / "scripts" / "v6-bai-thu.json", {"walk": {"VN-WC-EN-0001.webp"}})):
             for sh in shots(path):
-                if sh.get("say") or sh.get("hears"):
-                    continue
                 seen.clear()
                 v6.spec({k: v for k, v in sh.items() if k != "voice"})
-                assert want[sh["kind"]] <= set(seen), (sh["id"], want[sh["kind"]] - set(seen))
+                want = (close_ | {f"{sh['who']}-{sh['size']}-ao.webp"} if sh["kind"] == "close" else walk_) | more.get(sh["kind"], set()) | ({"7e06a6ab1b5ca856.wav"} if sh.get("say") else set())
+                assert want <= set(seen), (sh["id"], want - set(seen))
+                n += 1
+        assert n == 7
+        seen.clear()
+        v6.spec(dict(next(q for q in shots(FILM) if q["kind"] == "walk"), tripod={}))
+        assert SETS["dai-dien"]["plate"] in seen
     finally:
         st.base.sha = real
 

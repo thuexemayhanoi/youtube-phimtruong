@@ -27,17 +27,31 @@ def pause(phones, start, least=0.09):
             at = t if at is None else at
         elif at is not None:
             rests, at = rests + [(t - at, at)], None
-    long, at = max(rests[1:], default=(0, 0))  # the first one is the silence before the line
+    if phones and str(phones[0][1]).startswith("_"):
+        rests = rests[1:]  # the silence before the line
+    long, at = max(rests, default=(0, 0))
     return start + at if long >= least else None
 
 
 def face_beats(sh, beats):
     """V5's plan for the face, with what a judge missed in it. A man who draws breath to
     speak does not throw his head back for it: shoulders and chest do that, the head
-    follows a little. And a worried man looks away once, where the line stops for breath."""
+    follows a little. And a worried man looks away once, where the line stops for breath.
+    What somebody wrote by hand in the script is left as it was written."""
     b = {k: [list(q) for q in v] for k, v in beats.items()}
     a = sh.get("voice_at", 0.0) if sh.get("say") else None
-    if a is None or a <= 0 or sh.get("gesture"):
+    if a is None or sh.get("gesture") or sh.get("own_beats"):
+        return b
+    s = sh["seconds"]
+    if a <= 0 or a + sh.get("voice_len", 0.0) > s:  # one line over several shots: no key is squeezed in at the cut
+        for k, v in b.items():
+            if a <= 0:  # V5 put "before he speaks" at 0 and right behind it, but that was in the shot before
+                v = [q for q in v if q[0] != 0] or v
+                v = sorted([a - 0.15 if 0 < q[0] <= 0.1 else q[0], q[1]] for q in v)
+            if a + sh.get("voice_len", 0.0) > s and any(q[0] > s for q in v):
+                v = [q for q in v if q[0] != s]
+            b[k] = v
+    if a <= 0:
         return b
     p = b.get("pitch")
     if p and len(p) > 2 and p[0][1] > p[1][1]:
@@ -46,11 +60,18 @@ def face_beats(sh, beats):
     stop = sh.get("pause")  # second at which the words stop for a moment
     if stop and sh.get("mood") in ("lo lắng", "buồn"):
         for k, d in (("gaze_y", -9.0), ("gaze_x", -5.0)):
-            v = b.setdefault(k, [[0, 0], [sh["seconds"], 0]])
-            at = float(np.interp(stop, [q[0] for q in v], [q[1] for q in v]))
-            v += [[stop - 0.10, at], [stop + 0.06, at + d], [stop + 0.24, at + d], [stop + 0.40, at]]
-            v.sort()
+            v = b.get(k, [[0, 0], [s, 0]])
+            on, off = (float(np.interp(t, [q[0] for q in v], [q[1] for q in v])) for t in (stop - 0.10, stop + 0.40))
+            v = [q for q in v if not stop - 0.10 <= q[0] <= stop + 0.40]  # or his eyes go there and back twice
+            b[k] = sorted(v + [[stop - 0.10, on], [stop + 0.06, on + d], [stop + 0.24, on + d], [stop + 0.40, off]])
     return b
+
+
+def bows(do):
+    """-> does he bow his head, does he raise it again. The same words as in V5's plan."""
+    f = str(do or "").lower()
+    down = any(w in f for w in ("suy nghĩ", "suy tư", "cúi đầu", "trầm ngâm"))
+    return down, down and ("ngẩng" in f or "suy nghĩ" in f)
 
 
 def body_keys(sh):
@@ -108,7 +129,7 @@ def body_keys(sh):
              "chest.turn": [(first, 0), (a, 1.5 * sh["facing"]), (mid, -3.5 * sh["facing"]), (z, -1.0 * sh["facing"]), (last, 0)],
              "weight_front": [(first, 0), (a, -0.006), (a + 0.8, 0.018), (z, 0.022), (last, 0.010)],
              "weight_side": [(first, 0), (a + 0.5, 0.008), (z, -0.008), (last, -0.004)]}
-    elif "cúi" in (sh.get("do") or "") or "suy nghĩ" in (sh.get("do") or ""):
+    elif bows(sh.get("do"))[0]:
         # He takes it in: the air goes out, the chest sinks after the head. Then he
         # makes up his mind from below: ribs fill, shoulders open, the head last.
         k = {"chest.bow": [(0, -0.6), (0.12 * s, -0.6), (0.52 * s, 2.4), (0.62 * s, 2.4), (0.86 * s, -2.2), (s, -1.2)],
@@ -121,6 +142,8 @@ def body_keys(sh):
              "chest.turn": [(0, 0), (0.5 * s, 2.0 * sh["facing"]), (0.88 * s, -1.0 * sh["facing"]), (s, 0)],
              "weight_side": [(0, -0.006), (0.45 * s, 0.012), (0.70 * s, 0.010), (s, -0.008)],
              "weight_front": [(0, 0), (0.5 * s, 0.006), (0.9 * s, -0.008), (s, -0.004)]}
+        if not bows(sh.get("do"))[1]:  # his head stays down, and so does he
+            k = {j: [q for q in v if q[0] < 0.75 * s] for j, v in k.items()}
     else:
         e = 1.1
     k.update(sh.get("joints", {}))

@@ -59,11 +59,21 @@ def lines(film, box, work):
 WORK = Path(os.environ.get("V6_HOME", Path.home() / ".cache" / "motion_v6")) / "work"
 
 
-def alone(film, box):
+def cuts(film):
+    """Where the shots of a film begin and end, from the notes beside it."""
     at, shots = 0.0, []
     for s in json.loads(Path(film).with_suffix(".qa.json").read_text())["shots"]:
         shots.append((s["id"], at, at + s["seconds"]))
         at += s["seconds"]
+    return shots
+
+
+def long(film):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", str(film)], capture_output=True, text=True, check=True).stdout.strip())
+
+
+def alone(film, box):
+    shots = cuts(film)
     pack(film, film, box, "phim", shots, CROPS)
     lines(film, box, WORK)
     print("Xong:", box, [q[0] for q in shots])
@@ -82,10 +92,14 @@ def main():
     a = p.parse_args()
     box = Path(a.box)
     box.mkdir(parents=True, exist_ok=True)
+    shots = cuts(a.new) if Path(a.new).with_suffix(".qa.json").exists() else SHOTS
+    for film in (a.old, a.new):
+        if abs(long(film) - shots[-1][2]) > 0.05:
+            raise SystemExit(f"{film} dài {long(film):.2f} giây, danh sách cảnh dài {shots[-1][2]:.2f} giây: hai bản phải cùng nhịp cắt.")
     flip = random.Random(a.seed).random() < 0.5
     pair = (a.old, a.new) if not flip else (a.new, a.old)
     for name, film in zip("AB", pair):
-        pack(film, a.old, box, name, SHOTS, CROPS)
+        pack(film, a.old, box, name, shots, CROPS)
     lines(a.new, box, WORK)
     run("-i", box / "A.mp4", "-i", box / "B.mp4", "-filter_complex", "[0:v]scale=960:-2[a];[1:v]scale=960:-2[b];[a][b]hstack[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", 15, "-c:a", "copy", box / "A-B.mp4")
     key = box.with_name(box.name + "-dap-an.json")

@@ -149,6 +149,8 @@ class Actor(S.Actor):
             # Neck and lapels behind the beard, as a painter laid them there once. Smoothed over
             # they were a brown patch with a straight edge as soon as he moved.
             ao = cv2.imread(str(seen))[..., ::-1].astype(np.float32) / 255
+            if ao.shape != self.robe.shape:
+                raise SystemExit(f"{seen.name} vẽ cho ảnh diễn viên cỡ khác. Chạy lại: python3 motion_v6/cast/ve_ao.py {plate['name']}")
             self.robe = ao[:, ::-1].copy() if plate.get("turned") else ao
         self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
 
@@ -190,17 +192,21 @@ def ungreen(c, white=False):
     out = c.copy()
     out[..., 1] = g - k * np.maximum(g - 0.74 * r, 0)
     if white:
-        out[..., 1], out[..., 2] = np.minimum(out[..., 1], 0.92 * r + 0.01), np.minimum(b, 0.80 * r + 0.015)
+        out[..., 1], out[..., 2] = np.minimum(out[..., 1], 0.86 * r + 0.008), np.minimum(b, 0.68 * r + 0.012)
     return out
 
 
-LEAD = 4
+def lead_in(n):
+    """Pictures painted before a shot of n begins: four, but a shot of five seconds gets what
+    is left of the 121 he paints at once. One more and its last three pictures would be
+    painted apart, with folds of their own."""
+    return 121 - n if 117 < n < 121 else 4
 
 
 def lead(v):
     """The painter copies the first picture he is given and paints from the second on. So he
-    is given four before the shot, or its cloth would change from picture one to two."""
-    return np.concatenate([v[LEAD:0:-1], v])
+    is given a few before the shot, or its cloth would change from picture one to two."""
+    return np.concatenate([v[lead_in(len(v)):0:-1], v])
 
 
 def longer(q, share=0.16):
@@ -334,6 +340,9 @@ def _tame(robe, cloth, fh):
     return (robe * (1 - lit) + out * lit).clip(0, 1).astype(np.float32)
 
 
+SKIN = 0.95  # below the chin against the cheek: his beard 0.62 to 0.68, the necks of four people without one 1.35 to 1.51
+
+
 def _pale(actor):
     """A white beard over darker cloth, told from it by its colour. -> mask, its lowest row."""
     fh, chin, y0 = actor.face_h, float(actor.p.pts[actor.p.pts[:, 1].argmax(), 0]), int(actor.chin_y)
@@ -347,6 +356,10 @@ def _pale(actor):
     if beard < 1.7 * robe:
         return none, 0.0  # a dark beard is not told by its brightness
     red = (actor.rgb[..., 0] - actor.rgb[..., 2]) / (lum + 0.02)  # skin is redder than white hair
+    eyes = np.asarray(actor.eyes, float)[1]
+    skin, below = slice(int(eyes + 0.10 * fh), int(eyes + 0.30 * fh)), slice(y0 + int(0.08 * fh), y0 + int(0.28 * fh))
+    if np.median(red[below][far[below] < 0.12]) > SKIN * np.median(red[skin][far[skin] < 0.22]):
+        return none, 0.0  # as red as his own cheek: the bare neck of a fair man, not a beard
     u = np.clip((yy - y0) / fh, -0.2, 1.1)
     room = np.clip((0.30 - 0.26 * u - far) / 0.05, 0, 1) * (yy < y1) * (yy > y0 - 0.1 * fh)
     k = max(3, int(0.05 * fh) | 1)

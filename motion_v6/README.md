@@ -2,7 +2,7 @@
 
 [Chấm điểm và lỗi còn lại](QA-REPORT.md) · [Số đo](BENCHMARK.json) · [Nguồn và quyền](SOURCES.md)
 
-V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh, âm thanh và khâu dựng của V5. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
+V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh cận, âm thanh và khâu dựng của V5. Cảnh đi dùng đại điện vẽ sẵn một lần (`sets/`) để sàn không trôi dưới chân. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
 
 ## Chạy
 
@@ -33,8 +33,8 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 |---|---|
 | `"gesture": "stop"` | Giơ một tay ra hiệu dừng rồi hạ xuống. Cảnh tự chuyển sang cỡ nửa người và kéo dài tới 4,6 giây nếu ngắn hơn |
 | `"clip": "v6:ba-buoc-roi-dung"` | Đứng, bước ba bước, dừng và đứng yên |
-| `"tripod": {...}` | Máy quay đứng yên, thấy cả người |
-| `"beats"`, `"joints"` | Đường diễn của đầu, mắt, mày và của từng đốt thân |
+| `"tripod": {...}` | Máy quay đứng yên, thấy cả người. `{}` lấy mặc định; đổi được `far`, `aside`, `lens`, `eye`, `photo` |
+| `"beats"`, `"joints"` | Đường diễn của đầu, mắt, mày và của từng đốt thân. Đã viết thì engine dùng đúng như vậy |
 | `"shows"` | Câu tả động tác cho mô hình vẽ vải |
 
 ## Bên trong
@@ -47,10 +47,15 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 | Tay | `living/hand.py` | Cánh tay 3D đủ năm ngón, tay áo mô phỏng, nối vào vai của ảnh |
 | Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
 | Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối |
+| Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ một lần rồi treo lại đúng khối tường sàn; ủng da đặt đúng chỗ bàn chân đã khóa |
+| Vẽ sẵn | `cast/ve_ao.py`, `sets/ve_san.py` | Chạy một lần cho mỗi ảnh diễn viên và mỗi sảnh: phần áo mà râu che, sảnh trống. Xem bằng mắt rồi cất vào kho |
 | Bộ dò lỗi | `living/measure.py`, `check.py` | Pha gót, mũi; trượt chân; tiếng chân; khung đứng; vải có đổi nếp hay không |
 
 ## Giới hạn
 
 - Hành động tay mới có một: giơ tay ra hiệu dừng. Tay khác cần viết thêm đường đi và khớp trong `living/hand.py`.
+- Cảnh đi cần ảnh nhìn từ sau lưng của diễn viên; hiện chỉ Hưng Đạo có. Thiếu ảnh thì engine báo trước khi dựng.
+- Đổi hoặc thêm ảnh diễn viên phải chạy `cast/ve_ao.py` cho ảnh đó. Chưa chạy thì phần cổ sau râu chỉ là mảng tô mịn.
+- Cảnh cận dài hơn 5 giây được vẽ làm hai lượt; chưa kiểm chỗ nối.
 - Diễn viên vẫn là hai người của V5. Mặt quay tối đa 6 độ về phía máy, 18 độ ra xa so với ảnh gốc.
 - Một lúc chỉ dựng một cảnh, vì khâu vẽ cần trọn máy.

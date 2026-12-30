@@ -161,11 +161,15 @@ def file(place, side):
     return HERE / f"{place}-{'trai' if side > 0 else 'phai'}.webp"
 
 
+def ready(place, side):
+    return all(file(place, side).with_suffix(q).exists() for q in (".webp", ".png", ".json"))
+
+
 def load(box, place, side):
     """The painted hall of that place for a walker who faces that way, or the box itself.
     Made once by sets/ve_san.py, looked at, and kept in the repository."""
     f = file(place, side)
-    if not f.exists():
+    if not ready(place, side):
         return box
     im, d = cv2.imread(str(f)), json.loads(f.with_suffix(".json").read_text())
     outline = cv2.imread(str(f.with_suffix(".png")), 0)  # of the columns; webp forgets colours under a mask of its own
