@@ -1,5 +1,14 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex-motion",
+   "batch": "v6-brief",
+   "ids": [
+    "V6-MOTION-QA8-BRIEF"
+   ],
+   "at": 1798624625.98
+  }
+ ],
  "log": [
   {
    "agent": "codex",
