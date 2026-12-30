@@ -1,0 +1,22 @@
+{
+  "hung-dao": {
+    "name": "Hưng Đạo", "aliases": ["Trần Quốc Tuấn", "Hưng Đạo Đại Vương", "Quốc công", "Vị tướng"],
+    "plates": {"close": {"file": "hung-dao-close", "box": [560, 450, 240]}, "medium": {"file": "hung-dao-medium", "box": [320, 120, 62]},
+               "back": {"file": "hung-dao-back", "collar": [141, 133], "ppm": 350}},
+    "source": "assets/vn-daiviet/VN-WC-CH-0001 (Muse, khuôn mặt A)",
+    "voice": "Phạm Tuyên", "speed": 0.93, "mouth": 1.25,
+    "look": "a Vietnamese general with a full dark beard and weathered tan skin",
+    "wears": "an almost black navy blue robe of rough matte linen that reaches his ankles, very long wide loose sleeves that cover his hands, a dark red cloth sash, a wide black cloth headband, his black hair in a round bun above it, loose black hair over the back of his neck, black boots",
+    "robe": [0.0072, 0.0127, 0.0330], "sash": [0.100, 0.008, 0.007], "cloth": [0.042, 0.075, 0.114], "sash_seen": [0.155, 0.037, 0.024], "stout": 1.2
+  },
+  "lao-than": {
+    "name": "Lão thần", "aliases": ["Ông lão", "Cụ già", "Viên quan già"],
+    "plates": {"close": {"file": "lao-than-close", "box": [560, 240, 210]}, "medium": {"file": "lao-than-medium", "box": [328, 112, 62]}},
+    "source": "Muse, VN-WC-CH-0001 phương án B (Drive vn-daiviet-tam), engine làm già thêm: lông mày bạc, bọng mắt, nếp nhăn",
+    "dye": [0.40, 0.27, 0.17], "dye_gain": 1.7, "pale_brows": true,
+    "voice": "Thiền Tâm Đức", "speed": 1.0,
+    "look": "an old Vietnamese courtier with a long white beard", "mouth": 1.45,
+    "wears": "a dark brown robe of coarse matte linen that reaches his ankles, very long wide loose sleeves that cover his hands, long silver hair in a low bun, black cloth boots",
+    "robe": [0.028, 0.018, 0.010], "sash": [0.028, 0.017, 0.011], "stout": 1.05
+  }
+}

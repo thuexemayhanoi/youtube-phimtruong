@@ -1,0 +1,45 @@
+# Dựng phim V5 trên máy chủ miễn phí của GitHub (kho công khai).
+# CHỈ chạy khi bấm tay: Actions > "Dựng phim V5" > Run workflow. Không tự chạy, không chạy hàng loạt.
+# Chưa chạy thử lần nào: xem motion_v5/README.md, mục GitHub Actions.
+name: Dựng phim V5
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Kịch bản
+        default: motion_v5/scripts/hung-dao-15s.json
+      shots:
+        description: Chỉ dựng các cảnh cận này (bắt buộc, ổ đĩa không đủ cho cảnh toàn thân)
+        default: S01,S02,S03
+permissions:
+  contents: read
+concurrency: motion-v5
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgles2 libgl1-mesa-dri
+      - run: |
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch' motion_v5/requirements.txt | pip install -r /dev/stdin
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/motion_v5/models
+          key: v5-face-${{ hashFiles('motion_v5/setup_models.py') }}
+      - run: python motion_v5/setup_models.py --face
+      - run: python motion_v5/tests.py
+      - env:
+          SCRIPT: ${{ inputs.script }}
+          SHOTS: ${{ inputs.shots }}
+        run: python studio.py --script "$SCRIPT" --auto --shots "$SHOTS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canh-v5
+          path: |
+            ~/.cache/motion_v5/work/shots/*.mkv
+            ~/.cache/motion_v5/work/shots/*.json
+          retention-days: 3

@@ -196,3 +196,11 @@ python3 qa/run_tool_tests.py --media /duong/dan/media --model /duong/dan/depth_s
 ```
 
 Thêm công cụ: đặt vào `scripts/` của skill phù hợp, thêm mục trong `TOOL.md`, thêm ca đúng và ca cố ý sai vào `qa/run_tool_tests.py`, mở kết quả rồi ghi `qa/tool_reviews.json`.
+
+### Engine Motion V5 (bổ sung 29/12/2026)
+
+| Engine | Lệnh | Việc | Trạng thái |
+|---|---|---|---|
+| [motion_v5](../motion_v5/README.md) | `studio.py` | Kịch bản TXT, JSON, Excel ra phim MP4 có thoại, khẩu hình tiếng Việt, tiếng động, nhạc, phụ đề | Xem [QA-REPORT.md](../motion_v5/QA-REPORT.md); chờ chủ repo duyệt |
+
+Đây là engine, không tính thêm vào 64 skill. Skill liên quan đã trỏ tới: `voice-dialogue-mix`, `keyframe-motion-package`.

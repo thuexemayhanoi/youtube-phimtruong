@@ -1,0 +1,18 @@
+# Python 3.11 trở lên. torch bản CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+accelerate==1.16.0
+diffusers==0.44.0
+ftfy==6.3.1
+huggingface_hub==2.8.0
+moderngl==5.13.0
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+openpyxl==3.1.5
+openvino==2026.5.1
+pillow==13.0.0
+safetensors==0.8.0
+scipy==1.18.1
+sentencepiece==0.2.3
+soundfile==0.14.0
+torch==2.16.0+cpu
+transformers==5.27.1

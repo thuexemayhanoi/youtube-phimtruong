@@ -1,0 +1,14 @@
+{
+  "title": "Hưng Đạo Đại Vương, cảnh thử 15 giây",
+  "scenes": [
+    {
+      "set": "dai-dien",
+      "shots": [
+        {"who": "Lão thần", "say": "Bẩm Quốc công, thế giặc mạnh lắm.", "mood": "lo lắng", "seconds": 3},
+        {"who": "Hưng Đạo", "do": "cúi đầu suy nghĩ rồi ngẩng mặt", "mood": "suy tư", "seconds": 3},
+        {"who": "Hưng Đạo", "say": "Giặc mạnh, nhưng lòng dân ta mạnh hơn.", "mood": "cương quyết", "seconds": 5},
+        {"who": "Hưng Đạo", "do": "quay lưng bước đi trong đại điện", "seconds": 4}
+      ]
+    }
+  ]
+}

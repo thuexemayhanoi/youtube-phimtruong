@@ -69,4 +69,6 @@ Cài ngoài, không commit: NumPy, SciPy (BSD), OpenCV (Apache-2.0), Pillow (HPN
 
 Đối chiếu lại 28/12/2026: 10/10 nguồn vẫn ở đúng commit đã ghim, không có gì mới để nhập.
 
+Motion V5 (29/12/2026): `motion_v5/engine/liveportrait/` chép và sửa từ LivePortrait (MIT, kèm LICENSE). Mô hình tải ngoài, không commit; danh sách, phiên bản khóa và giấy phép ở [`motion_v5/SOURCES.md`](../motion_v5/SOURCES.md).
+
 Repo chưa có file LICENSE ở gốc: chủ repo cần chọn giấy phép cho phần tự viết.
