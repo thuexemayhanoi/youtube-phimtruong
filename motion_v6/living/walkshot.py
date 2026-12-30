@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
-from engine import walk, worker as K
+from engine import qa, walk, worker as K
 from engine.act import FPS
 
 from . import boots, gait, ground, measure
@@ -304,7 +304,7 @@ def contact(sp, w, st, cam, lead):
     Path(sp["out"]).with_suffix(".feet.json").write_text(json.dumps(note))
 
 
-def tidy(film, plan, marks):
+def tidy(film, plan, marks, who=None):
     """What the painter likes too much: boots like mirrors, folds as black as holes. The
     first shine only as far as old leather does, the second stay cloth in the shade."""
     lum = np.float32([0.3, 0.59, 0.11])
@@ -316,7 +316,9 @@ def tidy(film, plan, marks):
         hem = np.clip((v - marks[i][3] + 0.005) / 0.015, 0, 1)
         l = y @ lum
         dull = np.where(l > 0.09, 0.09 + 0.09 * np.tanh((l - 0.09) / 0.22), l)
-        boots = (him * hem)[..., None]
+        # who: his outline as painted, when he has been cut out: his boots reach lower than the staged ones
+        boots = (him if who is None else ground.large(who[i], him.shape[::-1])) * hem
+        boots = boots[..., None]
         leather = dull[..., None] * (0.6 * np.float32([1.04, 1.0, 0.95]) + 0.4 * y / np.maximum(l, 0.01)[..., None])
         y = y * (1 - boots) + leather * boots
         robe = him * (1 - hem) * np.clip((v - marks[i][0]) / 0.02, 0, 1) * (np.asarray(g[..., 6]) < 60)
@@ -403,27 +405,36 @@ def walking(sp, out):
 
     def staged_(sp_, total, lead):
         w, st, cam = staged(sp_, total, lead)
-        set_.update(st=st, w=w, cam=cam)
+        set_.update(hall=st.hall, seen=(st.yaw, st.f, (walk.W, walk.H), (st.u0, st.v0)), origin=st.origin, cam=cam)  # no more than that: he is to be gone while the painter works
         return w, st, cam
 
     def hall():
         """The empty hall as this shot's camera sees it, or None: then the painter's own stays."""
-        st, w, cam = set_["st"], set_["w"], set_["cam"]
+        place, cam = set_["hall"], set_["cam"]
         if sp.get("tripod") is None and not halls.ready(sp["set"], sp["facing"]):
             return None
-        place = st.hall.closer(2) if isinstance(st.hall, halls.Painted) else st.hall
-        look = lambda c: place.view(np.asarray(c) - st.origin, st.yaw, st.f, (walk.W, walk.H), (st.u0, st.v0)).clip(0, 1)
+        place = place.closer(2) if isinstance(place, halls.Painted) else place
+        look = lambda c: place.view(np.asarray(c) - set_["origin"], *set_["seen"]).clip(0, 1)
         fixed = look(cam[0]) if sp.get("tripod") is not None else None
         return lambda c: (look(c) if fixed is None else fixed, place.far)
 
     def finish(film, plan, who, marks, sp_):
         view = hall()
+        small = lambda q: cv2.resize(np.asarray(q), (640, 360), interpolation=cv2.INTER_AREA)
+        was = [(small(g[..., :3]), small(g[..., 3])) for g in plan]  # as he was staged, before the plan is written over
+        cut = None
         if view is not None:
             f = Path(out).with_suffix(".feet.json")
             film, who, note, m = ground.hang(film, who, plan, marks, json.loads(f.read_text()), view, still=sp.get("tripod") is not None)
             f.write_text(json.dumps(note))
             done.update(m)
-        yield from keep[1](steady(tidy(film, plan, marks), plan, marks), plan, who, marks, sp_)
+            cut, top = who, min(int(q[3] * who.shape[1]) for q in marks)
+            np.savez_compressed(Path(out).with_suffix(".who.npz"), who=(who[:, top:] * 255).round().astype(np.uint8), top=top)  # his boots, for the check
+        made = []
+        for f in keep[1](steady(tidy(film, plan, marks, cut), plan, marks), plan, who, marks, sp_):
+            made.append(small(f))
+            yield f
+        set_["follows"] = qa.follows([a for a, _ in was], made, [b for _, b in was])
 
     K.staged, K.finish = staged_, finish
 
@@ -450,4 +461,5 @@ def walking(sp, out):
     m["steps"] = sorted([t, s, 1.0] for s in "lr" for t in feet[s]["lands"])
     m["slip_mm"] = max([q[2] for s in "lr" for q in feet[s]["slip_mm"]] or [0.0])
     m["ground"] = done
+    m["follows"] = set_["follows"]  # V5 asks it of the plan, which by now is half the film itself
     return m

@@ -69,6 +69,17 @@ def bows(do):
     return down, down and ("ngẩng" in f or "suy nghĩ" in f)
 
 
+def apart(keys, least=0.16):
+    """A short line, or one that ends with the shot, leaves no time for all he does in a long
+    one: of keys that would fall into one another the first counts. Two of them a picture
+    apart threw his shoulder up and down like a hiccup."""
+    out = keys[:1]
+    for q in keys[1:]:
+        if q[0] >= out[-1][0] + least:
+            out.append(q)
+    return out
+
+
 def body_keys(sh):
     """-> (joint keys for body.chain, shoulders drawn up, energy, recording)"""
     s, mood = sh["seconds"], sh.get("mood", "bình thản")
@@ -144,6 +155,6 @@ def body_keys(sh):
             k = {j: [q for q in v if q[0] < 0.75 * s] for j, v in k.items()}
     else:
         e = 1.1
-    k = {j: [q for i, q in enumerate(v) if not i or q[0] > v[i - 1][0] + 0.02] for j, v in k.items()}  # a line that ends with the shot leaves no time for what follows it
+    k = {j: apart(v) for j, v in k.items()}
     k.update(sh.get("joints", {}))
     return k, lift, e, sh.get("stands_like", clip)

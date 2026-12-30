@@ -267,16 +267,30 @@ def test_a_fast_hand_is_blurred_and_a_still_one_is_sharp():
     from living import hand
 
     n, act_ = 5, object.__new__(hand.Act)
-    act_.g = NS(n=n, hand=NS(tri=np.array([[0, 1, 2]]), V=np.zeros((3, 3))))
+    act_.g = NS(n=n, hand=NS(tri=np.array([[0, 1, 2]]), V=np.zeros((3, 3))), flat=np.zeros((3, 3)))
     act_.tri, act_.skin, act_.linen, act_.size = np.array([[0, 1, 2]]), np.ones((3, 3)), np.ones(3), (64, 64)
     act_.rig, seen = NS(B=np.eye(3)), []
     act_.easel = NS(draw=lambda parts, B, mask=False: seen.append(parts[0][0][:, 0].copy()) or np.ones((4, 4, 4)))
     for speed, least, most in ((0.0, 1, 1), (12.0, 3, 9)):
         act_._parts = lambda i, to, v=speed: [(np.zeros((3, 3)) + [v * i, 0, 0], np.zeros((3, 3)))] * 2
         seen.clear()
-        pic, a, palm = act_.draw(2, None)
+        pic, a, palm, down = act_.draw(2, None)
         assert least <= len(seen) / 2 <= most and np.isclose(a, 1).all(), (speed, len(seen))
         assert np.ptp(seen) <= hand.SHUTTER * speed + 1e-6 and np.isclose(np.mean(seen), 2 * speed)
+
+
+def test_the_sleeve_grows_out_of_the_robe_and_is_no_patch_on_it():
+    from living import hand
+
+    h, w = 100, 200
+    a, robe, palm = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+    a[30:70, 40:180], robe[:, :120], palm[40:60, 150:180] = 1, 1, 1
+    down = a * np.clip((np.arange(w) - 40) / 60, 0, 1)[None] * (1 - palm)
+    pic, on = hand.joined(np.repeat(a[..., None], 3, 2) * 0.5, a, palm, down, robe)
+    assert on[50, 41] < 0.05 and abs(np.diff(on[50, 38:120])).max() < 0.05, "mép tay áo hiện thành miếng vải trên ngực"
+    assert on[50, 125:178].min() > 0.99, "tay áo ngoài thân bị mỏng đi"
+    robe[:] = 1  # his hand stays whole wherever it is
+    assert hand.joined(pic, a, palm, down, robe)[1][50, 152:178].min() > 0.99
 
 
 def test_the_staged_hand_stays_whatever_the_painter_does():
@@ -629,7 +643,7 @@ def test_boots_stand_where_the_feet_are_locked():
         assert slide and max(slide) < 0.006, slide
 
 
-def _walk(slide=0.0, k=0.78, n=28, step=0.058):
+def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0):
     """A painted man whose boots stand 70 pixels lower than the staged ones, over a carpet that
     runs by at the staged speed. slide: pixels his right boot creeps sideways while it stands."""
     h, w, f, eye = 704, 1280, 1230.0, (640.0, 222.0)
@@ -641,6 +655,7 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058):
     carpet = (carpet / carpet.std() * 20 + (110, 50, 40)).clip(0, 255)
     staged = np.stack([np.full(n, 0.8), np.full(n, 1.3), step * np.arange(n)], 1)
     true = staged * [1, 1, k]
+    true[:, 1] = staged[:, 1] = 1.3 + shake * np.sin(np.arange(n) / 2.2)
     note = dict(lens=dict(f=f, u0=eye[0], v0=eye[1], turn=turn, size=[w, h]), camera=staged.tolist())
     film, who = np.zeros((n, h, w, 3), np.uint8), np.zeros((n, h // 2, w // 2), np.float32)
     hem = 560
@@ -658,12 +673,13 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058):
             j = min(max(i, a), b - 1)  # in the air it hangs where it last was: nobody looks
             x, z = at[0] + 0.8 - true[j][0], at[1] - true[j][2]
             far = x * s_ + z * c
-            u, v = eye[0] + f * (x * c - z * s_) / far, eye[1] + f * 1.3 / far
+            u, v = eye[0] + f * (x * c - z * s_) / far, eye[1] + f * true[j][1] / far
             u += slide * (j - a) / (b - a) if side == "r" else 0
+            low = sink * np.clip((j - (b - 5)) / 4, 0, 1) if side == "r" else 0  # in the last pictures it goes down fast
             px[i] = u, v - 70
             q = 3.3 / far
             if a <= i < b:
-                M = np.float32([[q, 0, u - 30 * q], [0, q, v - 119 * q]])
+                M = np.float32([[q, 0, u - 30 * q], [0, q, v + low - 119 * q]])
                 boot, m = cv2.warpAffine(leather, M, (w, h)), cv2.warpAffine(np.ones_like(leather), M, (w, h))
                 m[:hem - 20] = 0
                 film[i] = (film[i] * (1 - m[..., None]) + boot[..., None] * m[..., None]).astype(np.uint8)
@@ -690,8 +706,16 @@ def test_the_floor_goes_with_his_boots():
     assert len(left) == 2 and all(q["px"] is not None and q["px"] < 1.5 and q["sure"] > 0.7 for q in left), left
     low = {s: dict(note[s], ball_px=(np.array(note[s]["ball_px"]) + [0, 70]).tolist()) for s in "lr"}
     was = seen(film, dict(note, **low))  # on the staged floor both slid
-    assert max(q["px"] or 99 for q in was) > 4, was
+    assert all(q["px"] is not None for q in was) and max(q["px"] for q in was) > 4, was
     assert (out[:, :150, :200] == out[0, 0, 0]).all(), "nền cũ của họa sĩ còn sót"
+    # A boot that goes from under him all at once: followed however far, and taken up.
+    film, who, plan, note, marks, true = _walk(sink=16.0)
+    way, spots, found = G.at_rest(film, who, note, [560] * len(film), true)
+    assert [q for q in found if q[0] == "r"][0][3] > 10 and [q for q in found if q[0] == "r"][0][4] > 0.8, found
+    # The camera is held in a hand and goes up and down: known, and no step of his.
+    film, who, plan, note, marks, true = _walk(shake=0.018)
+    go, _ = G.path(film, who, note, [560] * len(film))
+    assert np.abs(go - true).max() < 0.03, np.abs(go - true).max(0)
     # On a tripod there is no camera to turn: all of the creeping is his legs' to take up.
     film, who, plan, note, marks, true = _walk(slide=6.0, step=0.0)
     note["camera"] = true.tolist()
@@ -699,6 +723,26 @@ def test_the_floor_goes_with_his_boots():
     assert np.allclose(new["camera"], note["camera"], atol=1e-4) and done["floor_goes"] is None
     assert max(q[3] for q in done["taken_up"] if q[0] == "r") > 2, done  # the creeping boot was seen
     assert all(q["px"] < 1.5 for q in seen(out, new)), seen(out, new)
+
+
+def test_boots_out_of_the_picture_are_not_looked_for_on_the_other_side():
+    from living import ground as G
+
+    a = np.zeros((704, 1280), np.float32)
+    a[560:680, 900:960] = 1
+    assert all(G.sole(a, x, 560) is None for x in (30, -10, -37, -60, -200, 1320)) and G.sole(a, 930, 560) is not None
+
+
+def test_dull_boots_from_hem_to_sole():
+    from living import walkshot as Wk
+
+    film = np.full((1, 704, 1280, 3), 40, np.uint8)
+    film[0, 560:690, 600:660] = 150  # he painted boots like mirrors, longer than the staged ones
+    plan, who = np.zeros((1, 704, 1280, 9), np.uint8), np.zeros((1, 352, 640), np.float32)
+    plan[0, 300:620, 600:660, 3], who[0, 150:345, 300:330] = 255, 1
+    y = Wk.tidy(film, plan, [(0.2, 0.3, 0.4, 560 / 704)], who)[0].astype(int)
+    assert abs(y[600, 630].mean() - y[675, 630].mean()) < 4 and y[675, 630].max() < 70, (y[600, 630], y[675, 630])
+    assert np.abs(y[575:690, 670:700] - 40).max() <= 1, "thảm cạnh ủng bị xỉn theo"
 
 
 def test_nothing_of_the_old_hall_comes_along():
@@ -729,6 +773,95 @@ def test_behind_his_ear_is_neck_and_not_the_red_hall():
         out = out if turn > 0 else out[:, ::-1]
         assert out[172:188, 142:158].min() > 0.95, "còn thấy nền giữa tóc gáy và cổ áo"
         assert out[172:188, 60:115].max() < 0.02 and out[160:166, 270:330].max() < 0.02, "lấp ra ngoài"
+
+
+def test_the_soft_rim_of_his_hair_is_no_gap_and_no_slit_stays_below_it():
+    from living import close as C
+
+    hd, ra = np.zeros((300, 400), np.float32), np.zeros((300, 400), np.float32)
+    cv2.ellipse(hd, (205, 110), (55, 70), 0, 0, 360, 1.0, -1)
+    hd = cv2.GaussianBlur(hd, (0, 0), 1.5)
+    assert C.nape(hd, ra, 1.0, 60, 220, 90).max() == 0, "tóc gáy bị viền cứng"
+    hd, ra = np.zeros((300, 400), np.float32), np.zeros((300, 400), np.float32)
+    hd[40:150, 150:260], hd[100:190, 120:140] = 1, 1
+    ra[170:300, 160:340], ra[194:300, 100:170] = 1, 1  # the shoulder begins four rows below the end of his hair
+    assert C.nape(hd, ra, 1.0, 60, 220, 90)[186:196, 142:158].min() > 0.9, "còn khe ngang dưới đuôi tóc"
+
+
+def test_a_short_line_does_not_make_him_hiccup():
+    from living import body
+
+    def worst(mood, long, at):
+        sh = dict(seconds=4.0, mood=mood, say="...", voice_at=at, voice_len=long, facing=1)
+        k = play.body_keys(sh)[0]
+        return max(np.abs(np.diff(act.ease(k[j], 96))).max() for j in ("l_clav.up", "r_clav.up"))
+
+    for mood, at in (("lo lắng", 0.42), ("buồn", 0.95)):
+        usual = worst(mood, 2.2, at)
+        for long in (0.5, 0.95, 1.0, 1.1, 1.2, 1.5):
+            assert worst(mood, long, at) < 1.5 * usual, (mood, long, worst(mood, long, at), usual)
+
+
+def test_the_wrist_comes_out_of_the_cuff_and_does_not_shine_through_it():
+    from living import hand as H
+
+    old, new = np.zeros((200, 300), np.float32), np.zeros((200, 300), np.float32)
+    old[120:170, 100:150], new[60:170, 100:150] = 1, 1  # the drawn hand has 60 rows of wrist more
+    seen = [H.bared(new, old, o, 60) for o in np.linspace(0, 1, 7)]
+    assert all((b >= a - 1e-6).all() for a, b in zip(seen, seen[1:])) and seen[0].max() == 0 and seen[-1].min() == 1
+    for q in seen[1:-1]:
+        wrist = q[62:119, 125]
+        assert ((wrist > 0.15) & (wrist < 0.85)).sum() <= 12, "cổ tay trong suốt đè lên ống tay"
+        assert np.ptp(q[125:165, 105:145]) < 1e-6
+
+
+def test_the_photographed_arm_goes_with_the_drawn_one():
+    from living import hand as H
+
+    yy, xx = np.mgrid[0:300, 0:400].astype(np.float32)
+    dot = lambda x, y: np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / 60)
+    (q,), off = H.carried((dot(200, 220) + dot(215, 220) + dot(150, 60),), np.ones((300, 400), np.float32), (200, 220), (240, 200), np.pi / 2, np.array([150.0, 60.0]))
+    assert q[200, 240] > 0.95 and q[215, 240] > 0.9 and q[60, 150] > 0.95, "tay ảnh không đi cùng tay vẽ"
+    assert q[220, 200] < 0.3 and off.min() > 0.99
+
+
+def test_no_stick_of_light_between_body_and_sleeve():
+    from living import hand as H
+
+    body, sleeve = np.zeros((200, 300), np.float32), np.zeros((200, 300), np.float32)
+    body[:, 50:150], sleeve[80:, 170:230] = 1, 1
+    y = H.shaded(sleeve, body, 100, 1.0)
+    assert y[110:190, 153:167].min() > 0.95 and y[:95].max() < 0.05 and y[:, 235:].max() == 0 and y[:, :45].max() == 0
+    assert H.shaded(sleeve, body, 100, 0.0).max() == 0
+
+
+def test_white_dots_round_his_shoulder_go_and_lamplight_stays():
+    from living import close as C
+
+    robe, a = np.full((300, 300, 3), (0.06, 0.09, 0.15), np.float32), np.zeros((300, 300), np.float32)
+    a[100:, 60:240] = 1
+    robe[100:103, 60:150] = np.where(np.arange(90)[None, :, None] % 4 < 2, 0.6, 0.2)  # beads
+    robe[100:103, 150:240] = (0.70, 0.42, 0.20)  # a lamp behind him
+    lamp = (robe[..., 0] - robe[..., 2]) / (robe @ np.float32([0.3, 0.59, 0.11]) + 0.02)
+    y = C.unbeaded(robe, a, lamp, 280)
+    lum = lambda q: q @ np.float32([0.3, 0.59, 0.11])
+    assert lum(y)[100:103, 75:135].max() < 0.2 and np.ptp(lum(y)[100:103, 75:135], axis=1).max() < 0.06, "còn viền trắng lấm tấm"
+    assert np.abs(y[100:103, 165:230] - robe[100:103, 165:230]).max() < 0.05, "mất viền nắng"
+    assert np.allclose(y[160:], robe[160:])
+
+
+def test_no_black_pit_between_neck_and_collar():
+    from living import close as C
+
+    ao = np.full((200, 200, 3), (0.28, 0.16, 0.10), np.float32)
+    ao[60:130, 90:120] = 0.01  # the pit
+    ao[60:130, 40:42] = 0.01  # a thin seam is a seam
+    ao[150:190, 90:120] = 0.01  # black cloth that no hair ever hid
+    hidden = np.zeros((200, 200), bool)
+    hidden[40:145, 30:130] = True
+    y = C.unpit(ao, hidden, 8)
+    assert y[70:120, 95:115].min() > 0.05 and np.ptp(y[95, 95:115, 0]) < 0.08, "còn hố đen cạnh râu"
+    assert np.allclose(y[70:120, 40:42], ao[70:120, 40:42]) and np.allclose(y[155:185, 95:115], ao[155:185, 95:115])
 
 
 def test_a_white_beard_thins_out_over_the_lapel():
@@ -974,20 +1107,41 @@ def test_slip_is_seen_in_the_picture_with_the_camera_moving():
     assert measure.tracked_slip(dark, np.full((20, 2), 200.0), lambda i, j, p: p, on)[0]["px"] is None  # not visible is not "no slip"
 
 
-def test_a_boot_that_slides_over_a_busy_floor_is_caught():
-    """A third of the patch is floor, and the floor has more detail than the boot."""
-    r = np.random.default_rng(4)
+def busy(way, wide=30, seed=4):
+    """A narrow boot (`wide` pixels, the patch is 45) on a floor with more detail than it has,
+    before a camera that stands still. way: per picture how far the boot is off its place."""
+    r = np.random.default_rng(seed)
     floor = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (720, 1280), np.uint8), (0, 0), 1.6), None, 60, 220, cv2.NORM_MINMAX)
-    boot = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (60, 70), np.uint8), (0, 0), 2.0), None, 12, 60, cv2.NORM_MINMAX)
-    on = np.ones(20, bool)
-    for slide, bad in ((0.0, False), (0.35, True)):
-        film = []
-        for i in range(20):
-            X = np.float32([[1, 0, 600 + slide * i], [0, 1, 400]])
-            m = cv2.warpAffine(np.full_like(boot, 255), X, (1280, 720))
-            film.append(np.repeat(np.where(m > 127, cv2.warpAffine(boot, X, (1280, 720)), floor)[..., None], 3, 2))
-        q = measure.tracked_slip(np.stack(film), np.full((20, 2), (635.0, 458.0)), lambda i, j, p: p, on)[0]
-        assert q["sure"] > 0.55 and (q["px"] > 2.0) == bad, (slide, q)
+    boot = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (60, wide), np.uint8), (0, 0), 2.0), None, 12, 60, cv2.NORM_MINMAX)
+    film, him = [], []
+    for d in way:
+        X = np.float32([[1, 0, 620 - wide / 2 + d], [0, 1, 400]])
+        m = cv2.warpAffine(np.full_like(boot, 255), X, (1280, 720))
+        film.append(np.repeat(np.where(m > 127, cv2.warpAffine(boot, X, (1280, 720)), floor)[..., None], 3, 2)), him.append((m / 255).astype(np.float32))
+    n = len(way)
+    return measure.tracked_slip(np.stack(film), np.full((n, 2), (620.0, 458.0)), lambda i, j, p: p, np.ones(n, bool), who=lambda i: him[i])[0]
+
+
+def test_a_boot_that_slides_over_a_busy_floor_is_caught():
+    """Half of the patch is floor. Whatever way he slides, it is a fault, or is named as not seen."""
+    still = busy(np.zeros(20))
+    assert still["px"] < 0.7 and still["sure"] > 0.9 and not still["lost"], still
+    ways = dict(creeps=np.arange(20) * 0.35, first_third=np.r_[np.full(7, 9.0), np.zeros(13)], back=np.r_[np.zeros(7), np.full(5, -8.0), np.zeros(8)],
+                fast=np.r_[np.arange(5) * 4.0, np.full(15, 20.0)], far=np.r_[np.full(6, 24.0), np.zeros(14)], first_two=np.r_[10.0, 10.0, np.zeros(10)], last_two=np.r_[np.zeros(10), 10.0, 10.0],
+                short=np.r_[np.zeros(8), 10.0, 10.0])
+    for name, way in ways.items():
+        q = busy(way)
+        bad, blind = q["px"] is not None and q["px"] > 2.0, len(q["lost"]) > 0
+        assert bad or blind, (name, q)
+        if name in ("creeps", "first_third", "back", "fast"):
+            assert bad, (name, q)
+        if not bad:  # and the pictures in question are the ones that are named
+            off = np.flatnonzero(np.abs(way - np.median(way)) > 3)
+            assert all(any(a <= i < b for a, b in q["lost"]) for i in off), (name, q)
+    assert busy(ways["far"]).get("elsewhere", 0) > 10  # and where he was instead
+    pop = np.zeros(20)
+    pop[5] = 9.0  # one picture alone is a wrong match, not a slide
+    assert busy(pop)["px"] < 0.7
 
 
 def test_footsteps_out_of_time_are_caught():

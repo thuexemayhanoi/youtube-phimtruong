@@ -23,7 +23,7 @@ python3 motion_v6/check.py phim.mp4                     # soi lỗi trên chính
 python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc          # gói so sánh mù hai bản
 ```
 
-`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách đặt bàn chân trong phim lên đúng khung dàn dựng cùng lúc, nên gót lăn, vạt áo đung đưa và máy quay di chuyển không bị tính nhầm. Chỗ bị che hay quá tối in riêng ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
+`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách bám một mẩu da ủng qua từng khung lúc cả gót và mũi cùng chạm sàn, rồi trừ chuyển động của máy quay. Con số là quãng trượt từ đầu này tới đầu kia, tính ở khung cao 512; quá 2 là lỗi. Khung bị che, khung ủng đang lăn trên gót hoặc mũi, và khung không nhận ra ủng đều được ghi rõ ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
 
 ## Viết thêm trong kịch bản
 

@@ -72,6 +72,8 @@ def sole(a, x, hem, at=None, wide=36, tall=26):
     a boot that swings past in front of it is not taken for it. -> rows, columns, (x, y) of the
     middle of its lower edge; None if no boot is to be seen there."""
     l, r = max(0, round(x) - wide), min(a.shape[1], round(x) + wide)
+    if r - l < 8:  # he stands outside the picture
+        return None
     on = a[hem:, l:r] > 0.6
     cols = np.flatnonzero(on.sum(0) > 8)
     if len(cols) < 8:
@@ -133,7 +135,7 @@ def path(film, who, note, hems, smooth=3e3):
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     dis.setFinestScale(0)
     top = max(0, min(hems) - 30)
-    seen, last = [], None
+    seen, last, ends = [], None, {}
     for i in range(n):
         a = large(who[i], (w, h))
         g = grey(film[i], a)[top:]
@@ -142,15 +144,23 @@ def path(film, who, note, hems, smooth=3e3):
             f, b = dis.calc(lg, g, None), dis.calc(g, lg, None)
             got = []
             for s, (spot, on) in feet.items():
-                q = sole(la, spot[i - 1][0], hems[i - 1], spot[i - 1][1] + down) if on[i - 1] and on[i] else None
+                # Where it was a picture ago, and where the leather went since: near there it ends now.
+                was = ends.pop(s, None)
+                if not (on[i - 1] and on[i]):
+                    continue
+                q = sole(la, *was[:1], hems[i - 1], was[1]) if was else None
+                q = q or sole(la, spot[i - 1][0], hems[i - 1], spot[i - 1][1] + down)
                 if q is None:
                     continue
-                ys, xs, (_, end) = q
+                ys, xs, (x, end) = q
                 d = f[ys - top, xs]
                 back = b[(ys - top + d[:, 1]).clip(0, h - top - 1).astype(int), (xs + d[:, 0]).clip(0, w - 1).astype(int)]
                 ok = np.abs(d + back).max(1) < 0.7
                 if ok.sum() > 20:
-                    got.append((goes(ys[ok], xs[ok], end, L, cam[0][1]), d[ok]))
+                    ends[s] = x + float(np.median(d[ok, 0])), end + float(np.median(d[ok, 1]))
+                    # A camera held in the hand also goes up and down; that is known, and no step.
+                    high, up = cam[i - 1][1], cam[i][1] - cam[i - 1][1]
+                    got.append((goes(ys[ok], xs[ok], end, L, high), d[ok] - [0, up * max(end - L["v0"], 1.0) / high]))
             seen.append(got)
         last = a, g
     rows = [(i, J, d) for i, got in enumerate(seen) for J, d in got]
@@ -208,40 +218,44 @@ def at_rest(film, who, note, hems, go):
             q = look(i, spot[i])
             place[i] = place[i] if q is None else q[2]
         for a, b in measure.runs(on, 3):
-            seen = {i: look(i, spot[i]) for i in range(a, b)}
-            seen = {i: q[2] for i, q in seen.items() if q is not None}
-            if len(seen) < 3:
+            # Looked for from a picture when the other boot has swung past.
+            for m in sorted(range(a, b), key=lambda i: abs(i - (a + 0.7 * (b - a)))):
+                q = look(m, spot[m])
+                if q is not None:
+                    break
+            else:
+                found.append((s, int(a), int(b), 0.0, 0.0))
                 continue
-            for i, q in seen.items():
-                place[i] = q
-            m = min(seen, key=lambda i: abs(i - (a + 0.7 * (b - a))))  # by then the other boot has swung past
             floor = plane(L, go)
-            x, y = seen[m]
-            r = 22
+            x, y = q[2]
+            r, i, off = 22, np.arange(a, b), np.zeros((n, 2))
             ref = patch(film[m], large(who[m], (w, h)), (x, y - 20), 1.0, r)
-            for i in seen:
-                (fx, fy), k = floor(m, i, (x, y))
-                win = patch(film[i], large(who[i], (w, h)), (fx, fy - 20 * k), k, r + 14)
-                c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
-                _, top, _, (px, py) = cv2.minMaxLoc(c)
-                sub = lambda v, j: 0.0 if not 0 < j < len(v) - 1 else 0.5 * (v[j - 1] - v[j + 1]) / (v[j - 1] - 2 * v[j] + v[j + 1] - 1e-9)
-                fix[i] = -k * np.array([px + sub(c[py], px) - 14, py + sub(c[:, px], py) - 14])
-                sure[i] = top if 0 < px < 28 and 0 < py < 28 else 0.0
-            i = np.array(sorted(seen))
-            good = sure[i] > 0.66
-            # A boot creeps, it does not leap: from the middle outwards, what jumps was mistaken for it.
-            for way_ in (range(int((i == m).argmax()) + 1, len(i)), range(int((i == m).argmax()) - 1, -1, -1)):
+            sure[m] = 1.0
+            # From there outwards, each time near where it was last: so a slide can be followed however
+            # far it goes. A boot creeps, it does not leap; what jumps was mistaken for it.
+            for way_ in (range(m + 1, b), range(m - 1, a - 1, -1)):
                 last = np.zeros(2)
                 for j in way_:
-                    good[j] &= np.abs(fix[i[j]] - last).max() < 3.0
-                    last = fix[i[j]] if good[j] else last
+                    (fx, fy), k = floor(m, j, (x, y))
+                    win = patch(film[j], large(who[j], (w, h)), (fx + k * last[0], fy + k * (last[1] - 20)), k, r + 14)
+                    c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
+                    _, top, _, (px, py) = cv2.minMaxLoc(c)
+                    sub = lambda v, q: 0.0 if not 0 < q < len(v) - 1 else 0.5 * (v[q - 1] - v[q + 1]) / (v[q - 1] - 2 * v[q] + v[q + 1] - 1e-9)
+                    step = np.array([px + sub(c[py], px) - 14, py + sub(c[:, px], py) - 14])
+                    if top > 0.66 and 0 < px < 28 and 0 < py < 28 and np.abs(step).max() < (6.0 if top > 0.8 else 3.0):
+                        off[j], sure[j], last = last + step, top, last + step
+            good = sure[a:b] > 0
             if good.sum() < 3:
-                fix[a:b], sure[a:b] = 0, 0
+                sure[a:b] = 0
+                found.append((s, int(a), int(b), 0.0, float(good.mean())))
                 continue
+            at, k = zip(*(floor(m, j, (x, y)) for j in i))
+            off = np.stack([np.interp(i, i[good], off[a:b][good, e]) for e in (0, 1)], 1)
+            place[a:b] = np.array(at) + np.array(k)[:, None] * off
             # Only what is common to neighbours is sliding; the rest is the painter's brush.
-            q = np.stack([np.interp(np.arange(a, b), i[good], fix[i[good], e]) for e in (0, 1)], 1)
+            q = -np.array(k)[:, None] * off
             q = gaussian_filter1d(q - np.median(q, 0), 0.7, axis=0, mode="nearest")
-            fix[a:b], sure[a:b] = q, sure[i[good]].min()
+            fix[a:b], sure[a:b] = q, sure[a:b][good].min()
             found.append((s, int(a), int(b), float(np.abs(q).max()), float(good.mean())))
         # Between two stands the boot is in the air, and goes over from one offset to the next.
         ok = np.flatnonzero(sure > 0)
@@ -329,7 +343,9 @@ def hang(film, who, plan, marks, note, view, still=False):
         edge = np.clip(boot - np.roll(boot, -14, 0), 0, 1)
         edge[: hems[i] + 20] = 0
         carry = np.max([np.exp(-((cols - spots[s][i][0]) / 34) ** 2) * (0.22 + 0.78 * weight[s][i]) for s in "lr"], 0)
-        shade = 2.1 * cv2.GaussianBlur((np.roll(edge, 3, 0) * carry).astype(np.float32), (0, 0), sigmaX=9, sigmaY=3.5) + 0.45 * cv2.GaussianBlur(boot, (0, 0), sigmaX=26, sigmaY=9)
+        low = np.zeros_like(edge)
+        low[3:] = edge[:-3]
+        shade = 2.1 * cv2.GaussianBlur((low * carry).astype(np.float32), (0, 0), sigmaX=9, sigmaY=3.5) + 0.45 * cv2.GaussianBlur(boot, (0, 0), sigmaX=26, sigmaY=9)
         g = plan[i]
         top = cv2.GaussianBlur(cv2.dilate(np.maximum(g[..., 6], g[..., 8]), np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 2)[..., None]
         # What the grade is led by: the hall as it is now, him as he was staged, and where the

@@ -79,71 +79,91 @@ def skid(heel, ball, fps, on=None):
 
 def _believed(found, m, leap):
     """found: {picture: offset}. A boot creeps. What leaps away for a picture or two and is back
-    was another crease of the shaft, and counts as not found; what leaps and stays there, three
-    pictures or more, is the boot, and a fault. m: the picture it was looked for with."""
+    was another crease of the shaft, and is no measurement; what stays away for three pictures
+    or more, back or not, is the boot, and a fault. What leaps in the last picture or two of a
+    stand cannot be told: no measurement either, so it has to be named as not seen.
+    m: the picture it was looked for with. -> those that count"""
     keep = {m: found.get(m, np.zeros(2))}
     for way in (sorted(i for i in found if i > m), sorted((i for i in found if i < m), reverse=True)):
         last, gone = keep[m], []
         for i in way:
             if np.abs(found[i] - last).max() < leap:
-                keep[i], last = found[i], found[i]
-                gone = []
-            else:
-                gone = [j for j in gone if np.abs(found[j] - found[i]).max() < leap / 2] + [i]
                 if len(gone) >= 3:
                     keep.update({j: found[j] for j in gone})
-                    last = found[i]
+                keep[i], last, gone = found[i], found[i], []
+            else:
+                gone.append(i)
+                if len(gone) >= 3:  # it went, and did not come back
+                    keep.update({j: found[j] for j in gone})
+                    last, gone = found[i], []
     return keep
 
 
-def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20, least=0.66):
+def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20, least=0.66, who=None):
     """Slip measured on the finished picture, camera taken out.
 
     film: uint8 (n, H, W, 3). spots: (n, 2) where the standing point of the boot is
     drawn (pixels) by the engine. floor: function(i, j, xy) -> where a point of the
-    floor seen at xy in picture i lies in picture j. For each contact the patch of
-    the boot around the spot is taken from one picture (late, when the other boot has
-    swung past) and looked for in the others, enlarged as much as the floor under it is
-    nearer there, and compared with where that floor went. The patch sits `lift` pixels
-    above the sole (at 720 high), on leather: with half of it on the floor it held on to
-    the floor and found nothing. Where the other boot passes in front nothing is found and
-    nothing counts. A small patch took one lit crease of the shaft for the next. px: farthest from the middle of what was found, in pixels of a
-    picture `height` high. sure: the share of the contact in which it was found."""
+    floor seen at xy in picture i lies in picture j. who: function(i) -> his outline
+    (H, W, 0..1) or None. For each contact the patch of the boot around the spot is taken
+    from one picture (late, when the other boot has swung past) and looked for in the others,
+    enlarged as much as the floor under it is nearer there, and compared with where that floor
+    went. The patch sits `lift` pixels above the sole (at 720 high), and only what is him counts
+    in it: a boot is narrower than the patch, and the carpet beside it, which of course stands
+    still, was found instead of a sliding boot. Without `who` that cannot be ruled out.
+
+    px: from one end of its slide to the other, in pixels of a picture `height` high; one
+    picture alone does not make a slide (median of three). sure: the share of the contact in
+    which the boot was found. lost: [(from, to)] pictures of it in which it was not, for
+    whatever reason; elsewhere: how far off something just like it was seen there, if so."""
     n, H, W = film.shape[:3]
-    g = lambda i: cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY)
+    flat_ = lambda g, a: g if a is None else (np.clip(g / 255 / 0.35, 0, 1) ** 0.6 * 200 * a + 110 * (1 - a)).astype(np.uint8)
+    g = lambda i: flat_(cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY), None if who is None else who(i))
     sub = lambda v, k: 0.0 if not 0 < k < len(v) - 1 else 0.5 * (v[k - 1] - v[k + 1]) / (v[k - 1] - 2 * v[k] + v[k + 1] - 1e-9)
     out = []
     for a, b in runs(on, 3):
         m = min(b - 1, a + round(0.7 * (b - a)))
-        up, r, s = lift * H / 720, round(box * H / 720), round(search * H / 720)
+        up, r = lift * H / 720, round(box * H / 720)
+        no = lambda why, sure=0.0: out.append(dict(a=int(a), b=int(b), px=None, sure=sure, lost=[(int(a), int(b))], why=why))
         x, y = spots[m][0], spots[m][1] - up
         if not (r + 1 < x < W - r - 1 and r + 1 < y < H - r - 1):
-            out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung"))
+            no("ngoài khung")
             continue
-        grid = np.arange(-r - s, r + s + 1, dtype=np.float32)
         ref = g(m)[round(y) - r:round(y) + r + 1, round(x) - r:round(x) + r + 1]
         x, y = float(round(x)), float(round(y))
         if ref.std() < 2.0:
-            out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="không đủ chi tiết"))
+            no("không đủ chi tiết")
             continue
-        found = {}
-        for i in range(a, b):
+
+        def seen(i, s):
             fx, fy = floor(m, i, (x, y + up))
             k = np.hypot(*np.subtract(floor(m, i, (x + 20, y + up)), floor(m, i, (x - 20, y + up)))) / 40  # how much larger there
+            grid = np.arange(-r - s, r + s + 1, dtype=np.float32)
             u, v = np.meshgrid(grid * np.float32(k) + np.float32(fx), grid * np.float32(k) + np.float32(fy - up * k))
             win = cv2.remap(g(i), u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
             c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
             _, top, _, (px, py) = cv2.minMaxLoc(c)
             if top >= least and 0 < px < 2 * s and 0 < py < 2 * s:  # best at the very rim: something else was found
-                found[i] = np.array([k * (px + sub(c[py], px) - s), k * (py + sub(c[:, px], py) - s)])
-        found = _believed(found, m, 3 * H / 720)
-        sure = len(found) / (b - a)
+                return np.array([k * (px + sub(c[py], px) - s), k * (py + sub(c[:, px], py) - s)])
+
+        found = {i: seen(i, round(search * H / 720)) for i in range(a, b)}
+        found = _believed({i: q for i, q in found.items() if q is not None}, m, 3 * H / 720)
+        away = np.ones(b - a, bool)
+        away[[i - a for i in found]] = False
+        lost = [(int(a + p), int(a + q)) for p, q in runs(away, 1)]
+        q = dict(a=int(a), b=int(b), px=None, sure=round(len(found) / (b - a), 2), lost=lost)
+        far = [seen(i, round(3 * search * H / 720)) for p in lost for i in range(*p)]
+        far = [float(np.linalg.norm(f)) for f in far if f is not None]
+        if far and max(far) > 3 * H / 720:
+            q["elsewhere"] = round(max(far) * height / H, 1)
         if len(found) < 3:
-            out.append(dict(a=int(a), b=int(b), px=None, sure=round(sure, 2), why="chân kia che hoặc không nhận ra"))
+            out.append(dict(q, why="chân kia che hoặc không nhận ra"))
             continue
-        found = np.array(list(found.values()))
-        d = found - np.median(found, 0)
-        out.append(dict(a=int(a), b=int(b), px=round(float(np.linalg.norm(d, axis=1).max()) * height / H, 2), sure=round(sure, 2)))
+        p = np.array([found[i] for i in sorted(found)])
+        t = np.pad(p, ((1, 1), (0, 0)), mode="edge")
+        p = np.median([t[:-2], t[1:-1], t[2:]], 0)
+        q["px"] = round(float(np.linalg.norm(p[:, None] - p[None], axis=2).max()) * height / H, 2)
+        out.append(q)
     return out
 
 

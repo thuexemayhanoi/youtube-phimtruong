@@ -24,6 +24,7 @@ for p in (str(HERE), str(HERE.parent / "motion_v5")):
     if p not in sys.path:
         sys.path.append(p)
 
+import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 from living import measure  # noqa: E402
@@ -164,6 +165,26 @@ def flat(foot):
     return np.array(foot["heel_on"], bool) & np.array(foot["ball_on"], bool)
 
 
+LEAST = 2.0  # pixels of a picture 512 high from one end of a slide to the other: more is a fault
+
+
+def outline(path, note, W, H):
+    """His outline as the engine cut him out, below the hem, brought to the film. -> who(i) or None"""
+    if not path.exists():
+        return None
+    q = np.load(path)
+    low, top = q["who"], int(q["top"])
+    w, h = note["lens"]["size"]
+    k, x0 = shown(note, W, H)
+
+    def who(i):
+        a = np.zeros((h // 2, w // 2), np.float32)
+        a[top:] = low[i] / 255
+        return cv2.resize(a, (round(w * k), H), interpolation=cv2.INTER_LINEAR)[:, x0:x0 + W]
+
+    return who
+
+
 SIDE = dict(l="trái", r="phải")
 
 
@@ -203,18 +224,30 @@ def check(film, work):
             if r["sash_blinks"]:
                 bad(f"{s['id']}: đai đỏ sáng tối đột ngột ở khung {r['sash_blinks'][:6]}")
             r["slip"] = {}
+            who = outline(feet.with_name(feet.name.replace(".feet.json", ".who.npz")), note, v.shape[2], v.shape[1])
+            if who is None:
+                blind(f"{s['id']}: trượt chân đo khi không có viền người, thảm đứng yên cạnh ủng có thể bị nhận là ủng")
             for side in "lr":
                 r["slip"][side] = []
                 spot, on = standing(note[side])
                 spot = in_film(spot, note, v.shape[2], v.shape[1])
-                found = measure.tracked_slip(v, spot, floor, flat(note[side]))
-                for q in found:
+                both = flat(note[side])
+                both[len(v):] = on[len(v):] = False  # a film cut short has no such pictures
+                for q in measure.tracked_slip(v, spot, floor, both, who=who):
                     r["slip"][side].append(q)
-                    where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b']}"
-                    if q["px"] is None or q["sure"] < 0.55:
-                        blind(where + f" ({q.get('why') or 'độ tin ' + str(q['sure'])})")
-                    elif q["px"] > 2.0:
-                        bad(where + f" trượt {q['px']} px")
+                    where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b'] - 1}"
+                    if q["px"] is not None and q["px"] > LEAST:
+                        bad(where + f" trượt {q['px']} px (tính ở khung cao 512; trên phim {q['px'] * v.shape[1] / 512:.1f} px)")
+                    # What was not seen is said, also beside a good number: that is where a slide would hide.
+                    if q["px"] is None or q["lost"]:
+                        lost = ", ".join(f"{a}–{b - 1}" if b - a > 1 else str(a) for a, b in q["lost"])
+                        blind(where + f": không đo được khung {lost}" + (f" ({q['why']})" if q.get("why") else "") + (f", có thể đã trượt {q['elsewhere']} px" if "elsewhere" in q else ""))
+                rolls = on.copy()
+                for a, b in measure.runs(both, 3):
+                    rolls[a:b] = False
+                if rolls.any():
+                    lost = ", ".join(f"{a}–{b - 1}" if b - a > 1 else str(a) for a, b in measure.runs(rolls, 1))
+                    blind(f"{s['id']}: chân {SIDE[side]} ở khung {lost} chỉ chạm bằng gót hoặc mũi, ủng đang lăn nên không đo trượt")
             down = sorted(at / 24 + t for side in "lr" for t in note[side]["lands"])
             r["steps"], r["walk"] = steps_heard(x, sr, down), walk_heard(x, sr, down)
             if down and r["walk"]["sure"] < 5.5:

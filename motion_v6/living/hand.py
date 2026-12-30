@@ -17,6 +17,7 @@ from scipy.spatial.transform import Rotation as Rot, Slerp
 
 FPS = 24
 UP = np.array([0, 1.0, 0])
+THUMB = -35.0  # degrees, at rest
 SHUTTER = 0.5  # open for half the time of a picture, as in the cinema
 
 VERT = """#version 330
@@ -27,7 +28,7 @@ in vec3 vn; in vec3 vc; in vec3 vr; out vec4 o; uniform vec3 key; uniform vec3 r
 float h3(vec3 q){ return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453); }
 float noise(vec3 q){ vec3 i=floor(q),f=fract(q); f=f*f*(3-2*f);
  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-void main(){ if(flat_>=0.0){ o=vec4(flat_,flat_,flat_,1); return; }
+void main(){ if(flat_>0.5){ o=vec4(vc,1); return; }
  vec3 n=normalize(vn); float inside=1.0; if(!gl_FrontFacing){n=-n; inside=0.30;}
  if(skin>0.5){ // light enters skin and comes out red a little further on; pores and veins keep it from looking like clay
   float a=noise(vr*140.0)-0.5, b=noise(vr*620.0)-0.5; n=normalize(n+0.10*vec3(b,noise(vr*620.0+7.0)-0.5,0));
@@ -36,8 +37,10 @@ void main(){ if(flat_>=0.0){ o=vec4(flat_,flat_,flat_,1); return; }
   float s=pow(max(dot(n,normalize(key+vec3(0,0,1))),0.0),26.0);
   vec3 l=cool*(0.24+0.16*n.y)+cool*vec3(1.04,0.93,0.84)*w*1.05+vec3(0.14,0.045,0.025)*(w-e)+warm*0.75*r;
   o=vec4(c*l+vec3(0.055,0.050,0.044)*s*(0.7+b),1); return; }
+ // coarse linen: threads along the arm and around it, sewn to the sleeve and not to the screen
+ float t=noise(vec3(vr.x*300.0,vr.y*70.0,1.0))+noise(vec3(vr.x*70.0,vr.y*300.0,5.0))-1.0;
  float k=max(dot(n,key),0.0), r=pow(max(dot(n,rim),0.0),3.0);
- vec3 l=cool*(0.42+0.30*n.y)+cool*0.95*k+warm*0.55*r; o=vec4(vc*l*inside,1); }"""
+ vec3 l=cool*(0.42+0.30*n.y)+cool*0.95*k+warm*0.55*r; o=vec4(vc*l*inside*(1.0+0.42*t),1); }"""
 
 
 def unit(v):
@@ -144,6 +147,8 @@ class Hand:
                 # It opens away from the index finger. Turned the other way it lay across
                 # the palm of his stop signal, nail to the front.
                 L = Rot.from_rotvec(self.bind[:, 0] * np.radians(-self.sg * 45 * open_[0])).as_matrix()
+                shut = max(0.0, 1 - 3 * open_[0])  # at rest it lies on the fingers
+                L = L @ Rot.from_rotvec(self.palm * np.radians(self.sg * THUMB * shut)).as_matrix()
             R[k] = R[up] @ L
             at[k] = at[up] + R[up] @ (P[k] - P[up])
         out = np.zeros_like(self.V)
@@ -246,10 +251,11 @@ class Gesture:
         u = np.where(soft, u * u * (3 - 2 * u), u)
         return when[i] + u * (when[i + 1] - when[i])
 
-    def on(self, fade=2):
-        """0 while the photograph's own arm is seen, 1 while this one is."""
+    def on(self, fade=6):
+        """0 while the photograph's own arm is seen, 1 while this one is. One takes over from
+        the other on the way, not at rest: there nothing hides that they are two."""
         t = np.arange(self.n) / FPS
-        a, d = self.T["leave"] - 0.12, self.T["home"] + 0.10
+        a, d = self.T["leave"] - 0.03, self.T["home"] - 0.02
         return np.clip(np.minimum((t - a) * FPS / fade, (d - t) * FPS / fade), 0, 1)
 
     def sleeve(self, rings=30, around=36, hz=1.45, damp=0.40):
@@ -257,7 +263,7 @@ class Gesture:
         and swinging late. When the arm goes up it slides back from the wrist."""
         L, n = self.log, self.n
         s = np.linspace(0, 1, rings)
-        slide = 1.0 - 0.20 * L["up"]
+        slide = 0.80 + 0.30 * (1 - np.clip(L["up"] / 0.7, 0, 1)) ** 1.2  # at rest the cuff lies over the back of his hand, as on the still
         C = np.empty((n, rings, 3))
         for i in range(n):
             a, e, h = L["sh"][i], L["elbow"][i], L["wrist"][i]
@@ -313,6 +319,7 @@ class Gesture:
         q = np.stack([a, b, a + around, b, b + around, a + around], -1).reshape(-1, 3)
         # Sewn shut at the shoulder, or one looks into a black tube there.
         lid = np.stack([np.zeros(around - 2, int), np.arange(2, around), np.arange(1, around - 1)], 1)
+        self.flat = np.stack([np.repeat(s * 0.62, around), np.tile(th * 0.09, rings), np.zeros(rings * around)], 1)  # cloth laid flat, metres
         return out.reshape(n, -1, 3), np.vstack([q, lid])
 
 
@@ -335,22 +342,22 @@ class Easel:
 
     def draw(self, parts, B, mask=False):
         """parts: (points as seen: x, y, depth; the same in his axes; triangles; colour;
-        for skin: where every point lies on the resting hand, or None).
-        mask: not the picture, but 1 where there is skin."""
+        where every point lies on the resting hand, or on the cloth laid flat; is it skin).
+        mask: not the picture, but the colours as they are, without light."""
         self.ms.use()
         self.ctx.enable(self.gl.DEPTH_TEST)
         self.ctx.disable(self.gl.CULL_FACE)
         self.ctx.front_face = "ccw"
         self.ms.clear(0, 0, 0, 0)
-        for seen, own, tri, col, rest in parts:
-            self.prog["skin"].value = float(rest is not None)
-            self.prog["flat_"].value = float(rest is not None) if mask else -1.0
+        self.prog["flat_"].value = float(mask)
+        for seen, own, tri, col, rest, skin in parts:
+            self.prog["skin"].value = float(skin)
             fn = np.cross(own[tri[:, 1]] - own[tri[:, 0]], own[tri[:, 2]] - own[tri[:, 0]])
             nn = np.zeros_like(own)
             for k in range(3):
                 np.add.at(nn, tri[:, k], fn)
             nn = unit(nn) @ B.T
-            q = np.hstack([seen, nn, np.broadcast_to(np.asarray(col, float), seen.shape), np.zeros_like(own) if rest is None else rest]).astype("f4")
+            q = np.hstack([seen, nn, np.broadcast_to(np.asarray(col, float), seen.shape), rest]).astype("f4")
             b, i = self.ctx.buffer(q.tobytes()), self.ctx.buffer(np.asarray(tri, "i4").tobytes())
             va = self.ctx.vertex_array(self.prog, [(b, "3f 3f 3f 3f", "p", "n", "c", "r")], i)
             va.render(self.gl.TRIANGLES)
@@ -440,24 +447,85 @@ class Act:
             out.append((seen, own))
         return out
 
+    def way(self, i, to_picture):
+        """How far the drawn hand has turned since it left the belt, and where shoulder and
+        hand are in the picture."""
+        g, L = self.g, self.log
+        look = lambda j: np.stack(to_picture(*g.pixel(g.hand.skin(L["elbow"][j], L["wrist"][j], L["turn"][j], L["open"][j], g.long)[0])[g.hand.w[:, 2:].sum(1) > 0.5].T[:2]), 1)
+        p, q = look(0), look(i)
+        p0, q0 = p - p.mean(0), q - q.mean(0)
+        turn = np.arctan2((p0[:, 0] * q0[:, 1] - p0[:, 1] * q0[:, 0]).sum(), (p0 * q0).sum())
+        sh = g.pixel(L["sh"][i])
+        return float(turn), np.array(to_picture(sh[0], sh[1]), float), p.mean(0), q.mean(0)
+
     def draw(self, i, to_picture):
-        """-> colour (premultiplied), outline, and where in it there is hand. What moves
-        fast is drawn as a camera sees it: over the time its shutter is open."""
+        """-> colour (premultiplied), outline, where in it there is hand, and how far down the
+        sleeve one is (0 at the seam on the shoulder, 1 where it is a sleeve of its own). What
+        moves fast is drawn as a camera sees it: over the time its shutter is open."""
         if self.easel is None:
             self.easel = Easel(*self.size)
         g = self.g
         now, last, then = (self._parts(min(max(0, i + k), g.n - 1), to_picture) for k in (0, -1, 1))
         far = max(np.abs(b[0][0][:, :2] - a[0][0][:, :2]).max() for a, b in ((last, now), (now, then)))
         turns = int(np.clip(np.ceil(far * SHUTTER / 2.5), 1, 9))
-        pic, a, hand = 0, 0, 0
+        pic, a, hand, down = 0, 0, 0, 0
+        far_ = np.clip((self.g.flat[:, :1] / 0.62 - 0.06) / 0.30, 0, 1)
+        plain = (np.ones_like(self.skin), far_ * far_ * (3 - 2 * far_) * [0.0, 1.0, 0.0])
         for u in (np.arange(turns) + 0.5) / turns - 0.5 if turns > 1 else [0.0]:
             to, k = (then if u > 0 else last), abs(u) * SHUTTER
-            parts = [(p[0] + k * (q[0] - p[0]), p[1], tri, col, rest) for p, q, tri, col, rest in
-                     zip(now, to, (g.hand.tri, self.tri), (self.skin, self.linen * 1.30), (g.hand.V, None))]
+            parts = [(p[0] + k * (q[0] - p[0]), p[1], tri, col, rest, skin) for p, q, tri, col, rest, skin in
+                     zip(now, to, (g.hand.tri, self.tri), (self.skin, (self.linen * 0.75 + self.linen.mean() * 0.25) * 1.22), (g.hand.V, g.flat), (True, False))]
             q = self.easel.draw(parts, self.rig.B)
             pic, a = pic + q[..., :3] / turns, a + q[..., 3] / turns
-            hand = hand + self.easel.draw(parts, self.rig.B, mask=True)[..., 0] / turns
-        return pic, a, hand
+            m = self.easel.draw([(*p[:3], c, *p[4:]) for p, c in zip(parts, plain)], self.rig.B, mask=True)
+            hand, down = hand + m[..., 0] / turns, down + m[..., 1] / turns
+        return pic, a, hand, down
+
+
+def carried(q, off, at, to, turn, root):
+    """The photograph's own arm taken along by the drawn one: pictures `q` moved so that his
+    hand goes from `at` to `to`, turning by `turn`, while the shoulder at `root` stays.
+    off: which pixels are arm."""
+    h, w = off.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    c, s = np.cos(turn), np.sin(turn)
+    x, y = xx - to[0], yy - to[1]
+    d = np.asarray(to, float) - root
+    k = np.clip(((xx - root[0]) * d[0] + (yy - root[1]) * d[1]) / (d @ d) / 0.80, 0, 1) ** 1.4
+    u = xx + k * (c * x + s * y + at[0] - xx)
+    v = yy + k * (-s * x + c * y + at[1] - yy)
+    go = lambda z: cv2.remap(z, u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return [go(z) for z in q], go(off)
+
+
+def bared(new, old, o, reach):
+    """Which of the drawn hand is seen yet: what lies over the photograph's hand turns into it,
+    the wrist beyond comes out of the cuff, nearest first. All at once it shone through the
+    sleeve. reach: how much wrist there is, pixels."""
+    far = cv2.distanceTransform((old < 0.3).astype(np.uint8), cv2.DIST_L2, 5) / reach
+    out = np.clip((1.25 * o - np.clip(far, 0, 1)) / 0.25, 0, 1)
+    return np.where(far <= 0, o, np.minimum(out, 1)) * new + o * (1 - new)
+
+
+def shaded(sleeve, robe, low, much):
+    """Between body and hanging sleeve is the dark of the sleeve, not a stick of light. low: the
+    row his hand is in; much: 1 with the hand on the belt, less and less as it goes away."""
+    if much <= 0:
+        return np.zeros_like(robe)
+    cloth, rows = sleeve > 0.5, np.arange(robe.shape[0])[:, None]
+    body = robe > 0.5
+    ahead = lambda m: np.maximum.accumulate(m, axis=1)
+    behind = lambda m: np.maximum.accumulate(m[:, ::-1], axis=1)[:, ::-1]
+    m = (ahead(body) & behind(cloth) | ahead(cloth) & behind(body)) & ~body & ~cloth & (rows > low)
+    return much * cv2.GaussianBlur(cv2.dilate(m.astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 1.0)
+
+
+def joined(pic, a, hand, down, robe):
+    """At the shoulder sleeve and robe are one cloth. With an edge all round, its upper end lay
+    on his chest like a patch while the arm was still down. What Act.draw() gives, and where
+    the robe is under it; beside the robe, before the hall, the sleeve is whole."""
+    stay = 1 - (1 - np.maximum(down / np.maximum(a, 1e-3), hand > 0)) * robe * (a > 0)
+    return pic * stay[..., None], (a * stay).astype(np.float32)
 
 
 def morph(a, b, u):
