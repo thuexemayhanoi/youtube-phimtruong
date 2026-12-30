@@ -1,0 +1,56 @@
+# Motion V6 • thân người sống động, vẫn chạy trên máy thường
+
+[Chấm điểm và lỗi còn lại](QA-REPORT.md) · [Số đo](BENCHMARK.json) · [Nguồn và quyền](SOURCES.md)
+
+V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh, âm thanh và khâu dựng của V5. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
+
+## Chạy
+
+Cài như V5 (xem [motion_v5/README.md](../motion_v5/README.md)), không thêm mô hình nào. Từ gốc repo:
+
+```sh
+python3 motion_v6/studio.py --script motion_v5/scripts/hung-dao-15s.json --auto   # phim 15 giây S01–S04
+python3 motion_v6/studio.py --script motion_v6/scripts/v6-bai-thu.json --auto     # ba bài thử T01–T03
+```
+
+Thêm `--shots T01` để dựng riêng một cảnh, `--plan` để chỉ xem danh sách. Cảnh đã dựng nằm ở `~/.cache/motion_v6`, tên tệp tính từ phiên bản, seed, nguồn chuyển động và mọi tham số, nên không lẫn với V5.
+
+## Kiểm tra
+
+```sh
+python3 motion_v6/tests.py                              # test hồi quy, có cả lỗi cố ý đưa vào
+python3 motion_v6/check.py phim.mp4                     # soi lỗi trên chính tệp phim
+python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc          # gói so sánh mù hai bản
+```
+
+`check.py` tìm khung đứng, chân trượt (đã trừ chuyển động máy quay), tiếng chân lệch và đai đỏ chớp tắt. Chỗ bị che ghi là không đo được, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
+
+## Viết thêm trong kịch bản
+
+Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `"gesture": "stop"` | Giơ một tay ra hiệu dừng rồi hạ xuống |
+| `"clip": "v6:ba-buoc-roi-dung"` | Đứng, bước ba bước, dừng và đứng yên |
+| `"tripod": {...}` | Máy quay đứng yên, thấy cả người |
+| `"beats"`, `"joints"` | Đường diễn của đầu, mắt, mày và của từng đốt thân |
+| `"shows"` | Câu tả động tác cho mô hình vẽ vải |
+
+## Bên trong
+
+| Bước | Tệp | Cách làm |
+|---|---|---|
+| Khung xương | `living/body.py` | Hông, sống lưng, lồng ngực, hai xương đòn, cổ, đầu. Mỗi khớp có giới hạn, hai vai không bao giờ đối xứng tuyệt đối |
+| Diễn | `living/play.py` | Hơi thở, dồn trọng lượng, mắt đi trước, cổ, vai, ngực theo sau |
+| Tách lớp | `living/close.py` | Ảnh diễn viên tách thành áo và đầu. Râu treo trước cổ áo, xương áo và xương đầu chuyển động riêng |
+| Tay | `living/hand.py` | Cánh tay 3D đủ năm ngón, tay áo mô phỏng, nối vào vai của ảnh |
+| Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
+| Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối |
+| Bộ dò lỗi | `living/measure.py`, `check.py` | Pha gót, mũi; trượt chân; tiếng chân; khung đứng; vải có đổi nếp hay không |
+
+## Giới hạn
+
+- Hành động tay mới có một: giơ tay ra hiệu dừng. Tay khác cần viết thêm đường đi và khớp trong `living/hand.py`.
+- Diễn viên vẫn là hai người của V5. Mặt quay tối đa 6 độ về phía máy, 18 độ ra xa so với ảnh gốc.
+- Một lúc chỉ dựng một cảnh, vì khâu vẽ cần trọn máy.

@@ -37,6 +37,8 @@ from living import VERSION, play  # noqa: E402
 
 HOME = Path(os.environ.get("V6_HOME", Path.home() / ".cache" / "motion_v6"))
 LOOK = "Photorealistic historical drama film still, 35mm, low key warm lantern light, natural muted colours. "
+CREDIT = ("Hình và giọng do AI tạo (AI-generated). Motion data: The 100STYLE Dataset, Ian Mason (CC BY 4.0), modified. "
+          "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.")
 CLOTH = "The heavy linen folds shift, crease and relax with every breath and movement of his shoulders. "
 
 
@@ -109,6 +111,15 @@ class Studio(base.Studio):
             if code:
                 raise SystemExit(f"Cảnh {s['id']} không dựng được:\n" + Path(s["out"]).with_suffix(".log").read_text()[-900:])
         self.clock("render", t)
+
+    def finish(self, specs, out):
+        """V5's editing; a film that uses CMU's recordings says so."""
+        m = super().finish(specs, out)
+        if any(s.get("clip", "").startswith(("cmu-", "v6:")) for s in specs):
+            part = out.with_suffix(".part.mp4")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-map", "0", "-c", "copy", "-movflags", "+faststart", "-metadata", "comment=" + CREDIT, str(part)], check=True)
+            part.replace(out)
+        return m
 
     def run(self):
         """V5's run, with what a V6 script may add to a shot: joints, tripod, clip..."""

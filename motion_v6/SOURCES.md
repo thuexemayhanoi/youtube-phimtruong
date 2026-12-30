@@ -1,0 +1,23 @@
+# Nguồn và quyền sử dụng • V6
+
+V6 dùng lại toàn bộ mô hình, giọng và ảnh của V5, xem [motion_v5/SOURCES.md](../motion_v5/SOURCES.md). Không tải thêm mô hình nào, không gọi dịch vụ ngoài. Phần dưới chỉ ghi những gì V6 thêm vào.
+
+| Phần | Nguồn | Quyền | Dùng để |
+|---|---|---|---|
+| Bước đi của Hưng Đạo (S04) | CMU Graphics Lab Motion Capture Database, clip `82_08`, tệp `motion_v4/data/cmu-82-08.npz` đã có sẵn trong repo | Được đưa vào phim bán ra. **Không bán lại dữ liệu chuyển động, kể cả đã đổi định dạng** | Dáng đi người thật |
+| Ba bước rồi đứng (T02) | Nối ba bản ghi: CMU `82_08` (cất bước), [100STYLE, Ian Mason](https://www.ianxmason.com/100style/) `st-di-rung` và `100s-dung-tho` (đi, dừng, đứng thở) | Như trên cho CMU; 100STYLE là CC BY 4.0, phải ghi công | Bước, dừng, dồn trọng lượng |
+| Cánh tay và bàn tay (T01) | Thân người MakeHuman của V4 | CC0 | Khung xương và khối cho cánh tay giơ lên |
+| Vẽ vải ở cảnh cận | FastWan2.2-TI2V-5B, cùng tệp V5 đang dùng cho cảnh đi | Apache-2.0 | Vẽ lại nếp vải theo chuyển động của thân |
+| Đọc số pha âm cho eSpeak | `espeakng-loader` 0.2.4 | GPL-3.0, chỉ gọi như công cụ | Đúng gói V2 đã ghim |
+
+Khung xương thân trên, hơi thở, cách dồn trọng lượng, khóa bàn chân, tay áo và các bộ dò lỗi do V6 tự viết, không chép mã của ai.
+
+## Dòng ghi công dán vào mô tả video
+
+> Hình và giọng do AI tạo. Motion data: The 100STYLE Dataset, Ian Mason (CC BY 4.0), modified. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Engine tự ghi dòng này vào phần chú thích của tệp MP4 khi phim có dùng dữ liệu CMU.
+
+## Chưa rõ
+
+Điều khoản thương mại của Muse (ảnh nhân vật, bối cảnh) vẫn chưa được xác minh, như V5 đã nêu.
