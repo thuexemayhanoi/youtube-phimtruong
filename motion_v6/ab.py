@@ -8,6 +8,7 @@ chậm 0,25 lần và bảng khung hình cách đều, để xem bằng ba tốc
 
 import argparse
 import json
+import os
 import random
 import subprocess
 from pathlib import Path
@@ -42,12 +43,29 @@ CROPS |= dict(T01=dict(tay=(520, 520, 660, 130), vai=(560, 420, 330, 160)), T02=
               T03=dict(ao=(700, 420, 500, 300), mat=(320, 320, 600, 60)))
 
 
+def lines(film, box, work):
+    """Who judges cannot hear. For every spoken line: which sound falls on which picture,
+    so that lips that should be shut (m, b, p) or round (o, u, w) can be looked up."""
+    meta = Path(film).with_suffix(".qa.json")
+    for s in json.loads(meta.read_text())["shots"] if meta.exists() else []:
+        f = Path(work) / "shots" / f"{s['key']}.spec.json"
+        spec = json.loads(f.read_text()) if f.exists() else {}
+        if spec.get("say") and (box / s["id"]).exists():
+            at = spec["voice_at"]
+            rows = [f"{(at + t) * 24:6.1f}  {p}" for t, p in spec["voice"]["phones"] if p != "_|"]
+            (box / s["id"] / "cau-noi.txt").write_text(f"Câu: {spec['say']}\nKhung bắt đầu của từng âm (24 khung mỗi giây, tính từ đầu cảnh; _ là im lặng):\n" + "\n".join(rows) + "\n")
+
+
+WORK = Path(os.environ.get("V6_HOME", Path.home() / ".cache" / "motion_v6")) / "work"
+
+
 def alone(film, box):
     at, shots = 0.0, []
     for s in json.loads(Path(film).with_suffix(".qa.json").read_text())["shots"]:
         shots.append((s["id"], at, at + s["seconds"]))
         at += s["seconds"]
     pack(film, film, box, "phim", shots, CROPS)
+    lines(film, box, WORK)
     print("Xong:", box, [q[0] for q in shots])
 
 
@@ -68,6 +86,7 @@ def main():
     pair = (a.old, a.new) if not flip else (a.new, a.old)
     for name, film in zip("AB", pair):
         pack(film, a.old, box, name, SHOTS, CROPS)
+    lines(a.new, box, WORK)
     run("-i", box / "A.mp4", "-i", box / "B.mp4", "-filter_complex", "[0:v]scale=960:-2[a];[1:v]scale=960:-2[b];[a][b]hstack[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", 15, "-c:a", "copy", box / "A-B.mp4")
     key = box.with_name(box.name + "-dap-an.json")
     key.write_text(json.dumps(dict(A=str(pair[0]), B=str(pair[1])), ensure_ascii=False))
