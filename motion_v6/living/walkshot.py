@@ -360,6 +360,23 @@ def tidy(film, plan, marks):
     return out
 
 
+def burr(m, crown_, size=19):
+    """What sticks out of his shoulders beside the hair, thinner than `size` pixels: a corner of
+    the collar, bent outward by the staging, on which the painter then built a black lump."""
+    on = crown_ > 0.5
+    if not on.any():
+        return np.zeros(m.shape, np.uint8)
+    end = np.flatnonzero(on.any(1))[-1]
+    body = np.maximum(m, crown_) > 0.5
+    smooth = cv2.morphologyEx(body.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size)))
+    q = (body & (smooth == 0) & ~on).astype(np.uint8)
+    x = np.flatnonzero(on.any(0))  # beside the hair only: the round of his shoulders is his
+    near = int(0.6 * (x[-1] - x[0] + 1))
+    q[end:], q[:, : max(0, x[0] - near)], q[:, x[-1] + near:] = 0, 0, 0
+    k, lab, st, _ = cv2.connectedComponentsWithStats(q)
+    return np.isin(lab, [j for j in range(1, k) if st[j, 4] > 5]).astype(np.uint8)
+
+
 def within(film, plan, who):
     """The painted man in the staged outline. -> film, who.
 
@@ -376,6 +393,19 @@ def within(film, plan, who):
         m = np.asarray(g[..., 3], np.float32) / 255
         crown_ = cv2.dilate(np.asarray(g[..., 6]), dot(5)).astype(np.float32) / 255  # head and hair: both outlines may count
         m = np.clip((cv2.GaussianBlur(m, (0, 0), 1.8) - 0.5) * 2.2 + 0.5, 0, 1)  # the steps of a mesh
+        gone = burr(m, crown_)
+        if gone.any():
+            gone = cv2.dilate(gone, dot(11)) * (crown_ < 0.1) * (cv2.morphologyEx((m > 0.5).astype(np.uint8), cv2.MORPH_OPEN, dot(19)) == 0)
+            u, v, a_, b_ = cv2.boundingRect(gone)
+            at = slice(max(0, v - 24), v + b_ + 24), slice(max(0, u - 24), u + a_ + 24)
+            # The hall behind it, from the staged hall beside it: next to him the painter's has his blue in it.
+            clean = np.asarray(g[..., :3][at], np.float32) / 255
+            hall = ((m[at] < 0.05) & (gone[at] == 0)).astype(np.float32)
+            near = lambda z, s: cv2.GaussianBlur(z, (0, 0), s)
+            fill = near(clean * hall[..., None], 5) / np.maximum(near(hall, 5), 1e-3)[..., None]
+            k = near(gone[at].astype(np.float32), 0.8)[..., None]
+            y[at] = y[at] * (1 - k) + fill * k
+            m = m * (1 - gone)
         q, l = np.asarray(g[..., :3], np.float32) / 255, y @ lum
         sash = ((q[..., 0] - q[..., 2]) > 0.6 * (q @ lum) + 0.02) & (m > 0.5) & (crown_ < 0.1)
         cloth = ((y[..., 0] - y[..., 2]) < 0.10 * (l + 0.05)) | (l < 0.03) | (cv2.dilate(sash.astype(np.uint8), dot(15)) > 0)

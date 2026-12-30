@@ -398,6 +398,26 @@ def test_the_walker_keeps_the_staged_outline():
     assert np.abs(y[0, 100:260, 202:214].astype(int) - (24, 27, 36)).max() < 8, "chỗ thiếu không được lấp bằng vải của chính bức vẽ"
 
 
+def test_a_corner_of_the_collar_does_not_stick_out():
+    from living import walkshot as W
+
+    h, w = 352, 640
+    plan, film, who = np.zeros((1, h, w, 9), np.uint8), np.full((1, h, w, 3), (90, 50, 30), np.uint8), np.zeros((1, h // 2, w // 2), np.float32)
+    plan[0, 120:300, 200:400, 3] = 255
+    plan[0, 60:160, 270:330, 6] = plan[0, 60:160, 270:330, 3] = 255  # head and hair down to his back
+    plan[0, 108:120, 236:250, 3] = 255  # the corner
+    plan[0, ..., :3] = (90, 50, 30)
+    film[0][plan[0, ..., 3] > 0] = (24, 27, 36)
+    film[0, 104:120, 230:256] = (9, 9, 10)  # and what the painter made of it
+    who[0] = cv2.resize(plan[0, ..., 3].astype(np.float32) / 255, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+    y, a = W.within(film, plan, who)
+    assert np.abs(y[0, 108:113, 238:248].astype(int) - (90, 50, 30)).max() < 12 and a[0, 55:57, 119:124].max() < 0.1
+    assert a[0, 65:140, 105:195].min() > 0.95 and a[0, 35:75, 138:162].min() > 0.95, "vai hoặc tóc bị gọt mất"
+    plain = plan.copy()
+    plain[0, 108:120, 236:250, 3] = 0
+    assert not W.burr(plain[0, ..., 3] / 255.0, plain[0, ..., 6] / 255.0).any()
+
+
 def test_no_hall_is_seen_through_his_neck():
     from living import close as C
 
