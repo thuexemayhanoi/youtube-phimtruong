@@ -39,6 +39,7 @@ class Actor(S.Actor):
 
     def __init__(self, nets, plate):
         super().__init__(nets, plate)
+        self.brows = brows(self)
         fh, still = self.face_h, plate["torso"].astype(np.float32) / 255
         still_ = still
         pale, tip = _pale(self)
@@ -338,6 +339,55 @@ def _tame(robe, cloth, fh):
     mild = (y + 0.02)[..., None] * hue
     out = (robe * 0.35 + mild * 0.65) * (calm / (y + 1e-4))[..., None]
     return (robe * (1 - lit) + out * lit).clip(0, 1).astype(np.float32)
+
+
+class Brow:
+    """V5 looks for a white brow by its brightness, and loses it as soon as it is lifted: then
+    the hairs of the still lie on one place and the network's soft brow on another. The points
+    of the face say where it went, so the brow with its hairs is carried there."""
+
+    def __init__(self, face, points, still):
+        self.old, self.face, self.q = S.Brow(face.lm[points], still), face, points
+
+    def follow(self, grey, flow, sure):
+        now, then = self.face.now(grey)[self.q], self.face.then[self.q]
+        # Lifted, turned, a little stretched: least squares, held near "only moved" by a small weight.
+        c = now.mean(0)
+        x = np.c_[now - c, np.ones(len(now))]
+        hold = np.diag([1.0, 1.0, 0.0]) * 0.25 * ((now - c) ** 2).sum() / 2
+        m = np.linalg.solve(x.T @ x + hold, x.T @ then + hold @ np.float64([[1, 0], [0, 1], [0, 0]])).T
+        m[:, 2] -= m[:, :2] @ c
+        # V5's window begins at `at`, and its numbers count from there.
+        y, x = self.old.at[0].start, self.old.at[1].start
+        m[:, 2] += m[:, :2] @ [x, y] - [x, y]
+        o, yy, xx = self.old, self.old.yy, self.old.xx
+        there = cv2.remap(o.hull, (m[0, 0] * xx + m[0, 1] * yy + m[0, 2]).astype(np.float32), (m[1, 0] * xx + m[1, 1] * yy + m[1, 2]).astype(np.float32), cv2.INTER_LINEAR)
+        k = cv2.GaussianBlur(there.astype(np.float32) / 255, (0, 0), 4)[..., None]
+        go = np.dstack([(m[0, 0] - 1) * xx + m[0, 1] * yy + m[0, 2], m[1, 0] * xx + (m[1, 1] - 1) * yy + m[1, 2]]).astype(np.float32)
+        flow[o.at] = flow[o.at] * (1 - k) + go * k
+        sure[o.at] = np.maximum(sure[o.at], k)
+
+
+class Points:
+    """The points of the face the network has drawn, found once per picture."""
+
+    def __init__(self, nets, lm, still):
+        self.nets, self.lm, self.last = nets, lm, (None, None)
+        lo, hi = lm.min(0), lm.max(0)
+        self.box = (*(lo + hi) / 2, float((hi - lo).max()) * 0.75)
+        self.then = self.now(still)
+
+    def now(self, grey):
+        if self.last[0] is not grey:
+            self.last = grey, self.nets.landmarks(np.dstack([grey] * 3), self.box, 3)
+        return self.last[1]
+
+
+def brows(actor):
+    if not actor.brows:
+        return []
+    f = Points(actor.p.n, actor.p.lm, actor.g0)
+    return [Brow(f, q, actor.g0) for q in (slice(145, 165), slice(165, 185))]
 
 
 SKIN = 0.95  # below the chin against the cheek: his beard 0.62 to 0.68, the necks of four people without one 1.35 to 1.51

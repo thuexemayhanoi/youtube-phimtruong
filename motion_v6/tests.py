@@ -496,6 +496,24 @@ def test_the_body_reads_the_same_words_as_the_face():
         assert (pitch[-1] > 10) == (chest[-1] > 1.5) == (play.bows(do) == (True, False)), do
 
 
+def test_a_white_brow_goes_where_the_face_goes():
+    from living import close as C
+
+    lm = np.random.default_rng(1).uniform(0, 1, (203, 2)) * [160, 200] + [180, 160]
+    lm[145:165] = np.c_[np.linspace(200, 250, 20), 220 + 6 * np.sin(np.linspace(0, 6, 20))]
+    still = np.zeros((512, 512), np.uint8)
+    up = np.float64([[0.97, 0.08, 6.0], [-0.06, 0.92, -9.0]])  # lifted, turned, a little shorter
+    put = lambda q: q @ up[:, :2].T + up[:, 2]
+    nets = NS(landmarks=lambda im, box, rounds: put(lm) if im.any() else lm)
+    f = C.Points(nets, lm, still)
+    b, flow, sure = C.Brow(f, slice(145, 165), still), np.zeros((512, 512, 2), np.float32), np.zeros((512, 512, 1), np.float32)
+    b.follow(still + 9, flow, sure)
+    for was, now in zip(lm[145:165], put(lm[145:165])):
+        x, y = now.round().astype(int)
+        assert sure[y, x] > 0.8 and np.abs(flow[y, x] - (was - now)).max() < 1.5, (flow[y, x], was - now)
+    assert np.abs(flow[300:]).max() == 0  # the rest of the face is left to V5
+
+
 def test_a_pale_neck_is_not_a_beard():
     """The same cloth and chin; once with a white beard below it, once with bare fair skin."""
     from living import close as C
