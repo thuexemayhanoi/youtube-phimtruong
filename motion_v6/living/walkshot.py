@@ -246,11 +246,13 @@ def contact(sp, w, st, cam, lead):
     """Write down where every boot stands and when, for sound and for the checks."""
     n, note = sp["frames"], {}
     for s, (heel, ball) in w.feet().items():
+        # Contact is read from the whole walk, also from what comes before the cut: a foot
+        # that is just leaving in the first pictures cannot be told from those alone.
+        c = {k: v[lead:lead + n] for k, v in measure.phases(heel, ball, FPS).items()}
         heel, ball = heel[lead:lead + n], ball[lead:lead + n]
-        c = measure.phases(heel, ball, FPS)
         see = lambda p: [[round(float(v), 2) for v in st.pixel(q, cam[lead + i])[:2]] for i, q in enumerate(p)]
         note[s] = dict(heel_on=c["heel"].astype(int).tolist(), ball_on=c["toe"].astype(int).tolist(), heel_px=see(heel), ball_px=see(ball),
-                       slip_mm=[[int(a), int(b), round(1000 * float(d), 2)] for a, b, d in measure.skid(heel, ball, FPS)],
+                       slip_mm=[[int(a), int(b), round(1000 * float(d), 2)] for a, b, d in measure.skid(heel, ball, FPS, c["any"])],
                        lands=[round(float(a) / FPS, 3) for a, b in measure.runs(c["any"]) if a > 0])
     note["camera"] = [[round(float(v), 5) for v in q] for q in cam[lead:lead + n]]
     note["lens"] = dict(f=st.f, u0=st.u0, v0=st.v0, turn=list(st.cs), size=[walk.W, walk.H])

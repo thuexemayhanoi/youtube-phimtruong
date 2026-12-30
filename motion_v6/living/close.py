@@ -72,7 +72,10 @@ class Actor(S.Actor):
         # A neck is narrower than the jaw before it: filled in up to the outline of the
         # face, it peeped out as a dark strip as soon as he turned his head.
         deep = cv2.distanceTransform((self.a > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / fh
-        slim = 1 - np.clip((deep - 0.09) / 0.07, 0, 1)
+        chin = float(self.p.pts[self.p.pts[:, 1].argmax(), 0])
+        ahead = 1.0 if chin > np.average(np.arange(self.w), weights=(self.mine * self.a).sum(0)) else -1.0
+        front = np.clip(1 + ahead * (np.arange(self.w) - chin) / (0.35 * fh), 0, 1)[None]  # the nape stays: there hair hangs over it
+        slim = (1 - np.clip((deep - 0.09) / 0.07, 0, 1)) * front
         self.robe_a = (self.a * (1 - g[..., 0] * np.maximum(high, slim))).astype(np.float32)
 
     def layers(self, perf):

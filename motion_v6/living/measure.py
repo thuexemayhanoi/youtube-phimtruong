@@ -63,14 +63,14 @@ def sole_speed(heel, ball):
     return v
 
 
-def skid(heel, ball, fps):
+def skid(heel, ball, fps, on=None):
     """How far a foot slides while it carries him, metres, for every contact.
     A boot that rolls from heel to toe is not sliding, though each point of it
     moves: what must stand still is the lowest place of the sole at that moment."""
     heel, ball = np.asarray(heel, float), np.asarray(ball, float)
     v = sole_speed(heel, ball)
     out = []
-    for a, b in runs(phases(heel, ball, fps)["any"], 3):
+    for a, b in runs(phases(heel, ball, fps)["any"] if on is None else on, 3):
         q = np.cumsum(v[a + 1:b], 0)[:, [0, 2]]
         q = np.vstack([[0, 0], q])
         out.append((a, b, float(np.linalg.norm(q - np.median(q, 0), axis=1).max())))
