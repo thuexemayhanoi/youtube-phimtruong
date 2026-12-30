@@ -17,6 +17,7 @@ from engine import walk, worker as K
 from engine.act import FPS
 
 from . import boots, gait, measure
+from . import hall as halls
 
 MADE = {"v6:ba-buoc-roi-dung": gait.step_and_stop}
 
@@ -252,6 +253,8 @@ def staged(sp, total, lead):
         st = Stage(K._set(sp, sp["set_spec"].get("haze", 0), walked=True), dict(robe=c["robe"], sash=c["sash"]), lens=1230.0, yaw=-13.0 * side, eye=222.0, light=0.80, soft=3.2, tail=False)
         cam = walk.camera(w, 4.05, 4.2, side=0.80 * side, seed=sp["seed"])
         st.origin = cam[0] - np.array([0.48 * side, 1.30, 0.95])
+        if halls.file(sp["set"], side).exists():
+            st.hall, st.soft = halls.load(st.hall, sp["set"], side), 1.4  # sharp by itself, so less lens on it
     st.wear(w, cam[0], back, flip=side != back.get("faces", 1))
     st.under = [[] for _ in range(total)]
     for heel, ball in w.feet().values():
@@ -345,6 +348,17 @@ def tidy(film, plan, marks):
         hue = hue / (hue @ lum + 1e-3)[..., None]
         y = y + ((lift - l) * robe)[..., None] * hue
         out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
+    return out
+
+
+def beside(film, plan, who):
+    """Away from him the staged picture itself: it moves with the camera and with nothing else."""
+    out = np.empty_like(film)
+    for i, (f, g, a) in enumerate(zip(film, plan, who)):
+        a = cv2.resize(np.asarray(a, np.float32), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR)
+        a = np.maximum(a, np.asarray(g[..., 3], np.float32) / 255)
+        m = cv2.GaussianBlur(cv2.dilate(a, np.ones((9, 9), np.uint8)).clip(0, 1), (0, 0), 2.5)[..., None]
+        out[i] = (f * m + np.asarray(g[..., :3], np.float32) * (1 - m) + 0.5).clip(0, 255).astype(np.uint8)
     return out
 
 
@@ -447,6 +461,8 @@ def walking(sp, out):
         p.stdin.close()
         p.wait()
         crown.marks = marks
+        if not sp_.get("tripod") and halls.file(sp_["set"], sp_["facing"]).exists():
+            film = beside(film, plan, who)
         yield from keep[2](tidy(film, plan, marks), plan, who, marks, sp_)
 
     K.staged, K._paint, K.finish, K.crown = staged_, paint if free else keep[1], finish, crown

@@ -60,7 +60,7 @@ class Studio(base.Studio):
             s["clip"] = sh["clip"]
             s.setdefault("free", dict(cloth=1.0, foot=0.25, hall=0.12))
         # A new walk must not have the close shots made again, nor the other way round.
-        other = {"close": ("walkshot.py", "gait.py", "boots.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
+        other = {"close": ("walkshot.py", "gait.py", "boots.py", "hall.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
         files = [f for f in sorted((HERE / "living").glob("*.py")) if f.name not in other]
         V4 = HERE.parent / "motion_v4"
         files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "data" / "100s-dung-tho.npz"]
@@ -79,6 +79,7 @@ class Studio(base.Studio):
             s["prompt"] = sh.get("prompt") or LOOK + f"{size} of {c['look']}, dressed in {c['wears']}, standing in {place['look']}. He {doing}. " + CLOTH + "The camera is almost still."
         else:
             files.append(V4 / "data" / "cmu-82-08.npz")
+            files += sorted((HERE / "sets").glob(f"{sh['set']}-*.*"))
             if s.get("tripod", {}).get("photo"):
                 files.append(HERE.parent / s["tripod"]["photo"])
             if s["clip"].startswith("v6:"):

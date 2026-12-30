@@ -961,6 +961,83 @@ def test_a_frozen_picture_is_caught_and_stillness_is_not():
     assert measure.stuck(film) == [10]
 
 
+def test_the_painted_hall_moves_as_the_floor_does():
+    """A stone on the painted floor has to be where the camera's own geometry puts it, or
+    boots that stand still would slide on it."""
+    from engine import walk
+    from living import hall
+
+    r = np.random.default_rng(2)
+    photo = cv2.resize(r.integers(0, 255, (45, 80, 3), np.uint8), (1280, 720), interpolation=cv2.INTER_CUBIC)
+    box = walk.Set3D(photo, 400, 615)
+    eye, at, yaw, f = (640, 222), np.array([0.5, 1.3, 0.97]), -13.0, 1230.0
+    view = box.view(at, yaw, f, (1280, 704), eye).clip(0, 1)
+    for k in (1.0, 1.5):  # also when the still is painted larger than the view
+        im = cv2.resize(view, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        p = hall.Painted(box, im, at, yaw, f, eye)
+        assert abs(p.view(at, yaw, f, (1280, 704), eye)[40:-40, 40:-40] - view[40:-40, 40:-40]).mean() < 0.01
+
+    def seen(q, cam):  # a point of the world in the picture of that camera
+        c, s = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
+        d = np.asarray(q) - cam
+        z = d[0] * s + d[2] * c
+        return np.array([eye[0] + f * (d[0] * c - d[2] * s) / z, eye[1] - f * d[1] / z])
+
+    stone, im = np.array([-0.9, 0.0, 6.4]), np.zeros((704, 1280, 3), np.float32)
+    u, v = seen(stone, at)
+    cv2.circle(im, (int(round(u)), int(round(v))), 5, (1, 1, 1), -1, cv2.LINE_AA)
+    p = hall.Painted(box, im, at, yaw, f, eye)
+    p.place.im = p.place.im * 0
+    for step in (0.4, 1.2):
+        cam = at + [0.03, 0.01, step]
+        y, x = np.nonzero(p.view(cam, yaw, f, (1280, 704), eye)[..., 0] > 0.3)
+        assert np.linalg.norm([x.mean(), y.mean()] - seen(stone, cam)) < 1.5, step
+
+
+def test_a_column_stands_and_is_not_laid_out_on_the_floor():
+    """Hung flat on the box, a column's foot leaned over as the camera came near. With a
+    depth of its own a mark on it stays where geometry puts it, also in the wet floor."""
+    from engine import walk
+    from living import hall
+
+    box = walk.Set3D(np.zeros((720, 1280, 3), np.uint8), 400, 615)
+    eye, at, yaw, f = (640, 222), np.array([0.5, 1.3, 0.97]), -13.0, 1230.0
+
+    def seen(q, cam):
+        c, s = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
+        d = np.asarray(q, float) - cam
+        z = d[0] * s + d[2] * c
+        return np.array([eye[0] + f * (d[0] * c - d[2] * s) / z, eye[1] - f * d[1] / z])
+
+    foot, im = [-2.1, 0.5, 7.1], np.zeros((704, 1280, 3), np.float32)
+    cv2.circle(im, tuple(int(round(v)) for v in seen(foot, at)), 6, (1, 1, 1), -1, cv2.LINE_AA)
+    stands = dict(columns=[[-2.1, 7.1, 0.2, 0.36, 0.85, 9, 75]], runner=[[-0.8, 0], [1.0, 0]])
+    cam = at + [0.03, 0.0, 2.0]
+    want, back = seen(foot, cam), seen([foot[0], -foot[1], foot[2]], cam)
+    miss = {}
+    for name, s in (("đứng", stands), ("nằm", None)):
+        v = hall.Painted(box, im, at, yaw, f, eye, s).view(cam, yaw, f, (1280, 704), eye)[..., 0]
+        y, x = np.nonzero(v > 0.5)
+        miss[name] = np.linalg.norm([x.mean(), y.mean()] - want) if len(x) else 1e3
+        if s:  # and its reflection hangs straight below, as far down as it is up
+            low = v.copy()
+            low[: int(seen([foot[0], 0, foot[2]], cam)[1]) + 4] = 0
+            low = low - np.median(low, axis=1, keepdims=True)
+            y, x = np.unravel_index(cv2.GaussianBlur(low, (0, 0), 6).argmax(), low.shape)
+            assert abs(x - back[0]) < 12 and abs(y - back[1]) < 25, (x, y, back)
+    assert miss["đứng"] < 1.5 and miss["nằm"] > 6, miss
+
+
+def test_away_from_him_the_staged_hall_is_kept():
+    from living import walkshot
+
+    film, plan = np.full((2, 88, 160, 3), 200, np.uint8), np.zeros((2, 88, 160, 9), np.uint8)
+    plan[..., :3], plan[:, 30:80, 60:90, 3] = 40, 255
+    who = np.stack([cv2.resize(q, (80, 44)) for q in plan[..., 3]]).astype(np.float32) / 255
+    out = walkshot.beside(film, plan, who)
+    assert (out[:, 35:75, 65:85] == 200).all() and (out[:, :, :40] == 40).all() and (out[:, :, 110:] == 40).all()
+
+
 def main():
     bad = 0
     for k, f in list(globals().items()):

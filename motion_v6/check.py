@@ -249,8 +249,10 @@ def check(film, work):
             elif down and abs(r["walk"]["frames30"]) > 2:
                 bad(f"{s['id']}: tiếng chân lệch {r['walk']['frames30']} khung so với hình")
             for q in r["steps"]:
+                # Under music one step cannot be timed by itself: of S04's five, all put where the
+                # heel lands, one was read 4 pictures early. Shifted as a whole, the row is read right.
                 if abs(q["frames30"]) > 2 and q["clear"] > 3:
-                    bad(f"{s['id']}: tiếng chân lệch {q['frames30']} khung ở giây {q['seen']}")
+                    blind(f"{s['id']}: tiếng chân ở giây {q['seen']} nghi lệch {q['frames30']} khung, cần nghe lại bằng tai")
                 elif q["clear"] <= 2:
                     blind(f"{s['id']}: tiếng chân ở giây {q['seen']} chìm trong tiếng nền")
         out["shots"].append(r)
