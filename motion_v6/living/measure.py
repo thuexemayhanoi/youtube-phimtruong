@@ -54,14 +54,21 @@ def slip(points, on, least=3):
     return out
 
 
+def sole_speed(heel, ball):
+    """Per picture: how far the point he stands on moved. That is the lowest place of
+    the sole, the heel at first and the ball at last."""
+    w = 1 / (1 + np.exp((ball[:, 1] - heel[:, 1]) / 0.006))[:, None]
+    v = np.zeros((len(heel), 3))
+    v[1:] = (1 - w[1:]) * np.diff(heel, axis=0) + w[1:] * np.diff(ball, axis=0)
+    return v
+
+
 def skid(heel, ball, fps):
     """How far a foot slides while it carries him, metres, for every contact.
     A boot that rolls from heel to toe is not sliding, though each point of it
     moves: what must stand still is the lowest place of the sole at that moment."""
     heel, ball = np.asarray(heel, float), np.asarray(ball, float)
-    w = 1 / (1 + np.exp((ball[:, 1] - heel[:, 1]) / 0.006))[:, None]
-    v = np.zeros((len(heel), 3))
-    v[1:] = (1 - w[1:]) * np.diff(heel, axis=0) + w[1:] * np.diff(ball, axis=0)
+    v = sole_speed(heel, ball)
     out = []
     for a, b in runs(phases(heel, ball, fps)["any"], 3):
         q = np.cumsum(v[a + 1:b], 0)[:, [0, 2]]

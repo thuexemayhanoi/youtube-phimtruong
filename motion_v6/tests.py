@@ -331,6 +331,44 @@ def test_three_steps_then_he_stands_and_nothing_slides():
     assert max(np.ptp(q) for s in "lr" for q in leg(s)) < 1e-4  # joined, but still his own legs
 
 
+def walked(w):
+    """Heel, ball and knee of the undressed walker on his own path."""
+    PV, wide = w.PIVOT, np.array([w.stout, 1, 0.4 + 0.6 * w.stout])
+    P = [w.pose(i / w.fps) for i in range(w.n)]
+    path = w.path if w.path is not None else np.zeros((w.n, 3))
+    feet, knees, bones = {}, {}, []
+    for s in "lr":
+        put = lambda q: np.array([(p[s + "-ankle"][0] @ q + p[s + "-ankle"][1]) * wide for p in P]) + path
+        feet[s] = put(np.array([PV[s + "-ankle"][0], 0, -0.045])), put(PV[s + "-toe"] * [1, 0, 1])
+        J = np.array([[p[s + k][0] @ PV[s + k] + p[s + k][1] for k in ("-upper-leg", "-knee", "-ankle")] for p in P])
+        u, v = J[:, 1] - J[:, 0], J[:, 2] - J[:, 1]
+        bones += [np.linalg.norm(u, axis=1), np.linalg.norm(v, axis=1)]
+        knees[s] = np.degrees(np.arccos((u * v).sum(1) / bones[-1] / bones[-2]))
+    return feet, knees, bones
+
+
+def test_each_boot_is_locked_while_it_carries():
+    from living import walkshot as Wk
+
+    clip, start = play.WALK
+    w = Wk.Walker(clip, 104 / 24, 24, start=start, stout=1.2, turn=[60, 45])
+    w.n, w.path = 104, None
+    before, k0, b0 = walked(w)
+    w.anchor()
+    w.anchor()
+    after, k1, b1 = walked(w)
+    for s in "lr":
+        assert max(d for *_, d in measure.skid(*after[s], 24)) < 0.002  # under half a pixel at 512
+        assert abs(w.lock[s]).max() < 0.04  # a small help, not another gait
+        assert abs(np.diff(k1[s], 2)).max() < abs(np.diff(k0[s], 2)).max() + 3  # and no jerk in the knee
+    for u, v in zip(b0, b1):  # no bone grows (the stance shift already moves the hip by a hair)
+        assert abs(u - v).max() < 1e-6, abs(u - v).max()
+    # The detector still sees a slide that is put in on purpose.
+    heel, ball = after["l"]
+    push = np.outer(np.linspace(0, 0.3, len(heel)), [1, 0, 0])
+    assert max(d for *_, d in measure.skid(heel + push, ball + push, 24)) > 0.01
+
+
 def test_weight_goes_over_the_leg_that_carries():
     from living import gait
     from clips import load
@@ -471,13 +509,19 @@ def test_the_painter_may_fold_the_cloth_but_not_dye_it():
     rng = np.random.default_rng(3)
     w = np.zeros((C.H, C.W), np.float32)
     w[200:700, 300:900] = 1
-    navy = np.ones((C.H, C.W, 3), np.float32) * np.float32([0.10, 0.14, 0.24])
+    own = 1 + 0.35 * np.sin(np.arange(C.H) / 7.0)[:, None, None]  # the photograph's folds run the other way
+    navy = np.ones((C.H, C.W, 3), np.float32) * np.float32([0.10, 0.14, 0.24]) * own.astype(np.float32)
     fold = 1 + 0.4 * np.sin(np.arange(C.W) / 9.0)[None, :, None]
     gold = np.float32([0.40, 0.30, 0.16]) * fold * np.ones((C.H, 1, 1), np.float32)
     y = C.dye(gold.astype(np.float32), navy, w)[260:640, 360:840]
     hue = y.mean((0, 1)) / y.mean()
     assert abs(hue - np.float32([0.10, 0.14, 0.24]) / 0.16).max() < 0.12, hue
-    assert y[..., 1].std() / y[..., 1].mean() > 0.2  # the folds are still there
+    his, old = y[..., 1].mean(0), navy[260:640, 360:840, 1].mean(1)
+    depth = lambda q: q.std() / q.mean()
+    assert depth(his) > 0.2  # his folds are still there
+    assert depth(y[..., 1].mean(1)) < 0.12  # those of the photograph are not
+    deep = np.float32([0.40, 0.30, 0.16]) * (1 + 0.9 * np.sin(np.arange(C.W) / 9.0)[None, :, None]).clip(0.02) * np.ones((C.H, 1, 1), np.float32)
+    assert depth(C.dye(deep.astype(np.float32), navy, w)[260:640, 360:840, 1].mean(0)) < 1.5 * depth(old)  # and linen does not turn into satin
 
 
 def test_the_painter_works_in_a_window_and_leaves_the_rest():

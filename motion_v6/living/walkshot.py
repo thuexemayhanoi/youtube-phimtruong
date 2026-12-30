@@ -70,28 +70,100 @@ class Walker(walk.Walker):
             chest, head = self.late
             turn(self.UPPER, walk._about(chest * (1 - walk._soft(t / 1.1))), at("ribs"))
             turn(("head",), walk._about((head - chest) * (1 - walk._soft((t - 0.1) / 1.1))), at("neck") if "neck" in p else at("head"))
-        return p
+        return self.reach(p, t) if self.lock else p
 
     SWING = (0.55, 0.60)  # what is left of the recorded swing: shoulder, elbow
+
+    lock = None  # per foot: how far, at each moment, the ankle must go to stand still
+
+    def dress(self, *a, **k):
+        """First walk without a robe and see how each boot slides; then dress him."""
+        self.lock, self.path = None, None
+        for _ in range(2):
+            self.anchor()
+        return super().dress(*a, **k)
+
+    def anchor(self):
+        """One path for the whole man, by the lowest point of the soles he stands on,
+        and for each leg what that path cannot settle: two feet on the floor never
+        slide by the same amount. Hip and knee take that up (see `reach`)."""
+        PV, n = self.PIVOT, self.n
+        wide = np.array([self.stout, 1.0, 0.4 + 0.6 * self.stout])  # as `broaden` will do
+        track = {s: ([], []) for s in "lr"}
+        for i in range(n):
+            p = self.pose(i / self.fps)
+            for s, (heel, ball) in track.items():
+                r, o = p[s + "-ankle"]
+                heel.append((r @ [PV[s + "-ankle"][0], 0.0, -0.045] + o) * wide)
+                ball.append((r @ (PV[s + "-toe"] * [1, 0, 1]) + o) * wide)
+        drift, on, own = np.zeros((n, 3)), np.full(n, 1e-3), {}
+        for s, (heel, ball) in track.items():
+            heel, ball = np.array(heel), np.array(ball)
+            c = measure.phases(heel, ball, self.fps)["any"]
+            v = measure.sole_speed(heel, ball)
+            both = (c & np.roll(c, 1)).astype(float)
+            both[0] = 0
+            own[s] = v, measure.runs(c)
+            drift += v * both[:, None]
+            on += both
+        go = -gaussian_filter1d(drift / on[:, None], 0.8, axis=0) * [1, 0, 1]
+        self.path = np.cumsum(go, axis=0)
+        lock = {}
+        for s, (v, runs) in own.items():
+            fix, known = np.zeros((n, 3)), np.zeros(n, bool)
+            for a, b in runs:
+                e = np.cumsum(np.vstack([np.zeros(3), (v + go)[a + 1:b]]), 0) * [1, 0, 1]
+                fix[a:b], known[a:b] = np.median(e, 0) - e, True
+            at = np.flatnonzero(known)
+            if len(at):
+                for i in np.flatnonzero(~known):  # in the air: softly from one stand to the next
+                    k = np.searchsorted(at, i)
+                    lo, hi = at[max(0, k - 1)], at[min(k, len(at) - 1)]
+                    u = 0.0 if hi <= lo else np.clip((i - lo) / (hi - lo), 0, 1)
+                    fix[i] = fix[lo] + (fix[hi] - fix[lo]) * u * u * (3 - 2 * u)
+            lock[s] = fix / wide + (self.lock[s] if self.lock else 0)
+        self.lock = lock
+
+    def reach(self, p, t):
+        """Put each ankle where `lock` wants it: the leg swings at the hip and bends at
+        the knee, in the plane it bends in anyway; the foot keeps its direction."""
+        PV, at = self.PIVOT, lambda k: p[k][0] @ PV[k] + p[k][1]
+        i = np.clip(t * self.fps, 0, self.n - 1)
+        for s in "lr":
+            by = np.array([np.interp(i, np.arange(self.n), q) for q in self.lock[s].T])
+            hip, knee, ankle = (at(s + k) for k in ("-upper-leg", "-knee", "-ankle"))
+            a, b = np.linalg.norm(knee - hip), np.linalg.norm(ankle - knee)
+            old, new = ankle - hip, ankle + by - hip
+            far = min(np.linalg.norm(new), 0.9995 * (a + b))
+            ahead = new / np.linalg.norm(new)
+            side = knee - hip - (knee - hip) @ old / (old @ old) * old
+            side = side - side @ ahead * ahead
+            side = side / (np.linalg.norm(side) + 1e-9)
+            c = np.clip((a * a + far * far - b * b) / (2 * a * far), -1, 1)
+            bend = hip + a * (c * ahead + np.sqrt(1 - c * c) * side)
+            end = hip + far * ahead
+
+            def swing(u, v):  # the shortest turn from u to v
+                x = np.cross(u, v)
+                d = np.linalg.norm(x)
+                return walk.Rot.from_rotvec(x / (d + 1e-12) * np.arctan2(d, u @ v)).as_matrix()
+
+            q1, q2 = swing(knee - hip, bend - hip), swing(ankle - knee, end - bend)
+            for k in p:
+                r, o = p[k]
+                if k.startswith((s + "-upper-leg", s + "-hip")):
+                    p[k] = q1 @ r, q1 @ (o - hip) + hip
+                elif k.startswith((s + "-knee", s + "-lower-leg")):
+                    p[k] = q2 @ r, q2 @ (o - knee) + bend
+                elif k.startswith((s + "-ankle", s + "-toe", s + "-foot")):
+                    p[k] = r, o + (end - ankle)
+        return p
 
     def plant(self):
         """V5 moved the whole man so that the ball of the foot stands still, also while
         he lands on the heel and the ball is still on its way down. Here the point he
         stands on is the lowest one of the sole, heel first, ball last."""
-        feet = self.feet()
-        n = len(self.frames)
-        drift, on = np.zeros((n, 3)), np.full(n, 1e-3)
-        for heel, ball in feet.values():
-            c = measure.phases(heel, ball, self.fps)["any"]
-            both = (c & np.roll(c, 1)).astype(float)
-            both[0] = 0
-            w = 1 / (1 + np.exp((ball[:, 1] - heel[:, 1]) / 0.006))[:, None]
-            v = np.zeros((n, 3))
-            v[1:] = (1 - w[1:]) * np.diff(heel, axis=0) + w[1:] * np.diff(ball, axis=0)
-            drift += v * both[:, None]
-            on += both
-        path = -np.cumsum(gaussian_filter1d(drift / on[:, None], 0.8, axis=0), axis=0) * [1, 0, 1]
-        for f, by in zip(self.frames, path):
+        for f, by in zip(self.frames, self.path):
             for k in f.keys() - {"pose"}:
                 f[k] = (f[k] + by).astype("f4")
             f["pose"] = {k: (r, o + by) for k, (r, o) in f["pose"].items()}

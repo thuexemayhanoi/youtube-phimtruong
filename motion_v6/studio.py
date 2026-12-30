@@ -58,6 +58,8 @@ class Studio(base.Studio):
             doing = sh.get("shows") or ("speaks quietly, worried, his chest rising and sinking" if s.get("say") and s["mood"] in ("lo lắng", "buồn") else
                                         "speaks firmly, his chest filling and his shoulders settling" if s.get("say") else
                                         "bows his head in thought, his chest sinking, then draws a deep breath and lifts his head, his shoulders opening")
+            if s.get("gesture"):  # an arm that was never in the photograph: one more step, more freedom, only there
+                s.setdefault("painter", dict(steps=[880, 757, 522], cloth=0.78, hall=0.12, skin=0.0, arm=0.88))
             s.setdefault("painter", dict(steps=[800, 522], cloth=0.80, hall=0.12, skin=0.0))
             s["prompt"] = sh.get("prompt") or LOOK + f"{size} of {c['look']}, dressed in {c['wears']}, standing in {place['look']}. He {doing}. " + CLOTH + "The camera is almost still."
         else:

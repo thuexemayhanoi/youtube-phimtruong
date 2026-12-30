@@ -72,8 +72,10 @@ def close(sp, out):
     film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])
     t_paint = time.time() - t0
     t0 = time.time()
+    who = C.outlines(film, g, sp["models"])
+    t_cut = time.time() - t0
     w = K.Out(out)
-    for i, im in enumerate(C.unite(film, g, k)):
+    for i, im in enumerate(C.unite(film, g, k, who)):
         w.add(S.grade(im, sp["start"] + i))
     film = w.done()
     actor, fr = k["actor"], k["fr"]
@@ -82,7 +84,7 @@ def close(sp, out):
     robe = (g["al"].astype(np.float32) / 255) * (1 - g["hd"].astype(np.float32) / 255)
     m = dict(picture=qa.picture(film), face=qa.face(nets, film, (ex, ey + 0.15 * fh, 0.85 * fh), actor.p, sp["models"], k["loud"], 1 if k["speaks"] else 2)[0],
              acting=k["act"]["log"], joints_near_limit=k["track"][2], cloth=measure.cloth_life(film, robe), stuck=measure.stuck(film),
-             device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), finish_s=round(time.time() - t0, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
+             device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), outline_s=round(t_cut, 1), finish_s=round(time.time() - t0, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
     return m
 
 
