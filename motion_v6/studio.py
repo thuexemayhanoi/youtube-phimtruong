@@ -34,7 +34,7 @@ base = importlib.util.module_from_spec(_s)
 sys.modules["studio_v5"] = base
 _s.loader.exec_module(base)
 
-from living import VERSION, play  # noqa: E402
+from living import VERSION, gait, play  # noqa: E402
 
 HOME = Path(os.environ.get("V6_HOME", Path.home() / ".cache" / "motion_v6"))
 LOOK = "Photorealistic historical drama film still, 35mm, low key warm lantern light, natural muted colours. "
@@ -63,13 +63,12 @@ class Studio(base.Studio):
         if sh["kind"] == "walk" and "back" not in self.cast[sh["who"]]["plates"]:
             raise SystemExit(f"Cảnh {sh['id']}: {self.cast[sh['who']]['name']} chưa có ảnh nhìn từ sau lưng nên V6 không dựng được cảnh đi. Làm ảnh đó bằng motion_v5/cast/make_back.py, hoặc dựng bằng V5.")
         if sh["kind"] == "walk" and sh.get("clip") == "st-di-rung" and sh["seconds"] <= 4.4:
-            sh = dict(sh, clip=play.WALK[0], clip_start=play.WALK[1])  # a sounder recording, long enough for this shot
+            sh = dict(sh, clip=gait.WALK[0], clip_start=gait.WALK[1])  # a sounder recording, long enough for this shot
         s = super().spec(dict(sh, clip="st-di-rung") if sh.get("clip", "").startswith("v6:") else sh)
         if sh["kind"] == "walk":
             s["clip"] = sh["clip"]
-            s.setdefault("free", dict(cloth=1.0, foot=0.25, hall=0.12))
         # A new walk must not have the close shots made again, nor the other way round.
-        other = {"close": ("walkshot.py", "gait.py", "boots.py", "hall.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
+        other = {"close": ("walkshot.py", "gait.py", "boots.py", "hall.py", "ground.py"), "walk": ("body.py", "hand.py")}[s["kind"]]
         files = [f for f in sorted((HERE / "living").glob("*.py")) if f.name not in other]
         V4 = HERE.parent / "motion_v4"
         files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "retarget.py", V4 / "live.py", V4 / "data" / "100s-dung-tho.npz"]

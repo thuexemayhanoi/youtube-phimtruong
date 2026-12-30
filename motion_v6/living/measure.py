@@ -5,7 +5,7 @@ measurable, never as zero error."""
 
 import cv2
 import numpy as np
-from scipy.ndimage import gaussian_filter1d, median_filter
+from scipy.ndimage import gaussian_filter1d
 
 FPS = 24
 
@@ -77,93 +77,73 @@ def skid(heel, ball, fps, on=None):
     return out
 
 
-def tracked_slip(film, spots, floor, on, height=512, box=12, search=14, lift=10):
+def _believed(found, m, leap):
+    """found: {picture: offset}. A boot creeps. What leaps away for a picture or two and is back
+    was another crease of the shaft, and counts as not found; what leaps and stays there, three
+    pictures or more, is the boot, and a fault. m: the picture it was looked for with."""
+    keep = {m: found.get(m, np.zeros(2))}
+    for way in (sorted(i for i in found if i > m), sorted((i for i in found if i < m), reverse=True)):
+        last, gone = keep[m], []
+        for i in way:
+            if np.abs(found[i] - last).max() < leap:
+                keep[i], last = found[i], found[i]
+                gone = []
+            else:
+                gone = [j for j in gone if np.abs(found[j] - found[i]).max() < leap / 2] + [i]
+                if len(gone) >= 3:
+                    keep.update({j: found[j] for j in gone})
+                    last = found[i]
+    return keep
+
+
+def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20, least=0.66):
     """Slip measured on the finished picture, camera taken out.
 
     film: uint8 (n, H, W, 3). spots: (n, 2) where the standing point of the boot is
     drawn (pixels) by the engine. floor: function(i, j, xy) -> where a point of the
     floor seen at xy in picture i lies in picture j. For each contact the patch of
-    the boot around the spot is followed from its middle picture outwards and
-    compared with where the floor under it went. The patch sits `lift` pixels above
-    the sole (at 720 high), on leather: with half of it on the floor it held on to the
-    floor and found nothing. Result in pixels of a picture `height` high, with the
-    correlation as confidence."""
+    the boot around the spot is taken from one picture (late, when the other boot has
+    swung past) and looked for in the others, enlarged as much as the floor under it is
+    nearer there, and compared with where that floor went. The patch sits `lift` pixels
+    above the sole (at 720 high), on leather: with half of it on the floor it held on to
+    the floor and found nothing. Where the other boot passes in front nothing is found and
+    nothing counts. A small patch took one lit crease of the shaft for the next. px: farthest from the middle of what was found, in pixels of a
+    picture `height` high. sure: the share of the contact in which it was found."""
     n, H, W = film.shape[:3]
     g = lambda i: cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY)
+    sub = lambda v, k: 0.0 if not 0 < k < len(v) - 1 else 0.5 * (v[k - 1] - v[k + 1]) / (v[k - 1] - 2 * v[k] + v[k + 1] - 1e-9)
     out = []
     for a, b in runs(on, 3):
-        m = (a + b) // 2
-        up = lift * H / 720
+        m = min(b - 1, a + round(0.7 * (b - a)))
+        up, r, s = lift * H / 720, round(box * H / 720), round(search * H / 720)
         x, y = spots[m][0], spots[m][1] - up
-        r = round(box * H / 720)
         if not (r + 1 < x < W - r - 1 and r + 1 < y < H - r - 1):
             out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung"))
             continue
+        grid = np.arange(-r - s, r + s + 1, dtype=np.float32)
         ref = g(m)[round(y) - r:round(y) + r + 1, round(x) - r:round(x) + r + 1]
+        x, y = float(round(x)), float(round(y))
         if ref.std() < 2.0:
             out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="không đủ chi tiết"))
             continue
-        worst, sure = 0.0, 1.0
+        found = {}
         for i in range(a, b):
             fx, fy = floor(m, i, (x, y + up))
-            fy -= up
-            s = round(search * H / 720)
-            x0, y0 = round(fx) - r - s, round(fy) - r - s
-            win = g(i)[max(0, y0):y0 + 2 * (r + s) + 1, max(0, x0):x0 + 2 * (r + s) + 1]
-            if win.shape[0] < ref.shape[0] or win.shape[1] < ref.shape[1]:
-                continue
+            k = np.hypot(*np.subtract(floor(m, i, (x + 20, y + up)), floor(m, i, (x - 20, y + up)))) / 40  # how much larger there
+            u, v = np.meshgrid(grid * np.float32(k) + np.float32(fx), grid * np.float32(k) + np.float32(fy - up * k))
+            win = cv2.remap(g(i), u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
             c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
-            _, top, _, at = cv2.minMaxLoc(c)
-            px, py = at
-            sub = lambda v, k: 0.0 if not 0 < k < len(v) - 1 else 0.5 * (v[k - 1] - v[k + 1]) / (v[k - 1] - 2 * v[k] + v[k + 1] - 1e-9)
-            px, py = px + sub(c[at[1]], at[0]), py + sub(c[:, at[0]], at[1])
-            d = np.hypot(max(0, x0) + px + r - fx, max(0, y0) + py + r - fy)
-            worst, sure = max(worst, d), min(sure, top)
-        out.append(dict(a=int(a), b=int(b), px=round(worst * height / H, 2), sure=round(float(sure), 2)))
-    return out
-
-
-def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14, hem=None):
-    """How far the painter let a standing boot wander from where it was staged.
-
-    The staged walk (guide) has feet locked to the floor to a tenth of a millimetre and
-    the floor of the finished shot is the staged floor. So whatever the boot, or the hem
-    that hides it, moves against the guide while it stands is slip added by painting.
-    Both pictures show the same thing at the same moment: rolling heels, a camera on the
-    move and a swinging hem do not count as slip, as they would when a patch is followed
-    through time. hem: the row where the robe ends above that spot; what lies over it is
-    cloth, which the painter may move, and no boot. -> like tracked_slip"""
-    H, W = film.shape[1:3]
-    k = H / 720
-    rx, ry, s, up = round(box[0] * k), round(box[1] * k), round(search * k), lift * k
-    g = lambda f: cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) if f.ndim == 3 else np.asarray(f), (0, 0), 1.2 * k)
-    sub = lambda v, i: 0.0 if not 0 < i < len(v) - 1 else 0.5 * (v[i - 1] - v[i + 1]) / (v[i - 1] - 2 * v[i] + v[i + 1] - 1e-9)
-    out = []
-    for a, b in runs(on, 3):
-        off, sure = [], []
-        for i in range(a, b):
-            x, y = round(spots[i][0]), round(spots[i][1] - up)
-            x0, x1, y0, y1 = max(s, x - rx), min(W - s, x + rx), max(s, y - ry), min(H - s, y + ry)
-            if hem is not None:
-                if spots[i][1] < hem[i] + 4 * k:
-                    continue  # the robe hangs over the foot: only carpet to be seen, and that proves nothing
-                y0 = max(y0, round(hem[i] + 2 * k))
-            if x1 - x0 < rx or y1 - y0 < (ry if hem is None else 10 * k):
-                continue
-            y0, y1 = int(y0), int(y1)
-            ref = g(guide[i])[y0:y1, x0:x1]
-            if ref.std() < 2.0:
-                continue
-            c = cv2.matchTemplate(g(film[i])[y0 - s:y1 + s, x0 - s:x1 + s], ref, cv2.TM_CCOEFF_NORMED)
             _, top, _, (px, py) = cv2.minMaxLoc(c)
-            off.append((px + sub(c[py], px) - s, py + sub(c[:, px], py) - s)), sure.append(top)
-        if len(off) < max(3, 0.6 * (b - a)):
-            out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung hoặc không đủ chi tiết"))
+            if top >= least and 0 < px < 2 * s and 0 < py < 2 * s:  # best at the very rim: something else was found
+                found[i] = np.array([k * (px + sub(c[py], px) - s), k * (py + sub(c[:, px], py) - s)])
+        found = _believed(found, m, 3 * H / 720)
+        sure = len(found) / (b - a)
+        if len(found) < 3:
+            out.append(dict(a=int(a), b=int(b), px=None, sure=round(sure, 2), why="chân kia che hoặc không nhận ra"))
             continue
-        # A slide lasts; one picture in which grain wins over leather does not count.
-        off = median_filter(np.array(off), (min(5, len(off) | 1), 1), mode="mirror")
-        worst = np.linalg.norm(off - np.median(off, 0), axis=1).max()
-        out.append(dict(a=int(a), b=int(b), px=round(float(worst) * height / H, 2), sure=round(float(np.percentile(sure, 20)), 2)))
+        found = np.array(list(found.values()))
+        d = found - np.median(found, 0)
+        out.append(dict(a=int(a), b=int(b), px=round(float(np.linalg.norm(d, axis=1).max()) * height / H, 2), sure=round(sure, 2)))
     return out
 
 

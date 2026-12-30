@@ -16,6 +16,12 @@ from . import VERSION, measure  # noqa: F401  (VERSION puts V4 on the path)
 UP = np.array([0, 1.0, 0])
 
 
+# V5 walks by 100STYLE's "Proud": there hips and chest turn as one block (+0.86) and
+# the hands come a third of a second late. CMU 82-08 is a man who stands, sets off
+# and walks straight: hands against feet -0.79, hips and chest apart (+0.12).
+WALK = ("cmu-82-08", 9.22)
+
+
 def _tools():
     from clips import JOINTS, PARENT, load
     from retarget import FWD, Motion, basis, bind_frames, finish, unit

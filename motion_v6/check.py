@@ -164,23 +164,6 @@ def flat(foot):
     return np.array(foot["heel_on"], bool) & np.array(foot["ball_on"], bool)
 
 
-def to_film(v, W, H):
-    import cv2
-
-    k = H / v.shape[1]
-    w = round(v.shape[2] * k)
-    return np.stack([cv2.resize(f, (w, H), interpolation=cv2.INTER_CUBIC)[:, (w - W) // 2:][:, :W] for f in v])
-
-
-def staged_slip(note, side, a, b, height=512):
-    """The slide the engine wrote down, millimetres on the floor, as pixels of a picture `height` high."""
-    L, cam = note["lens"], np.array(note["camera"])
-    mm = max([q[2] for q in note[side]["slip_mm"] if q[0] < b and q[1] > a] or [0.0])
-    y = np.array(note[side]["ball_px"], float)[a:b, 1]
-    far = np.median(L["f"] * cam[a:b, 1] / np.maximum(y - L["v0"], 1))
-    return round(float(mm / 1000 * L["f"] / far * height / L["size"][1]), 2)
-
-
 SIDE = dict(l="trái", r="phải")
 
 
@@ -220,21 +203,11 @@ def check(film, work):
             if r["sash_blinks"]:
                 bad(f"{s['id']}: đai đỏ sáng tối đột ngột ở khung {r['sash_blinks'][:6]}")
             r["slip"] = {}
-            staged = feet.with_name(feet.name.replace(".feet.json", ".guide.mp4"))
-            guide = to_film(read(staged, 0, n, tuple(note["lens"]["size"])), v.shape[2], v.shape[1]) if staged.exists() else None
             for side in "lr":
                 r["slip"][side] = []
                 spot, on = standing(note[side])
                 spot = in_film(spot, note, v.shape[2], v.shape[1])
-                if guide is not None:
-                    hem = note[side].get("hem_px")
-                    hem = None if hem is None else in_film(np.column_stack([np.zeros(len(hem)), hem]), note, v.shape[2], v.shape[1])[:, 1]
-                    found = measure.drift(v, guide, spot, on, hem=hem)
-                    for q in found:  # what staging itself let slide, seen from where the camera is, comes on top
-                        q["staged_px"] = staged_slip(note, side, q["a"], q["b"])
-                        q["px"] = q["px"] and round(q["px"] + q["staged_px"], 2)
-                else:
-                    found = measure.tracked_slip(v, spot, floor, flat(note[side]))
+                found = measure.tracked_slip(v, spot, floor, flat(note[side]))
                 for q in found:
                     r["slip"][side].append(q)
                     where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b']}"

@@ -48,6 +48,7 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 | Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
 | Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối |
 | Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ một lần rồi treo lại đúng khối tường sàn; ủng da đặt đúng chỗ bàn chân đã khóa |
+| Sàn đi theo chân | `living/ground.py` | Người vẽ được tự do vẽ tay, tay áo, tà áo. Sau đó đường máy quay được tính lại từ đôi ủng trong tranh, phần lệch còn lại do ống chân dưới gấu áo chịu |
 | Vẽ sẵn | `cast/ve_ao.py`, `sets/ve_san.py` | Chạy một lần cho mỗi ảnh diễn viên và mỗi sảnh: phần áo mà râu che, sảnh trống. Xem bằng mắt rồi cất vào kho |
 | Bộ dò lỗi | `living/measure.py`, `check.py` | Pha gót, mũi; trượt chân; tiếng chân; khung đứng; vải có đổi nếp hay không |
 

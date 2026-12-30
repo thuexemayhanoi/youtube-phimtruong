@@ -8,6 +8,7 @@ as one still, looked at, and hung back into the same box of floor, walls and roo
 columns and railing at depths of their own and a floor that mirrors what stands on it.
 Whatever the camera does after that, floor and boots move as one."""
 
+import copy
 import json
 from pathlib import Path
 
@@ -51,7 +52,16 @@ class Painted:
         self.grain = [q / q.std() for q in self.grain]
         self.tile = r.normal(0, 1, (64, 64)).astype(np.float32)
 
+    def closer(self, by):
+        """The same hall, its columns cut `by` pixels closer. In the guide a thin line of lit
+        floor around a foot does not matter, he paints over it; in the film it is a halo."""
+        c = copy.copy(self)
+        c.outline = cv2.erode(self.outline, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * by + 1,) * 2))
+        return c
+
     def __getattr__(self, k):
+        if k.startswith("__") or "place" not in self.__dict__:  # while it is being copied
+            raise AttributeError(k)
         return getattr(self.place, k)
 
     def bare(self, X, Y, Z, what):

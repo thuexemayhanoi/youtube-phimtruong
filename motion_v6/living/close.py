@@ -54,7 +54,7 @@ class Actor(S.Actor):
         if plate.get("name") in LINING:
             line, wide = LINING[plate["name"]]
             cv2.polylines(self.lining, [np.int32([(self.w - 1 - x if plate.get("turned") else x, y) for x, y in line])], False, 1.0, wide, cv2.LINE_AA)
-        self.t = np.maximum(t, self.lining).clip(0, 1)
+        self.t = self.combed(np.maximum(t, self.lining).clip(0, 1))
         # A rim of lamplight along the collar is not hair: only what hangs together
         # with the skull in more than a thread belongs to the head.
         dot = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(d)) | 1, max(3, int(d)) | 1))
@@ -152,18 +152,56 @@ class Actor(S.Actor):
             ao = cv2.imread(str(seen))[..., ::-1].astype(np.float32) / 255
             if ao.shape != self.robe.shape:
                 raise SystemExit(f"{seen.name} vẽ cho ảnh diễn viên cỡ khác. Chạy lại: python3 motion_v6/cast/ve_ao.py {plate['name']}")
-            self.robe = ao[:, ::-1].copy() if plate.get("turned") else ao
+            ao = ao[:, ::-1] if plate.get("turned") else ao
+            # Where no hair is in the way the photograph itself is there to be seen: the painter
+            # had laid a flat grey patch into the V of the collar.
+            hidden = cv2.dilate(((1 - self.t) * self.a * self.mine).astype(np.float32), dot(0.02 * fh))
+            hidden = cv2.GaussianBlur(np.clip((hidden - 0.12) / 0.2, 0, 1), (0, 0), 0.008 * fh)[..., None]
+            self.robe = (ao * hidden + self.robe * (1 - hidden)).astype(np.float32)
         self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
+
+    def combed(self, t):
+        """Where hair ends on cloth. The still's mask cuts: along the lapel a white beard had a
+        straight edge, and the hair on his nape ended in teeth. A beard thins out strand by
+        strand, light ones reaching further; the nape gets one smooth line and lies in the
+        shade of itself there. t: 1 cloth, 0 head. -> the same, combed"""
+        fh, chin = self.face_h, float(self.p.pts[self.p.pts[:, 1].argmax(), 0])
+        rows, cols = np.arange(self.h, dtype=np.float32)[:, None], np.arange(self.w, dtype=np.float32)[None]
+        hair = (1 - t) * self.a
+        head = self.a[: int(self.chin_y)].sum(0)
+        self.ahead = ahead = 1.0 if self.eyes[0] > np.average(np.arange(self.w), weights=head) else -1.0  # the back of a head is behind its eyes
+        cloth = ((t > 0.5) & (self.a > 0.5)).astype(np.uint8)
+        off = cv2.distanceTransform(1 - cloth, cv2.DIST_L2, 5) / fh  # how far from cloth
+        near = np.clip((0.30 - ahead * (chin - cols) / fh) / 0.05, 0, 1)  # beard, not nape
+        if self.long:
+            lum = (self.rgb @ np.float32([0.3, 0.59, 0.11])).astype(np.float32)
+            broad = cv2.GaussianBlur(lum, (0, 0), 0.02 * fh)
+            strand = ((lum - broad) / (0.35 * broad + 0.02)).clip(-1, 1)
+            reach = np.clip(off / 0.075 + 0.55 * strand - 0.15, 0, 1)
+            low = np.clip((rows - self.chin_y - 0.10 * fh) / (0.10 * fh), 0, 1) * near
+            t = 1 - (1 - t) * (1 - low * (1 - reach * reach * (3 - 2 * reach)))
+        side = np.clip((ahead * (chin - cols) / fh - 0.38) / 0.08, 0, 1) * np.clip((rows - self.chin_y + 0.55 * fh) / (0.08 * fh), 0, 1)
+        line = np.clip((cv2.GaussianBlur((1 - t).astype(np.float32), (0, 0), 0.028 * fh) - 0.5) / 0.22 + 0.45, 0, 1)
+        t = t * (1 - side) + (1 - line) * side
+        self.shy = (1 - 0.75 * side * np.exp(-((off / 0.075) ** 2)) * np.clip(hair * 2, 0, 1)).astype(np.float32)[..., None]
+        return t.astype(np.float32)
 
     def layers(self, perf):
         """-> head (premultiplied by nothing), its own outline, chin shift."""
+        fh = self.face_h
+        low = np.clip((np.arange(self.h, dtype=np.float32)[:, None] - self.chin_y + 0.04 * fh) / (0.06 * fh), 0, 1)
         for rgb, al, d in self.frames(perf):
             # Whatever differs from the still is head; what does not, by the torso mask.
             new = np.clip((np.abs(rgb - self.rgb).max(2) - 0.05) / 0.06, 0, 1) * (self.t > 0.02)
-            new = cv2.GaussianBlur(cv2.morphologyEx(new, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+            # But not the skin of his neck: that stays with the robe. It came along with the
+            # chin as a brown knob below the beard, there in one picture and gone in the next.
+            soft = cv2.GaussianBlur(rgb.astype(np.float32), (0, 0), 0.008 * fh)
+            skin = np.clip(((soft[..., 0] - soft[..., 2]) / (soft @ np.float32([0.3, 0.59, 0.11]) + 0.02) - 0.85) / 0.25, 0, 1)
+            new = new * (1 - skin * low)
+            new = cv2.GaussianBlur(cv2.morphologyEx(new.astype(np.float32), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
             m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
             m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
-            yield rgb, al * m, d
+            yield rgb * self.shy, al * m, d
 
 
 def sewn(hd, ra, big):
@@ -181,6 +219,25 @@ def sewn(hd, ra, big):
     if not m.any():
         return ra
     m = cv2.dilate(m.astype(np.float32), np.ones((5, 5), np.uint8))
+    return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8))
+
+
+def nape(hd, ra, ahead, big, x, y):
+    """Behind his ear, between the hair that hangs there and the collar, is neck. When he raised
+    his head the two came apart and a strip of the red hall stood in between. Row by row: hair on
+    the outer side, collar or head on the inner one, less than `big` pixels apart.
+    ahead: 1 if he looks to the right of the picture; x, y: his eyes in it."""
+    if ahead < 0:
+        return nape(hd[:, ::-1], ra[:, ::-1], 1.0, big, hd.shape[1] - 1 - x, y)[:, ::-1]
+    n, at = hd.shape[1], np.arange(hd.shape[1], dtype=np.float32)[None]
+    full = hd + ra * (1 - hd)
+    left = np.maximum.accumulate(np.where(hd > 0.5, at, -1e6), axis=1)
+    right = np.minimum.accumulate(np.where(full > 0.92, at, 1e6)[:, ::-1], axis=1)[:, ::-1]
+    m = (full < 0.92) & (right - left < big) & (at < x)
+    m[: max(0, int(y))] = False
+    if not m.any():
+        return ra
+    m = cv2.dilate(m.astype(np.float32), np.ones((3, 5), np.uint8))
     return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8))
 
 
@@ -286,7 +343,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - 0.35 * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = ungreen(look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), actor.white), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
-        ra = sewn(hd, ra, 0.22 * fh * frame.s)
+        ra = nape(hd, sewn(hd, ra, 0.22 * fh * frame.s), actor.ahead, 0.40 * fh * frame.s, ox + cx, oy + cy)
         shade = 1 - 0.38 * np.clip(cv2.GaussianBlur(np.roll(hd, round(0.10 * fh * frame.s), 0), (0, 0), 0.05 * fh * frame.s) - hd, 0, 1)  # the jaw's shadow falls on the collar and goes with it
         al = hd + ra * (1 - hd)
         c = (c * hd[..., None] + robe * (shade * ra * (1 - hd))[..., None]) / np.maximum(al, 1e-3)[..., None]
@@ -562,12 +619,15 @@ def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15, own=None, hands=None):
     deep = lambda l, b: float(np.sqrt((np.log(l / b).clip(-1.5, 1.5) ** 2 * w).sum() / (w.sum() + 1)))
     k = float(np.clip(bite * deep(lx, sx) / (deep(ly, sy) + 1e-6), 0.45, 1.0))
     L = sy * np.clip(ly / sy, 0.05, 20) ** k * np.clip(sx / sy, 0.35, 2.8) ** hold
+    # The lit side of a fold in linen is broad and dull. His is narrow and bright, which is satin.
+    lit = L / sx
+    L = np.where(lit > 1, sx * lit ** 0.72, L)
     # No fold shines brighter than the photograph does thereabouts: a rim of lamplight
     # that left the outline lay on his shoulder in broken streaks.
-    top = cv2.GaussianBlur(cv2.dilate(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 1.20 + 0.015
-    L = np.where(L > 0.8 * top, 0.8 * top + 0.2 * top * (1 - np.exp(-(L - 0.8 * top) / (0.2 * top))), L)
-    # Nor does linen turn into a hole: shade is as deep as the photograph's there, or half again.
-    least = cv2.GaussianBlur(cv2.erode(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 0.55
+    top = cv2.GaussianBlur(cv2.dilate(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 1.08 + 0.01
+    L = np.where(L > 0.7 * top, 0.7 * top + 0.3 * top * (1 - np.exp(-(L - 0.7 * top) / (0.3 * top))), L)
+    # Nor does linen turn into a hole: shade is as deep as the photograph's there, or a little deeper.
+    least = cv2.GaussianBlur(cv2.erode(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 0.62
     L = np.where(L < 1.6 * least, least + 0.6 * least * np.exp(np.minimum(L - 1.6 * least, 0) / (0.6 * least + 1e-4)), L)
     tint = bx / sx[..., None]
     his = np.clip((y + 4e-3) / (ly + 4e-3)[..., None] / (by / sy[..., None]), 0.6, 1.6)  # how a fold differs in hue from the cloth around it
