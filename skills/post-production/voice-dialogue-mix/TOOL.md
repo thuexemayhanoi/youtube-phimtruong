@@ -54,7 +54,7 @@ python3 skills/post-production/voice-dialogue-mix/scripts/mix_master.py mix.json
 
 ## `vieneu_rust.py`
 
-Đọc lời thoại tiếng Việt trên CPU, có cảm xúc giận và gấp gáp. **HOLD:** kỹ thuật đạt, chưa có người nghe duyệt. Dùng khi câu thoại cần cảm xúc mà bộ giọng cũ đọc phẳng.
+Đọc lời thoại tiếng Việt trên CPU, có cảm xúc giận và gấp gáp. **PASS** cho `gian` và `gap_gap` (chủ repo nghe duyệt 31/12/2026); cảm xúc khác còn HOLD. Dùng khi câu thoại cần cảm xúc mà bộ giọng cũ đọc phẳng.
 
 **Đầu vào:** `lines.json` gồm `id`, `text`, `voice`; tùy chọn `emotion`, `strength`, `slot`.
 

@@ -129,7 +129,7 @@
    "ids": [
     "VIENEU-TTS-RUST"
    ],
-   "note": "VieNeu-TTS-Rust 0.2.8: script cài + đọc thoại, thử 14 câu STTT. Kỹ thuật đạt, HOLD chờ người nghe. Nhánh claude/vieneu-tts-rust, xem docs/VIENEU_TTS_RUST.md",
+   "note": "VieNeu-TTS-Rust 0.2.8: script cài + đọc thoại, thử 14 câu STTT. PASS cho giận, gấp gáp (chủ repo nghe duyệt); cảm xúc khác HOLD. Xem docs/VIENEU_TTS_RUST.md",
    "done": "2026-12-31 00:02"
   }
  ]

@@ -165,7 +165,7 @@ PASS nghĩa là công cụ chạy đúng, có bằng chứng; không có nghĩa 
 | [post-production/subtitles-srt](../skills/post-production/subtitles-srt/TOOL.md) | `srt_tool.py` | Tạo và kiểm phụ đề tiếng Việt SRT | PASS |
 | [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `voice_check.py` | Làm và kiểm lời thoại, lời dẫn tiếng Việt | PASS |
 | [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `mix_master.py` | Trộn lời, nhạc, SFX, nền; tự hạ nhạc dưới lời; master −14 LUFS, đỉnh thật ≤ −1 dBTP | PASS |
-| [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `vieneu_rust.py` | Đọc lời thoại tiếng Việt có cảm xúc trên CPU | HOLD: kỹ thuật đạt 14/14 câu nhưng CHƯA có người nghe duyệt |
+| [post-production/voice-dialogue-mix](../skills/post-production/voice-dialogue-mix/TOOL.md) | `vieneu_rust.py` | Đọc lời thoại tiếng Việt có cảm xúc trên CPU | PASS cho giận, gấp gáp (chủ repo nghe duyệt 31/12/2026); cảm xúc khác HOLD |
 | [producer/asset-library-governance](../skills/producer/asset-library-governance/TOOL.md) | `asset_audit.py` | Kiểm toán kho tài sản | PASS |
 | [producer/checkpoint-manifest](../skills/producer/checkpoint-manifest/TOOL.md) | `checkpoint.py` | Giữ chỗ lô việc, bàn giao và tiếp tục giữa Claude, Codex, Muse mà không giẫm chân nhau | PASS |
 | [producer/production-planning](../skills/producer/production-planning/TOOL.md) | `plan_budget.py` | Lập kế hoạch sản xuất phim theo thời lượng | PASS |

@@ -1,6 +1,6 @@
 # VieNeu-TTS-Rust cho lời thoại phim trường
 
-Trạng thái 31/12/2026: **kỹ thuật đạt, HOLD vì chưa có người nghe duyệt**. Bộ giọng cũ (VieNeu bản Python) giữ nguyên. Bộ này là lựa chọn thứ hai khi câu thoại cần cảm xúc.
+Trạng thái 31/12/2026: **PASS cho `gian` và `gap_gap`**, chủ repo đã nghe `so-sanh.mp3` và duyệt. Các cảm xúc khác vẫn **HOLD**. Bộ giọng cũ (VieNeu bản Python) giữ nguyên. Bộ này là lựa chọn thứ hai khi câu thoại cần cảm xúc.
 
 ## Cài và chạy
 
@@ -18,10 +18,10 @@ Mỗi câu trong `lines.json`: `id`, `text`, `voice` (tên có dấu). Tùy ch�
 
 | `emotion` | Kết quả đo ở `strength` 0,7 | Cách dùng |
 |---|---|---|
-| `gian` | Cao hơn 2,4–2,9 nửa cung ở cả 3 câu | Dùng được, nghe duyệt từng câu |
-| `gap_gap` | 5/6 câu cao hơn 0,5–2,5 nửa cung; 1 câu gần như không đổi | Nghe từng câu |
-| `buon` | Không ổn định: 1 câu thấp hơn 3,5 nửa cung, 2 câu gần như không đổi | Chưa nên dựa vào |
-| `vui`, `thi_tham`, `ke_chuyen`, `kinh_di`, `trang_trong` | Chưa đo | Thử trước khi dùng |
+| `gian` | Cao hơn 2,4–2,9 nửa cung ở cả 3 câu | PASS, nghe lại từng câu trước khi dựng |
+| `gap_gap` | 5/6 câu cao hơn 0,5–2,5 nửa cung; 1 câu gần như không đổi | PASS, nghe lại từng câu vì có câu không đổi |
+| `buon` | Không ổn định: 1 câu thấp hơn 3,5 nửa cung, 2 câu gần như không đổi | HOLD |
+| `vui`, `thi_tham`, `ke_chuyen`, `kinh_di`, `trang_trong` | Chưa đo | HOLD |
 
 Script chặn `strength` trên 1. Ở mức 1,5, giọng Thiện Minh (Sơn Tinh) vọt cao khoảng 15 nửa cung và không còn giống nhân vật.
 
