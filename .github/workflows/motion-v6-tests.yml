@@ -1,0 +1,30 @@
+# Test hồi quy V6 trên máy chủ miễn phí của GitHub (kho công khai): không tải mô hình, không dựng phim.
+# Dựng phim V6 không hợp máy này: bộ vẽ cần 22 GB mô hình, ổ đĩa máy chủ chỉ bảo đảm 14 GB.
+name: Test Motion V6
+on:
+  workflow_dispatch:
+  push:
+    paths: ["motion_v6/**", "motion_v5/engine/**", "motion_v4/*.py", ".github/workflows/motion-v6-tests.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: motion-v6-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            motion_v2
+            motion_v4
+            motion_v5
+            motion_v6
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -iE '^(numpy|opencv|scipy|pillow)' motion_v5/requirements.txt | pip install -r /dev/stdin
+      - run: python motion_v6/tests.py
