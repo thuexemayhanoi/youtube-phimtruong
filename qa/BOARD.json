@@ -1,14 +1,5 @@
 {
- "claims": [
-  {
-   "agent": "codex-motion",
-   "batch": "v6-brief",
-   "ids": [
-    "V6-MOTION-QA8-BRIEF"
-   ],
-   "at": 1798624625.98
-  }
- ],
+ "claims": [],
  "log": [
   {
    "agent": "codex",
@@ -148,6 +139,15 @@
    ],
    "note": "Nhánh upgrade-motion-v4: bộ xương V4 dùng chuyển động người thật (100STYLE CC BY 4.0, CMU). 99 clip: 73 đạt kỹ thuật, 26 HOLD. Phim thử 20 giây và video so sánh. HOLD chờ chủ repo duyệt, không gộp main.",
    "done": "2026-12-29"
+  },
+  {
+   "agent": "codex-motion",
+   "batch": "v6-brief",
+   "ids": [
+    "V6-MOTION-QA8-BRIEF"
+   ],
+   "done": "2026-12-30 09:58",
+   "note": "Đã push chỉ dẫn nâng chuyển động QA 8. Chưa triển khai engine."
   }
  ]
 }
