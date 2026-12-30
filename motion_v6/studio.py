@@ -45,6 +45,8 @@ CLOTH = "The heavy linen folds shift, crease and relax with every breath and mov
 class Studio(base.Studio):
     def __init__(self, a):
         super().__init__(a)
+        if not a.out:  # V5 would write over its own film of the same name
+            a.out = str(HERE / "out" / f"{Path(a.script).stem}.mp4")
         self.voices = self.work  # lines spoken for V5 are the same lines
         self.work = HOME / "work"
         for d in ("voice", "text", "shots", "paint"):
@@ -58,8 +60,12 @@ class Studio(base.Studio):
             s["clip"] = sh["clip"]
             s.setdefault("free", dict(cloth=1.0, hall=0.40))
         files = sorted((HERE / "living").glob("*.py"))
+        V4 = HERE.parent / "motion_v4"
+        files += [V4 / "clips.py", V4 / "skeleton.py", V4 / "data" / "100s-dung-tho.npz"]
         if s["kind"] == "close":
-            files.append(V5 / "engine" / "video.py")
+            files += [V5 / "engine" / "video.py", V5 / "engine" / "cutout.py", V4 / "data" / f"{play.body_keys(sh)[3]}.npz"]
+            if s.get("gesture"):
+                files += [HERE.parent / "motion_v2" / "rig.py", HERE.parent / "motion_v2" / "actor.npz"]
             c, place = s["cast_spec"], s["set_spec"]
             size = "Close-up" if s["size"] == "close" else "Medium shot from head to waist"
             doing = sh.get("shows") or ("speaks quietly, worried, his chest rising and sinking" if s.get("say") and s["mood"] in ("lo lắng", "buồn") else
@@ -70,13 +76,33 @@ class Studio(base.Studio):
             s.setdefault("painter", dict(steps=[800, 522], cloth=0.80, hall=0.12, skin=0.0))
             s["prompt"] = sh.get("prompt") or LOOK + f"{size} of {c['look']}, dressed in {c['wears']}, standing in {place['look']}. He {doing}. " + CLOTH + "The camera is almost still."
         else:
-            files.append(HERE.parent / "motion_v4" / "data" / "cmu-82-08.npz")
+            files.append(V4 / "data" / "cmu-82-08.npz")
+            if s.get("tripod", {}).get("photo"):
+                files.append(HERE.parent / s["tripod"]["photo"])
             if s["clip"].startswith("v6:"):
                 s["prompt"] = s["prompt"].replace("turns away and walks", "stands, takes three steps and stops, walking").replace("The camera follows slowly behind him.", "The camera stands still.")
         plain = {k: v for k, v in s.items() if k not in ("id", "models", "start", "voice", "key", "out", "text")}
-        s["key"] = base.sha(VERSION, s["key"] if not s.get("clip", "").startswith("v6:") else "", plain, *files)
+        s["key"] = base.sha(VERSION, s["key"], plain, *files)
         s["out"] = str(self.work / "shots" / f"{s['key']}.mkv")
         return s
+
+    def room_for_a_hand(self, sh, asked):
+        """A gesture needs a picture that shows the belt, and time to come down again.
+        Said before anything is rendered, not found out an hour later."""
+        from engine import plan
+
+        if sh["size"] != "medium" and "size" not in asked:
+            left = sh["facing"] > 0
+            sh.update(size="medium", over=None, framing=dict(face=0.200, x=0.41 if left else 0.59, y=0.300), camera=dict(push=0.045, slide=10 * sh["facing"], rise=-6))
+        p = self.cast[sh["who"]]["plates"].get(sh["size"], {})
+        if sh["kind"] != "close" or not (p.get("waist") or p.get("file") in play.WAIST):
+            raise SystemExit(f"Cảnh {sh['id']}: ảnh cỡ {sh['size']} của {self.cast[sh['who']]['name']} không thấy đai lưng nên không làm được động tác tay. Dùng cỡ medium, hoặc ghi thêm \"waist\" cho ảnh đó trong cast.json.")
+        if sh["seconds"] < play.NEEDS:
+            base.say(f"  {sh['id']}: kéo dài từ {sh['seconds']:.1f} lên {play.NEEDS:.1f} giây để tay kịp hạ xuống")
+            sh["frames"] = round(play.NEEDS * 24)
+            sh["seconds"] = sh["frames"] / 24
+            if "beats" not in asked:
+                sh["beats"] = plan.talk_beats(sh["mood"], sh["voice_at"], sh["voice_at"] + sh["voice_len"], sh["seconds"]) if sh.get("say") else plan.beats_for(sh["do"], sh["mood"], sh["seconds"])
 
     def prompts(self, specs):
         for s in specs:
@@ -135,6 +161,8 @@ class Studio(base.Studio):
                 assert len(out) == len(extra), "cảnh dài bị cắt đôi thì không ghép được phần v6"
                 for sh, q in zip(out, extra):
                     sh.update(q.get("v6", {}))
+                    if sh.get("gesture"):
+                        self.room_for_a_hand(sh, q["v6"])
                 at = 0
                 for sh in out:  # shots may have changed length
                     sh["start"], at = at, at + sh["frames"]

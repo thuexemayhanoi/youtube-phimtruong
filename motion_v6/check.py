@@ -4,9 +4,9 @@
     python3 motion_v6/check.py phim.mp4 [--work ~/.cache/motion_v6/work]
 
 Reads the MP4 back (and its .qa.json for which shot is where) and measures: frozen
-pictures, sudden flashes, folds that do not live, boots that slide once the camera's
-own movement is taken out, footsteps that are heard at another moment than they are
-seen. What cannot be seen is written down as not measurable, never as good.
+pictures, the red sash going on and off, folds that do not live, boots that slide once
+the camera's own movement is taken out, footsteps that are heard at another moment than
+they are seen. What cannot be seen is listed as not measured, never as good.
 It finds technical faults only. Whether the acting is any good is for eyes to say."""
 
 import argparse
@@ -41,20 +41,33 @@ def hear(path, sr=16000):
     return np.frombuffer(raw, np.float32), sr
 
 
+def shown(note, W, H):
+    """From the picture as staged (1280x704) to the film: enlarged to its height, a strip
+    cut off on either side. -> scale, pixels cut off on the left"""
+    w, h = note["lens"]["size"]
+    k = H / h
+    return k, (round(w * k) - W) // 2
+
+
+def in_film(p, note, W, H):
+    k, x0 = shown(note, W, H)
+    return np.asarray(p, float) * k - [x0, 0]
+
+
 def ground(note, W, H):
     """floor(i, j, xy): the place on the floor seen at xy in picture i, looked for in
     picture j. Lens and camera path as the engine wrote them down."""
     L, cam = note["lens"], np.array(note["camera"])
-    kx, ky, (c, s) = W / L["size"][0], H / L["size"][1], L["turn"]
+    (k, x0), (c, s) = shown(note, W, H), L["turn"]
 
     def floor(i, j, xy):
-        u, v = xy[0] / kx, xy[1] / ky
+        u, v = (xy[0] + x0) / k, xy[1] / k
         q = -L["f"] * (0 - cam[i][1]) / (v - L["v0"])
         side = (u - L["u0"]) * q / L["f"]
         x, z = side * c + q * s + cam[i][0], -side * s + q * c + cam[i][2]
         x, y, z = np.array([x, 0, z]) - cam[j]
         q = x * s + z * c
-        return (L["u0"] + L["f"] * (x * c - z * s) / q) * kx, (L["v0"] - L["f"] * y / q) * ky
+        return (L["u0"] + L["f"] * (x * c - z * s) / q) * k - x0, (L["v0"] - L["f"] * y / q) * k
 
     return floor
 
@@ -70,7 +83,7 @@ def sash(v, note):
     """Brightness of the red sash, picture by picture, looked for where a man standing
     on those feet has his waist. V5's went from bright to nearly black in two pictures."""
     L, cam = note["lens"], np.array(note["camera"])
-    kx, ky = v.shape[2] / L["size"][0], v.shape[1] / L["size"][1]
+    k, cut = shown(note, v.shape[2], v.shape[1])
     out = np.full(len(v), np.nan)
     for i, f in enumerate(v):
         at = []
@@ -84,7 +97,7 @@ def sash(v, note):
         px = L["f"] / q
         y0, y1 = (L["v0"] - px * (h - cam[i][1]) for h in (1.10, 0.88))
         x0, x1 = u - 0.22 * px, u + 0.22 * px
-        r = f[max(0, int(y0 * ky)):int(y1 * ky), max(0, int(x0 * kx)):int(x1 * kx)].reshape(-1, 3).astype(np.float32)
+        r = f[max(0, int(y0 * k)):int(y1 * k), max(0, int(x0 * k) - cut):max(0, int(x1 * k) - cut)].reshape(-1, 3).astype(np.float32)
         red = r[r[:, 0] > 1.9 * np.maximum(r[:, 1], r[:, 2]) + 3]
         if len(red) > 0.05 * len(r):
             out[i] = np.percentile(red[:, 0], 75)
@@ -103,16 +116,20 @@ def blinks(x, within=3, twice=1.8):
     return [int(i) + within for i in np.flatnonzero(d > np.log(twice))]
 
 
-def steps_heard(x, sr, down, near=0.15):
-    """For every step that is seen: when is the nearest knock heard, and how clearly?"""
+def _rise(x, sr):
+    """How suddenly it gets louder, 200 times a second: a footstep is a jump."""
     from scipy.signal import butter, sosfiltfilt
 
     y = sosfiltfilt(butter(3, [180, 1900], "bandpass", fs=sr, output="sos"), x)
     k = sr // 200  # 5 ms
     e = np.sqrt(np.add.reduceat(y ** 2, np.arange(0, len(y) - k, k)) / k) + 1e-7
     rise = np.maximum(0, np.diff(np.log(e), prepend=np.log(e[0])))
-    rise = np.convolve(rise, np.ones(3), "same")
-    out = []
+    return np.convolve(rise, np.ones(3), "same")
+
+
+def steps_heard(x, sr, down, near=0.15):
+    """For every step that is seen: when is the nearest knock heard, and how clearly?"""
+    rise, out = _rise(x, sr), []
     for t in down:
         a, b = max(0, int((t - near) * 200)), int((t + near) * 200) + 1
         i = a + int(np.argmax(rise[a:b]))
@@ -120,38 +137,111 @@ def steps_heard(x, sr, down, near=0.15):
     return out
 
 
+def walk_heard(x, sr, down, far=0.35):
+    """The whole row of steps against the whole row of sounds. One step alone cannot
+    tell a late sound from some other noise; five of them together can.
+    -> dict(frames30: how late, sure: how far the best fit stands out)"""
+    if len(down) < 3:
+        return dict(frames30=None, sure=0.0)
+    rise, lags = _rise(x, sr), np.arange(round(-far * 200), round(far * 200) + 1)
+    at = np.round(np.asarray(down) * 200).astype(int)
+    fit = np.array([rise[np.clip(at + k, 0, len(rise) - 1)].mean() for k in lags])
+    best, rest = int(fit.argmax()), np.median(fit)
+    return dict(frames30=round(float(lags[best] / 200 * 30), 2), sure=round(float((fit[best] - rest) / (1.4826 * np.median(np.abs(fit - rest)) + 1e-6)), 1))
+
+
+def flat(foot):
+    """Heel and ball down together: only then does all of a boot stand still."""
+    return np.array(foot["heel_on"], bool) & np.array(foot["ball_on"], bool)
+
+
+def to_film(v, W, H):
+    import cv2
+
+    k = H / v.shape[1]
+    w = round(v.shape[2] * k)
+    return np.stack([cv2.resize(f, (w, H), interpolation=cv2.INTER_CUBIC)[:, (w - W) // 2:][:, :W] for f in v])
+
+
+def staged_slip(note, side, a, b, height=512):
+    """The slide the engine wrote down, millimetres on the floor, as pixels of a picture `height` high."""
+    L, cam = note["lens"], np.array(note["camera"])
+    mm = max([q[2] for q in note[side]["slip_mm"] if q[0] < b and q[1] > a] or [0.0])
+    y = np.array(note[side]["ball_px"], float)[a:b, 1]
+    far = np.median(L["f"] * cam[a:b, 1] / np.maximum(y - L["v0"], 1))
+    return round(float(mm / 1000 * L["f"] / far * height / L["size"][1]), 2)
+
+
+SIDE = dict(l="trái", r="phải")
+
+
 def check(film, work):
+    """faults: seen and wrong. blind: not seen, so nobody may call it good."""
     qa = json.loads(film.with_suffix(".qa.json").read_text())
     x, sr = hear(film)
-    out, at = dict(file=film.name, shots=[], faults=[]), 0
+    out, at = dict(file=film.name, shots=[], faults=[], blind=[]), 0
+    bad, blind = out["faults"].append, out["blind"].append
     for s in qa["shots"]:
         n = round(s["seconds"] * 24)
         v = read(film, at, n)
         r = dict(id=s["id"], frames=len(v), frozen=measure.stuck(v))
         if len(v) != n:
-            out["faults"].append(f"{s['id']}: thiếu khung {len(v)}/{n}")
+            bad(f"{s['id']}: thiếu khung {len(v)}/{n}")
         if r["frozen"]:
-            out["faults"].append(f"{s['id']}: hình đứng ở khung {r['frozen'][:6]}")
-        feet = work / "shots" / f"{s['key']}.feet.json"
+            bad(f"{s['id']}: hình đứng ở khung {r['frozen'][:6]}")
+        cloth = s.get("cloth")
+        if s.get("kind") == "close" and not isinstance(cloth, dict):
+            blind(f"{s['id']}: nếp vải")
+        if isinstance(cloth, dict):  # measured while the shot was made: the film alone does not say where the robe is
+            r["cloth"] = cloth
+            if cloth.get("folds") is None:
+                blind(f"{s['id']}: nếp vải")
+            elif cloth["folds"] < 15:  # V5's robe, one picture sliding about, stays below 12
+                bad(f"{s['id']}: nếp áo gần như không đổi ({cloth['folds']})")
+        feet = work / "shots" / f"{s.get('key')}.feet.json"
+        if s.get("kind") == "walk" and not feet.exists():
+            blind(f"{s['id']}: trượt chân, đai lưng và tiếng chân (thiếu {feet.name})")
         if feet.exists():
             note = json.loads(feet.read_text())
             floor = ground(note, v.shape[2], v.shape[1])
             red = sash(v, note)
             r["sash"], r["sash_blinks"] = [None if np.isnan(q) else round(float(q)) for q in red], blinks(red)
+            if np.isfinite(red).sum() < 0.5 * len(red):
+                blind(f"{s['id']}: đai lưng ở {int(np.isnan(red).sum())}/{len(red)} khung")
             if r["sash_blinks"]:
-                out["faults"].append(f"{s['id']}: đai đỏ sáng tối đột ngột ở khung {r['sash_blinks'][:6]}")
+                bad(f"{s['id']}: đai đỏ sáng tối đột ngột ở khung {r['sash_blinks'][:6]}")
             r["slip"] = {}
+            staged = feet.with_name(feet.name.replace(".feet.json", ".guide.mp4"))
+            guide = to_film(read(staged, 0, n, tuple(note["lens"]["size"])), v.shape[2], v.shape[1]) if staged.exists() else None
             for side in "lr":
-                k = np.array([v.shape[2] / note["lens"]["size"][0], v.shape[1] / note["lens"]["size"][1]])
+                r["slip"][side] = []
                 spot, on = standing(note[side])
-                r["slip"][side] = measure.tracked_slip(v, spot * k, floor, on)
-                for q in r["slip"][side]:
-                    if q["px"] is not None and q["sure"] >= 0.55 and q["px"] > 2.0:
-                        out["faults"].append(f"{s['id']}: chân {'trái' if side == 'l' else 'phải'} trượt {q['px']} px ở khung {q['a']}–{q['b']}")
-            r["steps"] = steps_heard(x, sr, sorted(at / 24 + t for side in "lr" for t in note[side]["lands"]))
+                spot = in_film(spot, note, v.shape[2], v.shape[1])
+                if guide is not None:
+                    found = measure.drift(v, guide, spot, on)
+                    for q in found:  # what staging itself let slide, seen from where the camera is, comes on top
+                        q["staged_px"] = staged_slip(note, side, q["a"], q["b"])
+                        q["px"] = q["px"] and round(q["px"] + q["staged_px"], 2)
+                else:
+                    found = measure.tracked_slip(v, spot, floor, flat(note[side]))
+                for q in found:
+                    r["slip"][side].append(q)
+                    where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b']}"
+                    if q["px"] is None or q["sure"] < 0.55:
+                        blind(where + f" ({q.get('why') or 'độ tin ' + str(q['sure'])})")
+                    elif q["px"] > 2.0:
+                        bad(where + f" trượt {q['px']} px")
+            down = sorted(at / 24 + t for side in "lr" for t in note[side]["lands"])
+            r["steps"], r["walk"] = steps_heard(x, sr, down), walk_heard(x, sr, down)
+            if down and r["walk"]["sure"] < 5.5:
+                blind(f"{s['id']}: không nghe ra tiếng chân trong bản trộn")
+            elif down and abs(r["walk"]["frames30"]) > 2:
+                bad(f"{s['id']}: tiếng chân lệch {r['walk']['frames30']} khung so với hình")
             for q in r["steps"]:
                 if abs(q["frames30"]) > 2 and q["clear"] > 3:
-                    out["faults"].append(f"{s['id']}: tiếng chân lệch {q['frames30']} khung ở giây {q['seen']}")
+                    bad(f"{s['id']}: tiếng chân lệch {q['frames30']} khung ở giây {q['seen']}")
+                elif q["clear"] <= 2:
+                    blind(f"{s['id']}: tiếng chân ở giây {q['seen']} chìm trong tiếng nền")
         out["shots"].append(r)
         at += n
     return out
@@ -160,11 +250,16 @@ def check(film, work):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("film")
-    p.add_argument("--work", default=str(Path.home() / ".cache" / "motion_v6" / "work"))
+    p.add_argument("--work", default=str(Path(os.environ.get("V6_HOME", Path.home() / ".cache" / "motion_v6")) / "work"))
     a = p.parse_args()
     f = Path(a.film)
     m = check(f, Path(a.work))
     f.with_suffix(".check.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
     for s in m["shots"]:
         print(json.dumps(s, ensure_ascii=False))
-    print("LỖI: " + "; ".join(m["faults"]) if m["faults"] else "Không thấy lỗi kỹ thuật.")
+    if m["faults"]:
+        print("LỖI: " + "; ".join(m["faults"]))
+    if m["blind"]:
+        print("CHƯA ĐO ĐƯỢC: " + "; ".join(m["blind"]))
+    if not m["faults"] and not m["blind"]:
+        print("Không thấy lỗi kỹ thuật.")

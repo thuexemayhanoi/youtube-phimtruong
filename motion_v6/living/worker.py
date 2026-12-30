@@ -25,10 +25,10 @@ def guide(sp, nets):
     speaks = v is not None and not sp.get("hears")
     joy = act.Joy(sp["models"]) if speaks else None
     a = act.perform(dict(mood=sp["mood"], beats=sp["beats"], facing=sp["facing"], mouth=c.get("mouth", 1.0), listen=None if speaks else v), n, v if speaks else None, joy, sp["seed"])
-    actor = C.Actor(nets, K._plate(c, sp["size"], sp["facing"]))
+    actor = C.Actor(nets, C.plate(c, sp["size"], sp["facing"]))
     fr = S.Framing(actor, **sp["framing"])
     p = c["plates"][sp["size"]]
-    rig = body.Rig(actor, sp["facing"], waist_at=p.get("waist", WAIST.get(p["file"])))
+    rig = body.Rig(actor, sp["facing"], waist_at=p.get("waist", play.WAIST.get(p["file"])))
     keys, lift, energy, clip = play.body_keys(sp)
     loud = act.loudness(v["wav"], v["sr"], n, v["start"]) if speaks else None
     said = (v["start"], v["start"] + len(v["wav"]) / v["sr"]) if speaks else None
@@ -43,18 +43,17 @@ def guide(sp, nets):
     if sp.get("gesture") == "stop":
         from . import hand
 
-        arm = hand.Act(actor, rig, play.GESTURE, p.get("waist", WAIST.get(p["file"])), n, (W, H))
+        arm = hand.Act(actor, rig, play.GESTURE, p.get("waist", play.WAIST.get(p["file"])), n, (W, H))
     air = Air(n, sp["seed"] + 7)
     look = dict(blur=blur, seed=sp["seed"], smoke=0.16, front=K._shoulder(sp, n))
-    out = dict(im=[], al=[], hd=[], bg=[], ar=[], mv=[])
-    for im, al, hd, bg, mv, ar in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look, arm):
-        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg), ("ar", ar)):
+    out = dict(im=[], al=[], hd=[], bg=[], ar=[], ow=[], mv=[])
+    for im, al, hd, bg, mv, ar, ow in C.compose(actor, rig, a, track, back, fr, sp["camera"], air, look, arm):
+        for k, q in (("im", im), ("al", al), ("hd", hd), ("bg", bg), ("ar", ar), ("ow", ow)):
             out[k].append((q.clip(0, 1) * 255 + 0.5).astype(np.uint8))
         out["mv"].append(mv)
     return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks, arm=arm)
 
 
-WAIST = {"hung-dao-medium": 533, "lao-than-medium": 500}  # row of the sash on the still
 
 
 def close(sp, out):
@@ -67,7 +66,7 @@ def close(sp, out):
     t_guide = time.time() - t0
     t0 = time.time()
     cap = C.freedom(g["al"], g["hd"], q["cloth"], q["hall"], q["skin"], (g["ar"], q.get("arm", 0.88)) if k["arm"] else None)
-    kept = Path(out).parents[1] / "paint" / f"{C.key(g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
+    kept = Path(out).parents[1] / "paint" / f"{C.key(sp['models'], g['im'], cap, sp['prompt'], sp['seed'], q)}.pt"
     K._free()
     film = C.paint(sp["models"], g["im"], None, cap, np.load(sp["text"]), sp["seed"], q["steps"], kept, log=lambda x: print(x, flush=True), hall=q["hall"])
     t_paint = time.time() - t0
@@ -84,7 +83,7 @@ def close(sp, out):
     robe = (g["al"].astype(np.float32) / 255) * (1 - g["hd"].astype(np.float32) / 255)
     m = dict(picture=qa.picture(film), face=qa.face(nets, film, (ex, ey + 0.15 * fh, 0.85 * fh), actor.p, sp["models"], k["loud"], 1 if k["speaks"] else 2)[0],
              acting=k["act"]["log"], joints_near_limit=k["track"][2], cloth=measure.cloth_life(film, robe), stuck=measure.stuck(film),
-             device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), outline_s=round(t_cut, 1), finish_s=round(time.time() - t0, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
+             device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), outline_s=round(t_cut, 1), finish_s=round(time.time() - t0 - t_cut, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
     return m
 
 

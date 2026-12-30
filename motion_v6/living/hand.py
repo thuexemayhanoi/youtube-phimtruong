@@ -92,6 +92,11 @@ class Hand:
             if nxt in P:
                 u, v = unit(P[k] - a), unit(P[nxt] - P[k])
                 self.bent[k] = np.degrees(np.arctan2(np.cross(u, v) @ self.knuckle, u @ v))
+        # And how far it stands off to the side: a relaxed hand keeps its fingers together.
+        self.fan = {}
+        for q in {k.rsplit("-", 1)[0] for k in self.fingers}:
+            d = unit(P[f"{q}-3"] - P[f"{q}-1"])
+            self.fan[q] = 0.0 if q.endswith("-1") else np.degrees(np.arctan2(np.cross(f, d) @ self.palm, f @ d))
         last = {q: self.bent.get(f"{q}-2", 0) for q in {k.rsplit("-", 1)[0] for k in self.fingers}}
         for q, b in last.items():
             if not q.endswith("-1"):
@@ -118,8 +123,11 @@ class Hand:
             up = "hand" if j == "1" else f"{f}-{int(j) - 1}"
             a = 0.0
             if k in self.bent:
-                a = -self.bent[k] * open_[int(j) - 1] + 38.0 * (1 - open_[int(j) - 1]) ** 2
+                # A finger curls the way it is bent at rest: towards the palm, on either hand.
+                a = -self.bent[k] * open_[int(j) - 1] + np.sign(self.bent[k]) * 38.0 * (1 - open_[int(j) - 1]) ** 2
             L = Rot.from_rotvec(self.knuckle * np.radians(a)).as_matrix()
+            if j == "1":
+                L = L @ Rot.from_rotvec(self.palm * np.radians(-self.fan[f] * (0.55 + 0.35 * (1 - open_[0])))).as_matrix()
             if f.endswith("-1") and j == "1":  # the thumb lies along the palm
                 L = Rot.from_rotvec(self.bind[:, 0] * np.radians(self.sg * 14 * open_[0])).as_matrix()
             R[k] = R[up] @ L
@@ -247,16 +255,17 @@ class Gesture:
         down = unit(g + 0.18 * unit(back) * (1 - pull[..., None]))
         hang = (0.060 + s ** 1.5 * 0.150) * pull + (0.052 + 0.060 * s) * (1 - pull)
         # What hangs lags behind what carries it.
-        tip = C + down * hang[..., None]
-        y, v = tip[0].copy(), np.zeros_like(tip[0])
+        goal = C + down * hang[..., None]
+        tip = goal.copy()
+        y, v = goal[0].copy(), np.zeros_like(goal[0])
         w, dt = 2 * np.pi * hz, 1 / FPS / 4
         for i in range(n):
-            p = tip[max(0, i - 1)]
+            p = goal[max(0, i - 1)]
             for k in range(4):
-                x = p + (tip[i] - p) * (k + 1) / 4
+                x = p + (goal[i] - p) * (k + 1) / 4
                 v += (w * w * (x - y) - 2 * damp * w * v) * dt
                 y = y + v * dt
-            tip[i] = tip[i] + (y - tip[i]) * (s ** 1.2)[:, None] * 0.9
+            tip[i] = goal[i] + (y - goal[i]) * (s ** 1.2)[:, None] * 0.9
         side = unit(np.cross(G, down))
         th = np.linspace(0, 2 * np.pi, around, endpoint=False)
         ct, st = np.cos(th), np.sin(th)

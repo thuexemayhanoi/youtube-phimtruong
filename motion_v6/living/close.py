@@ -33,6 +33,7 @@ class Actor(S.Actor):
     def __init__(self, nets, plate):
         super().__init__(nets, plate)
         fh, still = self.face_h, plate["torso"].astype(np.float32) / 255
+        still_ = still
         pale, tip = _pale(self)
         if self.tip - self.chin_y < 0.45 * fh and tip > self.tip + 0.2 * fh:  # a white beard which the still's own mask took for cloth
             still, self.tip = still * (1 - pale), tip
@@ -81,7 +82,13 @@ class Actor(S.Actor):
         ahead = 1.0 if chin > np.average(np.arange(self.w), weights=(self.mine * self.a).sum(0)) else -1.0
         front = np.clip(1 + ahead * (np.arange(self.w) - chin) / (0.35 * fh), 0, 1)[None]  # the nape stays: there hair hangs over it
         slim = (1 - np.clip((deep - 0.09) / 0.07, 0, 1)) * front
-        self.robe_a = (self.a * (1 - g[..., 0] * np.maximum(high, slim))).astype(np.float32)
+        # Behind him the collar ends the robe: what was filled in above it stuck out as a
+        # black flap as soon as he bowed.
+        worn = (self.t > 0.6) & (self.a > 0.6) & (gone == 0) & (np.abs(np.arange(self.w) - chin)[None] < 0.9 * fh)
+        edge = np.flatnonzero(worn.sum(1) > 0.03 * fh)
+        edge = float(edge[0]) if len(edge) else self.chin_y
+        nape = np.clip((edge - 0.02 * fh - rows) / (0.05 * fh), 0, 1)[:, None] * (1 - front)
+        self.robe_a = (self.a * (1 - g[..., 0] * np.maximum.reduce([high * np.ones_like(slim), slim, nape]))).astype(np.float32)
 
         # The skin of the neck, seen or filled in: it is his own and no cloth. Left to the
         # painter it became a hole through which one saw the red hall.
@@ -96,6 +103,15 @@ class Actor(S.Actor):
         m = np.maximum(m, gone * near * (rows <= low)[:, None] * (self.robe_a > 0.3)).astype(np.uint8)  # and what lies in the shade of jaw and beard
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, dot(0.08 * fh))
         self.neck = cv2.GaussianBlur(cv2.erode(m, dot(0.012 * fh)).astype(np.float32), (0, 0), 0.006 * fh)
+
+        # Hands and sash have colours of their own; everything else below the neck is linen.
+        hand = np.clip(still_ - plate["cloth"].astype(np.float32) / 255, 0, 1) if "cloth" in plate else np.zeros_like(self.a)
+        hand = hand * np.clip((rows - self.chin_y - 1.0 * fh) / (0.2 * fh), 0, 1)[:, None]
+        rl = self.rgb @ np.float32([0.3, 0.59, 0.11])
+        sash = (((self.rgb[..., 0] - self.rgb[..., 2]) / (rl + 0.02) > 1.25) & (self.a > 0.6) & (rows > self.chin_y + 1.0 * fh)[:, None]).astype(np.uint8)
+        sash = cv2.morphologyEx(cv2.morphologyEx(sash, cv2.MORPH_OPEN, dot(0.04 * fh)), cv2.MORPH_CLOSE, dot(0.12 * fh))
+        self.own = np.maximum((hand > 0.5).astype(np.float32), sash.astype(np.float32))
+        self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
 
     def layers(self, perf):
         """-> head (premultiplied by nothing), its own outline, chin shift."""
@@ -148,6 +164,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         u, v = rig.back(d[i], qx, qy)
         robe, ra = look_(actor.robe, u, v, cv2.BORDER_REPLICATE, 1.0).clip(0, 1), look_(actor.robe_a, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         neck = look_(actor.neck, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
+        own = look_(actor.own, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)
         zone = np.zeros((H, W), np.float32)
         if arm and arm.on[i] > 0:
             o = float(arm.on[i])
@@ -156,6 +173,9 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
             pic, aa = arm.draw(i, lambda px, py: ((px * frame.s + frame.o[0] - ox) * z + ox + cx, (py * frame.s + frame.o[1] - oy) * z + oy + cy))
             fall = cv2.GaussianBlur(np.roll(aa, (round(0.10 * fh * frame.s), round(-0.05 * fh * frame.s * f)), (0, 1)), (0, 0), 0.09 * fh * frame.s)
             robe = robe * (1 - 0.40 * o * fall)[..., None]  # its shadow on chest and belt
+            left = look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1) * o  # the belt his hand has left
+            skin = np.maximum(own * (1 - np.maximum(aa * o, left * (robe[..., 0] - robe[..., 2] < 0.10))), aa * o * ((pic[..., 0] - pic[..., 2]) / (pic @ np.float32([0.3, 0.59, 0.11]) + 0.02) > 0.75))
+            own = skin.astype(np.float32)
             zone = np.maximum(aa, look_(arm.gone, u, v, cv2.BORDER_CONSTANT, 1.0).clip(0, 1)) * o
             ao = aa * o
             both = ao + ra * (1 - ao)
@@ -176,7 +196,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         inner = np.clip(1 - S._blur(al, 9), 0, 1)[..., None] * al[..., None]
         c = 1 - (1 - c) * (1 - S._blur(bg, 22) * inner * look["wrap"] * 1.6)
         c = c * (1 + 0.45 * float(air.fire[i].mean()) + 0.25 * float(air.fire[i, 2, 2]))
-        yield c * al[..., None] + bg * (1 - al[..., None]), al, np.maximum(hd, neck * al), bg, (cx, cy), zone
+        yield c * al[..., None] + bg * (1 - al[..., None]), al, np.maximum(hd, neck * al), bg, (cx, cy), zone, own * al
 
 
 def _plate(actor, x, beard=None):
@@ -191,6 +211,34 @@ def _plate(actor, x, beard=None):
         side = np.clip((np.abs(np.arange(actor.w) - mid) / actor.face_h - 0.30) / 0.08, 0, 1)[None].astype(np.float32)
         low = low * np.maximum(beard, side)
     return y + low * (1 - inside)  # y is weighted by `inside` already
+
+
+def plate(c, size="close", facing=1):
+    """V5's still, and with it where on it there is cloth."""
+    from PIL import Image
+
+    from engine import worker as K
+
+    p = c["plates"][size]
+    cloth = np.asarray(Image.open(K.HERE / "cast" / f"{p['file']}.parts.webp").convert("RGB"))[..., 1]
+    return dict(K._plate(c, size, facing), cloth=cloth[:, ::-1].copy() if facing != p.get("faces", 1) else cloth)
+
+
+def _tame(robe, cloth, fh):
+    """A lamp in the still lights the crook of his arm orange. Where it stood nobody
+    knows; moved about, the patch looked like another cloth. It stays a light, of the
+    robe's own colour and not much brighter than his folds."""
+    if cloth.sum() < 1000:
+        return robe
+    y = robe @ np.float32([0.3, 0.59, 0.11])
+    hue = np.median(robe[cloth] / (y[cloth] + 0.02)[:, None], 0)
+    top = np.percentile(y[cloth], 90)
+    lit = np.clip(((robe[..., 0] - robe[..., 2]) / (y + 0.02) - (hue[0] - hue[2]) - 0.35) / 0.5, 0, 1) * np.clip((y / top - 0.6) / 0.6, 0, 1)
+    lit = cv2.GaussianBlur((lit * cloth).astype(np.float32), (0, 0), 0.012 * fh)[..., None]
+    calm = np.where(y > top, top + 0.35 * (y - top), y)
+    mild = (y + 0.02)[..., None] * hue
+    out = (robe * 0.35 + mild * 0.65) * (calm / (y + 1e-4))[..., None]
+    return (robe * (1 - lit) + out * lit).clip(0, 1).astype(np.float32)
 
 
 def _pale(actor):
@@ -306,17 +354,28 @@ def paint(models, guide, first, cap, text, seed, steps, kept, log=print, hall=0.
     return film
 
 
-def key(*what):
+def painter_is(models):
+    """What makes this painter this painter: his weights and the code that leads his
+    hand. Not the whole of this file, or a new grade would paint everything again."""
+    import inspect
+
+    from engine import video
+
+    w = sorted(f for d in ("fw/transformer", "fw/vae", "tae") for f in (Path(models) / d).rglob("*.safetensors"))
+    return [[str(f.relative_to(models)), f.stat().st_size] for f in w] + [inspect.getsource(f) for f in (window, sample, paint)] + [Path(video.__file__).read_text()]
+
+
+def key(models, *what):
     h = hashlib.sha256(VERSION.encode())
-    for w in what:
+    for w in (painter_is(models), *what):
         h.update(w.tobytes() if isinstance(w, np.ndarray) else w.read_bytes() if isinstance(w, Path) else json.dumps(w, sort_keys=True, default=str).encode())
     return h.hexdigest()[:16]
 
 
-def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15):
+def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15, own=None):
     """The painter may fold the cloth anew; he may not dye it. Folds, their light and
     shade are his, the broad colour and most of the broad light are the photograph's.
-    `w`: where there is cloth. bite: how much deeper his folds may be than those of
+    `w`: where there is cloth. own: where hands and sash are. bite: how much deeper his folds may be than those of
     the photograph; left to himself he makes satin of linen."""
     few = lambda q: cv2.resize(q, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     ws = few(w)
@@ -335,15 +394,22 @@ def dye(y, x, w, hold=0.85, warm=0.35, bite=1.15):
     deep = lambda l, b: float(np.sqrt((np.log(l / b).clip(-1.5, 1.5) ** 2 * w).sum() / (w.sum() + 1)))
     k = float(np.clip(bite * deep(lx, sx) / (deep(ly, sy) + 1e-6), 0.45, 1.0))
     L = sy * np.clip(ly / sy, 0.05, 20) ** k * np.clip(sx / sy, 0.35, 2.8) ** hold
+    # No fold shines brighter than the photograph does thereabouts: a rim of lamplight
+    # that left the outline lay on his shoulder in broken streaks.
+    top = cv2.GaussianBlur(cv2.dilate(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 1.20 + 0.015
+    L = np.where(L > 0.8 * top, 0.8 * top + 0.2 * top * (1 - np.exp(-(L - 0.8 * top) / (0.2 * top))), L)
+    # Nor does linen turn into a hole: shade is as deep as the photograph's there, or half again.
+    least = cv2.GaussianBlur(cv2.erode(lx, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (0, 0), 3) * 0.55
+    L = np.where(L < 1.6 * least, least + 0.6 * least * np.exp(np.minimum(L - 1.6 * least, 0) / (0.6 * least + 1e-4)), L)
     tint = bx / sx[..., None]
-    own = np.clip((y + 4e-3) / (ly + 4e-3)[..., None] / (by / sy[..., None]), 0.6, 1.6)  # how a fold differs in hue from the cloth around it
+    his = np.clip((y + 4e-3) / (ly + 4e-3)[..., None] / (by / sy[..., None]), 0.6, 1.6)  # how a fold differs in hue from the cloth around it
     # Hand and sash keep colours of their own: near where the photograph has them, and
     # only where he painted something warm there. A cuff beside the hand stays linen.
     red = (x[..., 0] - x[..., 2]) / (lx + 0.02)
-    other = cv2.morphologyEx(((red > 0.75) & (w > 0.5) & (lx > 0.03)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
-    near = cv2.GaussianBlur(cv2.dilate(other, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))).astype(np.float32), (0, 0), 4)
+    other = (own > 0.5).astype(np.uint8) if own is not None else cv2.morphologyEx(((red > 0.75) & (w > 0.5) & (lx > 0.03)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+    near = cv2.GaussianBlur(cv2.dilate(other, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31) if own is None else (17, 17))).astype(np.float32), (0, 0), 4)
     two = near * np.clip(((y[..., 0] - y[..., 2]) / (ly + 0.02) - 0.35) / 0.35, 0, 1)
-    c = tint * own ** (warm + (1 - warm) * two)[..., None]
+    c = tint * his ** (warm + (1 - warm) * two)[..., None]
     # A bright edge is lamplight on linen, not bluer linen.
     lamp = (np.clip((L / (sx + 0.01) - 2.2) / 2.5, 0, 1) * (1 - two))[..., None]
     c = c * (1 - lamp) + np.float32([1.12, 0.98, 0.80]) * lamp
@@ -382,7 +448,7 @@ def unite(film, g, k, who=None):
             sure = cv2.morphologyEx(sure.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
             m = np.maximum(m, cv2.GaussianBlur(sure.astype(np.float32), (0, 0), 2.0))
         cloth = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5) * (1 - hd), 0, 1)
-        y = y * (1 - cloth[..., None]) + dye(y, x, np.minimum(cloth, cv2.erode(np.minimum(m, al), np.ones((5, 5), np.uint8)))) * cloth[..., None]
+        y = y * (1 - cloth[..., None]) + dye(y, x, np.minimum(cloth, cv2.erode(np.minimum(m, al), np.ones((5, 5), np.uint8))), own=g["ow"][i].astype(np.float32) / 255) * cloth[..., None]
         y = y + 0.30 * (y - cv2.GaussianBlur(y, (0, 0), 1.5))
         keep = cv2.GaussianBlur(cv2.dilate(hd, np.ones((5, 5), np.uint8)), (0, 0), 3.0).clip(0, 1)[..., None]
         im = bg * (1 - m[..., None]) + y * m[..., None]

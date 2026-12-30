@@ -13,7 +13,7 @@ python3 motion_v6/studio.py --script motion_v5/scripts/hung-dao-15s.json --auto 
 python3 motion_v6/studio.py --script motion_v6/scripts/v6-bai-thu.json --auto     # ba bài thử T01–T03
 ```
 
-Thêm `--shots T01` để dựng riêng một cảnh, `--plan` để chỉ xem danh sách. Cảnh đã dựng nằm ở `~/.cache/motion_v6`, tên tệp tính từ phiên bản, seed, nguồn chuyển động và mọi tham số, nên không lẫn với V5.
+Phim ra ở `motion_v6/out/` (đổi bằng `--out`), không đè phim của V5. Thêm `--shots T01` để dựng riêng một cảnh, `--plan` để chỉ xem danh sách. Cảnh đã dựng nằm ở `~/.cache/motion_v6`, tên tệp tính từ phiên bản, seed, nguồn chuyển động và mọi tham số, nên không lẫn với V5.
 
 ## Kiểm tra
 
@@ -23,7 +23,7 @@ python3 motion_v6/check.py phim.mp4                     # soi lỗi trên chính
 python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc          # gói so sánh mù hai bản
 ```
 
-`check.py` tìm khung đứng, chân trượt (đã trừ chuyển động máy quay), tiếng chân lệch và đai đỏ chớp tắt. Chỗ bị che ghi là không đo được, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
+`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách đặt bàn chân trong phim lên đúng khung dàn dựng cùng lúc, nên gót lăn, vạt áo đung đưa và máy quay di chuyển không bị tính nhầm. Chỗ bị che hay quá tối in riêng ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
 
 ## Viết thêm trong kịch bản
 
@@ -31,7 +31,7 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 
 | Trường | Ý nghĩa |
 |---|---|
-| `"gesture": "stop"` | Giơ một tay ra hiệu dừng rồi hạ xuống |
+| `"gesture": "stop"` | Giơ một tay ra hiệu dừng rồi hạ xuống. Cảnh tự chuyển sang cỡ nửa người và kéo dài tới 4,6 giây nếu ngắn hơn |
 | `"clip": "v6:ba-buoc-roi-dung"` | Đứng, bước ba bước, dừng và đứng yên |
 | `"tripod": {...}` | Máy quay đứng yên, thấy cả người |
 | `"beats"`, `"joints"` | Đường diễn của đầu, mắt, mày và của từng đốt thân |

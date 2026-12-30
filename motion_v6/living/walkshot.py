@@ -6,6 +6,7 @@ stand still, contact comes from heel and ball, and the painter's freedom is give
 place by place: robe much, hall little, head and hands hardly."""
 
 import json
+import subprocess
 from pathlib import Path
 
 import cv2
@@ -259,18 +260,23 @@ def contact(sp, w, st, cam, lead):
     Path(sp["out"]).with_suffix(".feet.json").write_text(json.dumps(note))
 
 
+def near_him(outline, size):
+    """Him and a hand's breadth around him, as large as the picture the painter gets: a
+    preview is painted smaller than it is staged."""
+    return np.stack([cv2.resize(cv2.dilate(np.asarray(q), np.ones((25, 25), np.uint8)), tuple(size), interpolation=cv2.INTER_AREA) for q in outline])
+
+
 def walking(sp, out):
     """V5's worker.walking with the parts above put in, then put back."""
     from engine import video
 
-    keep = K.staged, K._paint
+    keep = K.staged, K._paint, K.finish
     free = sp.get("free")
 
     def paint(sp_, video_, z, kept, look=None, cap=None):
         if free is not None and cap is not None:  # cap came in as: head = hold, everything else = 1
             g = np.load(Path(out).with_suffix(".tmp.npy"), mmap_mode="r")
-            around = np.stack([cv2.dilate(np.asarray(q), np.ones((25, 25), np.uint8)) for q in g[..., 3]])
-            him = video.tokens(around, 0.10)
+            him = video.tokens(near_him(g[..., 3], sp_["paint_size"]), 0.10)
             cap = np.where(cap < 1, cap, np.where(him, free["cloth"], free["hall"])).astype(np.float32)
         import torch
 
@@ -281,11 +287,25 @@ def walking(sp, out):
         torch.save(x, kept.with_suffix(".part"))
         kept.with_suffix(".part").replace(kept)
 
-    K.staged, K._paint = staged, paint if free else keep[1]
+    def finish(film, plan, who, marks, sp_):
+        # The staged walk is kept beside the shot: check.py lays the finished feet over it.
+        p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{walk.W}x{walk.H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                              str(Path(out).with_suffix(".guide.mp4"))], stdin=subprocess.PIPE)
+        for q in plan:
+            p.stdin.write(np.ascontiguousarray(q[..., :3]).tobytes())
+        p.stdin.close()
+        p.wait()
+        yield from keep[2](film, plan, who, marks, sp_)
+
+    K.staged, K._paint, K.finish = staged, paint if free else keep[1], finish
     try:
-        m = K.walking(sp, out)
+        # V5 names the painting it keeps after guide, prompt and seed. What V6 lets the
+        # painter do has to be in that name too; the prompt is used for nothing else there.
+        from . import close as C
+
+        m = K.walking(dict(sp, prompt=sp["prompt"] + C.key(sp["models"], free)) if free is not None else sp, out)
     finally:
-        K.staged, K._paint = keep
+        K.staged, K._paint, K.finish = keep
     feet = json.loads(Path(out).with_suffix(".feet.json").read_text())
     # A footstep is heard when the heel meets the floor in the picture.
     m["steps"] = sorted([t, s, 1.0] for s in "lr" for t in feet[s]["lands"])

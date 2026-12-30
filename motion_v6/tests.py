@@ -3,9 +3,14 @@
 Mỗi bộ phát hiện lỗi được thử hai chiều: để yên thì im, cố ý đưa lỗi vào thì phải kêu."""
 
 import json
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace as NS
+
+VENV = Path(os.environ.get("V5_HOME", Path.home() / ".cache" / "motion_v5")) / "venv"
+if __name__ == "__main__" and Path(sys.prefix) != VENV and (VENV / "bin" / "python").exists():
+    os.execv(VENV / "bin" / "python", [str(VENV / "bin" / "python"), "-W", "ignore", *sys.argv])
 
 import cv2
 import numpy as np
@@ -221,6 +226,19 @@ def test_the_fingers_stay_five_and_the_hand_stays_whole():
     assert len({k.rsplit("-", 1)[0] for k in g.hand.fingers}) == 5
 
 
+def test_fingers_close_towards_the_palm_on_either_hand():
+    from living import hand
+
+    for facing in (1, -1):
+        g, L = reach(facing)
+        turn = np.eye(3)
+        v, at = g.hand.skin(np.array([0, -0.25, 0.0]), np.zeros(3), turn, np.full(3, 0.1), g.long)
+        for k in (2, 3, 4, 5):
+            u = hand.unit(at[f"finger-{k}-3"] - at[f"finger-{k}-1"])
+            a = np.degrees(np.arctan2(u @ turn[:, 1], u @ turn[:, 0]))  # out of the hand's plane, palm side positive
+            assert 20 < a < 100, (facing, k, a)
+
+
 def test_the_wide_sleeve_hangs_and_comes_late():
     g, L = reach()
     cloth, _ = g.sleeve()
@@ -232,6 +250,84 @@ def test_the_wide_sleeve_hangs_and_comes_late():
     lift = np.gradient(low), np.gradient(L["wrist"][:, 1])
     a, b = round(0.8 * 24), round(1.9 * 24)
     assert lift[0][a:b].argmax() >= lift[1][a:b].argmax()  # linen follows, it does not lead
+
+
+def test_a_line_cut_into_shots_does_not_jerk_him():
+    def fastest(mood, at, s, long):
+        keys = play.body_keys(dict(seconds=s, mood=mood, say="...", voice_at=at, voice_len=long, facing=1))[0]
+        assert all(b[0] > a[0] for k in keys.values() for a, b in zip(k, k[1:])), (mood, at)
+        return max(np.abs(np.diff(act.ease(k, round(s * 24)))).max() for name, k in keys.items() if not name.startswith("weight"))
+
+    for mood in ("cương quyết", "lo lắng"):
+        usual = fastest(mood, 0.35, 4.0, 2.5)
+        for at, s in ((-6.6, 2.4), (0.35, 5.6), (-3.0, 3.0), (0.35, 11.0)):
+            assert fastest(mood, at, s, 9.0) <= 1.02 * usual, (mood, at)
+
+
+def studio(script=None):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("studio_v6", HERE / "studio.py")
+    st = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(st)
+    return st, NS(script=str(script or FILM), quality="final", models="/khong/co", tts="", jobs=1, retries=0, shots=None, no_music=True, plan=True, out=None, auto=True)
+
+
+def test_a_gesture_gets_the_picture_and_the_time_it_needs():
+    st, a = studio()
+    v6 = st.Studio(a)
+    sh = next(q for q in shots(FILM) if q["kind"] == "close" and not q.get("say") and q["who"] == "hung-dao")
+    for size, sec in (("close", 5.0), ("medium", 2.6)):
+        q = dict(sh, size=size, seconds=sec, frames=round(sec * 24), gesture="stop")
+        v6.room_for_a_hand(q, dict(gesture="stop"))
+        assert q["size"] == "medium" and q["seconds"] >= play.NEEDS - 0.03 and q["frames"] == round(q["seconds"] * 24), q["seconds"]
+    try:
+        v6.room_for_a_hand(dict(sh, size="close", gesture="stop"), dict(gesture="stop", size="close"))
+        raise AssertionError("ảnh cận không có đai lưng mà vẫn nhận")
+    except SystemExit as e:
+        assert sh["id"] in str(e)
+
+
+def test_v6_never_writes_over_a_film_of_v5():
+    st, a = studio()
+    st.Studio(a)
+    assert Path(a.out).parent == HERE / "out"
+
+
+def test_every_file_a_shot_is_made_of_is_in_its_name():
+    st, a = studio()
+    v6, seen = st.Studio(a), []
+    real = st.base.sha
+    st.base.sha = lambda *q: seen.extend(x.name for x in q if isinstance(x, Path)) or real(*q)
+    try:
+        for path, want in ((FILM, {"close": {"cutout.py", "video.py", "close.py", "body.py", "clips.py", "100s-dung-tho.npz"}, "walk": {"cloth.py", "cutout.py", "gait.py", "cmu-82-08.npz", "hung-dao-back.webp"}}),
+                           (HERE / "scripts" / "v6-bai-thu.json", {"close": {"hand.py", "video.py"}, "walk": {"cloth.py", "cmu-82-08.npz", "100s-dung-tho.npz", "hung-dao-back.webp", "VN-WC-EN-0001.webp"}})):
+            for sh in shots(path):
+                if sh.get("say") or sh.get("hears"):
+                    continue
+                seen.clear()
+                v6.spec({k: v for k, v in sh.items() if k != "voice"})
+                assert want[sh["kind"]] <= set(seen), (sh["id"], want[sh["kind"]] - set(seen))
+    finally:
+        st.base.sha = real
+
+
+def test_a_painting_is_named_after_its_painter():
+    from living import close as C, walkshot
+
+    one = C.key("/khong/co", dict(cloth=1.0, hall=0.4))
+    assert one == C.key("/khong/co", dict(cloth=1.0, hall=0.4)) != C.key("/khong/co", dict(cloth=0.9, hall=0.4))
+    keep, C.window = C.window, lambda cap, hall, pad=9, least=(1, 1): None
+    try:
+        assert C.key("/khong/co", dict(cloth=1.0, hall=0.4)) != one
+    finally:
+        C.window = keep
+    from engine import video
+
+    him = np.zeros((5, 704, 1280), np.uint8)
+    him[:, 200:500, 600:700] = 255
+    for size in ([1280, 704], [832, 480]):  # a preview, too, finds him where he is
+        t = video.tokens(walkshot.near_him(him, size), 0.10)
+        assert t.shape[1:] == (size[1] // 32, size[0] // 32) and 0 < t.mean() < 0.3, t.shape
 
 
 def test_nothing_old_is_ever_reused():
@@ -435,6 +531,46 @@ def test_slip_is_seen_in_the_picture_with_the_camera_moving():
     assert measure.tracked_slip(dark, np.full((20, 2), 200.0), lambda i, j, p: p, on)[0]["px"] is None  # not visible is not "no slip"
 
 
+def test_what_the_painter_lets_slide_is_measured_in_pixels():
+    """A swinging hem and a rolling heel are in both pictures and are no slip."""
+    r = np.random.default_rng(5)
+    n, H, W = 24, 720, 1280
+    big = cv2.GaussianBlur(r.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 3)
+    big = 70 + 45 * big / big.std()
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    on, spot = np.ones(n, bool), np.full((n, 2), (640.0, 600.0))
+    boot = np.exp(-(((xx - 640) / 60) ** 2 + ((yy - 580) / 45) ** 2) ** 4)
+    for pull in (0.0, 0.12, 0.3):
+        guide, film = [], []
+        for i in range(n):
+            swing = 6 * np.sin(i / 4)
+            g = cv2.remap(big, (xx + swing * (yy - 600) / 60).astype(np.float32), yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            moved = cv2.warpAffine(g, np.float32([[1, 0, pull * i], [0, 1, 0]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+            f = (moved * boot + g * (1 - boot)) * 0.7 + 30 + r.normal(0, 5, (H, W))
+            guide.append(np.repeat(g.clip(0, 255).astype(np.uint8)[..., None], 3, 2)), film.append(np.repeat(f.clip(0, 255).astype(np.uint8)[..., None], 3, 2))
+        q = measure.drift(np.stack(film), np.stack(guide), spot, on)[0]
+        true = pull * (n - 1) / 2 * 512 / 720
+        assert q["sure"] > 0.55 and abs(q["px"] - true) < 0.45, (pull, true, q)
+    q = measure.drift(np.zeros((n, H, W, 3), np.uint8), np.zeros((n, H, W, 3), np.uint8), spot, on)[0]
+    assert q["px"] is None  # a black picture proves nothing
+
+
+def test_a_boot_that_slides_over_a_busy_floor_is_caught():
+    """A third of the patch is floor, and the floor has more detail than the boot."""
+    r = np.random.default_rng(4)
+    floor = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (720, 1280), np.uint8), (0, 0), 1.6), None, 60, 220, cv2.NORM_MINMAX)
+    boot = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (60, 70), np.uint8), (0, 0), 2.0), None, 12, 60, cv2.NORM_MINMAX)
+    on = np.ones(20, bool)
+    for slide, bad in ((0.0, False), (0.35, True)):
+        film = []
+        for i in range(20):
+            X = np.float32([[1, 0, 600 + slide * i], [0, 1, 400]])
+            m = cv2.warpAffine(np.full_like(boot, 255), X, (1280, 720))
+            film.append(np.repeat(np.where(m > 127, cv2.warpAffine(boot, X, (1280, 720)), floor)[..., None], 3, 2))
+        q = measure.tracked_slip(np.stack(film), np.full((20, 2), (635.0, 458.0)), lambda i, j, p: p, on)[0]
+        assert q["sure"] > 0.55 and (q["px"] > 2.0) == bad, (slide, q)
+
+
 def test_footsteps_out_of_time_are_caught():
     down = [0.5, 1.05, 1.62]
     assert max(map(abs, measure.footfalls([0.52, 1.04, 1.63], down))) <= 1
@@ -509,6 +645,9 @@ def test_the_floor_is_followed_under_a_moving_camera():
 
     spot = [0.4, 0, 1.5]
     assert np.allclose(check.ground(note, 1280, 704)(1, 4, see(spot, 1)), see(spot, 4), atol=1e-6)
+    # The film is the staged picture enlarged to 720 lines, with a strip cut off on either side.
+    film = lambda p: check.in_film(p, note, 1280, 720)
+    assert np.allclose(film([640, 352]), [640, 360], atol=1.0) and np.allclose(check.ground(note, 1280, 720)(1, 4, film(see(spot, 1))), film(see(spot, 4)), atol=1e-6)
 
 
 def test_a_late_footstep_is_heard_late():
@@ -526,6 +665,45 @@ def test_a_late_footstep_is_heard_late():
     late = check.steps_heard(x, sr, [0.5, 1.3, 2.1])
     assert all(abs(q["frames30"]) < 1 and q["clear"] > 3 for q in on), on
     assert all(q["frames30"] > 2 for q in late), late
+
+
+def test_a_row_of_steps_late_or_missing_is_noticed():
+    import check
+    from engine import sound
+
+    r, down = np.random.default_rng(0), [0.6, 1.25, 1.9, 2.5, 3.1]
+    bed = np.convolve(r.normal(0, 0.02, 4 * sound.SR), np.ones(6) / 6, "same")
+    sr = 16000
+    small = lambda x: np.interp(np.arange(0, 4, 1 / sr), np.arange(len(x)) / sound.SR, x)
+    for late in (0.0, 0.10, 0.25):
+        x = bed.copy()
+        for t in down:
+            k = sound.step(np.random.default_rng(1))
+            a = int((t + late) * sound.SR)
+            x[a:a + len(k)] += 0.3 * k[: len(x) - a]
+        q = check.walk_heard(small(x), sr, down)
+        assert q["sure"] > 5.5 and abs(q["frames30"] - 30 * late) < 1, (late, q)
+    assert check.walk_heard(small(bed), sr, down)["sure"] < 5.5
+
+
+def test_what_was_not_seen_is_not_called_good():
+    import check
+    import tempfile
+
+    keep = check.read, check.hear
+    r = np.random.default_rng(0)
+    check.read = lambda p, a, n, size=None: r.integers(0, 60, (n, 72, 128, 3), np.uint8)
+    check.hear = lambda p, sr=16000: (r.normal(0, 0.01, sr * 4), sr)
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.mp4"
+            shots_ = [dict(id="S01", kind="close", seconds=1.0, key="a", cloth=dict(moves=40, folds=30)), dict(id="S02", kind="close", seconds=1.0, key="b", cloth=dict(moves=20, folds=9)),
+                      dict(id="S03", kind="close", seconds=1.0, key="c"), dict(id="S04", kind="walk", seconds=1.0, key="d")]
+            f.with_suffix(".qa.json").write_text(json.dumps(dict(shots=shots_)))
+            m = check.check(f, Path(d))
+    finally:
+        check.read, check.hear = keep
+    assert [q[:3] for q in m["faults"]] == ["S02"] and {q[:3] for q in m["blind"]} == {"S03", "S04"}, m
 
 
 def _lean(m):
@@ -565,6 +743,9 @@ def test_the_painter_may_fold_the_cloth_but_not_dye_it():
     depth = lambda q: q.std() / q.mean()
     assert depth(his) > 0.2  # his folds are still there
     assert depth(y[..., 1].mean(1)) < 0.12  # those of the photograph are not
+    hole = gold.copy()
+    hole[400:460, 500:560] = 0.0
+    assert C.dye(hole.astype(np.float32), navy, w)[410:450, 510:550, 2].min() > 0.05  # a dark patch is shade on linen, not a hole in it
     deep = np.float32([0.40, 0.30, 0.16]) * (1 + 0.9 * np.sin(np.arange(C.W) / 9.0)[None, :, None]).clip(0.02) * np.ones((C.H, 1, 1), np.float32)
     assert depth(C.dye(deep.astype(np.float32), navy, w)[260:640, 360:840, 1].mean(0)) < 1.5 * depth(old)  # and linen does not turn into satin
 

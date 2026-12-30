@@ -5,7 +5,7 @@ measurable, never as zero error."""
 
 import cv2
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, median_filter
 
 FPS = 24
 
@@ -77,21 +77,24 @@ def skid(heel, ball, fps, on=None):
     return out
 
 
-def tracked_slip(film, spots, floor, on, height=512, box=17, search=11):
+def tracked_slip(film, spots, floor, on, height=512, box=12, search=14, lift=10):
     """Slip measured on the finished picture, camera taken out.
 
     film: uint8 (n, H, W, 3). spots: (n, 2) where the standing point of the boot is
     drawn (pixels) by the engine. floor: function(i, j, xy) -> where a point of the
     floor seen at xy in picture i lies in picture j. For each contact the patch of
     the boot around the spot is followed from its middle picture outwards and
-    compared with where the floor under it went. Result in pixels of a picture
-    `height` high, with the correlation as confidence."""
+    compared with where the floor under it went. The patch sits `lift` pixels above
+    the sole (at 720 high), on leather: with half of it on the floor it held on to the
+    floor and found nothing. Result in pixels of a picture `height` high, with the
+    correlation as confidence."""
     n, H, W = film.shape[:3]
     g = lambda i: cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY)
     out = []
     for a, b in runs(on, 3):
         m = (a + b) // 2
-        x, y = spots[m]
+        up = lift * H / 720
+        x, y = spots[m][0], spots[m][1] - up
         r = round(box * H / 720)
         if not (r + 1 < x < W - r - 1 and r + 1 < y < H - r - 1):
             out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung"))
@@ -102,7 +105,8 @@ def tracked_slip(film, spots, floor, on, height=512, box=17, search=11):
             continue
         worst, sure = 0.0, 1.0
         for i in range(a, b):
-            fx, fy = floor(m, i, (x, y))
+            fx, fy = floor(m, i, (x, y + up))
+            fy -= up
             s = round(search * H / 720)
             x0, y0 = round(fx) - r - s, round(fy) - r - s
             win = g(i)[max(0, y0):y0 + 2 * (r + s) + 1, max(0, x0):x0 + 2 * (r + s) + 1]
@@ -116,6 +120,44 @@ def tracked_slip(film, spots, floor, on, height=512, box=17, search=11):
             d = np.hypot(max(0, x0) + px + r - fx, max(0, y0) + py + r - fy)
             worst, sure = max(worst, d), min(sure, top)
         out.append(dict(a=int(a), b=int(b), px=round(worst * height / H, 2), sure=round(float(sure), 2)))
+    return out
+
+
+def drift(film, guide, spots, on, height=512, box=(34, 22), search=9, lift=14):
+    """How far the painter let a standing boot wander from where it was staged.
+
+    The staged walk (guide) has feet locked to the floor to a tenth of a millimetre and
+    the floor of the finished shot is the staged floor. So whatever the boot, or the hem
+    that hides it, moves against the guide while it stands is slip added by painting.
+    Both pictures show the same thing at the same moment: rolling heels, a camera on the
+    move and a swinging hem do not count as slip, as they would when a patch is followed
+    through time. -> like tracked_slip"""
+    H, W = film.shape[1:3]
+    k = H / 720
+    rx, ry, s, up = round(box[0] * k), round(box[1] * k), round(search * k), lift * k
+    g = lambda f: cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) if f.ndim == 3 else np.asarray(f), (0, 0), 1.2 * k)
+    sub = lambda v, i: 0.0 if not 0 < i < len(v) - 1 else 0.5 * (v[i - 1] - v[i + 1]) / (v[i - 1] - 2 * v[i] + v[i + 1] - 1e-9)
+    out = []
+    for a, b in runs(on, 3):
+        off, sure = [], []
+        for i in range(a, b):
+            x, y = round(spots[i][0]), round(spots[i][1] - up)
+            x0, x1, y0, y1 = max(s, x - rx), min(W - s, x + rx), max(s, y - ry), min(H - s, y + ry)
+            if x1 - x0 < rx or y1 - y0 < ry:
+                continue
+            ref = g(guide[i])[y0:y1, x0:x1]
+            if ref.std() < 2.0:
+                continue
+            c = cv2.matchTemplate(g(film[i])[y0 - s:y1 + s, x0 - s:x1 + s], ref, cv2.TM_CCOEFF_NORMED)
+            _, top, _, (px, py) = cv2.minMaxLoc(c)
+            off.append((px + sub(c[py], px) - s, py + sub(c[:, px], py) - s)), sure.append(top)
+        if len(off) < max(3, 0.6 * (b - a)):
+            out.append(dict(a=int(a), b=int(b), px=None, sure=0.0, why="ngoài khung hoặc không đủ chi tiết"))
+            continue
+        # A slide lasts; one picture in which grain wins over leather does not count.
+        off = median_filter(np.array(off), (min(5, len(off) | 1), 1), mode="nearest")
+        worst = np.linalg.norm(off - np.median(off, 0), axis=1).max()
+        out.append(dict(a=int(a), b=int(b), px=round(float(worst) * height / H, 2), sure=round(float(np.percentile(sure, 20)), 2)))
     return out
 
 
