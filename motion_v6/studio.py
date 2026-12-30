@@ -15,6 +15,11 @@ import sys
 import time
 from pathlib import Path
 
+# V5's setup script put everything both engines need into one environment of its own.
+VENV = Path(os.environ.get("V5_HOME", Path.home() / ".cache" / "motion_v5")) / "venv"
+if __name__ == "__main__" and Path(sys.prefix) != VENV and (VENV / "bin" / "python").exists():
+    os.execv(VENV / "bin" / "python", [str(VENV / "bin" / "python"), "-W", "ignore", *sys.argv])
+
 HERE = Path(__file__).resolve().parent
 V5 = HERE.parent / "motion_v5"
 for p in (str(HERE), str(V5)):

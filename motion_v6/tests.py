@@ -483,6 +483,51 @@ def test_a_flashing_sash_is_caught():
     assert measure.flashes(f, m) == [20, 21]
 
 
+def test_a_sash_that_goes_out_like_a_lamp_is_caught():
+    import check
+
+    calm = 60 + 8 * np.sin(np.arange(96) / 7.0)
+    assert check.blinks(calm) == []
+    v5 = np.array([78, 79, 94, 25, 20, 36, 45, 62, 68, 71.0, 71, 68, 64, 61, 59])  # as measured in V5 at 11.0 s
+    assert 3 in check.blinks(v5)
+    gone = calm.copy()
+    gone[40:44] = np.nan  # an arm in front of it is not a fault
+    assert check.blinks(gone) == []
+
+
+def test_the_floor_is_followed_under_a_moving_camera():
+    import check
+
+    f, c, s = 1230.0, np.cos(0.2), np.sin(0.2)
+    cam = np.array([[0.1 * i, 1.3, -4 + 0.2 * i] for i in range(5)])
+    note = dict(lens=dict(f=f, u0=640.0, v0=222.0, turn=[c, s], size=[1280, 704]), camera=cam.tolist())
+
+    def see(p, i):
+        x, y, z = np.array(p) - cam[i]
+        q = x * s + z * c
+        return 640 + f * (x * c - z * s) / q, 222 - f * y / q
+
+    spot = [0.4, 0, 1.5]
+    assert np.allclose(check.ground(note, 1280, 704)(1, 4, see(spot, 1)), see(spot, 4), atol=1e-6)
+
+
+def test_a_late_footstep_is_heard_late():
+    import check
+    from engine import sound
+
+    r = np.random.default_rng(0)
+    x = r.normal(0, 0.002, 3 * sound.SR)
+    for at in (0.6, 1.4, 2.2):
+        k = sound.step(np.random.default_rng(1))
+        x[int(at * sound.SR):int(at * sound.SR) + len(k)] += 0.3 * k
+    sr = 16000
+    x = np.interp(np.arange(0, 3, 1 / sr), np.arange(len(x)) / sound.SR, x)
+    on = check.steps_heard(x, sr, [0.6, 1.4, 2.2])
+    late = check.steps_heard(x, sr, [0.5, 1.3, 2.1])
+    assert all(abs(q["frames30"]) < 1 and q["clear"] > 3 for q in on), on
+    assert all(q["frames30"] > 2 for q in late), late
+
+
 def _lean(m):
     from living import gait
     T = gait._tools()
