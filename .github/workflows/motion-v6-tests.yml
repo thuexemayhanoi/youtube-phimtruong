@@ -22,6 +22,7 @@ jobs:
             motion_v4
             motion_v5
             motion_v6
+            assets/vn-daiviet
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: |
