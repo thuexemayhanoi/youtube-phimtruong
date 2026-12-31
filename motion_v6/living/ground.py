@@ -215,10 +215,10 @@ def fit(rows, cam, smooth):
     return s, agree
 
 
-def at_rest(film, who, note, hems, go):
+def at_rest(film, who, note, hems, go, creeps=True):
     """What is left of sliding once the floor goes with him. For each time a boot stands: its
     painted patch in every picture against the one in the middle, with the floor and the
-    scale taken out. -> per boot {side: (n, 2) pixels to move it by, (n, 2) where it is},
+    scale taken out. creeps: a boot that is hidden goes on sliding as it did beside it. -> per boot {side: (n, 2) pixels to move it by, (n, 2) where it is},
     and a list of (side, first, last, largest remaining pixels, confidence)."""
     L, (h, w) = note["lens"], film.shape[1:3]
     n = len(film)
@@ -268,13 +268,17 @@ def at_rest(film, who, note, hems, go):
             at, k = zip(*(floor(m, j, (x, y)) for j in i))
             off = np.stack([np.interp(i, i[good], off[a:b][good, e]) for e in (0, 1)], 1)
             # Hidden at the beginning or the end he goes on creeping as he did beside it.
-            if good.sum() > 4:
+            if creeps and good.sum() > 4:
                 t, v = i[good], off[good]
                 for end, near, e in ((i < t[0], slice(0, 6), 0), (i > t[-1], slice(-6, None), -1)):
                     off[end] = v[e] + np.clip(i[end, None] - t[e], -5, 5) * np.polyfit(t[near], v[near], 1)[0]
             place[a:b] = np.array(at) + np.array(k)[:, None] * off
             # Only what is common to neighbours is sliding; the rest is the painter's brush.
             q = -np.array(k)[:, None] * off
+            # And the carpet he painted goes a pixel or two its own way. It is that carpet the boot is
+            # seen to stand on, and not the floor of the plan.
+            own = measure.floor_goes_off(film, lambda *p: floor(*p)[0], m, (x, y), list(i), lambda j: large(who[j], (w, h)))
+            q = q if own is None else q + own
             q = gaussian_filter1d(q - np.median(q, 0), 0.7, axis=0, mode="nearest")
             fix[a:b], sure[a:b] = q, sure[a:b][good].min()
             found.append((s, int(a), int(b), float(np.abs(q).max()), float(good.mean())))
@@ -364,11 +368,24 @@ def hold(film, who, plan, marks, note, go):
     n, (h, w) = len(film), film.shape[1:3]
     hems = [int(m[3] * h) for m in marks]
     way, spots, found = at_rest(film, who, note, hems, go)
+
+    def moved(way, i):
+        return legs(film[i].astype(np.float32) / 255, large(who[i], (w, h)), i, way, spots, hems[i])
+
+    # What the first round left is looked for once more on boots that stand nearly still, where a
+    # patch of one picture is found more surely in the next. Both are then done in one go: moved
+    # twice they would be blurred twice.
+    first, his = np.empty_like(film), np.empty_like(who)
+    for i in range(n):
+        y, a = moved(way, i)
+        first[i], his[i] = (y * 255 + 0.5).clip(0, 255).astype(np.uint8), cv2.resize(a, his.shape[2:0:-1], interpolation=cv2.INTER_AREA)
+    rest = at_rest(first, his, note, hems, go, creeps=False)[0]
+    way = {s: way[s] + rest[s] for s in "lr"}
     out, outline_ = np.empty_like(film), np.empty_like(who)
     rows, cols = np.arange(h, dtype=np.float32)[:, None], np.arange(w, dtype=np.float32)[None]
     weight = {s: gaussian_filter1d(carrying(note[s])[1].astype(float), 0.8) for s in "lr"}
     for i in range(n):
-        y, a = legs(film[i].astype(np.float32) / 255, large(who[i], (w, h)), i, way, spots, hems[i])
+        y, a = moved(way, i)
         boot = a * np.clip((rows - hems[i] - 6) / 8, 0, 1)
         edge = np.clip(boot - np.roll(boot, -14, 0), 0, 1)
         edge[-14:], edge[: hems[i] + 20] = 0, 0

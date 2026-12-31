@@ -651,7 +651,7 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0):
     r = np.random.default_rng(5)
     leather = cv2.GaussianBlur(r.normal(0, 1, (120, 60)).astype(np.float32), (0, 0), 2.5)
     leather = (leather / leather.std() * 22 + 50).clip(6, 130)
-    carpet = cv2.GaussianBlur(r.normal(0, 1, (h * 2, w, 3)).astype(np.float32), (0, 0), 3)
+    carpet = cv2.GaussianBlur(r.normal(0, 1, (1200, 1200, 3)).astype(np.float32), (0, 0), 3)
     carpet = (carpet / carpet.std() * 20 + (110, 50, 40)).clip(0, 255)
     staged = np.stack([np.full(n, 0.8), np.full(n, 1.3), step * np.arange(n)], 1)
     true = staged * [1, 1, k]
@@ -659,8 +659,12 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0):
     note = dict(lens=dict(f=f, u0=eye[0], v0=eye[1], turn=turn, size=[w, h]), camera=staged.tolist())
     film, who = np.zeros((n, h, w, 3), np.uint8), np.zeros((n, h // 2, w // 2), np.float32)
     hem = 560
+    rows, cols = np.arange(h)[:, None], np.arange(w)[None]
     for i in range(n):
-        film[i] = np.roll(carpet, 5 * i, 0)[:h]
+        far = f * true[i][1] / np.maximum(rows - eye[1], 40)  # a carpet that lies there: seen from where the camera is
+        side = (cols - eye[0]) * far / f
+        across, along = side * turn[0] + far * turn[1] + true[i][0], far * turn[0] - side * turn[1] + true[i][2]
+        film[i] = cv2.remap(carpet, (across * 300 % 1200).astype(np.float32), (along * 110 % 1200).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         film[i, 200:hem, 560:740] = (30, 40, 62)
         who[i, 100:hem // 2, 280:370] = 1
     c, s_ = turn
@@ -702,8 +706,8 @@ def test_the_floor_goes_with_his_boots():
     out, him, new, done = G.hold(film, who, plan, marks, note, go)
     assert np.allclose(new["camera"], go, atol=1e-4)
     assert np.abs(go - true).max() < 0.05, np.abs(go - true).max(0)  # five centimetres after a second and more
-    seen = lambda v, note: [q for s in "lr" for q in measure.tracked_slip(v, np.array(note[s]["ball_px"]), lambda i, j, p: G.plane(note["lens"], np.array(note["camera"]))(i, j, p)[0], check.flat(note[s]))]
-    left = seen(out, new)
+    seen = lambda v, note, way=None: [q for s in "lr" for q in measure.tracked_slip(v, np.array(note[s]["ball_px"]), lambda i, j, p: G.plane(note["lens"], np.array(note["camera"] if way is None else way))(i, j, p)[0], check.flat(note[s]))]
+    left = seen(out, new, true)  # on the carpet as it is painted, five centimetres off the way that was made out
     assert len(left) == 2 and all(q["px"] is not None and q["px"] < 1.5 and q["sure"] > 0.7 for q in left), left
     low = {s: dict(note[s], ball_px=(np.array(note[s]["ball_px"]) + [0, 70]).tolist()) for s in "lr"}
     was = seen(film, dict(note, **low))  # on the staged floor both slid
