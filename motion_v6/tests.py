@@ -920,6 +920,53 @@ def test_a_narrow_gap_behind_his_ear_is_filled_to_the_full():
         assert full[110:190, 150:150 + wide].min() > 0.93, (wide, float(full[110:190, 150:150 + wide].min()))
 
 
+def test_he_has_one_beard():
+    """The beard of the still, moved with his chin, stood out behind the cheek he turned away: a second one.
+    It is there for the bow, and under the chin."""
+    from living import close as C
+
+    h, w, fh = 400, 400, 200.0
+    a = NS(long=False, beard=True, face_h=fh, chin_y=200.0, h=h, w=w, a=np.ones((h, w), np.float32), t=np.ones((h, w), np.float32), mine=np.ones((h, w), np.float32),
+           rgb=np.full((h, w, 3), 0.1, np.float32), p=NS(pts=np.float32([[200, 200], [200, 100]])))
+    a.t[120:230, 130:270] = 0  # a broad beard on the still
+    face = np.zeros((h, w), np.float32)
+    face[60:200, 140:235] = 1  # and his face, turned away, is narrower
+    skin = np.full((h, w, 3), 0.5, np.float32)
+    turned = C.Actor.bearing(a, skin, face, np.float32([12.0, 0.0]))[1]
+    assert np.abs(turned - face).max() == 0, "quay mặt mà không cúi: không được thêm râu"
+    bowed = C.Actor.bearing(a, skin, face, np.float32([12.0, 20.0]))[1]
+    assert bowed[:185, 240:].max() < 0.02, "râu thứ hai bên má xa"
+    assert bowed[215:230, 160:240].min() > 0.9, "cúi đầu mà râu bị cụt"
+
+
+def test_a_mouth_is_no_hole():
+    """All one brown it was a black hole at every open vowel. There is a tongue in it, in the shade."""
+    from living import close as C
+
+    rgb = np.full((300, 300, 3), (0.60, 0.40, 0.32), np.float32)
+    ang = np.linspace(0, 2 * np.pi, 24, endpoint=False)
+    pts = np.zeros((203, 2), np.float32)
+    pts[84:108] = np.stack([150 - 34 * np.cos(ang), 150 - 14 * np.sin(ang)], 1)  # over the upper lip first
+    out = C.mouth(rgb, pts, 300.0) @ np.float32([0.3, 0.59, 0.11])
+    lip = float((rgb @ np.float32([0.3, 0.59, 0.11]))[0, 0])
+    assert out[140, 150] < 0.35 * lip and 0.35 * lip < out[159, 150] < 0.85 * lip, (out[140, 150] / lip, out[159, 150] / lip)
+    assert out[150, 122] < out[155, 150] and abs(out[100, 150] - lip) < 0.01
+
+
+def test_no_hair_is_left_on_his_neck():
+    from living import close as C
+
+    robe = np.full((300, 300, 3), (0.40, 0.24, 0.17), np.float32)
+    robe[180:] = (0.10, 0.12, 0.20)
+    neck, a = np.zeros((300, 300), np.float32), np.ones((300, 300), np.float32)
+    neck[60:180, 60:240] = 1
+    was = robe.copy()
+    cv2.line(robe, (150, 150), (160, 100), (0.8, 0.7, 0.55), 2)
+    out = C.shaven(robe, neck, a, 200.0)
+    assert np.abs(out[95:155, 140:170] - was[95:155, 140:170]).max() < 0.06, "còn sợi râu dính trên cổ"
+    assert np.abs(out[200:] - was[200:]).max() < 0.01
+
+
 def test_no_dark_cord_round_his_throat():
     """Between jaw and lit neck lay a strip of flat dark brown with a sharp edge."""
     from living import close as C

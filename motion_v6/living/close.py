@@ -168,6 +168,8 @@ class Actor(S.Actor):
         lamp = (self.robe[..., 0] - self.robe[..., 2]) / (self.robe @ np.float32([0.3, 0.59, 0.11]) + 0.02)
         self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
         self.robe = unbeaded(self.robe, self.robe_a * (rows > self.chin_y)[:, None], lamp, fh)
+        if self.long:
+            self.robe = shaven(self.robe, self.neck, self.robe_a, fh)
         if plate.get("name") in BARE_NECK:
             self.robe = underjaw(self.robe, ((1 - self.t) * self.a * self.mine).clip(0, 1), self.neck, self.robe_a, fh)
 
@@ -227,7 +229,8 @@ class Actor(S.Actor):
         and with them the place where the beard ends: bowing, he lost half of it. The rest of it
         lies on his collar, from the still, moved with the chin; not all the way, for a beard that
         points at the camera is seen shorter."""
-        if self.long or not self.beard or abs(d[0]) + abs(d[1]) < 0.5:
+        bow = float(np.clip((d[1] / self.face_h - 0.01) / 0.04, 0, 1))
+        if self.long or not self.beard or bow <= 0:
             return rgb, a
         if not hasattr(self, "tuft"):
             rows, cols = np.arange(self.h, dtype=np.float32)[:, None], np.arange(self.w, dtype=np.float32)[None]
@@ -236,7 +239,10 @@ class Actor(S.Actor):
             self.tuft = ((1 - self.t) * self.a * self.mine * near).astype(np.float32)
         go = np.float32([[1, 0, d[0]], [0, 1, 0.65 * max(0.0, float(d[1]))]])
         way = lambda q: cv2.warpAffine(q, go, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        p = way(self.tuft)
+        # Under the chin only, where that is now. Beside the jaw the beard of the still stood out
+        # behind the cheek he turned away, and he had two.
+        rows = np.arange(self.h, dtype=np.float32)[:, None]
+        p = way(self.tuft) * bow * np.clip((rows - self.chin_y - 0.65 * float(d[1]) + 0.10 * self.face_h) / (0.08 * self.face_h), 0, 1)
         both = a + p * (1 - a)
         c = (rgb * a[..., None] + way(self.rgb.astype(np.float32)) * (p * (1 - a))[..., None]) / np.maximum(both, 1e-3)[..., None]
         return np.where(both[..., None] > 1e-3, c, rgb).astype(np.float32), both
@@ -256,13 +262,38 @@ def mouth(rgb, points, fh):
     r = max(1, round(0.012 * fh))
     lip = cv2.dilate(m, np.ones((6 * r + 1, 6 * r + 1), np.uint8)) - cv2.dilate(m, np.ones((2 * r + 1, 2 * r + 1), np.uint8))
     ly = rgb @ np.float32([0.3, 0.59, 0.11])
-    most = 0.50 * float(np.median(ly[lip > 0]))
-    down = np.clip((np.arange(len(m), dtype=np.float32)[:, None] - lo[1]) / max(1.0, float(hi[1] - lo[1])), 0, 1)
-    most = most * (0.65 + 0.35 * down)
-    dim = most * np.tanh(ly / most)
+    light = float(np.median(ly[lip > 0]))
+    # All one brown it was a hole. The tongue lies in it: a soft mound on the floor of the mouth,
+    # out of the lip's shade, darker to the corners.
+    down = np.clip((np.arange(m.shape[0], dtype=np.float32)[:, None] - lo[1]) / max(1.0, float(hi[1] - lo[1])), 0, 1)
+    side = (np.arange(m.shape[1], dtype=np.float32)[None] - (lo[0] + hi[0]) / 2) / max(1.0, float(hi[0] - lo[0]) / 2)
+    rise = np.clip((down - 0.30 - 0.35 * side ** 2) / 0.45, 0, 1)
+    tongue = rise * rise * (3 - 2 * rise) * np.clip((1 - np.abs(side)) / 0.35, 0, 1)
+    dim = light * (0.20 + 0.48 * tongue) * (0.75 + 0.25 * np.tanh(ly / light))
+    warm = np.float32([1.35, 0.90, 0.72]) + tongue[..., None] * np.float32([0.10, -0.06, 0.12])
     k = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(0.7, 0.005 * fh)) * wide)[..., None]
-    out = rgb * 0.5 + ly[..., None] * np.float32([1.30, 0.90, 0.76]) * 0.5
-    return (rgb * (1 - k) + out * (dim / np.maximum(ly, 1e-3))[..., None] * k).astype(np.float32)
+    return (rgb * (1 - k) + dim[..., None] * warm * k).astype(np.float32)
+
+
+def shaven(robe, neck, robe_a, fh):
+    """Hairs of a long beard that the still has over his neck stayed there when the beard moved: a
+    pale Y stuck to the skin. What is lighter there than the skin round it is no skin."""
+    lum = robe @ np.float32([0.3, 0.59, 0.11])
+    soft = lambda q, d: cv2.GaussianBlur(q.astype(np.float32), (0, 0), d * fh)
+    warm = soft((robe[..., 0] - robe[..., 2]) / (lum + 0.02), 0.012)
+    bare = ((warm > 0.80) & (robe_a > 0.5) | (neck > 0.5)).astype(np.uint8)
+    bare[int(np.flatnonzero((neck > 0.5).any(1)).max(initial=0) + 0.55 * fh):] = 0  # his neck goes on down to where the lapels meet
+    k, lab = cv2.connectedComponents(cv2.morphologyEx(bare, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)))
+    bare = np.isin(lab, np.setdiff1d(np.unique(lab[neck > 0.5]), [0]))
+    dot = max(3, int(0.13 * fh)) | 1
+    # Cloth and hall beside it are no skin to go by: there his neck is taken to be as light as it is.
+    known = np.where(bare, lum, lum.max())
+    skin = np.minimum(soft(cv2.morphologyEx(known.astype(np.float32), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (dot, dot))), 0.012), lum.max())
+    hair = np.clip((lum / (skin + 0.01) - 1.12) / 0.12, 0, 1) * soft(bare, 0.006)
+    hair = cv2.GaussianBlur(cv2.dilate(hair.astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+    good = (bare * (1 - hair)).astype(np.float32)
+    clean = soft(robe * good[..., None], 0.04) / np.maximum(soft(good, 0.04), 1e-3)[..., None]
+    return (robe * (1 - hair[..., None]) + clean * hair[..., None]).astype(np.float32)
 
 
 def unbeaded(robe, a, lamp, fh):
