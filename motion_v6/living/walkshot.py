@@ -11,9 +11,9 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
-from engine import qa, walk, worker as K
+from engine import act, qa, walk, worker as K
 from engine.act import FPS
 
 from . import boots, gait, ground, measure
@@ -330,15 +330,25 @@ def tidy(film, plan, marks, who=None):
     out = np.empty_like(film)
     for i, (f, g) in enumerate(zip(film, plan)):
         y = f.astype(np.float32) / 255
-        him = cv2.GaussianBlur(cv2.dilate(np.asarray(g[..., 3]), np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 2)
+        # who: his outline as painted, when he has been cut out. It is not quite the staged one: the
+        # corner of a skirt beyond that stayed pale, and between waist and sleeve the hall is seen.
+        near_him = cv2.GaussianBlur(cv2.dilate(np.asarray(g[..., 3]), np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 2)
+        him = near_him if who is None else ground.large(who[i], f.shape[1::-1]).clip(0, 1)
         hem = np.clip((v - marks[i][3] + 0.005) / 0.015, 0, 1)
         l = y @ lum
         dull = np.where(l > 0.12, 0.12 + 0.12 * np.tanh((l - 0.12) / 0.26), l)
-        # who: his outline as painted, when he has been cut out: his boots reach lower than the staged ones
-        boots = (him if who is None else ground.large(who[i], him.shape[::-1])) * hem
-        boots = boots[..., None]
+        boots = (him * hem)[..., None]
         leather = dull[..., None] * (0.6 * np.float32([1.04, 1.0, 0.95]) + 0.4 * y / np.maximum(l, 0.01)[..., None])
         y = y * (1 - boots) + leather * boots
+        if who is not None:
+            # Between two boots the carpet lies in their shade. A sliver of light he left there, white
+            # and as sharp as a cut, looked like the paper behind a cut-out.
+            m = (him > 0.5).astype(np.uint8)
+            slit = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((1, 27), np.uint8)) * (1 - m)
+            slit = cv2.GaussianBlur(cv2.dilate(slit, np.ones((3, 5), np.uint8)).astype(np.float32), (0, 0), 1.0) * hem
+            l = y @ lum
+            shade = np.where(l > 0.10, 0.10 + 0.10 * np.tanh((l - 0.10) / 0.30), l) / np.maximum(l, 1e-3)
+            y = y * (1 - slit * (1 - shade))[..., None]
         robe = him * (1 - hem) * np.clip((v - marks[i][0]) / 0.02, 0, 1) * (np.asarray(g[..., 6]) < 60)
         # What he was staged in there. Where the sash was staged and a sleeve painted over it, the
         # cloth beside it counts, or the shade under his arm glows red.
@@ -362,7 +372,9 @@ def tidy(film, plan, marks, who=None):
         blue = cv2.GaussianBlur((y[..., 0] - y[..., 2] < 0.35 * l).astype(np.float32), (0, 0), 1)  # the sash has its own keeper
         y = y * (1 - (1 - dim) * robe * blue)[..., None]
         y = softened(y, robe * blue)
-        y = tanned(y, him * (1 - hem) * np.clip((v - marks[i][2] - 0.02) / 0.02, 0, 1))
+        # A hand may be missing from his outline, but it is not looked for down where the carpet is warm.
+        arm = v < marks[i][2] + 0.6 * (marks[i][3] - marks[i][2])
+        y = tanned(y, np.maximum(him, near_him * arm) * (1 - hem) * np.clip((v - marks[i][2] - 0.02) / 0.02, 0, 1))
         out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
     return out
 
@@ -393,7 +405,7 @@ def tanned(y, below):
     return y * (1 - k) + 0.26 * np.tanh(l / 0.26) * np.float32([1.50, 0.88, 0.62]) * k
 
 
-def steady(film, plan, marks, slow=3.6):
+def steady(film, plan, marks, who=None, slow=3.6):
     """The light on the sash may come and go with his arm, but not like a lamp. The painter
     laid the arm's shadow over half of it and took it away again within two pictures. Followed
     along the belt from picture to picture, its broad light is slowed; folds stay his."""
@@ -403,10 +415,12 @@ def steady(film, plan, marks, slow=3.6):
     red = []
     for i, (f, g) in enumerate(zip(film, plan)):
         y0, y1 = max(0, int(marks[i][1] * h) - 4), min(h, int(marks[i][2] * h) + 5)
+        # The steps of the throne, seen between his waist and his sleeve, are pale and warm too.
+        him_ = 1.0 if who is None else ground.large(who[i], (w, h))[y0:y1].clip(0, 1)
         # Red where it was staged or where he painted it: its ends are not quite in the same place.
         red_ = lambda q: (q[..., 0] - q[..., 2]) > 0.6 * (q @ lum) + 0.02
         on = red_(np.asarray(g[y0:y1, :, :3], np.float32) / 255) | red_(f[y0:y1].astype(np.float32) / 255)
-        on &= (np.asarray(g[y0:y1, :, 3]) > 128) & (np.asarray(g[y0:y1, :, 6]) < 25)
+        on &= (np.asarray(g[y0:y1, :, 3]) > 128) & (np.asarray(g[y0:y1, :, 6]) < 25) & (np.asarray(him_) > 0.5)
         him = np.flatnonzero((np.asarray(g[y0:y1, :, 3]) > 128).any(0)) if y1 - y0 > 8 else []
         if len(him) < 20 or on.sum() < 60:
             box.append(None), red.append(None)
@@ -418,7 +432,7 @@ def steady(film, plan, marks, slow=3.6):
         # as his linen never is, and next to what is red.
         dyed = np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.25) / 0.35, 0, 1)
         beside = cv2.dilate(cv2.morphologyEx((on[:, x0:x1] & (dyed > 0.5)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 9), np.uint8)), np.ones((3, 25), np.uint8))
-        pale = np.clip(((y @ lum) - 0.16) / 0.06, 0, 1) * np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.05) / 0.10, 0, 1) * beside
+        pale = np.clip(((y @ lum) - 0.16) / 0.06, 0, 1) * np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.05) / 0.10, 0, 1) * beside * (him_ if who is None else him_[:, x0:x1])
         s = cv2.GaussianBlur(np.maximum(dyed * on[:, x0:x1], pale).astype(np.float32), (0, 0), 0.8)
         few = lambda z: cv2.resize(z, (N, M), interpolation=cv2.INTER_AREA)
         have[i] = few(s)
@@ -500,6 +514,51 @@ def shoulders(me, man, t):
     return line.astype(np.float32)
 
 
+def sway(plan):
+    """How far the end of his loose hair is behind his head, in every picture, in pixels."""
+    at = np.full(len(plan), np.nan)
+    for i, g in enumerate(plan):
+        m = np.asarray(g[..., 8])[::2, ::2] > 128
+        if m.any():
+            at[i] = 2 * np.flatnonzero(m.any(0)).mean()
+    ok = np.isfinite(at)
+    if ok.sum() < 3:
+        return np.zeros(len(plan))
+    at = np.interp(np.arange(len(at)), np.flatnonzero(ok), at[ok])
+    return 6 * np.tanh(gaussian_filter1d(act.spring(gaussian_filter1d(at, 1.0), 2.0, 0.45) - at, 1.2) / 6)
+
+
+def combed(q, t, cloth, lag, me=None, rng_=np.random.default_rng(5).normal(0, 1, (90, 160))):
+    """Hair under the headcloth: q his staged picture, t his head in it, cloth the headcloth.
+    A head is sixty pixels wide here. The strands of the still had melted into one grey, and with the
+    painter's evening light on them into a black hood. They hang from the headcloth, go with the
+    head and swing late, most at their ends. -> picture, head, how much lighter a strand is."""
+    h, w = t.shape
+    hair = np.clip(t - cloth, 0, 1)
+    rows = np.flatnonzero((hair > 0.5).sum(1) > 8)
+    if len(rows) < 12:
+        return q, t, np.ones((h, w), np.float32)
+    y0, y1 = int(rows[0]), int(rows[-1])
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    down = np.clip((yy - y0) / max(1, y1 - y0), 0, 1)
+    u = (xx - float(lag) * down ** 1.6).astype(np.float32)
+    q, t = (cv2.remap(z.astype(np.float32), u, yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for z in (q, t))
+    on = t > 0.5
+    left, right = np.where(on.any(1), on.argmax(1), np.nan), np.where(on.any(1), w - on[:, ::-1].argmax(1), np.nan)
+    ok = np.isfinite(left)
+    left, right = (gaussian_filter1d(np.interp(np.arange(h), np.flatnonzero(ok), z[ok]), 3) for z in (left, right))
+    across = (xx - left[:, None]) / np.maximum(right - left, 8)[:, None]  # 0 at one side of his hair, 1 at the other
+    # locks and the strands in them, none of them thinner than a pixel, or they would glitter
+    comb = sum(k * z / z.std() for k, z in ((0.55, gaussian_filter(rng_, (12, 0.8))), (0.75, gaussian_filter(rng_[::-1, ::-1], (16, 2.6)))))
+    lean = 2.5 * np.sin(2.2 * down + 5 * across)  # and they do not hang like the teeth of a comb
+    strand = cv2.remap(np.float32(comb).clip(-1.8, 1.8), (12 + across.clip(0, 1) * 62 + lean).astype(np.float32), (8 + down * 70).astype(np.float32), cv2.INTER_LINEAR)
+    # its end is no cut edge: one strand is longer than the next. Only where it lies on him (me: his
+    # outline as painted): beside the neck the hall would be seen through it.
+    tip = np.clip((1.0 - 0.16 * (strand + 1.0).clip(0, 2) - down) / 0.06 + 0.5, 0, 1)
+    t = np.where((down > 0.7) & (yy >= y0) & (True if me is None else me > 0.5), np.minimum(t, np.maximum(tip, cloth)), t)
+    return q, t, strand
+
+
 def crown(take, who, plan):
     """His own head from the still: headcloth and bun as in V5, and with them hair, ear and neck.
     The painter gives him a taller bun that thins out before a lamp and blurs with every step,
@@ -509,8 +568,8 @@ def crown(take, who, plan):
     to the light and colour the painter gave the same hall."""
     lum, soft = np.float32([0.3, 0.59, 0.11]), lambda q, s: cv2.GaussianBlur(q, (0, 0), s)
     disc = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
-    was = None
-    for y, a, g in zip(take, who, plan):
+    was, late = None, sway(plan)
+    for y, a, g, lag in zip(take, who, plan, late):
         a, g = ground.large(a, y.shape[1::-1]).clip(0, 1), np.asarray(g)
         if g[..., 8].max() < 128:
             yield y, a
@@ -520,6 +579,7 @@ def crown(take, who, plan):
         v, me = y[box], a[box]
         q, man, t, cloth = (g[box][..., c].astype(np.float32) / 255 for c in (slice(0, 3), 3, 6, 8))
         t = np.maximum(t, cloth)
+        q, t, strand = combed(q, t, cloth, lag, me)
         slope = shoulders(me, man, t)  # above it whatever is not his head is hall, below it his robe is as painted
         # the staged hall in the painter's light: one curve for each colour, learnt on the whole upper
         # hall so that the lamps are in it, then what is left of the difference nearby
@@ -549,6 +609,8 @@ def crown(take, who, plan):
         # An ear is skin, also where the light on it is pale; and no brighter than his hands.
         warm = (q[..., 0] - q[..., 2]) / (fine + 0.03)
         skin = soft(np.maximum(np.clip((warm - 0.45) / 0.25, 0, 1), np.clip((warm - 0.08) / 0.10, 0, 1) * np.clip((soft(fine, 1) - 0.24) / 0.08, 0, 1)) * (1 - cloth), 0.8)[..., None]
+        loose = soft(np.clip(t - cloth, 0, 1), 1.0) * (1 - skin[..., 0])
+        tone = tone * (1 + loose * (0.22 + 0.34 * strand))
         tone = tone[..., None] * np.float32([1.03, 1.0, 0.98]) * (1 - skin) + 0.24 * np.tanh(tone / 0.24)[..., None] * np.float32([1.50, 0.88, 0.62]) * skin
         m = soft(t, 0.7)
         y = y.copy()
@@ -615,7 +677,7 @@ def _paint(sp, out, road):
         top = min(int(q[3] * who.shape[1]) for q in marks)
         np.savez_compressed(out.with_suffix(".who.npz"), who=(who[:, top:] * 255).round().astype(np.uint8), top=top)  # his boots, for the check
         made = []
-        for f in keep[1](steady(tidy(film, plan, marks, who), plan, marks), plan, who, marks, sp_):
+        for f in keep[1](steady(tidy(film, plan, marks, who), plan, marks, who), plan, who, marks, sp_):
             made.append(small(f))
             yield f
         found["follows"] = qa.follows([a for a, _ in was], made, [b for _, b in was])

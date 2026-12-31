@@ -276,7 +276,26 @@ class Actor(S.Actor):
             new = cv2.GaussianBlur(cv2.morphologyEx(new.astype(np.float32), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
             m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
             m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
-            yield (*self.rooted(*self.bearing(rgb * self.shy, al * m, d), d), d)
+            yield (*self.rooted(*self.bearing(rgb * self.shy, self.shorn(al, d) * m, d), d), d)
+
+    def shorn(self, al, d):
+        """A short beard ends where his chin has gone. V5's outline stays behind when the chin draws
+        back from the hall, and a strip of the still's own grey backdrop went along at the beard's
+        edge, smooth and paler than any hair of it."""
+        if self.long or not self.beard:
+            return al
+        back = float(np.clip(-d[0] * self.ahead / self.face_h / 0.012, 0, 1))  # turned the other way his cheek is wider than on the still
+        if not back:
+            return al
+        if not hasattr(self, "edge"):
+            fh, (x, y) = self.face_h, self.p.pts[self.p.pts[:, 1].argmax()]
+            yy, xx = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
+            down = np.clip((yy - self.chin_y + 0.50 * fh) / (0.30 * fh), 0, 1)
+            far = np.clip(((xx - x) * self.ahead / fh + 0.05) / 0.10, 0, 1)  # the side he looks to: behind him are neck and robe
+            self.edge = xx, yy, (down * down * (3 - 2 * down)).astype(np.float32), far
+        xx, yy, down, far = self.edge
+        there = cv2.remap(self.a.astype(np.float32), xx - float(d[0]) * down, yy - float(d[1]) * down, cv2.INTER_LINEAR)
+        return (al - np.maximum(al - there, 0) * far * down * back).astype(np.float32)
 
     def grizzled(self, rgb, d):
         """A beard keeps its colour. Grey while he stood upright, it turned straw-yellow whenever
@@ -614,6 +633,14 @@ def ungreen(c, white=False):
     return out
 
 
+def shaded(c, back, low):
+    """The wisps under his bun caught the light of the still's garden, a yellow tuft on his collar.
+    Here they hang in the shade of the bun. back, low: behind and below his eyes, in faces."""
+    k = (np.clip((back - 0.62) / 0.06, 0, 1) * np.clip((low - 0.47) / 0.08, 0, 1)).astype(np.float32)[..., None]
+    grey = (c @ np.float32([0.3, 0.59, 0.11]))[..., None]
+    return c * (1 - k) + (0.35 * c + 0.65 * grey * np.float32([1.12, 0.98, 0.84])) * 0.52 * k
+
+
 def lead_in(n):
     """Pictures painted before a shot of n begins: four, but a shot of five seconds gets what
     is left of the 121 he paints at once. One more and its last three pictures would be
@@ -720,6 +747,8 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.15 + 1.15 * reach ** 1.3) + chins[i, q] * (1 - led) * (1 - (0.35, 0.05)[q] * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = ungreen(look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), actor.white), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
+        if actor.white:
+            c = shaded(c, (actor.eyes[0] - mx) * actor.ahead / fh, (my - actor.eyes[1]) / fh)
         if actor.tucked:  # when he bows, the hair on his neck goes into the collar and not over it
             back_, low = (actor.eyes[0] - mx) * actor.ahead, my - actor.eyes[1]
             tail = np.clip((back_ / fh - 0.70) / 0.08, 0, 1) * np.clip((low / fh - 0.52) / 0.10, 0, 1)

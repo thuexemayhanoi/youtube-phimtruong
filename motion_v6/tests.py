@@ -2450,6 +2450,136 @@ def test_the_end_of_the_sash_does_not_light_up():
     assert thread[0] < 2.0 * calm[0] and thread[2] < 0.5 * thread[0], thread
 
 
+def test_the_hall_between_waist_and_sleeve_is_no_sash():
+    """The steps of the throne, pale and warm in that gap, were dyed red: a patch stuck to the end of his sash."""
+    from living import walkshot
+
+    n, h = 24, 704
+    g = np.zeros((n, h, 1280, 9), np.uint8)
+    g[:, 100:600, 540:760, :3], g[:, 100:600, 540:760, 3] = (20, 28, 45), 255  # he was staged with his sleeve over it
+    g[:, 280:340, 560:720, :3] = (150, 20, 18)
+    film = np.full((n, h, 1280, 3), 60, np.uint8)
+    film[:, 100:600, 540:760] = (26, 34, 52)
+    film[:, 280:340, 560:700] = (110, 22, 20)
+    film[:, 280:340, 702:724] = (170, 150, 110)
+    film[:, 310:340, 702:724] = (165, 170, 172)  # and in part grey
+    who = np.zeros((n, h, 1280), np.float32)
+    who[:, 100:600, 540:760], who[:, 270:350, 701:726] = 1, 0
+    marks = [(0.2, 280 / h, 340 / h, 0.85)] * n
+    assert abs(walkshot.steady(film, g, marks, who).astype(int)[:, 285:335, 708:720] - film[:, 285:335, 708:720]).max() <= 2
+    assert abs(walkshot.tidy(film, g, marks, who).astype(int)[:, 285:335, 708:720] - film[:, 285:335, 708:720]).max() <= 2
+    src = (HERE / "living" / "walkshot.py").read_text()
+    assert "steady(tidy(film, plan, marks, who), plan, marks, who)" in src
+
+
+def test_all_of_his_skirt_is_one_cloth():
+    """Its corner, painted wider than it was staged, stayed as pale as paper."""
+    from living import walkshot
+
+    h, lum = 704, np.float32([0.3, 0.59, 0.11])
+    g = np.zeros((1, h, 1280, 9), np.uint8)
+    g[0, 100:600, 560:740, :3], g[0, 100:600, 560:740, 3] = (20, 28, 45), 255
+    film = np.full((1, h, 1280, 3), 60, np.uint8)
+    film[0, 100:600, 520:740] = (150, 170, 180)
+    who = np.zeros((1, h, 1280), np.float32)
+    who[0, 100:600, 520:740] = 1
+    out = walkshot.tidy(film, g, [(0.2, 0.35, 0.42, 0.86)], who)[0].astype(np.float32)
+    inside, corner = out[480:560, 600:700] @ lum, out[480:560, 526:544] @ lum
+    assert corner.mean() < 1.35 * inside.mean() and corner.mean() < 0.6 * 165, (corner.mean(), inside.mean())
+
+
+def test_no_white_sliver_between_two_boots():
+    from living import walkshot
+
+    h = 704
+    g = np.zeros((1, h, 1280, 9), np.uint8)
+    g[0, 100:600, 560:760, :3], g[0, 100:600, 560:760, 3] = (20, 28, 45), 255
+    film = np.full((1, h, 1280, 3), 90, np.uint8)
+    film[0, 100:600, 560:760] = (26, 34, 52)
+    who = np.zeros((1, h, 1280), np.float32)
+    who[0, 100:600, 560:760] = 1
+    for x in (600, 652, 720):
+        film[0, 600:690, x:x + 40], who[0, 600:690, x:x + 40] = 20, 1
+    film[0, 604:690, 641:651] = (240, 215, 215)
+    out = walkshot.tidy(film, g, [(0.2, 0.35, 0.42, 0.85)], who)[0].astype(int)
+    assert out[620:680, 643:649].max() < 90
+    assert abs(out[620:680, 700:712] - 90).max() <= 3  # a wider gap shows the carpet as it is
+
+
+def test_a_hand_his_outline_has_lost_keeps_its_colour():
+    from living import walkshot
+
+    h = 704
+    g = np.zeros((1, h, 1280, 9), np.uint8)
+    g[0, 100:600, 560:760, :3], g[0, 100:600, 560:760, 3] = (20, 28, 45), 255
+    film = np.full((1, h, 1280, 3), 60, np.uint8)
+    film[0, 100:600, 580:760] = (26, 34, 52)
+    film[0, 380:410, 562:578] = film[0, 560:590, 562:578] = (200, 60, 55)  # his hand; and a warm spot of carpet beside his hem
+    who = np.zeros((1, h, 1280), np.float32)
+    who[0, 100:600, 580:760] = 1
+    out = walkshot.tidy(film, g, [(0.2, 0.35, 0.42, 0.85)], who)[0].astype(np.float32)
+    hand, floor = out[388:402, 566:574].mean((0, 1)), out[568:582, 566:574].mean((0, 1))
+    assert hand[1] / hand[0] > 0.5 and abs(floor - (200, 60, 55)).max() < 3, (hand, floor)
+
+
+def test_loose_hair_has_strands_and_comes_after_the_head():
+    from living import walkshot
+
+    q, t, cloth = np.full((220, 200, 3), 0.12, np.float32), np.zeros((220, 200), np.float32), np.zeros((220, 200), np.float32)
+    cloth[30:80, 70:130] = 1
+    t[30:180, 70:130] = 1
+    q0, t0, s0 = walkshot.combed(q, t, cloth, 0.0)
+    assert s0[90:160, 75:125].std(1).mean() > 0.4  # across the hair
+    assert np.abs(np.diff(s0[90:160, 75:125], axis=0)).mean() < 0.4 * np.abs(np.diff(s0[90:160, 75:125], axis=1)).mean()  # and it hangs
+    assert np.array_equal(t0[:80], t[:80]) and len({int(np.flatnonzero(c > 0.5).max()) for c in t0[:, 75:125].T}) > 4  # no cut edge
+    # the same strands wherever his head is, or they glitter
+    go = lambda z: np.roll(z, 9, 1)
+    _, _, s1 = walkshot.combed(go(q), go(t), go(cloth), 0.0)
+    assert abs(s1[90:160, 84:134] - s0[90:160, 75:125]).max() < 0.05
+    _, t2, _ = walkshot.combed(q, t, cloth, 5.0)
+    middle = lambda z, y: np.flatnonzero(z[y] > 0.5).mean()
+    assert middle(t2, 150) - middle(t0, 150) > 2 and abs(middle(t2, 84) - middle(t0, 84)) < 0.5
+    n = 48
+    plan = np.zeros((n, 120, 400, 9), np.uint8)
+    for i in range(n):
+        x = 180 + round(16 * np.sin(2 * np.pi * i / 24))
+        plan[i, 20:60, x:x + 60, 8] = 255
+    lag = walkshot.sway(plan)
+    assert 1 < abs(lag[12:]).max() <= 6 and abs(np.diff(lag)).max() < 3
+    plan[:] = plan[:1]
+    assert abs(walkshot.sway(plan)).max() < 1e-6
+
+
+def test_the_beard_ends_where_the_chin_has_gone():
+    """A grey strip of the still's backdrop went along at the edge of his beard."""
+    import types
+
+    from living import close
+
+    a = np.zeros((400, 400), np.float32)
+    a[50:330, 100:260] = 1
+    al = a.copy()
+    al[:, 260:270] = al[:, 250:251]
+    him = types.SimpleNamespace(long=False, beard=True, ahead=1.0, face_h=200.0, h=400, w=400, a=a, chin_y=320.0, p=types.SimpleNamespace(pts=np.float32([[200, 100], [220, 320]])))
+    back = close.Actor.shorn(him, al, (-10.0, 0.0))
+    assert np.flatnonzero(back[310] > 0.5).max() in (249, 250) and np.flatnonzero(back[150] > 0.5).max() == 269  # at the chin; not at the cheek
+    assert abs(np.diff(back[60:325].sum(1))).max() < 1.5  # no step in his cheek
+    assert np.array_equal(back[:, :200], al[:, :200])
+    assert np.array_equal(close.Actor.shorn(him, al, (10.0, 0.0)), al)
+    him.long = True
+    assert np.array_equal(close.Actor.shorn(him, al, (-10.0, 0.0)), al)
+
+
+def test_the_wisps_under_his_bun_lie_in_its_shade():
+    from living import close
+
+    c = np.full((10, 10, 3), (0.60, 0.50, 0.20), np.float32)
+    one = lambda b, l: close.shaded(c, np.full((10, 10), b, np.float32), np.full((10, 10), l, np.float32))[5, 5]
+    wisp = one(0.8, 0.6)
+    assert wisp.max() < 0.33 and wisp[2] / wisp[0] > 0.5
+    assert np.allclose(one(0.8, 0.3), c[0, 0]) and np.allclose(one(0.4, 0.6), c[0, 0])  # his bun and his neck are as they were
+
+
 def main():
     bad = 0
     for k, f in list(globals().items()):
