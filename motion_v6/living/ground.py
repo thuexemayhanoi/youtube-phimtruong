@@ -215,6 +215,10 @@ def fit(rows, cam, smooth):
     return s, agree
 
 
+LIFT, REACH = 6, 16  # the patch a boot is followed by: its sole, and not its ankle. While the foot
+# comes down flat the creases above it sink towards the sole, and he was set down six pixels too high.
+
+
 def at_rest(film, who, note, hems, go, creeps=True):
     """What is left of sliding once the floor goes with him. For each time a boot stands: its
     painted patch in every picture against the one in the middle, with the floor and the
@@ -243,8 +247,8 @@ def at_rest(film, who, note, hems, go, creeps=True):
                 continue
             floor = plane(L, go)
             x, y = q[2]
-            r, i, off = 22, np.arange(a, b), np.zeros((n, 2))
-            ref = patch(film[m], large(who[m], (w, h)), (x, y - 20), 1.0, r)
+            r, i, off = REACH, np.arange(a, b), np.zeros((n, 2))
+            ref = patch(film[m], large(who[m], (w, h)), (x, y - LIFT), 1.0, r)
             sure[m] = 1.0
             # From there outwards, each time near where it was last: so a slide can be followed however
             # far it goes. A boot creeps, it does not leap; what jumps was mistaken for it. When the
@@ -253,7 +257,7 @@ def at_rest(film, who, note, hems, go, creeps=True):
                 last, seen = np.zeros(2), m
                 for j in way_:
                     (fx, fy), k = floor(m, j, (x, y))
-                    win = patch(film[j], large(who[j], (w, h)), (fx + k * last[0], fy + k * (last[1] - 20)), k, r + 14)
+                    win = patch(film[j], large(who[j], (w, h)), (fx + k * last[0], fy + k * (last[1] - LIFT)), k, r + 14)
                     c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
                     _, top, _, (px, py) = cv2.minMaxLoc(c)
                     sub = lambda v, q: 0.0 if not 0 < q < len(v) - 1 else 0.5 * (v[q - 1] - v[q + 1]) / (v[q - 1] - 2 * v[q] + v[q + 1] - 1e-9)
@@ -326,12 +330,12 @@ def legs(y, a, i, way, spots, hem):
     xx, yy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     k = {s: 1 / (1 + (np.abs(xx - spots[s][i][0]) / 14) ** 4) + 1e-6 for s in "lr"}
     total = k["l"] + k["r"]
-    end = max(spots["l"][i][1], spots["r"][i][1])
     ease = lambda q: np.clip(q, 0, 1) ** 2 * (3 - 2 * np.clip(q, 0, 1))
-    down = ease((yy - hem - 4) / max(20.0, 0.55 * (end - hem))) * (1 - ease((yy - end - 6) / 36))
+    # The boot further off ends higher up: each has a length of its own to do it in.
+    down = {s: ease((yy - hem - 4) / max(20.0, 0.55 * (spots[s][i][1] - hem))) * (1 - ease((yy - spots[s][i][1] - 6) / 36)) for s in "lr"}
     aside = np.min([np.abs(xx - spots[s][i][0]) for s in "lr"], 0)
-    down = down * (1 - ease((aside - 34) / 36))
-    dx, dy = (sum(way[s][i][e] * k[s] for s in "lr") / total * down for e in (0, 1))
+    near = (1 - ease((aside - 34) / 36)) / total
+    dx, dy = (sum(way[s][i][e] * k[s] * down[s] for s in "lr") * near for e in (0, 1))
     go = lambda q: cv2.remap(q, (xx - dx).astype(np.float32), (yy - dy).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     return go(y).clip(0, 1), go(a).clip(0, 1)
 
@@ -374,7 +378,7 @@ def hold(film, who, plan, marks, note, go):
 
     # What the first round left is looked for once more on boots that stand nearly still, where a
     # patch of one picture is found more surely in the next. Both are then done in one go: moved
-    # twice they would be blurred twice.
+    # twice they would be blurred twice. (A third round found nothing but its own noise.)
     first, his = np.empty_like(film), np.empty_like(who)
     for i in range(n):
         y, a = moved(way, i)

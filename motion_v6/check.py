@@ -30,6 +30,9 @@ import numpy as np  # noqa: E402
 from living import measure  # noqa: E402
 
 
+SOLE = dict(lift=6, box=16)  # a boot is looked for by its sole: the creases at the ankle sink while the foot comes down flat, and that is no slip
+
+
 def read(path, a, n, size=(1280, 720)):
     w, h = size
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"select=between(n\\,{a}\\,{a + n - 1}),scale={w}:{h}:flags=area", "-fps_mode", "passthrough", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
@@ -250,7 +253,7 @@ def check(film, work):
                 spot = in_film(spot, note, v.shape[2], v.shape[1])
                 both = flat(note[side])
                 both[len(v):] = on[len(v):] = False  # a film cut short has no such pictures
-                for q in measure.tracked_slip(v, spot, floor, both, who=who):
+                for q in measure.tracked_slip(v, spot, floor, both, who=who, **SOLE):
                     r["slip"][side].append(q)
                     where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b'] - 1}"
                     if q["px"] is not None and q["px"] > LEAST:

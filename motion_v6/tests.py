@@ -666,9 +666,10 @@ def test_boots_stand_where_the_feet_are_locked():
         assert slide and max(slide) < 0.006, slide
 
 
-def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0):
+def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0, crease=0.0):
     """A painted man whose boots stand 70 pixels lower than the staged ones, over a carpet that
-    runs by at the staged speed. slide: pixels his right boot creeps sideways while it stands."""
+    runs by at the staged speed. slide: pixels his right boot creeps sideways while it stands.
+    crease: rows by which the creases above his right sole are lower when it has just come down."""
     h, w, f, eye = 704, 1280, 1230.0, (640.0, 222.0)
     turn = [float(np.cos(np.radians(-13))), float(np.sin(np.radians(-13)))]
     r = np.random.default_rng(5)
@@ -707,7 +708,12 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0):
             q = 3.3 / far
             if a <= i < b:
                 M = np.float32([[q, 0, u - 30 * q], [0, q, v + low - 119 * q]])
-                boot, m = cv2.warpAffine(leather, M, (w, h)), cv2.warpAffine(np.ones_like(leather), M, (w, h))
+                skin = leather
+                if side == "r" and crease:
+                    up = crease * max(0.0, 1 - (i - a) / 6)  # nothing in the foot, all of it at the ankle
+                    v = np.arange(120, dtype=np.float32)[:, None] - up * np.clip((103 - np.arange(120, dtype=np.float32)[:, None]) / 8, 0, 1)
+                    skin = cv2.remap(leather, np.tile(np.arange(60, dtype=np.float32), (120, 1)), np.tile(v, (1, 60)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                boot, m = cv2.warpAffine(skin, M, (w, h)), cv2.warpAffine(np.ones_like(leather), M, (w, h))
                 m[:hem - 20] = 0
                 film[i] = (film[i] * (1 - m[..., None]) + boot[..., None] * m[..., None]).astype(np.uint8)
                 who[i] = np.maximum(who[i], cv2.resize(m, (w // 2, h // 2), interpolation=cv2.INTER_AREA))
@@ -753,6 +759,20 @@ def test_the_floor_goes_with_his_boots():
     assert np.allclose(new["camera"], note["camera"], atol=1e-4)
     assert max(q[3] for q in done["taken_up"] if q[0] == "r") > 2, done  # the creeping boot was seen
     assert all(q["px"] < 1.5 for q in seen(out, new)), seen(out, new)
+
+
+def test_a_boot_is_held_by_its_sole():
+    """While a foot comes down flat the creases at the ankle sink towards the sole. He was followed by
+    those, and set down six pixels too high for it; and the check, which looked there too, agreed."""
+    from living import ground as G
+    import check
+
+    film, who, plan, note, marks, true = _walk(crease=10.0)
+    way = G.at_rest(film, who, note, [560] * len(film), true)[0]
+    assert np.abs(way["r"][14:26]).max() < 1.0, way["r"][14:26].round(1).tolist()
+    spot = np.array(note["r"]["ball_px"]) + [0, 70]
+    q = measure.tracked_slip(film, spot, lambda i, j, p: G.plane(note["lens"], true)(i, j, p)[0], check.flat(note["r"]), who=lambda i: cv2.resize(who[i], (1280, 704)), **check.SOLE)
+    assert len(q) == 1 and q[0]["px"] < 1.5, q
 
 
 def test_the_hall_is_seen_from_the_way_of_the_boots():
