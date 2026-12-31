@@ -282,7 +282,7 @@ class Actor(S.Actor):
         grain = cv2.warpAffine(self.pores, np.float32([[1, 0, go[0] - self.every[0]], [0, 1, go[1] - self.every[1]]]), (self.w, self.h), flags=cv2.INTER_CUBIC)
         l = (rgb @ lum)[..., None]
         rgb = rgb + 0.6 * m[..., None] * (l * (self.lid / float(self.lid @ lum)) - rgb)
-        return (rgb * (1 + (grain * lack)[..., None])).astype(np.float32)
+        return (rgb * (1 + (grain * lack)[..., None])).clip(0, 1).astype(np.float32)
 
     def rooted(self, rgb, a, d):
         """A long beard goes where the jaw goes, all of it. Where the square ends in which the
@@ -557,7 +557,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     buf, chins = [], []
     for rgb, al, d in actor.layers(a["perf"]):
-        buf.append(((rgb * 65535).astype(np.uint16), (al * 255).astype(np.uint8))), chins.append(d)
+        buf.append(((rgb.clip(0, 1) * 65535).astype(np.uint16), (al.clip(0, 1) * 255).astype(np.uint8))), chins.append(d)  # over 1 it starts again at 0: black dots in the brightest skin
     chins = np.array(chins)
     j, sway, log = track
     fk = body.forward(j, sway)

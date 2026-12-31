@@ -987,6 +987,8 @@ def test_a_closed_lid_has_pores():
     tint = lambda q: float((q[320, 270, 2] / q[320, 270, 0]))
     assert abs(tint(out) - tint(still)) < 0.6 * abs(tint(wax) - tint(still))
     assert np.abs(out[400:] - wax[400:]).max() < 1e-3 and np.abs(out[345:355, 255:285] - wax[345:355, 255:285]).max() < 0.03  # cheek and eyeball are left alone
+    lit = C.Actor.lids(a, np.full_like(wax, 0.995), pts)  # skin in the full light of a lamp
+    assert lit.max() <= 1 and lit.min() > 0.5, "sáng quá mức thì vòng về đen"
     there = C.Actor.lids(a, np.roll(wax, 6, 1), pts + [6, 0])  # and they go with him: they are his
     x, y = (out @ lum)[312:328, 250:290], (there @ lum)[312:328, 256:296]
     assert np.corrcoef(x.ravel(), y.ravel())[0, 1] > 0.95
