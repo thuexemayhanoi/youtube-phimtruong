@@ -58,7 +58,7 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 | Tách lớp | `living/close.py` | Ảnh diễn viên tách thành áo và đầu. Râu nằm trên cổ áo và đi theo cằm, xương áo và xương đầu chuyển động riêng |
 | Tay | `living/hand.py` | Cánh tay 3D đủ năm ngón, tay áo mô phỏng, nối vào vai của ảnh |
 | Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
-| Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối. Khăn búi lấy từ ảnh diễn viên, tóc gáy theo tranh |
+| Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối. Cả đầu (khăn, tóc, tai, gáy) lấy từ ảnh sau lưng của diễn viên, sợi tóc được chải thêm vì ảnh gốc mờ |
 | Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ sẵn, treo đúng khối tường sàn để dàn cảnh; ủng da đặt đúng chỗ bàn chân đã khóa |
 | Sàn đi theo chân | `living/ground.py` | Lượt vẽ một cho biết đôi ủng đặt ở đâu và sàn phải chạy nhanh bao nhiêu. Lượt hai vẽ lại cả cảnh với sàn chạy đúng tốc độ đó. Vài điểm ảnh còn lệch do ống chân dưới gấu áo chịu |
 | Vẽ sẵn | `cast/ve_ao.py`, `sets/ve_san.py` | Chạy một lần cho mỗi ảnh diễn viên và mỗi sảnh: phần áo mà râu che, sảnh trống. Xem bằng mắt rồi cất vào kho |
@@ -67,7 +67,7 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 ## Giới hạn
 
 - Hành động tay mới có một: giơ tay ra hiệu dừng. Đường đi của tay được viết bằng tay rồi giải khớp, chưa có bản ghi người thật làm mẫu. Tay khác cần viết thêm trong `living/hand.py`.
-- Tay áo, tà áo và râu có chuyển động trễ rồi tắt dần. Tóc và búi tóc thì chưa: chúng đi liền với đầu.
+- Tay áo, tà áo và râu có chuyển động trễ rồi tắt dần. Tóc xõa ở cảnh đi cũng vậy (tối đa 6 px). Búi tóc, và tóc ở cảnh cận, thì chưa: chúng đi liền với đầu.
 - `--quality preview` (480p) chỉ rút ngắn cảnh đi. Cảnh cận vẫn được vẽ đủ cỡ nên không nhanh hơn; chế độ này chưa chạy thử ở V6.
 - Cảnh đi cần ảnh nhìn từ sau lưng của diễn viên; hiện chỉ Hưng Đạo có. Thiếu ảnh thì engine báo trước khi dựng.
 - Đổi hoặc thêm ảnh diễn viên phải chạy `cast/ve_ao.py` cho ảnh đó. Chưa chạy thì phần cổ sau râu chỉ là mảng tô mịn.
