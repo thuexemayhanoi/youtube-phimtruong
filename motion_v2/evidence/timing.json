@@ -1,0 +1,55 @@
+{
+ "delay_s": 1.65,
+ "expected_s": 1.65,
+ "phoneme_events": 86,
+ "bilabial_onsets": [
+  0.038,
+  0.527,
+  3.248,
+  3.759,
+  3.881,
+  5.017
+ ],
+ "clips": {
+  "1": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 71
+  },
+  "2": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "3": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 3
+  },
+  "4": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "5": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "6": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "7": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "8": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "9": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 0
+  },
+  "10": {
+   "max_ankle_error_mm": 0.0,
+   "both_feet_moving_intervals": 24
+  }
+ }
+}

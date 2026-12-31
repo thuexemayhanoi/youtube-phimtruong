@@ -1,5 +1,23 @@
 {
- "claims": [],
+ "claims": [
+  {
+   "agent": "codex-integration",
+   "batch": "V6-20261231",
+   "ids": [
+    "V6-ENGINE",
+    "V6-MERGE",
+    "V6-PREVIEW-10S",
+    "V6-S01",
+    "V6-S02",
+    "V6-S03",
+    "V6-S04",
+    "V6-T01",
+    "V6-T02",
+    "V6-T03"
+   ],
+   "at": 1798723085.7134242
+  }
+ ],
  "log": [
   {
    "agent": "codex",
@@ -131,6 +149,112 @@
    ],
    "note": "VieNeu-TTS-Rust 0.2.8: script cài + đọc thoại, thử 14 câu STTT. PASS cho giận, gấp gáp (chủ repo nghe duyệt); cảm xúc khác HOLD. Xem docs/VIENEU_TTS_RUST.md",
    "done": "2026-12-31 00:02"
+  },
+  {
+   "agent": "codex-v2",
+   "batch": "motion-v2",
+   "ids": [
+    "ENGINE-V2",
+    "MOTION-V2-01",
+    "MOTION-V2-02",
+    "MOTION-V2-03",
+    "MOTION-V2-04",
+    "MOTION-V2-05",
+    "MOTION-V2-06",
+    "MOTION-V2-07",
+    "MOTION-V2-08",
+    "MOTION-V2-09",
+    "MOTION-V2-10",
+    "MOTION-V2-11",
+    "MOTION-V2-12",
+    "MOTION-V2-13",
+    "MOTION-V2-14",
+    "MOTION-V2-15",
+    "MOTION-V2-16",
+    "MOTION-V2-17",
+    "MOTION-V2-18",
+    "MOTION-V2-19",
+    "MOTION-V2-20",
+    "STTT-V2",
+    "TEST-V2"
+   ],
+   "note": "docs/checkpoints/motion-v2.md — 20 lô/500 track, 10 clip và STTT V2. HOLD QA điện ảnh, chưa merge.",
+   "done": "2026-12-28 07:43"
+  },
+  {
+   "agent": "codex-v2",
+   "batch": "review-v2",
+   "ids": [
+    "V2-FX",
+    "V2-LOOKDEV",
+    "V2-QA-01",
+    "V2-QA-02",
+    "V2-QA-03",
+    "V2-QA-04",
+    "V2-QA-05",
+    "V2-QA-06",
+    "V2-QA-07",
+    "V2-QA-08",
+    "V2-QA-09",
+    "V2-QA-10",
+    "V2-QA-11",
+    "V2-QA-12",
+    "V2-QA-13",
+    "V2-QA-14",
+    "V2-QA-15",
+    "V2-QA-16",
+    "V2-QA-17",
+    "V2-QA-18",
+    "V2-QA-19",
+    "V2-QA-20"
+   ],
+   "note": "docs/checkpoints/motion-v2.md — V2.1 đã giải mã 500 ID, 10 test và pilot, HOLD tạo hình.",
+   "done": "2026-12-28 09:17"
+  },
+  {
+   "agent": "codex-v3",
+   "batch": "STTT-V3",
+   "ids": [
+    "STTT-V3-AUDIO",
+    "STTT-V3-AUDIT",
+    "STTT-V3-CAST",
+    "STTT-V3-MOTION",
+    "STTT-V3-TEST-01",
+    "STTT-V3-TEST-02",
+    "STTT-V3-TEST-03",
+    "STTT-V3-TEST-04",
+    "STTT-V3-TEST-05"
+   ],
+   "note": "docs/v3/CHECKPOINT.json — 5 MP4, 55s, A/B/C, thoại 1080p. HOLD diễn viên, không merge.",
+   "done": "2026-12-28 14:32"
+  },
+  {
+   "agent": "codex-v31",
+   "batch": "profiles",
+   "ids": [
+    "V31-CH-001",
+    "V31-CH-002"
+   ],
+   "note": "V3.1 reference profiles + facial acting preview, HOLD",
+   "done": "2026-12-28 23:40"
+  },
+  {
+   "agent": "claude",
+   "batch": "motion-v4",
+   "ids": [
+    "motion_v4"
+   ],
+   "note": "Nhánh upgrade-motion-v4: bộ xương V4 dùng chuyển động người thật (100STYLE CC BY 4.0, CMU). 99 clip: 73 đạt kỹ thuật, 26 HOLD. Phim thử 20 giây và video so sánh. HOLD chờ chủ repo duyệt, không gộp main.",
+   "done": "2026-12-29"
+  },
+  {
+   "agent": "codex-motion",
+   "batch": "v6-brief",
+   "ids": [
+    "V6-MOTION-QA8-BRIEF"
+   ],
+   "done": "2026-12-30 09:58",
+   "note": "Đã push chỉ dẫn nâng chuyển động QA 8. Chưa triển khai engine."
   }
  ]
 }

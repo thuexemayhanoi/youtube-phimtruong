@@ -1,0 +1,74 @@
+@air 1.484
+Nhảy chạm cao|hhC uuE ooF
+Nhảy dang tay|rrA ssN aaC
+Nhảy thu tay|nnF ccD jjC
+Nhảy đón vật|aaB zzE ttA
+Nhảy ném|bqR bpL baX
+Nhảy chặn|jjF ppN llB
+Nhảy tránh sóng|eeD vvH nnA
+Nhảy thăm dò|hkF ooD hhA
+Nhảy xoay vai|joR sjL jjF
+Nhảy hoan hô|bjA UVE ggN
+Nhảy kéo dây|ggD yyE bbA
+Nhảy đánh trống|aaA wwH kkF
+Nhảy né lửa|cgT goS nnY
+Nhảy vượt hố|rrB ppF llA
+Nhảy đáp tấn|hhD wwN jjB
+Nhảy giơ cờ|bdA buE bwN
+Nhảy giữ mũ|qqD eeN qqF
+Nhảy đỡ đòn|ggA ffH ttA
+Nhảy thúc tay|jjA gpL jgF
+Nhảy vươn chéo|dhY vzE llX
+@body 3.25
+Dâng núi|iiC bbB ttF zzE uuH
+Chặn lũ|ccD ooG ppF ppA
+Dẫn nước|rrY llR ooL ppX
+Gọi mưa|hhD ssE vvH yyE
+Tạo xoáy|aaA oxL wyE xoR aaB
+Xé mây|ccD yyE vvH ssE
+Gọi sét|dgD duE dwH dpA
+Đẩy đá|hhC jjG ppA kkF
+Khai sơn|qqH uuE ttA iiB
+Ép đất|vvH ooN kkA iiC
+Vẽ bùa|djD dwE dxL dkA dpF
+Dựng khiên|bbC jjN ffG ppN
+Hút khí|ssN ooH ttF ccD
+Hóa giải|xxA yyE ooH ddN
+Tỏa hào quang|ccD ggN vvH ssH
+Dập lửa|wwE ppN aaB llC
+Nâng cầu|iiB aaF ooN vvE
+Đẩy thuyền|ttG ppA ssF
+Cầu đảo|bbD mmD yyE mmA
+Bạt gió|llY xxF ssL
+@body 2.44
+Giữ thăng bằng|ssS ssT ooN
+Chao đảo|llT vvS aaT
+Trượt hụt|ddN vvG ppB
+Chống ngã|ooG kkA aaC
+Dò hang|dgJ dpM dfD
+Che vụ nổ|ggN ffG eeC
+Rung chấn|hhN ssT nnS iiC
+Nhấc đá nặng|iiC bbB jjG ooH
+Kéo người khỏi nước|aaC ppA ttF jjG
+Bám vách|ugL guR ugX
+Leo dây|ubE buF ubN
+Đu mình|uuE uuS uuT
+Bơi ếch đứng|ttN ppF ssA hhD
+Bơi sải đứng|urL puA ruR upF
+Cản gió|ffS poF kkA
+Chống sào|jgL ptA brR
+Chống mái sập|qqC wwF uuN
+Tránh đá lăn|ffG llT rrY
+Tìm đường trong tối|ppM opO poM
+Hứng mưa|bbD ooE ssH
+@body 3.6
+Múa mở hội|bbD owL woR vvH
+Múa quạt|hhD dvR vsN svL
+Múa dải lụa|lwT wsE slS lwN
+Múa chim bay|llB ssF vvH ssD
+Múa gặt|aaB ibX biY ooH
+Múa vòng tay|ddN ssN uuE ccD
+Tế trống|yyE aaA yyE iiC
+Lễ rước|bbA ttD zzE ttN
+Lời thề núi sông|ccD cuE cpF ccN
+Tạ trời đất|uuH yyE mmN ttB iiC

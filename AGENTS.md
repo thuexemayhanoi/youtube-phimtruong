@@ -76,3 +76,21 @@
 - Sản xuất lô 20–30, QA ảnh tĩnh riêng với QA chuyển động; keyframe không phải real-motion PASS (MOTION-HOLD/KEYFRAME-READY). QA ≥7, ưu tiên 8–9, dưới 7 sửa 1 lần hoặc HOLD.
 - File thực tài sản mới vào `assets/<studio>/` trên GitHub kèm manifest + bằng chứng QA, commit/push sau mỗi lô đạt QA; đồng bộ trước push, không force-push. Không lưu tài sản mới trên Google Drive. Không mua API/credit, không render phim dài hàng loạt.
 - Trước khi nhận lô: claim `qa/BOARD.json` theo mục 9 để tránh trùng phiên.
+
+## 11. Pilot photoreal V3 trên nhánh upgrade-photoreal-cinematic-v3
+
+Đọc docs/v3/CHECKPOINT.json, MASTER_MATRIX.csv, QA_REPORT.csv và RENDER_GUIDE.md trước khi tiếp tục, nếu đã có. Nhánh thử kế thừa V2.1. Giữ nguyên V1/V2, phân biệt ảnh gốc, mô hình diễn xuất, điểm kỹ thuật và duyệt sản xuất. Ưu tiên sửa diễn viên, xem lại MP4 theo shot và ghi bằng chứng trước/sau. Không chuyển HOLD thành PASS chỉ bằng chỉ số tự động. Không can thiệp lô Muse, mua credit, merge main hay dựng bản 45 phút.
+
+## 12. Motion V5: kịch bản ra phim (bổ sung 29/12/2026, nhánh upgrade-motion-v5-neural-cinematic)
+- **Ưu tiên công nghệ nội bộ (chủ repo yêu cầu 29/12/2026):** phát triển công nghệ nội bộ, mã nguồn mở và tài sản tái sử dụng. Không mặc định đề xuất API video trả phí, thuê GPU hoặc mua credit. Tận dụng tài nguyên và các gói AI hiện có. Khi gặp giới hạn kỹ thuật, tự nghiên cứu giải pháp thay thế và thử thật trước khi đề xuất phát sinh chi phí.
+- Một lệnh: `python3 studio.py --script <kịch bản .txt/.json/.xlsx> --auto`. Hướng dẫn ở `motion_v5/README.md`, điểm và lỗi còn lại ở `motion_v5/QA-REPORT.md`, giấy phép ở `motion_v5/SOURCES.md`. Đọc cả ba trước khi sửa engine.
+- Khẩu hình tiếng Việt, cận mặt, nửa người và cảnh đi từ phía sau: dùng V5, không tự viết lại và không quay về mô hình 3D của V2–V4. V4 vẫn là nguồn dáng đi người thật cho V5; V1–V4 giữ nguyên.
+- Thêm diễn viên bằng `motion_v5/cast/add_actor.py` từ ảnh đã có. Ảnh tốt nhất là góc ba phần tư, sáng một bên, thấy rõ mặt; không quay mặt quá 6 độ về phía máy hoặc 18 độ ra xa so với ảnh gốc, quá mức đó râu và má bị nhân đôi.
+- Cảnh quay lưng bước đi cần ảnh nhìn từ sau lưng của đúng diễn viên (`cast/make_back.py`); engine cắt ảnh đó thành áo và đầu cho người đang bước. Bảng nhân vật mới nên có sẵn góc này: toàn thân từ đỉnh đầu tới giày, đứng thẳng, hai tay buông, cùng trang phục và khăn mũ với ảnh cận.
+- Máy 8 GB chỉ chạy được **một** việc nặng mỗi lúc. Vẽ cảnh đi mà có việc khác chen vào sẽ bị hệ điều hành tắt.
+- Trước khi báo đạt: mở phim xem từng cảnh, soi khung phóng to ở mắt, môi, râu, viền tóc, gấu áo, bàn chân, và cho một người hoặc agent không tham gia làm phim chấm độc lập. Số đo tự động chỉ báo lỗi kỹ thuật, không thay cho xem.
+- Không chạy hàng loạt, không dựng phim dài khi chủ repo chưa duyệt.
+
+## 13. Motion V6
+- Lệnh V5 giữ nguyên. Đọc `motion_v6/README.md`, `motion_v6/QA-REPORT.md` và `motion_v6/SOURCES.md` khi dùng V6. Tách kết quả bản xem trước khỏi bản có FastWan.
+- Duyệt chuyển động theo từng cảnh trong `motion_v5/LENH-V6-CHUYEN-DONG-QA8.md`. CI không chấm diễn xuất. Bảo lưu các lô mở rộng đã có trên main.

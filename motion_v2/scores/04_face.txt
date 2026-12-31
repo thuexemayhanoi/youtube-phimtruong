@@ -1,0 +1,81 @@
+@face 3.2
+Mừng thầm|22/25,91
+Cười rộng|24/28,43,72
+Cười nhắm mắt|25/29,f9
+Cười ngạc nhiên|05,94/27,45,06
+Cười xã giao|01/24,74,i14
+Cười gượng|37/23,64,15
+Cười chế giễu|b6/25,b9,a4,k-9
+Hân hoan|08/29,46,95,j-9
+Dịu dàng|12/24,13,k12
+Nhẹ nhõm|16,31/23,f8,j8
+Tò mò|b5/b9,93,k16,g12
+Ngờ vực|a3/c9,a4,k-13
+Bất ngờ|03/09,99,46
+Bàng hoàng|99/48,19,98,j-8
+Kinh hãi|05/09,38,99,44
+Giật mình nhắm mắt|98,45/f9,64,j12
+Hoang mang|b4,g-13/c7,16,43,g15
+Chờ đợi|g10/96,42,h10
+Tập trung|02/0-6,a4,64
+Soi xét|a4/a6,i-20,g13
+Bực bội|0-4/0-9,65,33
+Giận dữ|0-7/0-9,87,43,95
+Nghiến răng|63/0-8,69,84,a3
+Quát|0-5/0-9,48,84,74
+Khinh bỉ|b5/85,a4,c7,k8
+Mím môi|32/68,j7
+Kiềm chế|98/67,f9,0-5
+Thách thức|j-7/0-8,a3,j-14,22
+Phẫn uất|14/19,37,65,0-7
+Đe dọa|a4/0-9,84,a6,j12
+Buồn|14/19,37,j8
+Tủi thân|35/18,39,k-11
+Đau thắt|18/38,f9,17,45
+Rưng rưng|12/17,93,34,h9
+Thất thần|36/43,a3,g-12,j6
+Nức nở|17,43/19,36,f8,46,j14
+Xin lỗi bằng mắt|g-9/15,34,j15,h-10
+Cúi mặt xấu hổ|23/13,j23,h-12
+Tiếc nuối|21/16,34,i23
+Cô độc|h-6/37,a4,i-25
+Đau nhói|09/0-7,f9,86,44
+Dè chừng|g12/0-4,g-14,i-17,63
+Sợ lộ bí mật|g-12/95,68,g14
+Bị dồn ép|19/0-6,38,95,k14
+Choáng váng|98/a5,44,k21
+Nín thở|44/68,98,07
+Thở phào|68/45,55,f8,j-11
+Thở dốc|42/46,32,0-4,j-6
+Mệt mỏi|a3/a7,42,j17
+Buồn ngủ|a4/f10,j21
+Ngáp|a5/48,f9,j-19
+Tỉnh giấc|f10/97,05,h8
+Nhíu mắt tránh nắng|h11/a7,0-4,j-12
+Nháy mắt trái|22/d10,26
+Nháy mắt phải tinh nghịch|c6/e10,24,k13
+Hôn gió|22/59,42,f6
+Huýt sáo|05/58,43,h6
+Thổi lửa|41/59,43,j19
+Nếm chua|57/f8,86,57
+Ghê sợ|0-5/89,38,a5
+Chán nản|h7/a6,32,k-16
+Mơ màng|22/23,a5,g9,h9
+Nhớ quê|g-11/14,23,i-19,h7
+Tin tưởng|04/25,j8
+Thấu hiểu|15/14,23,k-13
+Biết ơn|26/25,f9,j16
+Tự hào|23/26,j-17,h5
+Hài lòng|21/26,a4,j-7
+Mưu tính|g-14/24,0-4,i17,g-12
+Sững lại|42/97,63,18
+Nửa tin nửa ngờ|c5/b8,36,k-15
+Chăm chú nghe|09/94,k17,i19
+Lảng tránh|g17/i-27,h-9,64
+Ra hiệu kín|g-13/g17,b7,j6
+Quyết tâm|f8/0-9,67,j10
+Thất vọng cay đắng|09/38,f7,j11
+Kiêu ngạo|c7/24,j-21,i-17
+Bất lực|15/37,05,k17,42
+Van nài|19/19,43,h12,j-12
+Bình tâm|0-7,67/f10,21,j6

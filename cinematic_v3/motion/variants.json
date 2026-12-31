@@ -1,0 +1,107 @@
+{
+  "slow": {
+    "frames": 266,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 33.53,
+    "final_support_gap_mm": 0.45
+  },
+  "walk": {
+    "frames": 208,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 42.67,
+    "final_support_gap_mm": 0.45
+  },
+  "brisk": {
+    "frames": 177,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 50.72,
+    "final_support_gap_mm": 0.45
+  },
+  "run": {
+    "frames": 224,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 87.48,
+    "final_support_gap_mm": 0.45
+  },
+  "sprint": {
+    "frames": 193,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 110.68,
+    "final_support_gap_mm": 0.45
+  },
+  "brake": {
+    "frames": 224,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 87.48,
+    "final_support_gap_mm": 0.54
+  },
+  "uphill": {
+    "frames": 239,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 91.56,
+    "final_support_gap_mm": 0.45
+  },
+  "downhill": {
+    "frames": 245,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 65.15,
+    "final_support_gap_mm": 0.45
+  },
+  "stairs": {
+    "frames": 251,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 106.83,
+    "final_support_gap_mm": 0.45
+  },
+  "descend": {
+    "frames": 260,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 88.17,
+    "final_support_gap_mm": 0.45
+  },
+  "stones": {
+    "frames": 264,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 73.33,
+    "final_support_gap_mm": 0.45
+  },
+  "wade": {
+    "frames": 289,
+    "min_clearance_mm": 0.45,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 50.83,
+    "final_support_gap_mm": 0.45
+  },
+  "turn": {
+    "frames": 42,
+    "min_clearance_mm": 0.54,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 12.43,
+    "final_support_gap_mm": 0.68
+  },
+  "slip": {
+    "frames": 109,
+    "min_clearance_mm": 0.54,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 8.72,
+    "final_support_gap_mm": 0.54
+  },
+  "jump": {
+    "frames": 36,
+    "min_clearance_mm": 0.54,
+    "max_ik_error_mm": 0.0,
+    "max_ankle_dy_mm": 132.87,
+    "final_support_gap_mm": 0.54
+  }
+}

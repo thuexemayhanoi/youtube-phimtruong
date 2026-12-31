@@ -1,0 +1,155 @@
+@fist 1.65
+Thọc thẳng|ggN gpL gjN
+Đấm móc ngoài|jgR joR jxL
+Móc cằm|jbY jtF jmH
+Đấm liên hoàn|pgR gpL pgR
+Đấm bụng|ggN gkX gbF
+Quật mu tay|jxL joN jsR
+Chỏ ngang|jqR jgN jxX
+Chỏ bổ|gwH geN gbA
+Đấm song quyền|jjG ppF kkA
+Gạt tay phản công|jtN gsR gpL
+Đỡ cao thọc thấp|fgH fkX jbY
+Đấm chéo vai|gcY gxL gtN
+Đập hai tay|yyE ttF aaB
+Chặn trong|opR xtL jgN
+Mở thủ|xxD ooH ggN
+Che sườn|gjN bhT bgY
+Bắt cổ tay|ptF tTN bbG
+Khóa và kéo|poL ttF cxR hhG
+Đỡ trán|ggN ffG eeD
+Chắn chéo|guN xyT xcL
+Ép hai bên|ssH ooN ttF
+Giả đòn cao|gvE jgN pkX
+Giả đòn thấp|akY ggN poR
+Đổi trụ phản đấm|bgX ggY pgR
+Phá kẹp|ccD ggH ssN
+Gạt từ dưới|iiC kkF vvE
+Kéo xuống gối|zzE ttA bbC
+Đấm bồi ngang|pgR gxL soR
+Đấm xoáy|gnY goN gtL
+Giằng tay thoát|ttA jjG rrH
+@sword 1.98
+Kiếm bổ dọc|guH gzE gtF gaA
+Kiếm phạt phải|jxL jtN jsR
+Kiếm phạt trái|jsR joN jxL
+Kiếm đâm tim|gjR gpF gtL
+Kiếm đâm hạ bộ|gbY gkF gaX
+Kiếm đâm lên|biC btF bzE
+Kiếm cắt cổ tay|gwR gtL giX
+Kiếm chém trả|gxL gfE goY
+Kiếm vòng trên đầu|gvR guE gyL gxX
+Kiếm đỡ ngang|jbD jmN jyG
+Kiếm đỡ mé trái|jgN jtL jxT
+Kiếm đỡ mé phải|jtN jwR jsS
+Kiếm đỡ thấp|ghN giD glY
+Kiếm gạt mũi|gtL goR gkY
+Kiếm chém chữ X|gvR giX gyL glY
+Kiếm quét gối|blY baC biX
+Kiếm rút vỏ|bhD bcL bwR
+Kiếm tra vỏ|gwR jcD bhD
+Kiếm truy kích|gpL gjN gpF gkA
+Kiếm bạt lên|gaC gpF gwH
+Kiếm lừa bổ|guE ggR gpL
+Kiếm gài đòn|gjN gtF gcL
+Kiếm đánh chuôi|gqR ggN gmL
+Kiếm chắn đỉnh|geD gfH guG
+Kiếm bẻ thế|jyL jcN joY
+Kiếm thăm dò|jtF jpN jjR
+Kiếm hồi mã|glR gqM gxX
+Kiếm thủ sườn|gnR grY ghD
+Kiếm phá vây|jxX jsR jvH
+Kiếm kết thức|gpF gwE gjN ghD
+@spear 1.92
+Giáo lao thẳng|bhR bjN bpF
+Giáo đâm chéo|jrR joN jtL
+Giáo xuyên cao|gbY gtN gzE
+Giáo ghim thấp|ghR gkA giB
+Giáo thọc đôi|bjR bpL bjN bpF
+Giáo quét chân|jlY jaC jiX
+Giáo quét ngực|gsR gpN gxL
+Giáo chặn cửa|btL boR bsS
+Giáo gạt cổ|jxL jmN jwR
+Giáo hất cằm|baC btF byE
+Giáo móc về|gpF gxL gcG
+Giáo khều thấp|bkB biX bbG
+Giáo giương cờ|jhD jgN juE
+Giáo giáng cán|juH jtA jaC
+Giáo giả thoái|gpL grG gpF
+Giáo chuyển hướng|goR gtL gkX
+Giáo khóa chéo|byL bxX bcG
+Giáo đỡ bổ|jhN jeH jyT
+Giáo đỡ sườn|jpN jsR jnY
+Giáo vờ hở|brM bhR btF
+Giáo chắn chân|joR jaA jlY
+Giáo xiên vai|bqR bwN byL
+Giáo tiến ép|jgN jpF jtX
+Giáo đánh tạt|jcL joN jlR
+Giáo đổi tầng|bkX bpF bzH
+Giáo quét ngược|jiX jkA jlY
+Giáo vòng lưng|gnY gvM gyL
+Giáo bật mũi|gbD gkF gyH
+Giáo thu trụ|bpA bbN bhD
+Giáo dằn đất|joN jwE jhC
+@staff 2.08
+Gậy quét rộng|jsR jtN jxX
+Gậy vụt chéo|jvR jtF jiX
+Gậy bổ giữa|juE jpF jaB
+Gậy gạt trái|joN jxT jcL
+Gậy quật lưng|grY gsR gtF
+Gậy kê vai|jlD jnR jqI
+Gậy vớt ngược|gaB goN gvR
+Gậy tạt cổ|gyL gmH gwR
+Gậy đánh gối|ghR glY giX
+Gậy thu đỡ|gpN gcL gmG
+Gậy phá thế|jfH jtF jlY
+Gậy thọc bụng|jrR jbY jkF
+Gậy đâm vai|ghN gjR gtL
+Gậy xoay tám|gwR giX gyL gaY
+Gậy mở cổng|jxL juE jsR
+Gậy trấn thủ|jgN jmD jeG
+Gậy vỗ đất|gvH gpA gaC
+Gậy gài chân|giX glC ghG
+Gậy câu tay|jpF jxL jbG
+Gậy vờ đánh|juE jgN jkY
+Gậy truy đuổi|boR bpF bxL
+Gậy chắn ngang|bpN bxT btG
+Gậy ép xuống|byH btA biC
+Gậy phản kích|bfG bwR btX
+Gậy rút sau|bmN bqR brY
+Gậy đảo cổ tay|btN bgI boR
+Gậy chắn thấp|bkA blY bhN
+Gậy đánh đôi|bvR biX byL bkF
+Gậy xoay đầu|bwR buH byL
+Gậy thu cuối|bsR boN bjD
+@evade 1.84
+Né nghiêng trái|ggN ggS jgL
+Né nghiêng phải|ggN ggT gjR
+Né lùi đầu|jjN ggG jjH
+Hụp né ngang|ggN eeC ggX
+Lách dưới kiếm|jgS jjB gjT
+Né đòn đâm|jtF gsR gnY
+Thu bụng|gcN bbG ccD
+Xoay vai tránh|cgL gcR jjN
+Tránh mũi giáo|jgI ggT gpY
+Tránh đá cao|fgT eeB gfS
+Đỡ và rạp|uuG ffA eeC
+Nhử rồi lùi|ptF ggG hhH
+Lách phản tay|ggS ptL pgR
+Né từ thấp lên|bbC ggT gwH
+Lăn vai trái|gqL qgD gnS
+Lăn vai phải|qgR ggD nqT
+Né kép ngang|jjS jjT jjS
+Né chữ U|ggT jjC ggS
+Né chữ V|jgS ggG gjT
+Co người phòng thủ|ggD ccC hhB
+Né tầm chân|aaX nnG hhH
+Tránh chém dọc|jgL gsT grR
+Né giật tay|ppF bbG rrG
+Lách tạt sườn|gnY ggS xgL
+Hạ trọng tâm|ggN jjF bbC
+Ngửa né chỏ|gjR geG gfH
+Che gáy|ggN qqA eeB
+Né rồi khóa|ogS ttX jjG
+Rút tay tránh chém|gpN gjG ghR
+Thoát vòng vây|eeC ooT ssH

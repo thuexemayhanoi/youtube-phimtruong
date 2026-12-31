@@ -113,3 +113,11 @@ Khi lô này sắp hợp nhất, `main` đã có 64 skill và 8 bộ định tuy
 
 - [Master Matrix 7.000 ID](projects/daiviet-chien-quoc/DAI-VIET-CHIEN-QUOC-MASTER-MATRIX-20-PHIM-7000-TAI-SAN.xlsx) và [checkpoint](projects/daiviet-chien-quoc/README.md): 20 phim × 45 phút, 6.500 media/hồ sơ dự kiến + 500 motion, 100% QUEUED. Pilot P01 Đức Thánh Trần – Hưng Đạo Đại Vương.
 - **PAUSED** theo yêu cầu chủ repo. Chỉ lưu kế hoạch; không tạo thêm asset, không đổi manifest hiện hữu hoặc checkpoint Muse, không render hoặc mua quota. Chỉ bắt đầu khi chủ repo giao việc.
+
+## Motion V2 • nhánh upgrade-cinematic-motion-v2
+
+[Matrix độc lập](../motion_v2/Matrix.md) · [QA 8 trục](../motion_v2/QA.md) · [Checkpoint](checkpoints/motion-v2.md) · [V1/V2 đối chiếu](../motion_v2/evidence/compare.mp4). 500 track ở 24 Hz, 20 lô, 10 clip thử và 1 cảnh pilot 15s. Có exporter Blender và 2 tệp .blend. Chưa duyệt sản xuất từng ID, pilot HOLD mức chân thực. Chưa đổi số liệu 920 tài sản gốc.
+
+## Motion V5 • nhánh upgrade-motion-v5-neural-cinematic
+
+Kịch bản TXT, JSON hoặc Excel ra phim MP4 bằng một lệnh, chạy trên CPU, không dịch vụ trả phí. [Hướng dẫn](../motion_v5/README.md) · [Phim thử 15 giây](../motion_v5/evidence/V5-HungDao-15s.mp4) · [Chấm điểm](../motion_v5/QA-REPORT.md) · [Số đo](../motion_v5/BENCHMARK.json) · [Checkpoint](checkpoints/motion-v5.md). Trạng thái HOLD, chờ chủ repo duyệt. V1 đến V4, tài sản và điểm QA của Muse không đổi.

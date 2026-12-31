@@ -42,6 +42,12 @@ Phim thử nghiệm **45 phút**, phong cách phim chưởng/sử thi Việt Nam
 
 ## Master Matrix tài sản
 
+**Motion V6** · [Hướng dẫn](motion_v6/README.md) · [Kiểm tra hình và tiếng](motion_v6/QA-REPORT.md) · [Checkpoint](docs/checkpoints/motion-v6.md).
+
+**V5, kịch bản ra phim** · [Phim thử 15 giây](motion_v5/evidence/V5-HungDao-15s.mp4) · [So sánh V4 và V5](motion_v5/evidence/V4-vs-V5.mp4) · [Hướng dẫn chạy](motion_v5/README.md) · [Chấm điểm](motion_v5/QA-REPORT.md). Một lệnh, chạy trên CPU, không dịch vụ trả phí.
+
+**V2 độc lập** · [Động cơ diễn xuất](motion_v2/README.md) · [Master Matrix V2](motion_v2/Matrix.md) · [Checkpoint](docs/checkpoints/motion-v2.md). Mục tiêu riêng 100 sinh hoạt, 150 chiến đấu, 100 giao tiếp, 80 nét mặt, 70 đặc biệt. Không cộng các mục này vào 800 hoặc 120 ID bên dưới.
+
 Phân bổ V1 cho mỗi phim trường (đã hoàn thành 800).
 
 | Nhóm tài sản | Mỗi phim trường | Tổng 4 phim trường |

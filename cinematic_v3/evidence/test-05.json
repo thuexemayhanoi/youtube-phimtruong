@@ -1,0 +1,72 @@
+{
+  "profile": "preview",
+  "scope": false,
+  "source_key": "3b63754ac5c4e51f9533063c7c565f3ccf7d835ec1e62b9f3753f0c83d7980ce",
+  "segments": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end_exclusive": 36,
+      "wall_s": 24.905,
+      "python_peak_MiB": 358.8
+    },
+    {
+      "shot": 2,
+      "start": 36,
+      "end_exclusive": 82,
+      "wall_s": 28.809,
+      "python_peak_MiB": 358.8
+    },
+    {
+      "shot": 3,
+      "start": 82,
+      "end_exclusive": 120,
+      "wall_s": 20.963,
+      "python_peak_MiB": 358.8
+    },
+    {
+      "shot": 4,
+      "start": 120,
+      "end_exclusive": 158,
+      "wall_s": 27.026,
+      "python_peak_MiB": 406.2
+    },
+    {
+      "shot": 5,
+      "start": 158,
+      "end_exclusive": 176,
+      "wall_s": 13.84,
+      "python_peak_MiB": 406.2
+    },
+    {
+      "shot": 6,
+      "start": 176,
+      "end_exclusive": 240,
+      "wall_s": 55.071,
+      "python_peak_MiB": 406.2
+    },
+    {
+      "shot": 7,
+      "start": 240,
+      "end_exclusive": 278,
+      "wall_s": 54.96,
+      "python_peak_MiB": 406.2
+    },
+    {
+      "shot": 8,
+      "start": 278,
+      "end_exclusive": 350,
+      "wall_s": 117.292,
+      "python_peak_MiB": 406.2
+    },
+    {
+      "shot": 8,
+      "start": 350,
+      "end_exclusive": 360,
+      "wall_s": 19.427,
+      "python_peak_MiB": 406.2
+    }
+  ],
+  "audio_sha256": "0cffbfd38f18b4cf0a3dccca3ea1d3623ea43efafe736dc681999f834a0fa2ce",
+  "sha256": "b2d7ff75b0bc53b036d09de6ec7a6c73b9d82b62c9d2597facb76dee1685308c"
+}

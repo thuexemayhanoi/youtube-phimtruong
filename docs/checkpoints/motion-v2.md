@@ -1,0 +1,51 @@
+# V2 • checkpoint nhánh upgrade-cinematic-motion-v2
+
+- Nền d8f3101, BOARD codex-v2. Giữ nguyên V1 798/800 PASS tĩnh và pilot 118/120. Đọc 8 router, 64 skill & hợp đồng, chạy python scripts/skill_qa.py — 64/64 fixture đạt.
+- Engine 01 • Python checks.py 4/4, Mesa EGL chạy CPU. Sửa hở mắt lúc blink và khoang miệng sáng sau xem render tĩnh. QA video HOLD chờ lô clip. Không cấp điểm từ fixture.
+- [01 · MV2-001 – MV2-025](../../motion_v2/batches/01/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 186 pixel. HOLD. Kiểm thêm chân trụ và đạo cụ cầm nắm.
+- [02 · MV2-026 – MV2-050](../../motion_v2/batches/02/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 544 pixel. HOLD. Gắn vật thật để duyệt tiếp xúc.
+- [03 · MV2-051 – MV2-075](../../motion_v2/batches/03/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 497 pixel. HOLD. Kiểm hướng lực và khối lượng vật.
+- [04 · MV2-076 – MV2-100](../../motion_v2/batches/04/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 498 pixel. HOLD. Kiểm nét ngón tay và hướng nhìn.
+- [05 · MV2-101 – MV2-125](../../motion_v2/batches/05/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 544 pixel. HOLD. Kiểm điểm chạm khi có đối thủ.
+- [06 · MV2-126 – MV2-150](../../motion_v2/batches/06/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 812 pixel. HOLD. Kiểm chỏ và cổ tay khi vung kiếm.
+- [07 · MV2-151 – MV2-175](../../motion_v2/batches/07/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 656 pixel. HOLD. Soát biên hình, tay cầm giáo.
+- [08 · MV2-176 – MV2-200](../../motion_v2/batches/08/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 1061 pixel. HOLD. Căn hai tay theo cán dài.
+- [09 · MV2-201 – MV2-225](../../motion_v2/batches/09/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 752 pixel. HOLD. Soát biên vũ khí và vận tốc.
+- [10 · MV2-226 – MV2-250](../../motion_v2/batches/10/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 560 pixel. HOLD. Thêm đối thủ để so đồng bộ né.
+- [11 · MV2-251 – MV2-275](../../motion_v2/batches/11/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 454 pixel. HOLD. Kiểm hình dáng bàn tay.
+- [12 · MV2-276 – MV2-300](../../motion_v2/batches/12/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 569 pixel. HOLD. Duyệt hướng ngón trỏ trong cảnh.
+- [13 · MV2-301 – MV2-325](../../motion_v2/batches/13/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 141 pixel. HOLD. Duyệt cả nhịp mắt và đầu.
+- [14 · MV2-326 – MV2-350](../../motion_v2/batches/14/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 534 pixel. HOLD. Gắn bối cảnh trò chuyện.
+- [15 · MV2-351 – MV2-375](../../motion_v2/batches/15/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 26 pixel. HOLD. Kiểm cận khóe miệng và mí.
+- [16 · MV2-376 – MV2-400](../../motion_v2/batches/16/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 45 pixel. HOLD. Soát cận độ mở hàm.
+- [17 · MV2-401 – MV2-425](../../motion_v2/batches/17/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 42 pixel. HOLD. Kiểm rõ mắt khi nhìn ngang.
+- [18 · MV2-426 – MV2-450](../../motion_v2/batches/18/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 1482 pixel. HOLD. Kiểm chuyển tải trọng sau nhảy.
+- [19 · MV2-451 – MV2-475](../../motion_v2/batches/19/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 494 pixel. HOLD. Đồng bộ hiệu ứng theo nhịp tay.
+- [20 · MV2-476 – MV2-500](../../motion_v2/batches/20/QA.md) • 25/25 NPZ kiểm SHA và số khung, 25/25 ô có biến đổi, nhỏ nhất 728 pixel. HOLD. Kiểm va chạm phục trang.
+- Blender 4.3.2 • export.py đã ghi và kiểm tra walk.blend, surprise.blend. Giới hạn retarget xem motion_v2/README.md. Tách stage.py và plates.py. Lượt đầu thấy hở mắt, áo bật, gãy nhịp nhảy, âm thoại −17,5 LUFS. Đã sửa và dựng lại để soát.
+- Test V2 • 10/10 MP4 10s 480p24 đã giải mã. Đã sửa âm lượng, khung giáo, lớp nền, nhịp nhảy và áo, thêm bạn diễn. [Điểm và giới hạn](../../motion_v2/QA.md). Chưa cấp PASS sản xuất.
+- STTT-V2 • [V1/V2](../../motion_v2/evidence/compare.mp4) và [QA](../../motion_v2/QA.md). 15,000s, 360 frame mỗi bản, sửa thiếu trượng và áo cuối cảnh. QA máy đạt, chân thực 5/10, HOLD tích hợp.
+- Bàn giao • 20 lô, 500 NPZ, chưa duyệt riêng 500/500 trong cảnh. Giữ nguyên main. Duyệt cận theo Matrix, ưu tiên diễn viên, ánh sáng, vải và nước. Chạy lại python checks.py, diagnostics.py, verify.py trong motion_v2.
+- V2.1 • phát hiện bước xoay đầu/cổ tay trên 150° ở 286 ID. Đã sửa hệ trục cẳng tay, hướng khuỷu khi đưa tay cao và khoảng hở khi bắt chéo. Đo trên toàn bộ NPZ, bước xoay lớn nhất 56,15°, khoảng cách hai cổ tay tối thiểu 62,58 mm. 9/9 bài checks.py đạt. Bản trước lưu ở motion_v2/evidence/rig-before.json.
+- [V2.1 · lô 01](../../motion_v2/batches/01/QA.md) • 25/25 ID có video tốc độ gốc, 1730 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 02](../../motion_v2/batches/02/QA.md) • 25/25 ID có video tốc độ gốc, 1775 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 03](../../motion_v2/batches/03/QA.md) • 25/25 ID có video tốc độ gốc, 1670 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 04](../../motion_v2/batches/04/QA.md) • 25/25 ID có video tốc độ gốc, 1810 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 05](../../motion_v2/batches/05/QA.md) • 25/25 ID có video tốc độ gốc, 1000 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 06](../../motion_v2/batches/06/QA.md) • 25/25 ID có video tốc độ gốc, 1160 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 07](../../motion_v2/batches/07/QA.md) • 25/25 ID có video tốc độ gốc, 1170 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 08](../../motion_v2/batches/08/QA.md) • 25/25 ID có video tốc độ gốc, 1190 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 09](../../motion_v2/batches/09/QA.md) • 25/25 ID có video tốc độ gốc, 1220 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 10](../../motion_v2/batches/10/QA.md) • 25/25 ID có video tốc độ gốc, 1100 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 11](../../motion_v2/batches/11/QA.md) • 25/25 ID có video tốc độ gốc, 1465 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 12](../../motion_v2/batches/12/QA.md) • 25/25 ID có video tốc độ gốc, 1285 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 13](../../motion_v2/batches/13/QA.md) • 25/25 ID có video tốc độ gốc, 1495 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 14](../../motion_v2/batches/14/QA.md) • 25/25 ID có video tốc độ gốc, 1575 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+- [V2.1 · lô 15](../../motion_v2/batches/15/QA.md) • 25/25 ID có video tốc độ gốc, 1925 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 16](../../motion_v2/batches/16/QA.md) • 25/25 ID có video tốc độ gốc, 1925 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 17](../../motion_v2/batches/17/QA.md) • 25/25 ID có video tốc độ gốc, 1925 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 18](../../motion_v2/batches/18/QA.md) • 25/25 ID có video tốc độ gốc, 1105 hình. KT thấp nhất 8/10. HOLD duyệt cảnh.
+- [V2.1 · lô 19](../../motion_v2/batches/19/QA.md) • 25/25 ID có video tốc độ gốc, 1855 hình. KT thấp nhất 10/10. HOLD duyệt cảnh.
+- [V2.1 · lô 20](../../motion_v2/batches/20/QA.md) • 25/25 ID có video tốc độ gốc, 1745 hình. KT thấp nhất 9/10. HOLD duyệt cảnh.
+
+V2.1 khóa mốc đối chiếu. 30.125 khung cho 500 ID, điểm kỹ thuật 8–10, HOLD diễn xuất 500. Dựng lại 10 bài thử, pilot 15s, bản ghép và hai tệp Blender sau sửa IK. [QA và phạm vi](../../motion_v2/QA.md). Hình người và vật liệu 6/10. Không merge.

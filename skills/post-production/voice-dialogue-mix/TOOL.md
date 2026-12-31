@@ -18,7 +18,7 @@ Luật:
 
 - Không nhân bản giọng người khác khi chưa có đồng ý bằng văn bản.
 - Phát hành phải gắn nhãn giọng AI.
-- Khớp miệng chưa có công cụ PASS: ưu tiên góc sau lưng, xa, lời dẫn.
+- Khớp miệng tiếng Việt: dùng engine V5 (mục `motion_v5` bên dưới). Cảnh V5 chưa làm được thì ưu tiên góc sau lưng, xa, lời dẫn.
 
 ```bash
 python3 skills/post-production/voice-dialogue-mix/scripts/voice_check.py line.wav --text 'Lời trong kịch bản' --slot 6
@@ -72,3 +72,15 @@ python3 skills/post-production/voice-dialogue-mix/scripts/vieneu_rust.py lines l
 **Đầu ra:** `<id>.wav` 48 kHz, `report.json`. Số đo và luật đầy đủ: [`docs/VIENEU_TTS_RUST.md`](../../../docs/VIENEU_TTS_RUST.md).
 
 **Nguồn:** VieNeu-TTS-Rust v0.2.8 (Apache-2.0), cài ngoài; script tự viết.
+
+## `motion_v5` (khớp miệng, giọng, trộn tiếng trong một lệnh)
+
+Nhân vật nói tiếng Việt, môi đi theo từng âm, nền điện, bước chân, nhạc và âm lượng −16 LUFS. Dùng khi cần cảnh thoại có mặt người.
+
+```bash
+python3 studio.py --script motion_v5/scripts/hung-dao-15s.json --auto
+```
+
+**Đầu ra:** MP4, SRT, bảng số đo. Hướng dẫn: [motion_v5/README.md](../../../motion_v5/README.md). Điểm và lỗi còn lại: [QA-REPORT.md](../../../motion_v5/QA-REPORT.md).
+
+**Luật riêng:** nghe lại bằng tai trước khi phát hành; ghi nhãn AI và dòng ghi công trong `motion_v5/SOURCES.md` vào mô tả video.

@@ -1,0 +1,51 @@
+{
+ "mode": "delivery",
+ "results": [
+  {
+   "test": 1,
+   "codec": "aac",
+   "duration": 10.0,
+   "integrated_lufs": -14.25,
+   "true_peak_dbtp": -2.06,
+   "wav_offset_samples": 0,
+   "heel_contacts": 14
+  },
+  {
+   "test": 2,
+   "codec": "aac",
+   "duration": 10.0,
+   "integrated_lufs": -14.19,
+   "true_peak_dbtp": -2.26,
+   "wav_offset_samples": 0,
+   "heel_contacts": 24
+  },
+  {
+   "test": 3,
+   "codec": "aac",
+   "duration": 10.0,
+   "integrated_lufs": -14.17,
+   "true_peak_dbtp": -2.44,
+   "wav_offset_samples": 0,
+   "dry_voice_offset_samples": 91199,
+   "phones": 70
+  },
+  {
+   "test": 4,
+   "codec": "aac",
+   "duration": 10.0,
+   "integrated_lufs": -14.16,
+   "true_peak_dbtp": -2.26,
+   "wav_offset_samples": 0,
+   "hits": 3
+  },
+  {
+   "test": 5,
+   "codec": "aac",
+   "duration": 15.0,
+   "integrated_lufs": -14.22,
+   "true_peak_dbtp": -2.7,
+   "wav_offset_samples": 0,
+   "hits": 1
+  }
+ ]
+}

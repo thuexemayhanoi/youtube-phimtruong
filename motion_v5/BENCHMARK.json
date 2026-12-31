@@ -1,0 +1,155 @@
+{
+ "engine": "motion_v5",
+ "measured": "2026-12-30",
+ "script": "motion_v5/scripts/hung-dao-15s.json",
+ "machine": {
+  "processor": "Intel Xeon, 2 nhân ảo, có bộ nhân ma trận bf16",
+  "ram_gb": 8,
+  "gpu": null,
+  "note": "máy chủ tạm, chạy một việc nặng mỗi lúc; hệ thống tự đổi bước nén MP4 sang chế độ nhanh, nên bước dựng phim ở máy khác có thể lâu hơn"
+ },
+ "clean_run": {
+  "note": "chạy từ con số không: tự đọc hai câu thoại, dựng bốn cảnh, dựng phim, đo lại. Sau lần này chỉ sửa màu đai và tốc độ môi, bản trong evidence/ là lần dựng sau khi sửa",
+  "film_seconds": 15.0,
+  "total_seconds": 1687.7,
+  "steps": {
+   "voice": 5.9,
+   "prompt": 13.9,
+   "render": 1638.8,
+   "edit": 28.6
+  },
+  "shots": [
+   {
+    "id": "S01",
+    "kind": "cận hoặc nửa người",
+    "film_seconds": 3.0,
+    "wall_seconds": 109,
+    "peak_ram_gb": 3.73
+   },
+   {
+    "id": "S02",
+    "kind": "cận hoặc nửa người",
+    "film_seconds": 3.0,
+    "wall_seconds": 103,
+    "peak_ram_gb": 3.2
+   },
+   {
+    "id": "S03",
+    "kind": "cận hoặc nửa người",
+    "film_seconds": 5.0,
+    "wall_seconds": 174,
+    "peak_ram_gb": 4.27
+   },
+   {
+    "id": "S04",
+    "kind": "quay lưng bước đi",
+    "film_seconds": 4.0,
+    "wall_seconds": 1254,
+    "peak_ram_gb": 5.81,
+    "guide_seconds": 127.2,
+    "paint_seconds": 915.6,
+    "decode_seconds": 27.0,
+    "outline_seconds": 117.5
+   }
+  ]
+ },
+ "speed": {
+  "note": "giây máy cho mỗi giây phim",
+  "close_shot": 35.1,
+  "walking_shot": 313.5,
+  "everything_else": 3.2
+ },
+ "estimates_hours": {
+  "note": "nhân từ số đo ở trên, chưa dựng thật phim dài; máy chạy liên tục, không có cảnh phải làm lại",
+  "share_of_walking_shots_in_test": 0.27,
+  "film_10_minutes": {
+   "giong_phim_thu": 18.8,
+   "mot_phan_muoi_la_canh_di": 11.0,
+   "khong_co_canh_di": 6.4
+  },
+  "film_45_minutes": {
+   "giong_phim_thu": 84.4,
+   "mot_phan_muoi_la_canh_di": 49.6,
+   "khong_co_canh_di": 28.7
+  }
+ },
+ "reruns": {
+  "same_script_json": {
+   "seconds": 33,
+   "made_reused": [
+    0,
+    8
+   ]
+  },
+  "same_script_txt": {
+   "seconds": 31,
+   "made_reused": [
+    0,
+    8
+   ]
+  },
+  "same_script_xlsx": {
+   "seconds": 31,
+   "made_reused": [
+    0,
+    8
+   ]
+  },
+  "one_line_changed": {
+   "note": "đổi câu của Hưng Đạo thành “Giặc mạnh, nhưng quân dân ta một lòng.”: chỉ đọc lại câu đó và dựng lại cảnh S03",
+   "seconds": 225,
+   "made_reused": [
+    2,
+    6
+   ]
+  },
+  "engine_changed": {
+   "note": "sửa mã engine: dựng lại cả bốn cảnh, riêng bản vẽ cảnh đi được dùng lại",
+   "seconds": 793
+  },
+  "preview_480p": {
+   "note": "--quality preview, dựng mới cả bốn cảnh, giọng đã có",
+   "seconds": 1071,
+   "walking_shot_seconds": 641
+  },
+  "stopped_halfway": {
+   "note": "bị ngắt thật giữa cảnh S04 rồi chạy lại cùng lệnh (bản engine sáng 30/12): S01 tới S03 dùng lại",
+   "seconds": 387
+  }
+ },
+ "film": {
+  "file": "motion_v5/evidence/V5-HungDao-15s.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frames": 360,
+  "loudness_lufs": -16.4,
+  "true_peak_dbtp": -1.3,
+  "technical_faults": [],
+  "shots": [
+   {
+    "id": "S01",
+    "same_person": 0.827,
+    "same_person_worst": 0.781,
+    "lip_voice_corr": 0.509,
+    "lip_lag_frames": -1
+   },
+   {
+    "id": "S02",
+    "same_person": 0.892,
+    "same_person_worst": 0.726
+   },
+   {
+    "id": "S03",
+    "same_person": 0.871,
+    "same_person_worst": 0.77,
+    "lip_voice_corr": 0.719,
+    "lip_lag_frames": 0
+   },
+   {
+    "id": "S04",
+    "follows_recording": 0.802
+   }
+  ]
+ }
+}

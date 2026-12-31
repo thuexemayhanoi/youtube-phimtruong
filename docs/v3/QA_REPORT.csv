@@ -1,0 +1,17 @@
+criterion,required,01_walk,02_run,03_dialogue,04_duel,05_battle,mode,notes
+Photorealism,7.5,6,6,6.5,6,6,visual,Đường chân tóc thẳng và vai còn sắc cạnh. Nền thật hơn nhân vật ở cả năm cảnh.
+Character identity,8,7,7,7.5,7,7,visual,Giữ mã mặt và khăn vai. V3 vẫn khác xương hàm và độ dày tóc trên CH. Trâm cận cảnh có thêm chi tiết.
+Facial animation,7,6,6,6.5,6,6.5,visual,Ánh nhìn cuối 01 và nét mặt vận sức 05 rõ hơn. Mắt và gò má còn ít thay đổi.
+Body anatomy,7,7,7,7,6.5,6.5,visual,03 chỉ thấy vai cổ đầu. 04 và 05 cổ tay cầm trượng và ngón tay còn cứng.
+Walking/running,7.5,7,7,N/A,N/A,N/A,visual,03 đứng nói. 04 và 05 ra đòn tại chỗ và chuyển trọng tâm. 01 và 02 dáng chân còn đều.
+Weight and physics,7,7,7,N/A,6,6,visual,03 cận mặt tĩnh thân không thấy chân hay lực ngoài. Trượng chạm theo lịch và không có phản lực hai chiều.
+Hair simulation,7,6,6,6.5,6,6,visual,Tóc có bó và sợi. Đuôi tóc biến dạng theo gió lập trình và thiếu quán tính tự nhiên.
+Costume simulation,7,6,6,6,6,6,visual,Thấy mép vai ở 03. Nếp áo và tay áo vẫn cứng. Thiếu tự va chạm.
+Lighting,7.5,7,7,7,7,7,visual,Bóng chân và chớp sáng theo sự kiện. Mặt Sơn Tinh tối trong shot 4 và 5 của cảnh 05.
+Cinematography,7.5,7.5,7.5,7.5,7,7,visual,Bám đủ bàn chân và đầu trong 01 và 02. Có lúc trượng che mặt hoặc ra ngoài khung trong 04 và 05.
+Environment,7,7.5,7,7,7,7,visual,Nền rừng có chiều sâu. Lớp xa gần như đứng yên. Thấy đường nối mép nền khi máy đổi góc.
+VFX,7,6,6.5,N/A,6,6.5,visual,Sương ở 01 chủ yếu từ ảnh. 02 bụi nhỏ. 03 không có hiệu ứng sự kiện. 05 đỉnh sóng còn nhọn và núi chưa đủ tỷ lệ.
+Lip sync,7,N/A,N/A,7,N/A,N/A,visual,Chỉ 03 có thoại. Hai âm khép môi có jaw=0 tại khung 159 và 177. Chưa căn giọng người.
+Sound design,7,6.5,6.5,5,7,7,listening,Nghe bản mono trích từ AAC. Bước chân và vải lặp. Câu thoại đúng nhưng còn rõ giọng máy.
+Temporal consistency,7.5,7.5,7,7.5,7,7,visual,Không thấy thay mặt đột ngột. Còn nhòe kép khi chuyển động nhanh và đổi sáng ở cảnh chiến đấu.
+Overall cinematic,7.5,6.5,6.5,6,6,6.5,visual,Đánh giá tổng thể riêng. Không dùng trung bình cộng để bỏ qua lỗi.

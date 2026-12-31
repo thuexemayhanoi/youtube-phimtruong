@@ -1,0 +1,19 @@
+{
+ "tool": "film_qa",
+ "ok": true,
+ "errors": 0,
+ "warnings": 2,
+ "dur_s": 10.0,
+ "size": "854x480",
+ "black": 0,
+ "freeze": 0,
+ "lufs": -14.5,
+ "true_peak": -1.8,
+ "flashes": 0,
+ "note": "đạt máy chưa phải PASS: phải mở phim xem và nghe",
+ "error_list": [],
+ "warning_list": [
+  "lặng từ 0.00s, xác nhận có chủ ý",
+  "lặng từ 7.94s, xác nhận có chủ ý"
+ ]
+}
