@@ -775,6 +775,41 @@ def test_a_boot_is_held_by_its_sole():
     assert len(q) == 1 and q[0]["px"] < 1.5, q
 
 
+def test_a_boot_in_front_is_moved_all_the_way():
+    """Where one boot passes before the other the far one had half a say in what the near one did."""
+    from living import ground as G
+
+    pic = np.dstack([np.tile(np.arange(1280, dtype=np.float32) / 1280, (704, 1))] * 3)
+    for far, their in (((604.0, 625.0), 0.0), ((604.0, 625.0), 6.0), ((604.0, 625.0), -3.0), ((720.0, 625.0), -3.0)):
+        spots = dict(l=np.array([[600.0, 690.0]]), r=np.array([far]))
+        way = dict(l=np.array([[6.0, 0.0]]), r=np.array([[their, 0.0]]))
+        out, _ = G.legs(pic, np.ones((704, 1280), np.float32), 0, way, spots, 560)
+        went = lambda x, y: (pic[y, x, 0] - out[y, x, 0]) * 1280
+        assert abs(went(600, 688) - 6) < 0.3, (far, their, float(went(600, 688)))
+        assert abs(went(600, 555)) < 0.05 and abs(went(600, 740 - 40)) <= 6.1 and abs(went(500, 688)) < 0.05
+    assert abs(went(720, 623) + 3) < 0.3  # beside him the other goes its own way
+
+
+def test_his_outline_reaches_his_painted_soles():
+    """The painter gives him longer legs than the staged ones. A constant of that name was used twice,
+    and he was cut off sixteen pixels below the staged soles: every test passed."""
+    from living import ground as G
+
+    h, w = 704, 1280
+    staged = np.zeros((2, h, w), np.uint8)
+    staged[:, 200:600, 560:700] = 255
+    true = np.zeros((h, w), np.float32)
+    true[200:668, 560:700] = 1  # 68 rows longer
+
+    def plain(film, mattes, cutter):  # a network that sees him whole, but only where it is let look
+        return np.stack([cv2.resize(true * (m > 0), (w // 2, h // 2), interpolation=cv2.INTER_AREA) for m in mattes])
+
+    K = NS(_firm=None)
+    got = G.outline(np.zeros((2, h, w, 3), np.uint8), staged, None, K, plain)
+    q = G.sole(G.large(got[0], (w, h)), 630, 560)
+    assert q is not None and abs(q[2][1] - 667) < 3, q and q[2]
+
+
 def test_the_hall_is_seen_from_the_way_of_the_boots():
     from living import ground as G
 
@@ -1043,7 +1078,7 @@ def test_he_has_one_beard():
     assert np.abs(turned - face).max() == 0, "quay mặt mà không cúi: không được thêm râu"
     bowed = C.Actor.bearing(a, skin, face, np.float32([12.0, 20.0]))[1]
     assert bowed[:185, 240:].max() < 0.02, "râu thứ hai bên má xa"
-    assert bowed[233:241, 160:260].min() > 0.9, "cúi đầu mà râu bị cụt trên cổ áo"
+    assert bowed[233:241, 160:230].min() > 0.9, "cúi đầu mà râu bị cụt trên cổ áo"
     # Beside the robe there is the hall. A piece laid there stood out past his jaw like a step.
     b = NS(**{k: v for k, v in vars(a).items() if k not in ("tuft", "under")})
     b.a, b.t = a.a.copy(), a.t.copy()
@@ -1066,12 +1101,16 @@ def test_a_mouth_is_no_hole():
     lip = float((rgb @ np.float32([0.3, 0.59, 0.11]))[0, 0])
     assert out[140, 150] < 0.35 * lip and 0.35 * lip < out[159, 150] < 0.85 * lip, (out[140, 150] / lip, out[159, 150] / lip)
     assert out[150, 122] < out[155, 150] and abs(out[100, 150] - lip) < 0.01
+    for skin in ((0.60, 0.40, 0.32), (0.70, 0.34, 0.20), (0.42, 0.42, 0.55)):  # by day, under a lamp, by moonlight: always his own red
+        red = lambda q: float(q[0] / q[2])
+        got = C.mouth(np.full((300, 300, 3), skin, np.float32), pts, 300.0)[159, 150]
+        assert 0.9 < red(got) / red(skin) < 1.25, ("lưỡi khác màu môi", skin, got.tolist())
 
 
 def test_no_hair_is_left_on_his_neck():
     from living import close as C
 
-    robe = np.full((300, 300, 3), (0.40, 0.24, 0.17), np.float32)
+    robe = np.full((300, 300, 3), (0.42, 0.24, 0.15), np.float32)
     robe[180:] = (0.10, 0.12, 0.20)
     neck, a = np.zeros((300, 300), np.float32), np.ones((300, 300), np.float32)
     neck[60:180, 60:240] = 1
@@ -1080,6 +1119,29 @@ def test_no_hair_is_left_on_his_neck():
     out = C.shaven(robe, neck, a, 200.0)
     assert np.abs(out[95:155, 140:170] - was[95:155, 140:170]).max() < 0.06, "còn sợi râu dính trên cổ"
     assert np.abs(out[200:] - was[200:]).max() < 0.01
+    # Where they lie thick they are too pale to pass for skin; beside his neck proper that was left as a smudge.
+    robe, neck[:] = was.copy(), 0
+    neck[60:130, 60:240] = 1
+    cv2.circle(robe, (150, 145), 5, (0.45, 0.42, 0.40), -1)
+    out = C.shaven(robe, neck, a, 200.0)
+    assert np.abs(out[138:152, 143:157] - was[138:152, 143:157]).max() < 0.08, "còn vệt xám trên cổ"
+    line = np.zeros((300, 300), np.float32)
+    line[138:153, 143:158] = 1  # but his white lining is no hair
+    assert np.abs(C.shaven(robe, neck, a, 200.0, line)[145, 150] - robe[145, 150]).max() < 0.02
+
+
+def test_loose_hair_is_no_beard():
+    """She has a lock hanging over her chest: it does not go up and down with her jaw."""
+    import inspect
+    from living import close as C
+
+    src = inspect.getsource(C.Actor.__init__)
+    assert "self.long = self.tip - self.chin_y > 0.45 * fh and (self.white or bearded(self))" in src
+    rgb = np.full((400, 400, 3), (0.62, 0.42, 0.32), np.float32)
+    her = NS(face_h=150.0, chin_y=200.0, eyes=np.array([200.0, 120.0]), rgb=rgb, p=NS(pts=np.float32([[200, 200], [200, 100]])))
+    assert not C.bearded(her)
+    rgb[180:206, 170:230] = (0.10, 0.09, 0.09)
+    assert C.bearded(her)
 
 
 def test_no_dark_cord_round_his_throat():
@@ -1096,6 +1158,27 @@ def test_no_dark_cord_round_his_throat():
     assert np.abs(np.diff(line)).max() < 0.02, "vẫn còn mép cứng"
     assert line[0] < 0.75 * line[-1], "dưới cằm phải tối dần"
     assert np.allclose(out[275:], robe[275:], atol=0.01), "da lan xuống cổ áo"
+
+
+def test_bowing_he_keeps_the_beard_along_his_jaw():
+    """The piece from the still began at one row. A jaw slants: behind the chin a wedge of bare neck came
+    between jaw and beard, and he bowed with a goatee. The old test only looked under the chin."""
+    from living import close as C
+
+    h, w, fh = 400, 400, 200.0
+    rows, cols = np.arange(h)[:, None], np.arange(w)[None]
+    jaw = 200 - 0.45 * np.abs(cols - 200)  # where his face ends on the still
+    a = NS(long=False, beard=True, face_h=fh, chin_y=200.0, h=h, w=w, a=np.ones((h, w), np.float32), t=(rows > jaw + 30).astype(np.float32) * np.ones((h, w), np.float32), mine=np.ones((h, w), np.float32),
+           rgb=np.full((h, w, 3), 0.05, np.float32), p=NS(pts=np.float32([[200, 200], [200, 100]])))
+    down = 32
+    face = ((rows < jaw + down) & (rows > 40) & (np.abs(cols - 200) < 90)).astype(np.float32)
+    got = C.Actor.bearing(a, np.full((h, w, 3), 0.5, np.float32), face, np.float32([0.0, down]))[1]
+    for x in (200, 170, 150, 140, 240, 260):
+        end = int(200 - 0.45 * abs(x - 200) + down)
+        # robe and beard of the still are one below the moved jaw: no gap where the neck looks through
+        under = got[end:end + 8, x]
+        assert under.min() > 0.9, ("cổ trần giữa hàm và râu", x, under.round(2).tolist())
+    assert got[:, 300:].max() < 0.02 and got[:, :100].max() < 0.02
 
 
 def test_a_short_beard_goes_with_the_chin():
@@ -1423,13 +1506,21 @@ def test_arms_go_against_the_legs():
 
 
 def test_hips_and_shoulders_do_not_turn_as_one_block():
-    from living import gait
+    """Asked of the walks that are filmed, with the settings they are filmed with. This test once asked a
+    recording no shot used, and passed while both men on the screen turned like chests of drawers."""
+    from living import gait, walkshot
     from clips import load
+    from engine import plan
 
-    before = gait.counter(gait.cut(load("st-di-rung"), 0.8, 5.2))
-    clip, start = gait.WALK
-    now = gait.counter(gait.stand(gait.cut(load(clip), start, start + 4.3), 1.12, 1.12))
-    assert before > 0.7 and now < 0.35, (before, now)
+    clip = plan.CALM["clip"]
+    raw = gait.cut(load(clip), 0.8, 5.2)
+    m = gait.stand(raw, 1.12, 1.12)
+    assert gait.counter(raw) > 0.7 and gait.counter(m) < -0.5, (gait.counter(raw), gait.counter(m))
+    yaw = lambda q, k: np.degrees(np.unwrap(np.arctan2(*(q.rot[k] @ np.array([0, 0, 1.0]))[:, [0, 2]].T)))
+    assert np.abs(np.diff(yaw(m, "spine-3"), 2)).max() < 1.5 * np.abs(np.diff(yaw(raw, "spine-3"), 2)).max() + 0.2, "ngực giật"
+    assert np.abs(yaw(m, "head") - yaw(raw, "head")).max() < 6  # his head goes on looking where he goes
+    still = gait.against(np.zeros(60), np.sin(np.arange(60) / 9.0) * 0.2, lambda x, s: x)
+    assert np.abs(still).max() == 0  # who only looks over his shoulder is not walking
 
 
 def picture_walk(slide, n=20, pan=3.0):

@@ -145,6 +145,18 @@ def soles(m, T=None):
     return out
 
 
+ABOVE = ("ribs", "spine-3", "l-clavicle", "r-clavicle", "l-shoulder", "r-shoulder", "l-elbow", "r-elbow", "l-hand", "r-hand")
+
+
+def against(hips, chest, calm, much=0.70):
+    """What to turn the chest by so that it goes against the hips, as it does in anybody who walks
+    at ease; the one who was recorded walking proudly carries both round like a chest of drawers.
+    Only what the chest does along with the hips, there and then, is turned over. What it does by
+    itself stays, and where the hips are still nothing is done."""
+    along = calm(hips * chest, 0.5) / (calm(hips * hips, 0.5) + np.radians(0.8) ** 2)
+    return -np.clip(along + much, 0, 1.4) * calm(hips, 0.05)  # no more: to look over a shoulder is not walking
+
+
 def stand(m, shift=1.0, twist=1.0, sync=True):
     """Set a motion on its feet. sync: arms against legs, see in_step. shift > 1 brings the hips further over the leg that
     carries, twist > 1 lets hips and shoulders turn more against each other."""
@@ -160,7 +172,10 @@ def stand(m, shift=1.0, twist=1.0, sync=True):
     touch = {s: measure.phases(*feet[s], fps) for s in "lr"}
     if twist != 1.0:  # about the upright, around what is usual over a whole step
         yaw = lambda k: np.unwrap(np.arctan2(*(R[k] @ T["FWD"])[:, [0, 2]].T))
-        for k, others in (("pelvis", ("pelvis",)), ("spine-3", ("ribs", "spine-3", "l-clavicle", "r-clavicle", "l-shoulder", "r-shoulder", "l-elbow", "r-elbow", "l-hand", "r-hand"))):
+        q = Rot.from_rotvec(against(*(y - calm(y, 0.45) for y in (yaw("pelvis"), yaw("spine-3"))), calm)[:, None] * UP).as_matrix()
+        for o in ABOVE:
+            R[o] = q @ R[o]
+        for k, others in (("pelvis", ("pelvis",)), ("spine-3", ABOVE)):
             y = yaw(k)
             q = Rot.from_rotvec(((twist - 1) * (y - calm(y, 0.45)))[:, None] * UP).as_matrix()
             for o in others:

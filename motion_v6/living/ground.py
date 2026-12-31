@@ -22,7 +22,7 @@ from scipy.ndimage import gaussian_filter1d
 from . import measure
 
 LUM = np.float32([0.3, 0.59, 0.11])
-REACH = 60  # so many pixels below the staged soles his own may be
+REACH = 80  # so many pixels below the staged matte his own soles may be; up to 74 were seen
 
 
 def outline(film, mattes, cutter, K, plain):
@@ -215,7 +215,7 @@ def fit(rows, cam, smooth):
     return s, agree
 
 
-LIFT, REACH = 6, 16  # the patch a boot is followed by: its sole, and not its ankle. While the foot
+LIFT, HALF = 6, 16  # the patch a boot is followed by: its sole, and not its ankle. While the foot
 # comes down flat the creases above it sink towards the sole, and he was set down six pixels too high.
 
 
@@ -247,7 +247,7 @@ def at_rest(film, who, note, hems, go, creeps=True):
                 continue
             floor = plane(L, go)
             x, y = q[2]
-            r, i, off = REACH, np.arange(a, b), np.zeros((n, 2))
+            r, i, off = HALF, np.arange(a, b), np.zeros((n, 2))
             ref = patch(film[m], large(who[m], (w, h)), (x, y - LIFT), 1.0, r)
             sure[m] = 1.0
             # From there outwards, each time near where it was last: so a slide can be followed however
@@ -328,13 +328,14 @@ def legs(y, a, i, way, spots, hem):
     if max(np.abs(way[s][i]).max() for s in "lr") < 0.15:
         return y, a
     xx, yy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
-    k = {s: 1 / (1 + (np.abs(xx - spots[s][i][0]) / 14) ** 4) + 1e-6 for s in "lr"}
-    total = k["l"] + k["r"]
     ease = lambda q: np.clip(q, 0, 1) ** 2 * (3 - 2 * np.clip(q, 0, 1))
-    # The boot further off ends higher up: each has a length of its own to do it in.
-    down = {s: ease((yy - hem - 4) / max(20.0, 0.55 * (spots[s][i][1] - hem))) * (1 - ease((yy - spots[s][i][1] - 6) / 36)) for s in "lr"}
+    # The boot further off ends higher up: each has a length of its own to do it in, and below its
+    # sole it has no say. (Both in one column, the front one was moved by half of what it needed.)
+    foot = {s: 1 - ease((yy - spots[s][i][1] - 6) / 36) for s in "lr"}
+    k = {s: foot[s] / (1 + (np.abs(xx - spots[s][i][0]) / 14) ** 4) + 1e-6 for s in "lr"}
+    down = {s: ease((yy - hem - 4) / max(20.0, 0.55 * (spots[s][i][1] - hem))) for s in "lr"}
     aside = np.min([np.abs(xx - spots[s][i][0]) for s in "lr"], 0)
-    near = (1 - ease((aside - 34) / 36)) / total
+    near = (1 - ease((aside - 34) / 36)) * np.maximum(foot["l"], foot["r"]) / (k["l"] + k["r"])
     dx, dy = (sum(way[s][i][e] * k[s] * down[s] for s in "lr") * near for e in (0, 1))
     go = lambda q: cv2.remap(q, (xx - dx).astype(np.float32), (yy - dy).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     return go(y).clip(0, 1), go(a).clip(0, 1)
