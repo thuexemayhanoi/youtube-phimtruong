@@ -943,6 +943,55 @@ def test_a_narrow_gap_behind_his_ear_is_filled_to_the_full():
         assert full[110:190, 150:150 + wide].min() > 0.93, (wide, float(full[110:190, 150:150 + wide].min()))
 
 
+def test_a_long_beard_is_rooted_in_the_jaw():
+    """At every open vowel it was pressed to a grey band under his chin and pulled out to streaks below."""
+    from living import close as C
+
+    pts = np.zeros((203, 2), np.float32)
+    pts[:48] = np.stack([np.linspace(150, 350, 48), 300 + 100 * np.sin(np.linspace(0, np.pi, 48))], 1)  # his chin is at 400
+    pts[48:108] = [250, 340]
+    j = C.Jaw(pts)
+    flow, sure = np.zeros((512, 512, 2), np.float32), np.zeros((512, 512, 1), np.float32)
+    flow[340:430, 180:320] = [-2, -18]  # the network moves the skin of his chin, and nothing below it
+    j.follow(None, flow, sure)
+    assert np.abs(flow[425:500, 215:285] - [-2, -18]).max() < 0.5 and sure[430:500, 215:285].min() > 0.95
+    assert np.abs(flow[:335]).max() < 0.1 and np.abs(flow[420:, 440:]).max() < 0.5, "cả nền đi theo hàm"
+
+    h, w, fh = 500, 400, 200.0
+    still = np.random.default_rng(3).random((h, w, 3)).astype(np.float32)
+    a = NS(long=True, face_h=fh, chin_y=200.0, h=h, w=w, a=np.ones((h, w), np.float32), t=np.zeros((h, w), np.float32), mine=np.ones((h, w), np.float32), shy=np.ones((h, w, 1), np.float32),
+           rgb=still, led=np.zeros(h), p=NS(pts=np.float32([[200, 200], [200, 100]])))
+    seen = np.roll(still, 20, 0) * 0.5 + still * 0.5  # twice, as V5 gives it
+    rgb, al = C.Actor.rooted(a, seen, np.ones((h, w), np.float32), np.float32([0, 20]))
+    assert np.abs(rgb[260:480, 120:280] - np.roll(still, 20, 0)[260:480, 120:280]).max() < 0.02, "râu vẫn là hai lớp chồng nhau"
+    assert np.abs(rgb[:210] - seen[:210]).max() < 0.01 and a.led[260:].min() == 1  # and it is not moved once more
+    assert C.Actor.rooted(NS(long=False), seen, None, None)[0] is seen
+
+
+def test_a_closed_lid_has_pores():
+    from living import close as C
+
+    h, w, fh = 700, 700, 400.0
+    noise = np.random.default_rng(5).normal(0, 0.03, (h, w))
+    still = (np.float32([0.62, 0.40, 0.28]) * (1 + cv2.GaussianBlur(noise, (0, 0), 0.8)[..., None])).astype(np.float32)
+    pts = np.zeros((203, 2), np.float32)
+    ring = lambda x, y, a, b, n: np.stack([x + a * np.cos(np.linspace(0, 6.28, n)), y + b * np.sin(np.linspace(0, 6.28, n))], 1)
+    pts[:24], pts[24:48], pts[145:165], pts[165:185] = ring(270, 350, 35, 8, 24), ring(430, 350, 35, 8, 24), ring(270, 290, 45, 8, 20), ring(430, 290, 45, 8, 20)
+    a = NS(face_h=fh, h=h, w=w, rgb=still, eyes=np.array([350.0, 350.0]), back=np.float32([[1, 0, 0], [0, 1, 0]]), p=NS(lm=pts))
+    wax = still.copy()
+    wax[300:342, 225:475] = (0.60, 0.38, 0.33)  # what the network makes of a lid: smooth and pink
+    out = C.Actor.lids(a, wax, pts)
+    lum = np.float32([0.3, 0.59, 0.11])
+    rough = lambda q, x: float(((q @ lum)[312:328, x - 20:x + 20]).std())
+    assert rough(wax, 270) < 1e-4 and rough(out, 270) > 0.4 * rough(still, 270), ("mí mắt vẫn trơn như sáp", rough(wax, 270), rough(out, 270), rough(still, 270))
+    tint = lambda q: float((q[320, 270, 2] / q[320, 270, 0]))
+    assert abs(tint(out) - tint(still)) < 0.6 * abs(tint(wax) - tint(still))
+    assert np.abs(out[400:] - wax[400:]).max() < 1e-3 and np.abs(out[345:355, 255:285] - wax[345:355, 255:285]).max() < 0.03  # cheek and eyeball are left alone
+    there = C.Actor.lids(a, np.roll(wax, 6, 1), pts + [6, 0])  # and they go with him: they are his
+    x, y = (out @ lum)[312:328, 250:290], (there @ lum)[312:328, 256:296]
+    assert np.corrcoef(x.ravel(), y.ravel())[0, 1] > 0.95
+
+
 def test_he_has_one_beard():
     """The beard of the still, moved with his chin, stood out behind the cheek he turned away: a second one.
     It is there for the bow, and under the chin."""
