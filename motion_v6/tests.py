@@ -902,6 +902,36 @@ def test_his_nape_does_not_blink():
     assert C.nape(hd, ra, 1.0, 60, 220, 90)[110:190, 155:175].min() > 0.9
 
 
+def test_a_narrow_gap_behind_his_ear_is_filled_to_the_full():
+    """He raised his head, and for half a second a red sliver of the hall stood between hair and collar:
+    ten pixels wide, soft on both sides, so that less than half of it counted as open."""
+    from living import close as C
+
+    for wide in (8, 11, 16):
+        hd, ra = np.zeros((300, 400), np.float32), np.zeros((300, 400), np.float32)
+        hd[60:200, 150 + wide:300], hd[100:200, 120:150], ra[200:, 120:300] = 1, 1, 1
+        hd = cv2.GaussianBlur(hd, (0, 0), 2.2)
+        got = C.nape(hd, ra, 1.0, 60, 220, 90)
+        full = hd + got * (1 - hd)
+        assert full[110:190, 150:150 + wide].min() > 0.93, (wide, float(full[110:190, 150:150 + wide].min()))
+
+
+def test_no_dark_cord_round_his_throat():
+    """Between jaw and lit neck lay a strip of flat dark brown with a sharp edge."""
+    from living import close as C
+
+    robe = np.full((400, 400, 3), (0.20, 0.11, 0.08), np.float32)  # what nobody had seen
+    robe[200:260, 100:300] = (0.42, 0.25, 0.18)  # neck in the light
+    robe[260:] = (0.10, 0.12, 0.20)  # collar, blue
+    hidden, neck = np.zeros((400, 400), np.float32), np.zeros((400, 400), np.float32)
+    hidden[:200], neck[150:260, 100:300] = 1, 1
+    out = C.underjaw(robe, hidden, neck, np.ones((400, 400), np.float32), 200.0)
+    line = out[120:230, 200] @ np.float32([0.3, 0.59, 0.11])
+    assert np.abs(np.diff(line)).max() < 0.02, "vẫn còn mép cứng"
+    assert line[0] < 0.75 * line[-1], "dưới cằm phải tối dần"
+    assert np.allclose(out[275:], robe[275:], atol=0.01), "da lan xuống cổ áo"
+
+
 def test_a_short_beard_goes_with_the_chin():
     from living import close as C
 

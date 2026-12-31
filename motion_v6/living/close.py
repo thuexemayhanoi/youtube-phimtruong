@@ -168,6 +168,8 @@ class Actor(S.Actor):
         lamp = (self.robe[..., 0] - self.robe[..., 2]) / (self.robe @ np.float32([0.3, 0.59, 0.11]) + 0.02)
         self.robe = _tame(self.robe, (self.robe_a > 0.5) & (self.own < 0.5) & (self.neck < 0.1) & (rows > self.chin_y)[:, None], fh)
         self.robe = unbeaded(self.robe, self.robe_a * (rows > self.chin_y)[:, None], lamp, fh)
+        if plate.get("name") in BARE_NECK:
+            self.robe = underjaw(self.robe, ((1 - self.t) * self.a * self.mine).clip(0, 1), self.neck, self.robe_a, fh)
 
     def combed(self, t):
         """Where hair ends on cloth. The still's mask cuts: along the lapel a white beard had a
@@ -281,6 +283,36 @@ def unbeaded(robe, a, lamp, fh):
     return (robe * (1 - over) + less * over).astype(np.float32)
 
 
+BARE_NECK = {"lao-than-medium"}  # stills whose neck stops at a sharp edge where the head had covered it
+
+
+def underjaw(robe, hidden, neck, robe_a, fh):
+    """Under the head the neck was one flat brown. When he turned further than on the still a
+    strip of it came out between jaw and lit neck, dark and as sharp as a cord round his throat.
+    So the skin that is seen goes on up under the jaw and only by degrees into the shade."""
+    lum = robe @ np.float32([0.3, 0.59, 0.11])
+    dot = max(3, int(0.05 * fh)) | 1
+    lit = ((hidden < 0.05) & (neck > 0.7) & (robe_a > 0.6)).astype(np.uint8)
+    lit = cv2.morphologyEx(lit, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (dot, dot)))
+    if lit.sum() < (0.05 * fh) ** 2:
+        return robe
+    lit = (lit & (lum > 0.88 * np.median(lum[lit > 0]))).astype(np.uint8)
+    far, lab = cv2.distanceTransformWithLabels(1 - lit, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    far, (ys, xs) = far / fh, np.nonzero(lit)
+    row = np.zeros(lab.max() + 1, np.float32)
+    row[lab[ys, xs]] = ys
+    up = np.clip((row[lab] - np.arange(robe.shape[0])[:, None]) / (0.05 * fh) + 1, 0, 1)  # below it is his collar
+    blur = lambda q, d: cv2.GaussianBlur(q.astype(np.float32), (0, 0), d * fh)
+    skin = blur(robe * lit[..., None], 0.10) / np.maximum(blur(lit, 0.10), 1e-3)[..., None]
+    k = np.clip(far / 0.30, 0, 1)
+    shade = 1 - 0.55 * k * k * (3 - 2 * k)
+    w = (np.clip((0.40 - far) / 0.20, 0, 1) * blur(up * (robe_a > 0.3), 0.01) * (far > 0))[..., None]
+    out = robe * (1 - w) + np.maximum(robe, skin * shade[..., None]) * w
+    seam = blur(cv2.morphologyEx(lit, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)), 0.01)
+    seam = np.clip(seam / max(1e-3, float(seam.max())) * 1.5, 0, 1)[..., None] * blur(up, 0.01)[..., None]
+    return (out * (1 - seam) + blur(out, 0.018) * seam).astype(np.float32)
+
+
 def unpit(ao, hidden, least):
     """The painter left a black pit between neck and lapel where nobody had looked. Shade there
     is brown, not black: a pit wider than `least` pixels takes the colour of what is round it."""
@@ -323,14 +355,18 @@ def nape(hd, ra, ahead, big, x, y):
     full = hd + ra * (1 - hd)
     left = np.maximum.accumulate(np.where(hd > 0.5, at, -1e6), axis=1)
     right = np.minimum.accumulate(np.where(full > 0.92, at, 1e6)[:, ::-1], axis=1)[:, ::-1]
-    m = (full < 0.92) & (right - left < big) & (at < x)
+    hair = np.maximum.accumulate(hd, axis=1)  # the most solid hair on the outer side
+    m = (full < 0.92) & (right - left < big) & (at < x) & (hair - full > 0.05)
     m[: max(0, int(y))] = False
     # The soft rim of his hair is no gap: in one, the hall is really seen. How much of it is seen
     # says how far the gap is filled; a yes or no from a few pixels blinked, a dark block with a
     # straight edge, there in one picture and gone in the next.
+    # A narrow gap is half rim, though, and stood there half filled: the rim is left out.
     k, lab = cv2.connectedComponents(m.astype(np.uint8))
-    size, open_ = np.bincount(lab.ravel(), minlength=k), np.bincount(lab[m & (full < 0.5)], minlength=k)
-    w = np.clip((open_ / np.maximum(size, 1) - 0.30) / 0.25, 0, 1) * np.clip(open_ / (0.06 * big) ** 2 - 0.5, 0, 1)
+    core = m & (cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 3) > 2.0)
+    seen = np.clip((0.75 - full) / 0.35, 0, 1) * m  # by degrees: a gap that opens is closed as it opens
+    size, open_ = np.bincount(lab[core], minlength=k), np.bincount(lab.ravel(), seen.ravel(), minlength=k)
+    w = np.clip((open_ / np.maximum(size, 1) - 0.30) / 0.25, 0, 1) * np.clip(open_ / (0.12 * big) ** 2 - 0.5, 0, 1)
     w[0] = 0
     real = w[lab].astype(np.float32)
     m &= real > 0
@@ -340,11 +376,16 @@ def nape(hd, ra, ahead, big, x, y):
     down, solid = np.arange(hd.shape[0], dtype=np.float32)[:, None], (full > 0.92) | m
     above = np.maximum.accumulate(np.where(solid, down, -1e6), axis=0)
     below = np.minimum.accumulate(np.where(solid, down, 1e6)[::-1], axis=0)[::-1]
-    slit = ~solid & (below - above < 0.2 * big) & (at < x) & (down > y)
+    slit = ~solid & (below - above < 0.3 * big) & (at < x) & (down > y)
+    low = np.clip((0.3 * big - (below - above)) / (0.1 * big), 0, 1) * slit
     m |= slit & (cv2.dilate(m.astype(np.uint8), np.ones((2 * int(0.2 * big) + 3, 5), np.uint8)) > 0)
+    m_ = m
     far = cv2.dilate(real, np.ones((2 * int(0.2 * big) + 3, 5), np.uint8))  # how sure, carried on to the slit
-    m = cv2.dilate(m.astype(np.float32), np.ones((3, 5), np.uint8)) * far
-    return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8))
+    m = cv2.dilate(np.where(slit, low, 1).astype(np.float32) * m, np.ones((3, 5), np.uint8)) * far
+    # Only what lies behind some hair is filled, not the soft outer edge of that hair itself.
+    behind = np.clip((hair - full) / 0.15, 0, 1)
+    behind = np.maximum(behind, cv2.dilate((slit & m_).astype(np.float32) * low.astype(np.float32), np.ones((3, 5), np.uint8)))
+    return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8) * behind)
 
 
 def ungreen(c, white=False):
