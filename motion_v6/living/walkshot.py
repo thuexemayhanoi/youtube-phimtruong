@@ -322,7 +322,7 @@ def contact(sp, w, st, cam, lead):
     Path(sp["out"]).with_suffix(".feet.json").write_text(json.dumps(note))
 
 
-def tidy(film, plan, marks, who=None):
+def tidy(film, plan, marks, who=None, skin=None):
     """What the painter likes too much: boots like mirrors, folds as black as holes. The
     first shine only as far as old leather does, the second stay cloth in the shade."""
     lum = np.float32([0.3, 0.59, 0.11])
@@ -361,48 +361,82 @@ def tidy(film, plan, marks, who=None):
         cloth = (near_[0] + 0.03 * far_[0] + 1e-6) / (near_[1] + 0.03 * far_[1] + 1e-6)[..., None]
         sash = cv2.GaussianBlur(red(y), (0, 0), 1.5)[..., None]
         near = cv2.GaussianBlur(q, (0, 0), 6) * sash + cloth * (1 - sash)
-        least = 0.55 * (near @ lum)
-        lift = np.where(l < 1.6 * least, least + 0.6 * least * np.exp(np.minimum(l - 1.6 * least, 0) / (0.6 * least + 1e-4)), l)
-        hue = near / (near @ lum + 1e-3)[..., None]
-        y = y + ((lift - l) * robe)[..., None] * hue
-        # Nor does wool shine like wet silk: far above the light he was staged in, a fold stops
-        # getting brighter. Scaled, not taken off, or its colour goes.
-        most, l = 2.4 * least + 0.02, y @ lum
-        dim = np.where(l > most, (most + 0.8 * most * np.tanh((l - most) / (2.2 * most))) / np.maximum(l, 1e-3), 1)
-        blue = cv2.GaussianBlur((y[..., 0] - y[..., 2] < 0.35 * l).astype(np.float32), (0, 0), 1)  # the sash has its own keeper
-        y = y * (1 - (1 - dim) * robe * blue)[..., None]
-        y = softened(y, robe * blue)
+        blue = cv2.GaussianBlur((y[..., 0] - y[..., 2] < 0.35 * l + 0.02).astype(np.float32), (0, 0), 1)  # the sash has its own keeper; what is black has no colour
+        if who is not None:
+            y = under_the_arm(y, him, near_him, hem)
+        y = wool(y, near, robe * blue)
         # A hand may be missing from his outline, but it is not looked for down where the carpet is warm.
         arm = v < marks[i][2] + 0.6 * (marks[i][3] - marks[i][2])
-        y = tanned(y, np.maximum(him, near_him * arm) * (1 - hem) * np.clip((v - marks[i][2] - 0.02) / 0.02, 0, 1))
+        y, k = tanned(y, np.maximum(him, near_him * arm) * (1 - hem) * np.clip((v - marks[i][2] - 0.02) / 0.02, 0, 1))
+        if skin is not None:
+            skin.append((k[..., 0] * 255 + 0.5).astype(np.uint8))
         out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
     return out
 
 
-def softened(y, robe, wide=22):
-    """Folds of wool in a hall of lamps: the shade in them is half as deep as he paints it. Lifted
-    off black alone they stayed flat patches with a cut edge, like ink that crept over his back
-    from step to step. Shape and place stay the painter's."""
-    l = y @ np.float32([0.3, 0.59, 0.11])
-    deep = np.log(l + 0.01)
+def wool(y, near, robe, less=0.50, crease=0.012):
+    """Folds of wool in a hall of lamps are neither black holes nor wet silk. near: the cloth as it
+    was staged. The whole range of the painter's light, from the blackest fold to the brightest, is
+    drawn together as one, in steps as the eye sees them. Lifted off black and held below white, as
+    it was at first, only the steep middle of a soft shadow was left between two flat tones: a
+    patch with a cut edge, that crept over his skirt like ink. And where a shade ends as if it were
+    cut, it is given a slope; the small creases under the sash are not that high, and stay."""
+    lum = np.float32([0.3, 0.59, 0.11])
+    l, n = np.maximum(y @ lum, 0), near @ lum
+    on = robe[::4, ::4] > 0.8
+    if on.sum() < 50:
+        return y
+    eye = lambda q: np.cbrt(q + 0.002)
+    v = eye(l)
+    fold = cv2.GaussianBlur(v, (0, 0), 1.2)  # the thread of the cloth is not touched
+    w = robe.astype(np.float32)
+    soft = lambda q, s: cv2.GaussianBlur(q * w, (0, 0), s) / (cv2.GaussianBlur(w, (0, 0), s) + 1e-3)
+    broad = soft(fold, 8)
+    fine = less * 1.5 * (fold - broad)
+    mid = float(np.median(broad[::4, ::4][on]))
+    d = less * (broad - mid)
+    d = np.where(d < 0, 0.16 * np.tanh(d / 0.16), 0.24 * np.tanh(d / 0.24))  # and however black, a third of the light around it
+    want = float(eye(0.9 * np.median(n[::4, ::4][on]))) + d + crease * np.tanh(fine / crease) + 0.008 * np.tanh(0.6 * (v - fold) / 0.008)
+    want = np.maximum(np.maximum(want, 0) ** 3 - 0.002, 0.004)
+    up = np.maximum(want - l, 0)[..., None] * near / (n + 1e-3)[..., None]
+    return y + (y * (np.minimum(want / np.maximum(l, 1e-3), 1) - 1)[..., None] + up) * robe[..., None]
+
+
+def under_the_arm(y, him, near_him, hem, wide=61):
+    """Between his waist and his sleeve the hall is seen, and it lies in his shade there. The
+    painter left it paler than the hall beside him: the paper behind a cut-out."""
+    lum = np.float32([0.3, 0.59, 0.11])
     few = lambda q: cv2.resize(q, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA)
-    w = few(robe.astype(np.float32))
-    broad = cv2.GaussianBlur(few((deep * robe).astype(np.float32)), (0, 0), wide / 4) / (cv2.GaussianBlur(w, (0, 0), wide / 4) + 1e-3)
-    d = deep - cv2.resize(broad, l.shape[::-1], interpolation=cv2.INTER_LINEAR)
-    fold = cv2.GaussianBlur(d, (0, 0), 1.2)  # the thread of the cloth is not touched
-    less = np.where(fold < 0, 0.50 * fold, 0.80 * fold) - fold
-    return y * np.exp(less * robe)[..., None]
+    m = (him > 0.5).astype(np.uint8)
+    slit = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((1, wide), np.uint8)) * (1 - m)
+    if not slit.any():
+        return y
+    slit = cv2.GaussianBlur(cv2.dilate(slit, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0) * (1 - hem) * (1 - him)
+    free = 1 - few(cv2.dilate(np.maximum(near_him, him), np.ones((17, 17), np.uint8)))
+    size, soft = y.shape[1::-1], lambda q: cv2.GaussianBlur(q, (0, 0), sigmaX=16, sigmaY=2)
+    beside = cv2.resize(soft(few(y) * free[..., None]) / (soft(free) + 1e-3)[..., None], size)
+    l, b = cv2.GaussianBlur(y @ lum, (0, 0), 2), beside @ lum
+    k = np.minimum(1, 0.62 * b / np.maximum(l, 1e-3))[..., None]
+    shaded = y * k * 0.5 + 0.5 * (y @ lum)[..., None] * k * beside / (b + 1e-3)[..., None]
+    return y + (shaded - y) * (slit * (b > 0.01))[..., None]
 
 
 def tanned(y, below):
-    """His hands have one colour. Beside a red pillar the painter let the left one glow red."""
+    """His hands have one colour. Beside a red pillar the painter let the left one glow red. And
+    a hand is whole: its palm, in the shade, is skin too. Gives back the picture and the hands."""
     lum = np.float32([0.3, 0.59, 0.11])
     l = cv2.GaussianBlur(y, (0, 0), 1.0)
     warm = np.clip(((l[..., 0] - l[..., 2]) / (l @ lum + 0.03) - 0.30) / 0.15, 0, 1) * (below > 0.5)
-    hand = cv2.morphologyEx((warm > 0.5).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
-    k = (cv2.GaussianBlur(cv2.dilate(hand, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.2) * np.maximum(warm, hand))[..., None]
-    l = (y @ lum)[..., None]
-    return y * (1 - k) + 0.26 * np.tanh(l / 0.26) * np.float32([1.50, 0.88, 0.62]) * k
+    dot = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+    hand = cv2.morphologyEx((warm > 0.5).astype(np.uint8), cv2.MORPH_OPEN, dot(7))
+    whole = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, dot(15))
+    whole = np.maximum(hand, whole * (cv2.GaussianBlur(warm, (0, 0), 3) > 0.25)).astype(np.uint8)
+    k = (cv2.GaussianBlur(cv2.dilate(whole, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.2) * np.maximum(warm, whole))[..., None]
+    l = y @ lum
+    w = cv2.GaussianBlur(whole.astype(np.float32), (0, 0), 6)
+    mean = cv2.GaussianBlur(l * whole, (0, 0), 6) / (w + 1e-3)
+    l = 0.22 * (np.maximum(l, 0.01) / (mean + 0.03)) ** 0.75  # one light for the whole hand; what parts the fingers stays
+    return y * (1 - k) + 0.32 * np.tanh(l / 0.32)[..., None] * SKIN * k, k
 
 
 def steady(film, plan, marks, who=None, slow=3.6):
@@ -731,13 +765,30 @@ def ours(match, room):
     return lambda film, guide: match(film, guide, 0.20), lambda take, who, plan: room(take, who, plan, 0.50), crown
 
 
-def dyed(robe):
+def dyed(robe, skin=None):
     """V5's robe() without the ring it left undyed around loose hair. That kept the painter's hair
-    black; now it is the actor's own that lies there, and the ring was a brown kerchief under it."""
-    return lambda take, who, marks, cloth, sash=None, threads=None, hair=None: robe(take, who, marks, cloth, sash, threads)
+    black; now it is the actor's own that lies there, and the ring was a brown kerchief under it.
+    skin: his hands, as tanned() found them. What lay in the shade of a palm was dyed with the
+    cloth: a black hole in a hand that he had painted well."""
+    def made(take, who, marks, cloth, sash=None, threads=None, hair=None):
+        now = [None]
+
+        def seen():
+            for now[0] in take():
+                yield now[0]
+
+        for i, out in enumerate(robe(seen, who, marks, cloth, sash, threads)):
+            if skin and skin[i].any():
+                k = cv2.resize(skin[i], out.shape[1::-1], interpolation=cv2.INTER_LINEAR)[..., None].astype(np.float32) / 255
+                l = (now[0] @ np.float32([0.3, 0.59, 0.11]))[..., None]
+                out = out * (1 - k) + 0.32 * np.tanh(l / 0.32) * SKIN * k
+            yield out
+
+    return made
 
 
 LEAD = 8
+SKIN = np.float32([1.50, 0.88, 0.62])  # tanned, in the light of lamps
 
 
 def led_in():
@@ -829,7 +880,7 @@ def _paint(sp, out, road):
     None on a tripod, or to find it out, and then that is all that comes back."""
     keep = K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe, K._paint
     find = road is None and sp.get("tripod") is None
-    found = {}
+    found, skin = {}, []
 
     def staged_(sp_, total, lead):
         w, st, cam = staged(sp_, total, lead)
@@ -874,14 +925,14 @@ def _paint(sp, out, road):
         top = min(int(q[3] * who.shape[1]) for q in marks)
         np.savez_compressed(out.with_suffix(".who.npz"), who=(who[:, top:] * 255).round().astype(np.uint8), top=top)  # his boots, for the check
         made = []
-        for f in keep[1](steady(tidy(film, plan, marks, who), plan, marks, who), plan, who, marks, sp_):
+        for f in keep[1](steady(tidy(film, plan, marks, who, skin), plan, marks, who), plan, who, marks, sp_):
             made.append(small(f))
             yield f
         found["follows"] = qa.follows([a for a, _ in was], made, [b for _, b in was])
 
     K.staged, K.finish = staged_, finish
     K.match, K.room, K.crown = ours(keep[4], keep[5])
-    K.robe = dyed(keep[6])
+    K.robe = dyed(keep[6], skin)
     K._who = lambda film, mattes, cutter: ground.outline(film, mattes, cutter, K, keep[3])
     try:
         m = led_in()(sp, out)

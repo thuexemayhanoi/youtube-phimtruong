@@ -413,7 +413,9 @@ def test_wool_does_not_shine_like_wet_silk():
     assert now < 0.55 * was and now > 1.3 * cloth, (was, now, cloth)  # duller, still a fold
     assert y[230, 237] @ lum > 1.02 * now  # the finer one can still be seen
     assert np.abs(y[230, 225] / now - film[0, 230, 225] / was).max() < 0.05, "vải đổi màu"
-    assert np.abs(y[155:165, 220:380] - film[0, 155:165, 220:380]).max() < 8 and np.abs(y[230, 330] - film[0, 230, 330]).max() < 4
+    assert np.abs(y[155:165, 220:380] - film[0, 155:165, 220:380]).max() < 8  # the sash is not his robe
+    plain, staged = film[0, 230, 330].astype(float) @ lum, plan[0, 230, 330, :3].astype(float) @ lum
+    assert 0.8 * staged < cloth < 1.1 * plain, (cloth, staged, plain)  # and plain cloth is as light as it was staged
 
 
 def test_the_light_on_the_sash_does_not_jump():
@@ -1447,7 +1449,9 @@ def test_boots_are_leather_and_folds_are_cloth():
     film[0, 300:500, 600:640] = 0  # a fold without any light
     y = walkshot.tidy(film, plan, [[0.2, 0.45, 0.5, 0.82]])[0].astype(float)
     assert y[610:620, 565:575].max() < 70 and 6 < y[380:420, 610:630].mean() < 40
-    assert (y[:80] == 40).all() and abs(y[350:450, 680:720] - 40).max() < 3  # the hall and well-lit cloth are left alone
+    cloth = y[350:450, 680:720]
+    assert (y[:80] == 40).all() and np.ptp(cloth, axis=(0, 1)).max() < 3 and 15 < cloth.mean() < 45  # the hall is left alone, plain cloth is plain
+    assert y[380:420, 610:630].mean() < 0.8 * cloth.mean()  # and the fold is still one
 
 
 def test_nothing_old_is_ever_reused():
@@ -2390,27 +2394,77 @@ def test_no_brown_ring_under_his_hair():
     from living import walkshot
 
     got = {}
-    robe = lambda take, who, marks, cloth, sash=None, threads=None, hair=None: got.update(sash=sash, threads=threads, hair=hair)
-    walkshot.dyed(robe)(None, None, None, "xanh", "đỏ", "sợi", "tóc")
+    robe = lambda take, who, marks, cloth, sash=None, threads=None, hair=None: got.update(sash=sash, threads=threads, hair=hair) or []
+    list(walkshot.dyed(robe)(None, None, None, "xanh", "đỏ", "sợi", "tóc"))
     assert got == dict(sash="đỏ", threads="sợi", hair=None)
     src = (HERE / "living" / "walkshot.py").read_text()
     assert "K.robe = dyed(" in src and "K.room, K.robe, K._paint = keep" in src  # put in, and put back
 
 
 def test_the_shade_in_a_fold_is_not_ink():
+    """Lifted off black and held below white, only the steep middle of a soft shadow was left: a
+    patch with a cut edge that crept over his skirt. Both judges of round 7 saw it."""
     from living import walkshot
 
     lum = np.float32([0.3, 0.59, 0.11])
-    y = np.full((400, 400, 3), (0.10, 0.13, 0.20), np.float32)
-    y[100:300, 180:220] *= 0.30
+    x = np.arange(400, dtype=np.float32)
+    ramp = lambda at, wide: np.clip((x - at) / wide + 0.5, 0, 1)
+    shade = 0.36 * (1 - ramp(150, 40) + ramp(260, 3)) + 0.004  # a black fold: one side soft, the other as if cut
+    y = np.repeat((shade[None, :, None] * np.float32([0.95, 1.0, 1.1])), 400, 0)
+    near = np.full_like(y, 0.10) * np.float32([0.8, 1.0, 1.6])
     robe = np.zeros((400, 400), np.float32)
     robe[50:350, 50:350] = 1
-    z = walkshot.softened(y, robe)
-    l, was = z @ lum, y @ lum
-    inside, beside = l[150:250, 190:210].mean(), l[150:250, 80:120].mean()
-    assert 0.35 < inside / beside < 0.75, inside / beside  # a fold still, not a hole
-    assert abs(z[:40] - y[:40]).max() < 1e-6 and abs(beside / was[200, 100] - 1) < 0.15
-    assert np.allclose(z[200, 200] / l[200, 200], y[200, 200] / was[200, 200], atol=1e-3)  # same dye
+    l = walkshot.wool(y, near, robe) @ lum
+    r = l[200]
+    assert 0.15 < r[205] / r[80] < 0.60, r[205] / r[80]  # a fold still, and no hole
+    assert r[205] > 0.012 and r[80] < 0.30
+    wide = lambda q: np.ptp(np.flatnonzero((q - q.min() > 0.1 * np.ptp(q)) & (q - q.min() < 0.9 * np.ptp(q))))
+    was = (y @ lum)[200]
+    assert wide(r[100:205]) > 0.8 * wide(was[100:205]), (wide(r[100:205]), wide(was[100:205]))  # as soft as he painted it
+    assert np.abs(np.diff(r[205:330])).max() < 0.25 * np.ptp(r[205:330]) and np.abs(np.diff(was[205:330])).max() > 0.3 * np.ptp(was[205:330])  # and the cut has a slope
+    out = walkshot.wool(y, near, robe)
+    assert np.array_equal(out[:40], y[:40]) and np.array_equal(out[:, 370:], y[:, 370:])
+    creased = y.copy()
+    creased[:, 80:84] *= 0.6
+    assert (walkshot.wool(creased, near, robe) @ lum)[200, 82] < 0.93 * r[82]  # small creases stay
+    red = np.zeros((400, 400), np.float32)
+    assert np.array_equal(walkshot.wool(y, near, red), y)  # no cloth, nothing done
+
+
+def test_what_is_black_in_his_robe_is_cloth_too():
+    """Black has no colour: taken for not-blue it was left out, and stood as holes in the cloth around it."""
+    from living import walkshot
+
+    plan = np.zeros((1, 704, 1280, 9), np.uint8)
+    plan[0, 100:640, 500:760, 3], plan[0, ..., :3] = 255, (20, 24, 44)
+    film = np.full((1, 704, 1280, 3), 70, np.uint8)
+    film[0, 380:560, 600:660] = (3, 1, 0)
+    y = walkshot.tidy(film, plan, [[0.2, 0.45, 0.5, 0.82]])[0].astype(float)
+    assert y[450:500, 620:640].mean() > 5, y[450:500, 620:640].mean()
+
+
+def test_a_palm_in_the_shade_is_not_dyed_like_cloth():
+    """He painted the hand well; dyed with the robe, the shaded palm was a black hole in it."""
+    from living import walkshot
+
+    y = np.full((300, 300, 3), (0.10, 0.13, 0.20), np.float32)
+    y[100:140, 60:90] = (0.55, 0.36, 0.30)
+    y[112:124, 70:79] = (0.055, 0.047, 0.05)  # the palm: hardly a colour left
+    y[104:136, 84:85] = (0.30, 0.17, 0.14)  # a line between two fingers
+    below = np.zeros((300, 300), np.float32)
+    below[60:280] = 1
+    z, k = walkshot.tanned(y, below)
+    assert k[118, 75, 0] > 0.9 and k[200, 200, 0] == 0 and k[118, 100, 0] < 0.05
+    blue = np.full_like(y, (0.02, 0.03, 0.06))
+    robe = lambda take, *a: (blue + 0 * q for q in take())  # dyes everything
+    skin = [np.zeros((300, 300), np.uint8), (k[..., 0] * 255).astype(np.uint8)]
+    a, b = walkshot.dyed(robe, skin)(lambda: iter([z, z]), None, None, None)
+    assert np.array_equal(a, blue)  # no hand in this picture
+    palm, back = b[118, 75], b[106, 66]
+    assert palm[0] > 1.8 * palm[2] and 0.25 < palm.sum() / back.sum() < 0.95, (palm, back)
+    assert b[120, 84].sum() < 0.92 * b[120, 87].sum()  # the fingers are still parted
+    assert np.allclose(b[200, 200], blue[200, 200])
+    assert len(list(walkshot.dyed(robe)(lambda: iter([z]), None, None, None))) == 1
 
 
 def test_both_hands_have_one_colour():
@@ -2421,11 +2475,11 @@ def test_both_hands_have_one_colour():
     y[100:130, 200:224] = (0.34, 0.21, 0.15)
     below = np.zeros((300, 300), np.float32)
     below[60:280] = 1
-    z = walkshot.tanned(y, below)
+    z, _ = walkshot.tanned(y, below)
     hue = lambda q: q / q.sum()
     assert abs(hue(z[115, 72]) - hue(z[115, 212])).max() < 0.03 and z[115, 72].max() < 0.40
     assert abs(z[200:] - y[200:]).max() < 1e-6
-    assert np.array_equal(walkshot.tanned(y, 0 * below), y)
+    assert np.array_equal(walkshot.tanned(y, 0 * below)[0], y)
 
 
 def test_the_end_of_the_sash_does_not_light_up():
@@ -2468,9 +2522,10 @@ def test_the_hall_between_waist_and_sleeve_is_no_sash():
     who[:, 100:600, 540:760], who[:, 270:350, 701:726] = 1, 0
     marks = [(0.2, 280 / h, 340 / h, 0.85)] * n
     assert abs(walkshot.steady(film, g, marks, who).astype(int)[:, 285:335, 708:720] - film[:, 285:335, 708:720]).max() <= 2
-    assert abs(walkshot.tidy(film, g, marks, who).astype(int)[:, 285:335, 708:720] - film[:, 285:335, 708:720]).max() <= 2
+    gap = walkshot.tidy(film, g, marks, who).astype(float)[:, 285:335, 708:720].mean((0, 1, 2))
+    assert gap[0] < 1.5 * gap[2] and 12 < gap.mean() < 60, gap  # nor is it paler than the hall beside him, which is 60: it lies in his shade
     src = (HERE / "living" / "walkshot.py").read_text()
-    assert "steady(tidy(film, plan, marks, who), plan, marks, who)" in src
+    assert "steady(tidy(film, plan, marks, who, skin), plan, marks, who)" in src and "dyed(keep[6], skin)" in src
 
 
 def test_all_of_his_skirt_is_one_cloth():
