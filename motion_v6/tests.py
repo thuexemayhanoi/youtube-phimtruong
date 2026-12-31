@@ -1001,6 +1001,7 @@ def test_black_dots_in_bright_skin_are_found():
     v = np.full((3, 200, 300, 3), (225, 180, 140), np.uint8)
     v[:, 120:160, 40:120] = 10  # a dark sleeve and an open mouth are no fault
     v[:, 60:70, 200:230] = (30, 12, 10)
+    v[:, 80:115, 60:120:3] = v[:, 80:115, 61:120:3] = 15  # a robe seen between white hairs
     assert check.specks(v) == []
     v[1, np.arange(40, 54), 150 + (np.arange(14) % 2)] = 0
     assert [q[0] for q in check.specks(v)] == [1]
