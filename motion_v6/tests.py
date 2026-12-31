@@ -2285,6 +2285,171 @@ def test_a_column_stands_and_is_not_laid_out_on_the_floor():
     assert miss["đứng"] < 1.5 and miss["nằm"] > 6, miss
 
 
+def test_an_open_mouth_has_teeth_and_is_no_hole():
+    from living import close as C
+
+    lum = np.float32([0.3, 0.59, 0.11])
+    pts, u = np.zeros((203, 2), np.float32), np.linspace(0, 2 * np.pi, 24, endpoint=False)
+    pts[84:108] = np.c_[150 - 50 * np.cos(u), 150 - 24 * np.sin(u)]
+    for beard in (False, True):  # a black moustache around it says nothing about the light on his lips
+        rgb = np.full((300, 300, 3), (0.62, 0.40, 0.33), np.float32)
+        if beard:
+            rgb[:156] = 0.03
+        y = C.mouth(rgb, pts, 400.0) @ lum
+        rows = y[128:174, 140:160].mean(1)
+        top, dark = rows[2:13].max(), rows[12:26].min()
+        assert top > 1.5 * dark and 0.10 < top < 0.36, (beard, top, dark)  # there, and in the shade of the lip
+    pts[84:108, 1] = 150 + 0.3 * (pts[84:108, 1] - 150)  # hardly open: they stay small
+    few = C.mouth(np.full((300, 300, 3), (0.62, 0.40, 0.33), np.float32), pts, 400.0) @ lum
+    assert few[150, 150] < 0.5
+
+
+def test_a_short_beard_goes_with_the_chin_in_one_piece():
+    """Tufts tracked one by one slid over each other: bent streaks at the far side of his beard."""
+    from living import close as C
+
+    pts = np.zeros((203, 2), np.float32)
+    pts[:] = (256, 250)
+    pts[48:108, 1], pts[108] = 290, (256, 380)
+    j = C.Chin(pts)
+    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
+    true = np.dstack([-6 + 0.03 * (xx - 256), -10 + 0.02 * (yy - 380)]).astype(np.float32)  # the head turned a little and came nearer
+    flow, sure = true.copy(), np.zeros((512, 512, 1), np.float32)
+    flow[395:440, 290:345] += np.float32([14, -9])  # one tuft that went its own way
+    j.follow(None, flow, sure)
+    off = np.linalg.norm(flow - true, axis=2)
+    assert off[390:450, 200:350].max() < 2.0, off[390:450, 200:350].max()
+    assert off[:300].max() < 1e-6 and sure[420, 256] > 0.9 and sure[200, 256] == 0  # lips and cheeks are left to the network
+
+
+def test_a_grey_beard_stays_grey_when_he_bows():
+    from living import close as C
+
+    a = C.Actor.__new__(C.Actor)
+    a.h, a.w, a.face_h, a.chin_y, a.long, a.beard = 400, 400, 200, 200, False, True
+    a.p = NS(pts=np.float32([[200, 100], [200, 200]]))
+    a.a, a.t = np.ones((400, 400), np.float32), np.zeros((400, 400), np.float32)
+    a.t[270:] = 1
+    a.rgb = np.full((400, 400, 3), (0.50, 0.34, 0.24), np.float32)
+    a.rgb[175:270, 130:270] = (0.30, 0.29, 0.28)
+    seen = np.full((400, 400, 3), (0.50, 0.34, 0.24), np.float32)
+    seen[215:310, 130:270] = (0.46, 0.36, 0.20)  # bowing: 40 pixels lower, and yellow
+    y = a.grizzled(seen, (0.0, 40.0))
+    was, now = seen[290, 200], y[290, 200]
+    lum = np.float32([0.3, 0.59, 0.11])
+    assert (now[0] - now[2]) < 0.25 * (was[0] - was[2]) and abs(now @ lum - was @ lum) < 0.01  # grey again, and as bright as it was
+    assert abs(y[:180] - seen[:180]).max() < 1e-6  # his face keeps the colour of skin
+    a.long = True
+    assert a.grizzled(seen, (0.0, 40.0)) is seen
+
+
+def test_hair_and_neck_are_his_own_and_no_lamp_shines_through():
+    """The painter drew a neck narrower than the headcloth: beside it one saw the lantern behind him."""
+    from living import walkshot
+
+    hall = np.full((704, 1280, 3), (0.16, 0.12, 0.09), np.float32)
+    hall[150:220, 560:600] = (0.80, 0.62, 0.36)
+    plan = np.zeros((1, 704, 1280, 9), np.uint8)
+    plan[0, ..., :3] = (hall * 255).round()
+    head, cloth = np.zeros((704, 1280), np.uint8), np.zeros((704, 1280), np.uint8)
+    cloth[100:160, 580:660], head[100:250, 580:660] = 255, 255
+    man = head.copy()
+    man[235:640, 500:740] = 255
+    plan[0][man > 0] = (28, 34, 60, 255, 0, 0, 0, 0, 0)
+    plan[0][head > 0] = (40, 36, 34, 255, 0, 0, 255, 0, 0)
+    plan[0][180:215, 645:660] = (190, 140, 110, 255, 0, 0, 255, 0, 0)  # his ear
+    plan[0, ..., 8] = cloth
+    y, a = hall.copy(), np.zeros((704, 1280), np.float32)
+    y[235:640, 500:740], a[235:640, 500:740] = (0.10, 0.13, 0.22), 1
+    y[100:160, 580:660], a[100:160, 580:660] = 0.06, 1
+    y[160:240, 610:650], a[160:240, 610:650] = 0.10, 1  # the neck as painted
+    y[170:200, 664:676], a[170:200, 664:676] = (0.6, 0.4, 0.3), 1  # an ear beside it that he has already
+    z, b = next(walkshot.crown([y], [a], plan))
+    assert z[165:225, 584:606].max() < 0.25 and b[165:225, 584:606].min() > 0.95  # hair, not the lantern
+    assert abs(z[180:195, 666:674] - hall[180:195, 666:674]).mean() < 0.06 and b[180:195, 666:674].max() < 0.15  # one ear is enough
+    ear = z[190:205, 649:657].mean((0, 1))
+    assert ear[0] > 1.8 * ear[2] and ear @ np.float32([0.3, 0.59, 0.11]) < 0.30  # skin, no brighter than his hands
+    assert abs(z[260:] - y[260:]).max() < 1e-6 and (b[262:600, 520:720] > 0.99).all()  # the robe is as painted, shoulders too
+
+
+def test_where_the_shoulder_begins():
+    from living import walkshot
+
+    t, man, me = np.zeros((3, 300, 300), np.float32)
+    t[40:180, 120:180] = 1
+    man[150:, 40:260], man[40:180, 120:180] = 1, 1
+    me[138:, 40:260], me[40:180, 130:170] = 1, 1  # painted a little higher than staged
+    line = walkshot.shoulders(me, man, t)
+    assert 130 < line[80] < 138 and 121 < line[118] < line[90]  # just above it, and rising to the neck
+    assert (line[40:260] < np.where(np.arange(300) < 120, 138, 400)[40:260]).all()  # never into the cloth
+    assert abs(line[80] - line[220]) < 1.5
+
+
+def test_no_brown_ring_under_his_hair():
+    from living import walkshot
+
+    got = {}
+    robe = lambda take, who, marks, cloth, sash=None, threads=None, hair=None: got.update(sash=sash, threads=threads, hair=hair)
+    walkshot.dyed(robe)(None, None, None, "xanh", "đỏ", "sợi", "tóc")
+    assert got == dict(sash="đỏ", threads="sợi", hair=None)
+    src = (HERE / "living" / "walkshot.py").read_text()
+    assert "K.robe = dyed(" in src and "K.room, K.robe = keep" in src  # put in, and put back
+
+
+def test_the_shade_in_a_fold_is_not_ink():
+    from living import walkshot
+
+    lum = np.float32([0.3, 0.59, 0.11])
+    y = np.full((400, 400, 3), (0.10, 0.13, 0.20), np.float32)
+    y[100:300, 180:220] *= 0.30
+    robe = np.zeros((400, 400), np.float32)
+    robe[50:350, 50:350] = 1
+    z = walkshot.softened(y, robe)
+    l, was = z @ lum, y @ lum
+    inside, beside = l[150:250, 190:210].mean(), l[150:250, 80:120].mean()
+    assert 0.35 < inside / beside < 0.75, inside / beside  # a fold still, not a hole
+    assert abs(z[:40] - y[:40]).max() < 1e-6 and abs(beside / was[200, 100] - 1) < 0.15
+    assert np.allclose(z[200, 200] / l[200, 200], y[200, 200] / was[200, 200], atol=1e-3)  # same dye
+
+
+def test_both_hands_have_one_colour():
+    from living import walkshot
+
+    y = np.full((300, 300, 3), (0.10, 0.13, 0.20), np.float32)
+    y[100:130, 60:84] = (0.40, 0.14, 0.13)  # the left one glowed red
+    y[100:130, 200:224] = (0.34, 0.21, 0.15)
+    below = np.zeros((300, 300), np.float32)
+    below[60:280] = 1
+    z = walkshot.tanned(y, below)
+    hue = lambda q: q / q.sum()
+    assert abs(hue(z[115, 72]) - hue(z[115, 212])).max() < 0.03 and z[115, 72].max() < 0.40
+    assert abs(z[200:] - y[200:]).max() < 1e-6
+    assert np.array_equal(walkshot.tanned(y, 0 * below), y)
+
+
+def test_the_end_of_the_sash_does_not_light_up():
+    """Coming out from under the sleeve its end was salmon-white for four pictures: too pale to be taken for red."""
+    from living import walkshot
+
+    n, h = 24, 704
+    g = np.zeros((n, h, 1280, 9), np.uint8)
+    g[:, 100:600, 540:740, :3], g[:, 100:600, 540:740, 3] = (20, 28, 45), 255
+    g[:, 280:340, 560:720, :3] = (150, 20, 18)
+    film = np.full((n, h, 1280, 3), 60, np.uint8)
+    film[:, 100:600, 540:740] = (26, 34, 52)
+    film[:, 280:340, 560:720] = (110, 22, 20)
+    film[10:14, 285:335, 556:576] = (225, 160, 150)
+    out = walkshot.steady(film, g, [(0.2, 280 / h, 340 / h, 0.85)] * n).astype(int)
+    lit, calm = out[11, 295:325, 562:572].mean((0, 1)), out[11, 295:325, 620:700].mean((0, 1))
+    assert lit[0] < 1.75 * calm[0] and lit[2] < 0.45 * lit[0], (lit, calm)
+    assert abs(out[:, 400:] - film[:, 400:]).max() == 0
+    film[:, 285:335, 556:576] = (110, 22, 20)
+    film[:, 285:335, 640:644] = (240, 180, 170)  # a thread of light all through the shot, thinner than what steady() looks at
+    out = walkshot.steady(film, g, [(0.2, 280 / h, 340 / h, 0.85)] * n).astype(int)
+    thread = out[11, 295:325, 641:643].mean((0, 1))
+    assert thread[0] < 2.0 * calm[0] and thread[2] < 0.5 * thread[0], thread
+
+
 def main():
     bad = 0
     for k, f in list(globals().items()):

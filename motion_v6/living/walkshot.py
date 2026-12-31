@@ -361,8 +361,36 @@ def tidy(film, plan, marks, who=None):
         dim = np.where(l > most, (most + 0.8 * most * np.tanh((l - most) / (2.2 * most))) / np.maximum(l, 1e-3), 1)
         blue = cv2.GaussianBlur((y[..., 0] - y[..., 2] < 0.35 * l).astype(np.float32), (0, 0), 1)  # the sash has its own keeper
         y = y * (1 - (1 - dim) * robe * blue)[..., None]
+        y = softened(y, robe * blue)
+        y = tanned(y, him * (1 - hem) * np.clip((v - marks[i][2] - 0.02) / 0.02, 0, 1))
         out[i] = (y.clip(0, 1) * 255 + 0.5).astype(np.uint8)
     return out
+
+
+def softened(y, robe, wide=22):
+    """Folds of wool in a hall of lamps: the shade in them is half as deep as he paints it. Lifted
+    off black alone they stayed flat patches with a cut edge, like ink that crept over his back
+    from step to step. Shape and place stay the painter's."""
+    l = y @ np.float32([0.3, 0.59, 0.11])
+    deep = np.log(l + 0.01)
+    few = lambda q: cv2.resize(q, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA)
+    w = few(robe.astype(np.float32))
+    broad = cv2.GaussianBlur(few((deep * robe).astype(np.float32)), (0, 0), wide / 4) / (cv2.GaussianBlur(w, (0, 0), wide / 4) + 1e-3)
+    d = deep - cv2.resize(broad, l.shape[::-1], interpolation=cv2.INTER_LINEAR)
+    fold = cv2.GaussianBlur(d, (0, 0), 1.2)  # the thread of the cloth is not touched
+    less = np.where(fold < 0, 0.50 * fold, 0.80 * fold) - fold
+    return y * np.exp(less * robe)[..., None]
+
+
+def tanned(y, below):
+    """His hands have one colour. Beside a red pillar the painter let the left one glow red."""
+    lum = np.float32([0.3, 0.59, 0.11])
+    l = cv2.GaussianBlur(y, (0, 0), 1.0)
+    warm = np.clip(((l[..., 0] - l[..., 2]) / (l @ lum + 0.03) - 0.30) / 0.15, 0, 1) * (below > 0.5)
+    hand = cv2.morphologyEx((warm > 0.5).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    k = (cv2.GaussianBlur(cv2.dilate(hand, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.2) * np.maximum(warm, hand))[..., None]
+    l = (y @ lum)[..., None]
+    return y * (1 - k) + 0.26 * np.tanh(l / 0.26) * np.float32([1.50, 0.88, 0.62]) * k
 
 
 def steady(film, plan, marks, slow=3.6):
@@ -384,21 +412,30 @@ def steady(film, plan, marks, slow=3.6):
             box.append(None), red.append(None)
             continue
         x0, x1 = int(him[0]), int(him[-1]) + 1
-        y, s = f[y0:y1, x0:x1].astype(np.float32) / 255, on[:, x0:x1].astype(np.float32)
+        y = f[y0:y1, x0:x1].astype(np.float32) / 255
         # Where he painted a sleeve over it there is no sash, however dark the sleeve is.
-        s = s * cv2.GaussianBlur(np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.25) / 0.35, 0, 1), (0, 0), 0.8)
+        # But a corner of it in the light is so pale that it is hardly red any more: bright, as warm
+        # as his linen never is, and next to what is red.
+        dyed = np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.25) / 0.35, 0, 1)
+        beside = cv2.dilate(cv2.morphologyEx((on[:, x0:x1] & (dyed > 0.5)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 9), np.uint8)), np.ones((3, 25), np.uint8))
+        pale = np.clip(((y @ lum) - 0.16) / 0.06, 0, 1) * np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.05) / 0.10, 0, 1) * beside
+        s = cv2.GaussianBlur(np.maximum(dyed * on[:, x0:x1], pale).astype(np.float32), (0, 0), 0.8)
         few = lambda z: cv2.resize(z, (N, M), interpolation=cv2.INTER_AREA)
         have[i] = few(s)
         light[i] = few(np.log(y @ lum + 0.012) * s) / np.maximum(have[i], 1e-3)
         box.append((y0, y1, x0, x1)), red.append(s)
     ws = gaussian_filter1d(have, slow, axis=0, mode="nearest")
     calm = gaussian_filter1d(light * have, slow, axis=0, mode="nearest") / np.maximum(ws, 1e-4)
+    # Nor does an end of it light up as it comes out from under the sleeve.
+    seen = have > 0.3
+    most = float(np.median(calm[seen])) + 0.25 if seen.any() else np.inf
+    calm = np.where(calm > most, most + 0.3 * np.tanh((calm - most) / 0.3), calm)
     out = film.copy()
     for i, b in enumerate(box):
         if b is None:
             continue
         y0, y1, x0, x1 = b
-        gain = np.where(have[i] > 0.02, calm[i] - light[i], 0).clip(-0.7, 0.9)
+        gain = np.where(have[i] > 0.02, calm[i] - light[i], 0).clip(-0.9, 0.9)
         gain = cv2.GaussianBlur(gain * have[i], (0, 0), 0.8) / (cv2.GaussianBlur(have[i], (0, 0), 0.8) + 1e-3)
         k = np.exp(cv2.resize(gain, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)) - 1
         k = 1 + k * cv2.GaussianBlur(red[i], (0, 0), 1.2)
@@ -407,6 +444,10 @@ def steady(film, plan, marks, slow=3.6):
         dyed = dyed / max(float(dyed @ lum), 1e-3)  # a highlight made darker is red cloth again, not grey
         less = (1.6 * (1 - k)).clip(0, 0.85)[..., None]
         y = y * k[..., None]
+        l = y @ lum  # and what still shines at its very edge is silk, not a lamp
+        cap = 255 * 1.2 * np.exp(most)
+        shine = np.where(l > cap, (cap + 0.3 * cap * np.tanh((l - cap) / (0.6 * cap))) / np.maximum(l, 1), 1)
+        y, less = y * (1 + (shine - 1) * red[i])[..., None], np.maximum(less, (2.5 * (1 - shine) * red[i]).clip(0, 0.9)[..., None])
         out[i, y0:y1, x0:x1] = (y * (1 - less) + (y @ lum)[..., None] * dyed * less + 0.5).clip(0, 255).astype(np.uint8)
     return out
 
@@ -436,23 +477,50 @@ def walking(sp, out):
     return m
 
 
+def shoulders(me, man, t):
+    """Per column the row where his robe begins beside the neck. me: his outline as painted, man
+    and t: as staged, all of him and the head. Close to the neck the painted outline is hair and
+    collar in one; a hand's breadth away it is the shoulder and nothing else, and from there cloth
+    slopes up to the neck."""
+    h, w = me.shape
+    cols = np.flatnonzero((t > 0.5).sum(0) > 6)
+    neck = int(np.flatnonzero(((man > 0.5) & (t < 0.3)).sum(1) > 24)[:1].sum()) or h - 1
+    line, at = np.full(w, float(neck - 6)), np.arange(w)
+    for edge, side in ((cols[0], -1), (cols[-1], 1)):
+        x = edge + side * np.arange(30, 40)
+        x = x[(x >= 0) & (x < w)]
+        if not len(x):
+            continue
+        part = me[max(0, neck - 45):neck + 45, x] > 0.15  # where he begins to be seen, not where he is solid
+        top = np.where(part.any(0), part.argmax(0) + max(0, neck - 45), neck)
+        far = side * (at - edge)
+        line = np.where(far > 0, float(np.median(top)) - 12 + 7 * np.clip(far / 34, 0, 1) ** 1.5, line)  # never into the cloth itself
+    inside = (at >= cols[0]) & (at <= cols[-1])
+    line[inside] = np.interp(at[inside], [cols[0] - 1, cols[-1] + 1], [line[max(0, cols[0] - 1)], line[min(w - 1, cols[-1] + 1)]])
+    return line.astype(np.float32)
+
+
 def crown(take, who, plan):
-    """His own headcloth and bun from the still, as in V5; hair, ear and neck stay as painted.
-    The painter gives him a taller bun that thins out before a lamp and blurs with every step.
-    V5 filled the place of it from the pictures around, which left a smear of lamplight; here the
-    staged hall is behind it, led to the light and colour the painter gave the same hall."""
+    """His own head from the still: headcloth and bun as in V5, and with them hair, ear and neck.
+    The painter gives him a taller bun that thins out before a lamp and blurs with every step,
+    and under the headcloth a neck narrower than the cloth and never twice in the same place:
+    the hall was seen through his nape, and his hair was smoke. V5 filled the place around it from
+    the pictures around, which left a smear of lamplight; here the staged hall is behind it, led
+    to the light and colour the painter gave the same hall."""
     lum, soft = np.float32([0.3, 0.59, 0.11]), lambda q, s: cv2.GaussianBlur(q, (0, 0), s)
     disc = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+    was = None
     for y, a, g in zip(take, who, plan):
         a, g = ground.large(a, y.shape[1::-1]).clip(0, 1), np.asarray(g)
         if g[..., 8].max() < 128:
             yield y, a
             continue
-        ys, xs = np.nonzero(g[..., 8] > 8)
+        ys, xs = np.nonzero(np.maximum(g[..., 6], g[..., 8]) > 8)
         box = slice(max(0, ys.min() - 70), ys.max() + 40), slice(max(0, xs.min() - 70), xs.max() + 70)
         v, me = y[box], a[box]
-        q, man, t = (g[box][..., c].astype(np.float32) / 255 for c in (slice(0, 3), 3, 8))
-        end = int(np.flatnonzero((t > 0.5).any(1))[-1])  # the lower edge of the headcloth
+        q, man, t, cloth = (g[box][..., c].astype(np.float32) / 255 for c in (slice(0, 3), 3, 6, 8))
+        t = np.maximum(t, cloth)
+        slope = shoulders(me, man, t)  # above it whatever is not his head is hall, below it his robe is as painted
         # the staged hall in the painter's light: one curve for each colour, learnt on the whole upper
         # hall so that the lamps are in it, then what is left of the difference nearby
         Q, V = g[:ys.max(), :, :3][::3, ::3].astype(np.float32) / 255, y[:ys.max()][::3, ::3]
@@ -464,21 +532,27 @@ def crown(take, who, plan):
             hall[..., c] = np.exp(bend(q[..., c], k)) - 0.02
         near_ = soft(free, 14)[..., None]
         hall = (hall + np.clip(soft((v - hall) * free[..., None], 14) / (near_ + 0.05), -0.06, 0.06)).clip(0, 1)
-        # what he has around the cloth that is not the cloth: his outline, and close to it what is darker than the hall
+        # what he has around the head that is not the head: his outline, and close to it what is darker
+        # than the hall or, an ear he was given twice, has the colour of skin
         ring = cv2.dilate((t > 0.3).astype(np.uint8), disc(61)).astype(np.float32)
-        ring[end - 4:] = 0
-        dark = np.clip(((hall - v) @ lum - 0.04) / 0.08, 0, 1) * (cv2.dilate(me, disc(17)) > 0.10)
-        gone = cv2.dilate(((np.maximum(me, dark) > 0.10) & (ring > 0) & (man < 0.5)).astype(np.uint8), disc(7)).astype(np.float32)
-        gone[end - 4:] = 0
-        gone = soft(gone, 1.8) * (1 - np.clip((man - t) * 4, 0, 1))
+        ring *= np.clip((slope[None] - np.arange(len(ring), dtype=np.float32)[:, None]) / 3 + 0.5, 0, 1)
+        apart = np.clip((np.abs((hall - v) @ lum) - 0.04) / 0.08, 0, 1) * (cv2.dilate(me, disc(17)) > 0.10)
+        gone = cv2.dilate(((np.maximum(me, apart) > 0.10) & (ring > 0) & (man < 0.5)).astype(np.uint8), disc(7)).astype(np.float32)
+        gone = soft(gone * np.minimum(1, 2 * ring), 1.8) * (1 - np.clip((man - t) * 4, 0, 1))
         clean = v * (1 - gone[..., None]) + hall * gone[..., None]
-        light = lambda c: soft((c @ lum) * t, 10) / (soft(t, 10) + 1e-3)
+        light = lambda c: float((c @ lum * cloth).sum() / (cloth.sum() + 1e-3))
+        now = np.clip(light(v) / max(light(q), 1e-3), 0.5, 1.1) ** 0.6 * 0.80  # V5: the still was lit from the front
+        was = now if was is None else was + 0.25 * (now - was)  # and one light on all of him, that does not flicker
         fine = q @ lum
         broad = soft(fine * t, 5) / (soft(t, 5) + 1e-3)
-        tone = (broad + 0.55 * (fine - broad)) * np.clip(light(v) / np.maximum(light(q), 1e-3), 0.5, 1.1) ** 0.6 * 0.80  # V5: the still was lit from the front
+        tone = (broad + 0.55 * (fine - broad)) * was
+        # An ear is skin, also where the light on it is pale; and no brighter than his hands.
+        warm = (q[..., 0] - q[..., 2]) / (fine + 0.03)
+        skin = soft(np.maximum(np.clip((warm - 0.45) / 0.25, 0, 1), np.clip((warm - 0.08) / 0.10, 0, 1) * np.clip((soft(fine, 1) - 0.24) / 0.08, 0, 1)) * (1 - cloth), 0.8)[..., None]
+        tone = tone[..., None] * np.float32([1.03, 1.0, 0.98]) * (1 - skin) + 0.24 * np.tanh(tone / 0.24)[..., None] * np.float32([1.50, 0.88, 0.62]) * skin
         m = soft(t, 0.7)
         y = y.copy()
-        y[box] = clean * (1 - m[..., None]) + tone.clip(0, 1)[..., None] * np.float32([1.03, 1.0, 0.98]) * m[..., None]
+        y[box] = clean * (1 - m[..., None]) + tone.clip(0, 1) * m[..., None]
         a[box] = np.maximum(me * (1 - gone), t)
         yield y, a
 
@@ -488,6 +562,12 @@ def ours(match, room):
     light on hall and floor is better than the photograph's, so it is led back less than V5 did;
     but his robe has to be the one of the close shots."""
     return lambda film, guide: match(film, guide, 0.20), lambda take, who, plan: room(take, who, plan, 0.50), crown
+
+
+def dyed(robe):
+    """V5's robe() without the ring it left undyed around loose hair. That kept the painter's hair
+    black; now it is the actor's own that lies there, and the ring was a brown kerchief under it."""
+    return lambda take, who, marks, cloth, sash=None, threads=None, hair=None: robe(take, who, marks, cloth, sash, threads)
 
 
 LEAD = 8
@@ -508,7 +588,7 @@ def led_in():
 def _paint(sp, out, road):
     """One painting. road: the way of the camera through the hall, for the pictures of the shot;
     None on a tripod, or to find it out, and then that is all that comes back."""
-    keep = K.staged, K.finish, K.crown, K._who, K.match, K.room
+    keep = K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe
     find = road is None and sp.get("tripod") is None
     found = {}
 
@@ -542,11 +622,12 @@ def _paint(sp, out, road):
 
     K.staged, K.finish = staged_, finish
     K.match, K.room, K.crown = ours(keep[4], keep[5])
+    K.robe = dyed(keep[6])
     K._who = lambda film, mattes, cutter: ground.outline(film, mattes, cutter, K, keep[3])
     try:
         m = led_in()(sp, out)
     finally:
-        K.staged, K.finish, K.crown, K._who, K.match, K.room = keep
+        K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe = keep
     if find:
         return found | dict(first_paint_s=m["paint_s"])
     m["follows"] = found.pop("follows")

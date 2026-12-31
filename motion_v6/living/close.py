@@ -60,6 +60,30 @@ class Jaw:
         sure[:] = np.maximum(sure, k)
 
 
+class Chin(Jaw):
+    """A short beard is rooted in the chin and has no weight. Hair looks like hair everywhere:
+    tracked by itself, tufts at its far side slid over one another and were combed into bent
+    streaks when he leaned in. It goes as one piece, turning and growing with the face above it."""
+
+    def follow(self, grey, flow, sure):
+        g = self.y - self.lip
+        v = -np.median(flow[int(self.lip + 0.25 * g):int(self.y), int(self.x - 0.55 * g):int(self.x + 0.55 * g)].reshape(-1, 2), 0)
+        cx, cy = self.x + v[0], self.y + v[1]
+        x, y = (self.xx - cx) / g, (self.yy - cy) / g
+        # Learnt where there is skin between the hairs: from the lip to a little below the chin.
+        at = (np.abs(x) < 1.1) & (y > -0.75) & (y < 0.35)
+        A = np.stack([np.ones(int(at.sum()), np.float32), x[at], y[at]], 1)
+        b, w = flow[at], np.ones(len(A), np.float32)
+        for _ in range(6):
+            q = np.linalg.solve(A.T @ (A * w[:, None]) + np.diag([0, 2.0, 2.0]) * len(A) * 0.01, A.T @ (b * w[:, None]))
+            w = 1 / (1 + (np.linalg.norm(b - A @ q, axis=1) / 1.0) ** 2)
+        whole = q[0] + x[..., None] * q[1] + y[..., None] * q[2]
+        down = np.clip((y + 0.35) / 0.40, 0, 1)
+        k = (down * down * (3 - 2 * down) * np.exp(-np.maximum(np.abs(x) - 1.5, 0) ** 2 / 0.35))[..., None].astype(np.float32)
+        flow[:] = flow * (1 - k) + whole.astype(np.float32) * k
+        sure[:] = np.maximum(sure, k)
+
+
 class Actor(S.Actor):
     """V5's actor in two layers: a robe with a neck in it, and a head that hangs in
     front of the collar. Bowing, the beard now goes over the cloth."""
@@ -79,6 +103,8 @@ class Actor(S.Actor):
         self.long = self.tip - self.chin_y > 0.45 * fh and (self.white or bearded(self))  # does the beard hang over the robe? Loose hair may, and is no beard
         if self.long:
             self.brows = [*self.brows, Jaw(self.p.lm)]
+        elif bearded(self):
+            self.brows = [*self.brows, Chin(self.p.lm)]
         t = _plate(self, self.torso, still if self.long else None)
         self.lining = np.zeros((self.h, self.w), np.float32)
         if plate.get("name") in LINING:
@@ -234,7 +260,7 @@ class Actor(S.Actor):
         box = (*(lips.min(0) + lips.max(0)) / 2, float((lips.max(0) - lips.min(0)).max()) * 0.75)
         for rgb, al, d in self.frames(perf):
             now = self.p.n.landmarks((rgb.clip(0, 1) * 255).astype(np.uint8), box, 3)
-            rgb = self.lids(mouth(rgb, now, fh), now)
+            rgb = self.grizzled(self.lids(mouth(rgb, now, fh), now), d)
             # Below the chin, and that is where it is now: a jaw that opens wide is no neck.
             low = np.clip((np.arange(self.h, dtype=np.float32)[:, None] - self.chin_y - max(0.0, float(d[1])) + 0.04 * fh) / (0.06 * fh), 0, 1)
             # Whatever differs from the still is head; what does not, by the torso mask.
@@ -251,6 +277,29 @@ class Actor(S.Actor):
             m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
             m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
             yield (*self.rooted(*self.bearing(rgb * self.shy, al * m, d), d), d)
+
+    def grizzled(self, rgb, d):
+        """A beard keeps its colour. Grey while he stood upright, it turned straw-yellow whenever
+        he bowed: the network shades what comes nearer in the colour of skin. How bright it is may
+        change with the light, what colour it has is his."""
+        if self.long or not self.beard:  # a long one is the still's own, all of it
+            return rgb
+        lum = np.float32([0.3, 0.59, 0.11])
+        if not hasattr(self, "coat"):
+            fh, rows, cols = self.face_h, np.arange(self.h, dtype=np.float32)[:, None], np.arange(self.w, dtype=np.float32)[None]
+            chin = float(self.p.pts[self.p.pts[:, 1].argmax(), 0])
+            w = ((1 - self.t) * self.a).astype(np.float32)[..., None]
+            soft = lambda q: cv2.GaussianBlur(q.astype(np.float32), (0, 0), 0.025 * fh)
+            low = soft(self.rgb * w)
+            self.coat = low / (low @ lum + 1e-3)[..., None]
+            hair = np.clip((self.rgb[..., 0] - self.rgb[..., 2]) / (self.rgb @ lum + 0.02), 0, 2)
+            hair = np.clip((0.95 - soft(hair)) / 0.25, 0, 1)  # the skin between lip and beard stays skin
+            near = np.clip((rows - self.chin_y + 0.22 * fh) / (0.08 * fh), 0, 1) * np.clip((0.62 - np.abs(cols - chin) / fh) / 0.12, 0, 1)
+            self.fur = (cv2.GaussianBlur((w[..., 0] > 0.3).astype(np.float32), (0, 0), 0.01 * fh) * near * np.where(rows > self.chin_y, 1, hair)).astype(np.float32)
+        go = np.float32([[1, 0, d[0]], [0, 1, d[1]]])
+        way = lambda q, e: cv2.warpAffine(q, go, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=e)
+        k = 0.85 * way(self.fur, cv2.BORDER_CONSTANT)[..., None]
+        return (rgb * (1 - k) + (rgb @ lum)[..., None] * way(self.coat, cv2.BORDER_REPLICATE) * k).clip(0, 1).astype(np.float32)
 
     def lids(self, rgb, points):
         """A lid that opens or closes is skin the network made up: smooth as wax and a little pink
@@ -370,18 +419,36 @@ def mouth(rgb, points, fh):
     r = max(1, round(0.012 * fh))
     lip = cv2.dilate(m, np.ones((6 * r + 1, 6 * r + 1), np.uint8)) - cv2.dilate(m, np.ones((2 * r + 1, 2 * r + 1), np.uint8))
     ly = rgb @ np.float32([0.3, 0.59, 0.11])
-    light = float(np.median(ly[lip > 0]))
+    # How much light falls on his lips: on the lower one, for round the upper one there may be a black moustache.
+    low = lip * (np.arange(m.shape[0])[:, None] > ring[:, 1].mean())
+    light = float(np.percentile(ly[lip > 0], 50)) if low.sum() < 20 else float(np.percentile(ly[low > 0], 60))
     # All one brown it was a hole. The tongue lies in it: a soft mound on the floor of the mouth,
     # out of the lip's shade, darker to the corners.
     down = np.clip((np.arange(m.shape[0], dtype=np.float32)[:, None] - lo[1]) / max(1.0, float(hi[1] - lo[1])), 0, 1)
     side = (np.arange(m.shape[1], dtype=np.float32)[None] - (lo[0] + hi[0]) / 2) / max(1.0, float(hi[0] - lo[0]) / 2)
-    rise = np.clip((down - 0.30 - 0.35 * side ** 2) / 0.45, 0, 1)
+    rise = np.clip((down - 0.42 - 0.35 * side ** 2) / 0.50, 0, 1)
     tongue = rise * rise * (3 - 2 * rise) * np.clip((1 - np.abs(side)) / 0.35, 0, 1)
-    dim = light * (0.20 + 0.48 * tongue) * (0.75 + 0.25 * np.tanh(ly / light))
+    dim = light * (0.15 + 0.38 * tongue) * (0.75 + 0.25 * np.tanh(ly / light))
+    # And above it the edge of his upper teeth, in the shade of the lip: without them every wide
+    # vowel was a hole. They hang from the lip, seldom more than a third of the way down.
+    xs, order = np.arange(m.shape[1], dtype=np.float32), np.argsort(ring[:, 0])
+    top = np.array([ring[np.abs(ring[:, 0] - x) <= 0.12 * (hi[0] - lo[0]) + 1, 1].min() for x in ring[order, 0]])
+    top = np.interp(xs, ring[order, 0], cv2.GaussianBlur(top[None].astype(np.float32), (0, 0), 1.2)[0])[None]
+    rows, mid = np.arange(m.shape[0], dtype=np.float32)[:, None], float(points[90, 0])
+    tall = min(0.045 * fh, 0.36 * float((points[102] - points[90])[1]))
+    turn = np.clip((xs - mid)[None] / max(1.0, 0.55 * float(hi[0] - lo[0])), -1, 1)
+    bow = tall * (1 - 0.45 * turn ** 2)  # shorter to the sides, where they go round the corner
+    teeth = np.clip((top + bow - rows) / max(1.0, 0.010 * fh) + 0.5, 0, 1) * np.clip((0.80 - np.abs(side)) / 0.30, 0, 1)
+    each = np.arcsin(np.clip(turn, -0.98, 0.98)) / 0.34  # one tooth after the other, narrower as they turn away
+    gap = np.exp(-(((each - np.round(each)) / 0.09) ** 2))
+    lit = (0.26 + 0.27 * np.clip((rows - top) / max(1.0, tall), 0, 1)) * (1 - 0.18 * gap)
+    dim = dim * (1 - teeth) + light * lit * teeth
     # In the colour of his own lips, whatever lamp he stands under: one fixed red was mauve by candlelight.
-    tone = np.median(rgb[lip > 0], 0) / max(light, 1e-3)
+    tone = np.median(rgb[(low if low.sum() >= 20 else lip) > 0], 0) / max(light, 1e-3)
     tone = tone / float(tone @ np.float32([0.3, 0.59, 0.11]))
     warm = tone * (np.float32([1.04, 0.97, 0.96]) + tongue[..., None] * np.float32([0.03, -0.03, 0.02]))
+    bone = tone ** 0.45  # teeth have the colour of the light, and little of the lips'
+    warm = warm * (1 - teeth[..., None]) + bone / float(bone @ np.float32([0.3, 0.59, 0.11])) * teeth[..., None]
     k = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(0.7, 0.005 * fh)) * wide)[..., None]
     return (rgb * (1 - k) + dim[..., None] * warm * k).astype(np.float32)
 
@@ -650,7 +717,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         reach = np.clip((my - chin) / max(1.0, actor.tip - chin), 0, 1)
         hang = np.clip((my - chin + 0.10 * fh) / (0.30 * fh), 0, 1) ** 1.3 * np.exp(-((mx - ex - 0.10 * fh * f) / (0.28 * fh)) ** 2)
         led = np.interp(my, np.arange(actor.h), actor.led)
-        swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - (0.35, 0.05)[q] * reach)) for q in (0, 1)]
+        swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.15 + 1.15 * reach ** 1.3) + chins[i, q] * (1 - led) * (1 - (0.35, 0.05)[q] * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = ungreen(look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), actor.white), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
         if actor.tucked:  # when he bows, the hair on his neck goes into the collar and not over it
