@@ -1017,13 +1017,21 @@ def test_he_has_one_beard():
            rgb=np.full((h, w, 3), 0.1, np.float32), p=NS(pts=np.float32([[200, 200], [200, 100]])))
     a.t[120:230, 130:270] = 0  # a broad beard on the still
     face = np.zeros((h, w), np.float32)
-    face[60:200, 140:235] = 1  # and his face, turned away, is narrower
+    face[60:230, 140:235] = 1  # and his face, turned away, is narrower
     skin = np.full((h, w, 3), 0.5, np.float32)
     turned = C.Actor.bearing(a, skin, face, np.float32([12.0, 0.0]))[1]
     assert np.abs(turned - face).max() == 0, "quay mặt mà không cúi: không được thêm râu"
     bowed = C.Actor.bearing(a, skin, face, np.float32([12.0, 20.0]))[1]
     assert bowed[:185, 240:].max() < 0.02, "râu thứ hai bên má xa"
-    assert bowed[215:230, 160:240].min() > 0.9, "cúi đầu mà râu bị cụt"
+    assert bowed[233:241, 160:260].min() > 0.9, "cúi đầu mà râu bị cụt trên cổ áo"
+    # Beside the robe there is the hall. A piece laid there stood out past his jaw like a step.
+    b = NS(**{k: v for k, v in vars(a).items() if k not in ("tuft", "under")})
+    b.a, b.t = a.a.copy(), a.t.copy()
+    b.a[:, 270:], b.t[:235, 230:] = 0, 0
+    b.a[205:235, 236:] = 0
+    aside = C.Actor.bearing(b, skin, face, np.float32([12.0, 20.0]))[1]
+    assert aside[:228, 240:].max() < 0.10, ("râu nhô ra khoảng trống cạnh hàm", float(aside[:228, 240:].max()))
+    assert aside[236:241, 165:225].min() > 0.9
 
 
 def test_a_mouth_is_no_hole():

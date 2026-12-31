@@ -317,12 +317,16 @@ class Actor(S.Actor):
             chin = float(self.p.pts[self.p.pts[:, 1].argmax(), 0])
             near = np.clip((0.62 - np.abs(cols - chin) / self.face_h) / 0.12, 0, 1) * np.clip((rows - self.chin_y + 0.40 * self.face_h) / (0.10 * self.face_h), 0, 1)
             self.tuft = ((1 - self.t) * self.a * self.mine * near).astype(np.float32)
+            self.under = np.clip(2 * cv2.GaussianBlur((self.t * self.a).astype(np.float32), (0, 0), 0.02 * self.face_h), 0, 1)
         go = np.float32([[1, 0, d[0]], [0, 1, 0.65 * max(0.0, float(d[1]))]])
         way = lambda q: cv2.warpAffine(q, go, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         # Under the chin only, where that is now. Beside the jaw the beard of the still stood out
         # behind the cheek he turned away, and he had two.
         rows = np.arange(self.h, dtype=np.float32)[:, None]
         p = way(self.tuft) * bow * np.clip((rows - self.chin_y - 0.65 * float(d[1]) + 0.10 * self.face_h) / (0.08 * self.face_h), 0, 1)
+        # And over cloth only, for that is what cut it off. Beside the robe, before the hall, his
+        # beard is whole as the network has it; the piece laid there stood out past his jaw.
+        p = p * self.under
         both = a + p * (1 - a)
         c = (rgb * a[..., None] + way(self.rgb.astype(np.float32)) * (p * (1 - a))[..., None]) / np.maximum(both, 1e-3)[..., None]
         return np.where(both[..., None] > 1e-3, c, rgb).astype(np.float32), both
