@@ -2688,6 +2688,29 @@ def test_a_second_head_is_seen():
     assert len(said({})[2]) == 1  # not measured is said
 
 
+def test_boots_outside_the_picture_are_missed():
+    import tempfile
+
+    import check
+
+    who = np.zeros((6, 85, 640), np.uint8)
+    who[:, 20:60, 300:330] = 255
+    walks, stands = [[0.1 * i, 1.3, 0.2 * i] for i in range(6)], [[0.1, 1.3, 0.2]] * 6
+
+    def said(low, camera):
+        with tempfile.TemporaryDirectory() as d:
+            np.savez(Path(d) / "a.npz", who=low, top=267)
+            bad, blind = [], []
+            cut = check.soles_in(dict(id="T"), dict(camera=camera), Path(d) / "a.npz", bad.append, blind.append)
+        return cut, len(bad), len(blind)
+
+    assert said(who, stands) == ([], 0, 0)
+    who[1:4, 60:, 300:330] = 255
+    assert said(who, stands) == ([1, 2, 3], 1, 0)
+    assert said(who, walks) == ([1, 2, 3], 0, 1)
+    assert check.soles_in(dict(id="T"), {}, Path("khong-co.npz"), None, None) is None
+
+
 def main():
     bad = 0
     for k, f in list(globals().items()):
