@@ -559,6 +559,28 @@ def combed(q, t, cloth, lag, me=None, rng_=np.random.default_rng(5).normal(0, 1,
     return q, t, strand
 
 
+def second_head(who, plan):
+    """How much of a head the painter has put beside the one that was staged, in every picture: his
+    outline above the shoulders where no head was staged, as a part of a head. crown() takes away
+    what is close by; what is further off stays in the film, and then he has two."""
+    out = []
+    for a, g in zip(who, plan):
+        t = np.maximum(np.asarray(g[..., 6]), np.asarray(g[..., 8]))[::2, ::2] > 128
+        if t.sum() < 100:
+            out.append(0.0)
+            continue
+        me, body = ground.large(a, t.shape[::-1]) > 0.5, (np.asarray(g[..., 3])[::2, ::2] > 128) & ~t
+        rows = np.flatnonzero(t.any(1))
+        high = rows[-1] - rows[0]
+        neck = int(np.flatnonzero(body.sum(1) > 12)[:1].sum()) or rows[-1]
+        at = np.flatnonzero(t.any(0))
+        me[max(0, int(neck - 0.12 * high)):] = False
+        me[:, : max(0, at[0] - 2 * high)] = me[:, at[-1] + 2 * high:] = False
+        d = int(0.16 * high) | 1
+        out.append(float((me & ~(cv2.dilate(t.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * d + 1, 2 * d + 1))) > 0)).sum() / t[:neck].sum()))
+    return np.array(out)
+
+
 def crown(take, who, plan):
     """His own head from the still: headcloth and bun as in V5, and with them hair, ear and neck.
     The painter gives him a taller bun that thins out before a lamp and blurs with every step,
@@ -647,10 +669,65 @@ def led_in():
     return made["walking"]
 
 
+SPAN = 31  # pictures of the painter's memory in one go: 121 of the film
+
+
+def carried_on(z, last, k):
+    """What the painter starts from when he takes up the brush again and the camera has not moved:
+    his own last picture, and in it only what was staged differently since then."""
+    g = z[:, :, k:k + SPAN]
+    return last + (g - g[:, :, :1])
+
+
+def painted(sp, video, z, kept, look=None, cap=None, man=None):
+    """V5's _paint for a camera on a tripod. A shot of more than five seconds is painted in two
+    goes, and V5 gives the second one the staging again: the painter kept the man, but before a
+    hall of his own that had another carpet. Here he goes on from his own last picture, and in the
+    hall there is next to nothing he may change. man: per picture of his memory, where the man is."""
+    import torch
+
+    parts, k, painter = [], 0, None
+    while k < z.shape[2] - 1 or k == 0:
+        box = kept.with_suffix(f".{len(parts)}")  # done once, it is not painted again when the machine stops
+        g, c = z[:, :, k:k + SPAN], None if cap is None else cap[k:k + SPAN]
+        if box.exists():
+            x = torch.load(box)
+        else:
+            first = look
+            if k:
+                first = parts[-1][:, :, -1:]
+                g = carried_on(z, first, k)
+                c = np.where(man[k:k + SPAN], np.ones_like(man[k:k + SPAN], np.float32) if c is None else c, HALL).astype(np.float32)
+            painter = painter or video.Painter(sp["models"])
+            x = painter.sample(np.load(sp["text"]), g.shape[2:], sp["seed"], first=first, guide=g, strength=sp["strength"], steps=sp["paint_steps"], cap=c, log=lambda q: print(q, flush=True))
+            torch.save(x, box.with_suffix(".tmp"))
+            box.with_suffix(".tmp").replace(box)
+        parts.append(x)
+        k += g.shape[2] - 1
+        if g.shape[2] == 1:
+            break
+    x = torch.cat([parts[0]] + [p[:, :, 1:] for p in parts[1:]], 2)
+    torch.save(x, kept.with_suffix(".part"))
+    kept.with_suffix(".part").replace(kept)
+    for i in range(len(parts)):
+        kept.with_suffix(f".{i}").unlink(missing_ok=True)
+
+
+HALL = 0.15  # how far the painter may go in the hall, the second time
+
+
+def tokens(mattes):
+    """(4k+1 outlines, any size) -> per picture of the painter's memory and field of his net: is the
+    man in it, or right beside it?"""
+    small = np.stack([cv2.resize(np.asarray(m), (40, 22), interpolation=cv2.INTER_AREA) for m in mattes]) > 6
+    each = np.concatenate([small[:1], small[1:].reshape(-1, 4, 22, 40).any(1)])
+    return np.stack([cv2.dilate(q.astype(np.uint8), np.ones((3, 3), np.uint8)) for q in each]) > 0
+
+
 def _paint(sp, out, road):
     """One painting. road: the way of the camera through the hall, for the pictures of the shot;
     None on a tripod, or to find it out, and then that is all that comes back."""
-    keep = K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe
+    keep = K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe, K._paint
     find = road is None and sp.get("tripod") is None
     found = {}
 
@@ -658,6 +735,18 @@ def _paint(sp, out, road):
         w, st, cam = staged(sp_, total, lead)
         if road is not None:
             st.hall = ground.Road(st.hall, cam, ground.onward(road, lead, total), st.origin)
+        if sp.get("tripod") is not None and total > 4 * SPAN - 3:
+            frame, him = st.frame, []
+
+            def seen(walker, i, cam_, empty=False):
+                q = frame(walker, i, cam_, empty)
+                if not empty:
+                    him[i:] = [cv2.resize(st.matte, (320, 176), interpolation=cv2.INTER_AREA)]
+                return q
+
+            st.frame = seen
+            sp_["paint_steps"] = tuple(sp_["paint_steps"])  # another name in the store than V5's painting of the same staging
+            K._paint = lambda *a: painted(*a, man=tokens(him))
         return w, st, cam
 
     def finish(film, plan, who, marks, sp_):
@@ -672,6 +761,7 @@ def _paint(sp, out, road):
         small = lambda q: cv2.resize(np.asarray(q), (640, 360), interpolation=cv2.INTER_AREA)
         was = [(small(g[..., :3]), small(g[..., 3])) for g in plan]
         film, who, note, more = ground.hold(film, who, plan, marks, note, np.array(note["camera"], float) if road is None else road)
+        note["second_head"] = [round(float(q), 3) for q in second_head(who, plan)]
         f.write_text(json.dumps(note))
         found.update(more)
         top = min(int(q[3] * who.shape[1]) for q in marks)
@@ -689,7 +779,7 @@ def _paint(sp, out, road):
     try:
         m = led_in()(sp, out)
     finally:
-        K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe = keep
+        K.staged, K.finish, K.crown, K._who, K.match, K.room, K.robe, K._paint = keep
     if find:
         return found | dict(first_paint_s=m["paint_s"])
     m["follows"] = found.pop("follows")

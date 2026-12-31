@@ -322,6 +322,20 @@ def folds(s, bad, blind):
     return cloth
 
 
+def heads(s, note, bad, blind, much=0.15):
+    """A second head beside his own: what the painter put above the shoulders away from the head that was
+    staged, measured when the shot was made. S04 has 0.09 of a head at most, the T02 that had two
+    up to 0.24."""
+    two = note.get("second_head")
+    if two is None:
+        blind(f"{s['id']}: đầu thứ hai cạnh đầu thật (ghi chép cũ không đo)")
+        return None
+    hit = [i for i, q in enumerate(two) if q > much]
+    if len(hit) > 1:
+        bad(f"{s['id']}: có thêm một phần đầu bên cạnh đầu thật, tới {max(two):.0%} một cái đầu, ở khung {listed(hit)}")
+    return max(two, default=0.0)
+
+
 def slides(s, v, note, who, bad, blind, drawn=None):
     """Both boots, contact by contact. What was not seen is said, also beside a good number:
     that is where a slide would hide. drawn: the shot before it was compressed. The figure is good to a
@@ -420,6 +434,7 @@ def check(film, work):
         if s.get("kind") == "walk" and note is None:
             blind(f"{s['id']}: trượt chân, đai lưng và tiếng chân (thiếu {feet.name})")
         if note:
+            r["second_head"] = heads(s, note, bad, blind)
             red = sash(v, note)
             seen, need = np.isfinite(red).sum(1), red.shape[1] // 2 + 1
             r["sash"], r["sash_blinks"] = [round(float(np.nanmedian(q))) if k else None for q, k in zip(red, seen)], blinks(red, **({} if "belt" in note else LOOSE))

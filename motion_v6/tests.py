@@ -2393,7 +2393,7 @@ def test_no_brown_ring_under_his_hair():
     walkshot.dyed(robe)(None, None, None, "xanh", "đỏ", "sợi", "tóc")
     assert got == dict(sash="đỏ", threads="sợi", hair=None)
     src = (HERE / "living" / "walkshot.py").read_text()
-    assert "K.robe = dyed(" in src and "K.room, K.robe = keep" in src  # put in, and put back
+    assert "K.robe = dyed(" in src and "K.room, K.robe, K._paint = keep" in src  # put in, and put back
 
 
 def test_the_shade_in_a_fold_is_not_ink():
@@ -2578,6 +2578,114 @@ def test_the_wisps_under_his_bun_lie_in_its_shade():
     wisp = one(0.8, 0.6)
     assert wisp.max() < 0.33 and wisp[2] / wisp[0] > 0.5
     assert np.allclose(one(0.8, 0.3), c[0, 0]) and np.allclose(one(0.4, 0.6), c[0, 0])  # his bun and his neck are as they were
+
+
+def test_he_looks_where_he_walks():
+    from living import gait
+
+    m = gait.step_and_stop()
+    T = gait._tools()
+    way = lambda k: np.degrees(np.unwrap(np.arctan2(*np.stack([r @ T["FWD"] for r in m.rot[k]])[:, [0, 2]].T)))
+    off = (way("head") - way("spine-3") + 180) % 360 - 180
+    neck = (way("neck") - way("spine-3") + 180) % 360 - 180
+    assert abs(off).max() < 22 and abs(off).max() > 1, abs(off).max()  # the recorded man looked 65 degrees aside
+    assert abs(neck).max() < 14 and abs(np.diff(way("head"))).max() * m.fps < 160
+    raw = T["load"]("st-di-rung")
+    fixed = gait.ahead(raw)
+    for k in ("pelvis", "spine-3", "l-ankle", "r-hand", "neck"):
+        assert abs(raw.pos[k] - fixed.pos[k]).max() < 1e-9, k
+
+
+class _Brush:
+    """Stands for the painter: notes what it was given, and gives it back a little changed."""
+
+    asked, stop = [], None
+
+    def __init__(self, models):
+        pass
+
+    def sample(self, text, shape, seed, first=None, guide=None, strength=1.0, steps=None, cap=None, log=print):
+        if len(_Brush.asked) == _Brush.stop:
+            raise KeyboardInterrupt
+        _Brush.asked.append(dict(shape=tuple(shape), first=first, guide=guide.clone(), cap=cap))
+        x = guide + 0.25
+        if first is not None:
+            x[:, :, :1] = first
+        return x
+
+
+def test_the_second_painting_goes_on_from_the_first():
+    import tempfile
+
+    import torch
+
+    from living import walkshot
+
+    z = torch.zeros(1, 48, 39, 4, 6)
+    z[:, 0] = torch.arange(39.0)[None, :, None, None]  # something moves through the staging
+    z[:, 1] = 7.0  # and something stands still
+    man = np.zeros((39, 2, 3), bool)
+    man[:, 0] = True
+    with tempfile.TemporaryDirectory() as d:
+        kept = Path(d) / "a.pt"
+        np.save(Path(d) / "t.npy", np.zeros(3))
+        sp = dict(models=None, text=Path(d) / "t.npy", seed=1, strength=0.8, paint_steps=(1,))
+        video = type("V", (), dict(Painter=_Brush))
+        _Brush.asked, _Brush.stop = [], 1
+        try:
+            walkshot.painted(sp, video, z, kept, man=man)
+            raise AssertionError("it did not stop")
+        except KeyboardInterrupt:
+            pass
+        _Brush.stop = None
+        walkshot.painted(sp, video, z, kept, man=man)
+        one, two = _Brush.asked  # the first go, done before the machine stopped, was not done again
+        x = torch.load(kept)
+        assert sorted(q.name for q in Path(d).iterdir()) == ["a.pt", "t.npy"]
+    assert one["shape"] == (31, 4, 6) and two["shape"] == (9, 4, 6) and x.shape == z.shape
+    assert one["first"] is None and one["cap"] is None and torch.equal(one["guide"], z[:, :, :31])
+    last = z[:, :, 30:31] + 0.25
+    assert torch.equal(two["first"], last) and torch.equal(two["guide"][:, :, :1], last)
+    assert torch.allclose(two["guide"][:, 1], torch.tensor(7.25))  # the hall as he painted it, not as it was staged
+    assert torch.allclose(two["guide"][:, 0, :, 0, 0], torch.arange(30.0, 39.0) + 0.25)  # and the man goes on walking
+    assert two["cap"].shape == (9, 2, 3) and (two["cap"][:, 0] == 1).all() and (two["cap"][:, 1] < 0.2).all()
+
+
+def test_where_the_man_is_is_told_to_the_painter_in_his_own_fields():
+    from living import walkshot
+
+    m = np.zeros((9, 176, 320), np.uint8)
+    m[0, 80:88, 40:48] = 255  # field 10, 5
+    m[3, 80:88, 200:208] = 255  # in the pictures 1 to 4: the second of his memory
+    f = walkshot.tokens(m)
+    assert f.shape == (3, 22, 40)
+    assert f[0, 10, 5] and f[0].sum() == 9 and f[1, 10, 25] and f[1].sum() == 9 and not f[2].any()
+
+
+def _two_heads(shift, high=0):
+    """A man of 704 x 1280 with a staged head, and the outline of the one the painter made."""
+    plan = np.zeros((1, 704, 1280, 9), np.uint8)
+    head, body = np.zeros((704, 1280), np.uint8), np.zeros((704, 1280), np.uint8)
+    cv2.ellipse(head, (640, 160), (34, 48), 0, 0, 360, 255, -1)
+    cv2.ellipse(body, (640, 420), (95, 220), 0, 0, 360, 255, -1)
+    plan[0, ..., 3], plan[0, ..., 6] = np.maximum(head, body), head
+    his = body.copy()
+    cv2.ellipse(his, (640 + shift, 160 - high), (36, 50), 0, 0, 360, 255, -1)
+    return (cv2.resize(his, (640, 352), interpolation=cv2.INTER_AREA) / 255).astype(np.float32)[None], plan
+
+
+def test_a_second_head_is_seen():
+    import check
+    from living import walkshot
+
+    one = lambda *a: float(walkshot.second_head(*_two_heads(*a))[0])
+    assert one(0) < 0.03 and one(4, 4) < 0.05
+    assert one(45) > 0.20 and one(-45) > 0.20 and one(30, 45) > 0.20
+    said = lambda q: (lambda bad, blind: (check.heads(dict(id="T"), q, bad.append, blind.append), bad, blind))([], [])
+    assert said(dict(second_head=[0.05, 0.09, 0.0]))[1:] == ([], [])
+    assert said(dict(second_head=[0.05, 0.24, 0.0]))[1] == []  # one picture is noise of the outline
+    assert len(said(dict(second_head=[0.21, 0.24, 0.0]))[1]) == 1
+    assert len(said({})[2]) == 1  # not measured is said
 
 
 def main():
