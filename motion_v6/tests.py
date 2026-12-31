@@ -267,7 +267,7 @@ def test_a_fast_hand_is_blurred_and_a_still_one_is_sharp():
     from living import hand
 
     n, act_ = 5, object.__new__(hand.Act)
-    act_.g = NS(n=n, hand=NS(tri=np.array([[0, 1, 2]]), V=np.zeros((3, 3))), flat=np.zeros((3, 3)))
+    act_.g = NS(n=n, hand=NS(tri=np.array([[0, 1, 2]]), V=np.zeros((3, 3))), shade=1.0, flat=np.zeros((3, 3)))
     act_.tri, act_.skin, act_.linen, act_.size = np.array([[0, 1, 2]]), np.ones((3, 3)), np.ones(3), (64, 64)
     act_.rig, seen = NS(B=np.eye(3)), []
     act_.easel = NS(draw=lambda parts, B, mask=False: seen.append(parts[0][0][:, 0].copy()) or np.ones((4, 4, 4)))
@@ -459,13 +459,36 @@ def test_the_wide_sleeve_hangs_and_comes_late():
     g, L = reach()
     cloth, _ = g.sleeve()
     k = round(2.4 * 24)
-    cuff = cloth[:, -36:]
+    cuff = cloth[:, -g.around:]
     drop = lambda i: L["wrist"][i][1] - cuff[i][:, 1].min()
     assert 0.12 < drop(k) < 0.35, drop(k)
     low = cuff[np.arange(120), cuff[..., 1].argmin(1)][:, 1]
     lift = np.gradient(low), np.gradient(L["wrist"][:, 1])
     a, b = round(0.8 * 24), round(1.9 * 24)
     assert lift[0][a:b].argmax() >= lift[1][a:b].argmax()  # linen follows, it does not lead
+
+
+def test_the_sleeve_falls_in_pleats():
+    """A smooth bag beside a robe full of folds: one saw that it was not of the same cloth."""
+    g, L = reach()
+    cloth, tri = g.sleeve()
+    k, m = round(2.4 * 24), g.around
+    q = cloth[k].reshape(-1, m, 3)
+    along = q[-1].mean(0) - q[0].mean(0)
+    across = np.cross(along / np.linalg.norm(along), [0, 1.0, 0])
+    line = q[len(q) // 4: -4, round(m * 0.66)] @ (across / np.linalg.norm(across))  # one thread of the front sheet, half way down
+    rough = line - np.polyval(np.polyfit(np.arange(len(line)), line, 3), np.arange(len(line)))
+    assert rough.std() > 0.004, f"ống tay phẳng lì: {rough.std() * 1000:.1f} mm"
+    turns = (np.diff(np.sign(np.diff(rough))) != 0).sum()
+    assert 4 <= turns <= 16, turns
+    # And nowhere on top of the arm does the cloth run through itself: that was a black dot at his elbow.
+    for i in range(33, 79, 3):
+        q = cloth[i].reshape(-1, m, 3)
+        top = q[2:-1, m // 8: 3 * m // 8]
+        n = np.cross(np.diff(top, axis=1)[:-1], np.diff(top, axis=0)[:, :-1])
+        out = top[:-1, :-1] - q[2:-1].mean(1)[:-1, None]
+        s = np.sign((n * out).sum(-1))
+        assert abs(s.sum()) == s.size, (i, "mặt vải lật ngược", int(s.size - abs(s.sum())))
 
 
 def test_a_line_cut_into_shots_does_not_jerk_him():

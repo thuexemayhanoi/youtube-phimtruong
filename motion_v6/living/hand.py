@@ -13,6 +13,7 @@ rig.tall, and the arm bones are lengthened to suit."""
 import cv2
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
 from scipy.spatial.transform import Rotation as Rot, Slerp
 
 FPS = 24
@@ -258,7 +259,7 @@ class Gesture:
         a, d = self.T["leave"] - 0.03, self.T["home"] - 0.02
         return np.clip(np.minimum((t - a) * FPS / fade, (d - t) * FPS / fade), 0, 1)
 
-    def sleeve(self, rings=30, around=36, hz=1.45, damp=0.40):
+    def sleeve(self, rings=72, around=96, hz=1.45, damp=0.40):
         """A wide linen sleeve: held at the shoulder, resting on the arm, hanging below it
         and swinging late. When the arm goes up it slides back from the wrist."""
         L, n = self.log, self.n
@@ -306,19 +307,31 @@ class Gesture:
         bend = (1 - bend) / 2
         ridge = sum(np.sin(f * 6.28 * s[:, None] + m * th[None] + p) for f, m, p in zip((2.1, 3.4, 5.2, 6.6, 1.2), (3, 5, 4, 7, 6), ph)) / 5  # folds
         gather = np.exp(-((s - 0.48) / 0.12) ** 2)[:, None] * np.sin(9 * 6.28 * s[:, None] + 2 * th[None])
+        # What hangs is not a bag blown up: linen falls in pleats from where the arm carries it,
+        # deeper the further down, no two alike. And from the shoulder it pulls slantwise.
+        low = np.maximum(-st, 0) ** 0.85
+        run = 6.28 * (6.2 * s + 0.45 * np.sin(6.28 * 1.3 * s + ph[0]) + 0.22 * np.sin(6.28 * 2.9 * s + ph[1]))[:, None] + 1.9 * low[None]
+        pleat = np.sin(run + 0.55 * np.sin(run)) * (0.72 + 0.28 * np.sin(0.37 * run + ph[2]))
+        pleat = pleat * low[None] ** 0.8 * (np.clip((s - 0.10) / 0.25, 0, 1) * (1 - 0.45 * np.clip((s - 0.85) / 0.15, 0, 1)))[:, None]
+        slant = np.exp(-((s - 0.24) / 0.15) ** 2)[:, None] * np.sin(6.28 * 5.0 * s[:, None] + 2.4 * np.cos(th)[None] + ph[3])
         out = np.empty((n, rings, around, 3), np.float32)
         for i in range(n):
-            low = np.maximum(-st, 0) ** 0.85
             top = np.maximum(st, 0)
             fold = 1 + (0.16 * ridge + 0.20 * bend[i] * gather) * (1 - 0.8 * np.clip((s - 0.70) / 0.25, 0, 1))[:, None]  # a hem is sewn: it hangs in one line
             v_ = tip[i] - C[i]
+            fold = fold + 0.06 * slant
             out[i] = (C[i][:, None] + side[i][:, None] * (wide[:, None] * ct[None] * (1 - 0.35 * low[None]) * fold)[..., None]
-                      - unit(v_)[:, None] * (((0.072 - 0.024 * s) * (0.35 + 0.65 * np.clip(s / 0.14, 0, 1) ** 0.6))[:, None] * top[None] * fold)[..., None] + v_[:, None] * (low[None] * fold)[..., None])
+                      - unit(v_)[:, None] * (((0.072 - 0.024 * s) * (0.35 + 0.65 * np.clip(s / 0.14, 0, 1) ** 0.6))[:, None] * top[None] * fold)[..., None] + v_[:, None] * (low[None] * fold)[..., None]
+                      + (0.032 * pull[i][:, None] * pleat)[..., None] * (0.9 * side[i] + 0.35 * G[i])[:, None])
+            out[i] = gaussian_filter1d(out[i], 1.3, axis=0, mode="nearest")  # in the crook of the elbow rings ran through one another
         a = np.arange((rings - 1) * around).reshape(rings - 1, around)
         b = np.roll(a, -1, 1)
         q = np.stack([a, b, a + around, b, b + around, a + around], -1).reshape(-1, 3)
         # Sewn shut at the shoulder, or one looks into a black tube there.
         lid = np.stack([np.zeros(around - 2, int), np.arange(2, around), np.arange(1, around - 1)], 1)
+        self.around = around
+        # The bottom of a pleat sees little of the lamps.
+        self.shade = (1 + 0.42 * (np.clip(pleat * np.sign(ct)[None], -1, 0.35))).reshape(-1, 1)
         self.flat = np.stack([np.repeat(s * 0.62, around), np.tile(th * 0.09, rings), np.zeros(rings * around)], 1)  # cloth laid flat, metres
         return out.reshape(n, -1, 3), np.vstack([q, lid])
 
@@ -474,7 +487,7 @@ class Act:
         for u in (np.arange(turns) + 0.5) / turns - 0.5 if turns > 1 else [0.0]:
             to, k = (then if u > 0 else last), abs(u) * SHUTTER
             parts = [(p[0] + k * (q[0] - p[0]), p[1], tri, col, rest, skin) for p, q, tri, col, rest, skin in
-                     zip(now, to, (g.hand.tri, self.tri), (self.skin, (self.linen * 0.75 + self.linen.mean() * 0.25) * 1.22), (g.hand.V, g.flat), (True, False))]
+                     zip(now, to, (g.hand.tri, self.tri), (self.skin, (self.linen * 0.75 + self.linen.mean() * 0.25) * 1.22 * self.g.shade), (g.hand.V, g.flat), (True, False))]
             q = self.easel.draw(parts, self.rig.B)
             pic, a = pic + q[..., :3] / turns, a + q[..., 3] / turns
             m = self.easel.draw([(*p[:3], c, *p[4:]) for p, c in zip(parts, plain)], self.rig.B, mask=True)
