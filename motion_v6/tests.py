@@ -747,7 +747,8 @@ def test_the_floor_goes_with_his_boots():
     assert all(np.abs(o[:, m].astype(int) - f[:, m]).max() <= 1 for o, f, m in zip(out, film, aside)), "sàn xa chân không được động vào"
     # A boot that goes from under him all at once: followed however far, and taken up.
     film, who, plan, note, marks, true = _walk(sink=16.0)
-    way, spots, found = G.at_rest(film, who, note, [560] * len(film), true)
+    way, spots, found, lifted = G.at_rest(film, who, note, [560] * len(film), true)
+    assert not lifted["l"] and not lifted["r"]
     assert [q for q in found if q[0] == "r"][0][3] > 10 and [q for q in found if q[0] == "r"][0][4] > 0.8, found
     # The camera is held in a hand and goes up and down: known, and no step of his.
     film, who, plan, note, marks, true = _walk(shake=0.018)
@@ -2648,7 +2649,19 @@ def test_the_second_painting_goes_on_from_the_first():
     assert torch.equal(two["first"], last) and torch.equal(two["guide"][:, :, :1], last)
     assert torch.allclose(two["guide"][:, 1], torch.tensor(7.25))  # the hall as he painted it, not as it was staged
     assert torch.allclose(two["guide"][:, 0, :, 0, 0], torch.arange(30.0, 39.0) + 0.25)  # and the man goes on walking
-    assert two["cap"].shape == (9, 2, 3) and (two["cap"][:, 0] == 1).all() and (two["cap"][:, 1] < 0.2).all()
+    assert two["cap"].shape == (9, 2, 3) and (two["cap"][:, 1] < 0.2).all()
+    assert two["cap"][0, 0, 0] < 0.2 and (np.diff(two["cap"][:, 0, 0]) >= 0).all() and (two["cap"][-1, 0] > 0.25).all()  # he goes away faster and faster
+    walks, stands = torch.zeros(1, 48, 39, 4, 6), torch.zeros(1, 48, 39, 4, 6)
+    walks[:, :, 31:], stands[:, :, 31:] = 0.33, 0.08
+    assert (walkshot.freedom(walks, 30, man)[1:] == 1).all() and not walkshot.freedom(stands, 30, man).any()
+    with tempfile.TemporaryDirectory() as d:  # who stands is not painted a second time: his legs would grow
+        kept = Path(d) / "b.pt"
+        np.save(Path(d) / "t.npy", np.zeros(3))
+        _Brush.asked = []
+        walkshot.painted(dict(sp, text=Path(d) / "t.npy"), video, stands, kept, man=man)
+        x = torch.load(kept)
+    assert len(_Brush.asked) == 1 and x.shape == stands.shape
+    assert torch.allclose(x[:, :, 31:], torch.tensor(0.33)) and torch.allclose(x[:, :, 30], torch.tensor(0.25))
 
 
 def test_where_the_man_is_is_told_to_the_painter_in_his_own_fields():
@@ -2686,6 +2699,93 @@ def test_a_second_head_is_seen():
     assert said(dict(second_head=[0.05, 0.24, 0.0]))[1] == []  # one picture is noise of the outline
     assert len(said(dict(second_head=[0.21, 0.24, 0.0]))[1]) == 1
     assert len(said({})[2]) == 1  # not measured is said
+
+
+def _before_a_tripod(n=24):
+    """A man of whom the painter put the head 24 right and 32 up of the staged one, before a hall with
+    stripes; he walks 90 pixels to the right, so that what is behind him is to be seen."""
+    hall = np.zeros((704, 1280, 3), np.uint8) + np.uint8([90, 30, 20])
+    hall[:, ::32] = hall[:, 1::32] = [200, 160, 60]
+    film, who, plan = np.repeat(hall[None], n, 0), np.zeros((n, 352, 640), np.float32), np.zeros((n, 704, 1280, 9), np.uint8)
+    plan[..., :3] = 60  # the staged hall looks otherwise
+    for i in range(n):
+        x = 560 + round(90 * i / (n - 1))
+        head, body, his = (np.zeros((704, 1280), np.uint8) for _ in range(3))
+        cv2.ellipse(head, (x, 190), (30, 46), 0, 0, 360, 255, -1)
+        cv2.ellipse(body, (x, 440), (90, 220), 0, 0, 360, 255, -1)
+        cv2.ellipse(his, (x + 24, 190 - 32), (30, 46), 0, 0, 360, 255, -1)
+        cv2.ellipse(his, (x + 24, 440 - 32), (90, 220), 0, 0, 360, 255, -1)
+        plan[i, ..., 3], plan[i, ..., 6], plan[i, ..., 8] = np.maximum(head, body), head, head
+        plan[i][head > 0, :3] = [20, 40, 220]  # his own head is blue, to be found again
+        film[i][his > 0] = [25, 25, 30]
+        who[i] = cv2.resize(his, (640, 352), interpolation=cv2.INTER_AREA) / 255
+    return hall, film, who, plan, [[0.31, 0.5, 0.55, 0.85]] * n
+
+
+def test_his_head_goes_where_the_painter_put_it():
+    from living import walkshot
+
+    hall, film, who, plan, marks = _before_a_tripod()
+    was = plan.copy()
+    s = walkshot.Seated(film, who, plan, marks)
+    assert len(s) == len(plan) and np.abs(s.at - [24, 32 * -1]).max() <= 4, s.at
+    assert walkshot.second_head(who, plan).max() > 0.2 and walkshot.second_head(who, s).max() < 0.05
+    g = s[5]
+    x = 560 + round(90 * 5 / 23) + 24
+    assert g[158, x, 2] > 200 and g[158, x, 8] > 250  # his own head, there
+    assert np.abs(g[158, x - 60:x - 40, :3].astype(int) - hall[158, x - 60:x - 40]).max() < 12  # and beside it the hall as painted
+    assert g[215:225, x, 2].max() < 100  # and no longer where it was staged
+    assert np.array_equal(plan, was)  # the staging itself stays as it is, the other steps read it
+
+
+def test_the_hall_is_found_behind_him():
+    from living import walkshot
+
+    hall, film, who, plan, marks = _before_a_tripod()
+    out = walkshot.bare(film, who, 330)
+    seen = np.ones((330, 1280), bool)
+    seen[:, 540:700] = False
+    assert out.shape == (330, 1280, 3) and np.array_equal(out[seen], hall[:330][seen])
+    assert np.abs(out[100:200, 540:560].astype(int) - hall[100:200, 540:560]).max() == 0  # he was there at first and went away
+    assert out[..., 0].min() > 60  # nowhere is he left in it
+
+
+def test_boots_do_not_fidget_while_he_waits():
+    from living import ground as G
+
+    n, floor = 24, np.random.default_rng(2).integers(60, 120, (704, 1280, 3)).astype(np.uint8)
+    film, who = np.repeat(floor[None], n, 0), np.zeros((n, 352, 640), np.float32)
+    for i in range(n):
+        a = np.zeros((704, 1280), np.uint8)
+        a[300:572, 560:720] = 255  # his robe
+        turn = max(0, 12 - i)  # the right boot turns for half a second
+        a[572:650, 590:620] = a[572:650, 660 + turn:690 + turn] = 255
+        film[i][a > 0] = 30
+        who[i] = cv2.resize(a, (640, 352), interpolation=cv2.INTER_AREA) / 255
+    was = film.copy()
+    foot = lambda b: dict(heel_on=[1] * b + [0] * (n - b), ball_on=[1] * n)
+    assert G.stands(film, who, dict(l=foot(20), r=foot(18)), [560] * n) == 14
+    assert all(np.array_equal(film[i][600:], was[14][600:]) for i in range(15))
+    assert np.array_equal(film[3][:565], was[3][:565]) and np.array_equal(film[15:], was[15:])  # robe and all that follows stay
+    assert np.abs(who[2][300:] - who[14][300:]).max() < 1e-6
+    film = was.copy()
+    assert G.stands(film, who, dict(l=foot(5), r=foot(18)), [560] * n) == 0 and np.array_equal(film, was)  # he sets off at once
+
+
+def test_a_boot_that_leaves_the_floor_does_not_slide():
+    from living import ground as G
+
+    q = np.zeros((20, 2))
+    assert G.off_the_floor(q, 5, 25) == []
+    q[17:, 1] = 6, 11, 16  # painted higher and higher at the end: he lifts the heel
+    assert G.off_the_floor(q, 5, 25) == [22, 23, 24]
+    q[:2, 1] = 9, 6
+    assert G.off_the_floor(q, 5, 25) == [5, 6, 22, 23, 24]
+    q = np.zeros((20, 2))
+    q[15:, 0] = 12  # to the side: that is a slide, and it is held
+    q[8:10, 1] = 9  # and what comes back in the middle of a stand is one too
+    assert G.off_the_floor(q, 5, 25) == []
+    assert G.off_the_floor(np.full((6, 2), 9.0), 0, 6) == []
 
 
 def test_boots_outside_the_picture_are_missed():

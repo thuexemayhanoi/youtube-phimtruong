@@ -11,7 +11,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
+from scipy.ndimage import median_filter, gaussian_filter, gaussian_filter1d
 
 from engine import act, qa, walk, worker as K
 from engine.act import FPS
@@ -581,6 +581,89 @@ def second_head(who, plan):
     return np.array(out)
 
 
+def seat(who, plan, reach=(18, 12)):
+    """Where the painter has put the head: how far right and down of the staged one, in pixels, for
+    every picture. Of a man who stands before a camera on a tripod he keeps the build but not the
+    place; with the head where it was staged he had two, or one beside his neck. The place is right where the
+    head covers his outline above the shoulders, no less of it and no more."""
+    at = np.zeros((len(plan), 2))
+    seen = np.zeros(len(plan), bool)
+    for i, (a, g) in enumerate(zip(who, plan)):
+        less = lambda q: cv2.resize(np.asarray(q), (320, 176), interpolation=cv2.INTER_AREA).astype(np.float32) / 255  # a quarter
+        t, man = np.maximum(less(g[..., 6]), less(g[..., 8])), less(g[..., 3])
+        ys, xs = np.nonzero(t > 0.5)
+        if len(ys) < 30:
+            continue
+        me = (cv2.resize(np.asarray(a, np.float32), (320, 176), interpolation=cv2.INTER_AREA) > 0.4).astype(np.float32)
+        neck = int(np.flatnonzero(((man > 0.5) & (t < 0.3)).sum(1) > 6)[:1].sum()) or int(ys.max())
+        wide = int(np.ptp(xs)) + 1
+        X, Y = reach
+        pad = lambda q: np.pad(q, ((Y + 1, Y + 1), (X + 1, X + 1)))
+        l, r, up = max(0, xs.min() - wide), min(320, xs.max() + wide), max(0, ys.min() - 2 * Y)
+        T, M, best = pad(t), pad(me), (np.inf, 0, 0)
+        for dy in range(-Y, Y + 1):
+            low = neck + dy
+            if low - up < 4:
+                continue
+            for dx in range(-X, X + 1):
+                h = T[Y + 1 + up - dy:Y + 1 + low - dy, X + 1 + l - dx:X + 1 + r - dx]
+                m = M[Y + 1 + up:Y + 1 + low, X + 1 + l:X + 1 + r]
+                cost = float(np.abs(h - m).sum()) + 0.02 * (dx * dx + dy * dy)
+                if cost < best[0]:
+                    best = cost, dx, dy
+        at[i], seen[i] = (4 * best[1], 4 * best[2]), True
+    if not seen.any():
+        return at
+    for k in (0, 1):
+        q = np.interp(np.arange(len(at)), np.flatnonzero(seen), at[seen, k])
+        at[:, k] = gaussian_filter1d(median_filter(q, 5, mode="nearest"), 2.0, mode="nearest")
+    return at
+
+
+def bare(film, who, rows):
+    """The painted hall without him, down to that row: before a camera that does not move, what he
+    hides now is to be seen in other pictures. What is never seen is filled from beside it."""
+    small = np.stack([cv2.dilate(cv2.resize(np.asarray(a, np.float32), (film.shape[2] // 4, film.shape[1] // 4), interpolation=cv2.INTER_AREA), np.ones((9, 9), np.uint8)) for a in who])
+    out, never = np.zeros((rows, film.shape[2], 3), np.float32), np.ones((rows, film.shape[2]), np.uint8)
+    for x in range(0, film.shape[2], 64):  # strip by strip, it is a lot of film
+        v = np.asarray(film[:, :rows, x:x + 64])
+        free = np.repeat(np.repeat(small[:, : -(-rows // 4), x // 4:x // 4 + 16], 4, 1), 4, 2)[:, :rows, : v.shape[2]] < 0.05
+        q = np.ma.median(np.ma.array(v, mask=~np.repeat(free[..., None], 3, 3)), 0)
+        out[:, x:x + 64], never[:, x:x + 64] = q.filled(0), ~free.any(0)
+    if never.any():
+        out = cv2.inpaint(out.clip(0, 255).astype(np.uint8), never, 5, cv2.INPAINT_TELEA)
+    return np.asarray(out, np.float32).clip(0, 255).astype(np.uint8)
+
+
+class Seated:
+    """The staging as crown() should see it on a tripod: his head where the painter has it, and
+    behind it the hall the painter made."""
+
+    def __init__(self, film, who, plan, marks):
+        self.plan, self.at = plan, seat(who, plan)
+        self.rows = min(plan.shape[1], int(max(m[1] for m in marks) * plan.shape[1]))  # down to the sash
+        self.hall = bare(film, who, self.rows)
+
+    def __len__(self):
+        return len(self.plan)
+
+    def __iter__(self):
+        for i in range(len(self.plan)):
+            yield self[i]
+
+    def __getitem__(self, i):
+        g, (dx, dy) = np.array(self.plan[i]), self.at[i]
+        moved = lambda q: cv2.warpAffine(q, np.float32([[1, 0, dx], [0, 1, dy]]), q.shape[1::-1], flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        low = self.rows
+        rgb = moved(g[..., :3])
+        for c in (6, 8):
+            g[..., c] = moved(np.ascontiguousarray(g[..., c]))
+        t = np.maximum(g[:low, :, 6], g[:low, :, 8]).astype(np.float32)[..., None] / 255
+        g[:low, :, :3] = rgb[:low] * t + self.hall * (1 - t) + 0.5
+        g[:low, :, 3] = moved(np.ascontiguousarray(g[..., 3]))[:low]
+        return g
+
+
 def crown(take, who, plan):
     """His own head from the still: headcloth and bun as in V5, and with them hair, ear and neck.
     The painter gives him a taller bun that thins out before a lamp and blurs with every step,
@@ -679,6 +762,19 @@ def carried_on(z, last, k):
     return last + (g - g[:, :, :1])
 
 
+def freedom(z, k, man):
+    """How far the painter may go with the man when he takes up the brush again, per picture of his
+    memory. In the staging a man who stands moves by 0.08, one who walks by 0.33. Asked to paint a man
+    who stands there he made him anew, his legs a hand longer from one picture to the next, and at
+    half the freedom still by twelve pixels; so nothing of a man who stands is painted twice."""
+    import torch
+
+    g = z[:, :, k:k + SPAN]
+    d = torch.nn.functional.avg_pool2d((g - g[:, :, :1]).abs().mean(1)[0][:, None], 2)[:, 0].numpy()
+    move = [float(q[m].mean()) if m.any() else 0.0 for q, m in zip(d, man[k:k + SPAN])]
+    return np.interp(move, [0.12, 0.28], [0.0, 1.0]).astype(np.float32)
+
+
 def painted(sp, video, z, kept, look=None, cap=None, man=None):
     """V5's _paint for a camera on a tripod. A shot of more than five seconds is painted in two
     goes, and V5 gives the second one the staging again: the painter kept the man, but before a
@@ -694,12 +790,16 @@ def painted(sp, video, z, kept, look=None, cap=None, man=None):
             x = torch.load(box)
         else:
             first = look
+            far = None
             if k:
                 first = parts[-1][:, :, -1:]
-                g = carried_on(z, first, k)
-                c = np.where(man[k:k + SPAN], np.ones_like(man[k:k + SPAN], np.float32) if c is None else c, HALL).astype(np.float32)
-            painter = painter or video.Painter(sp["models"])
-            x = painter.sample(np.load(sp["text"]), g.shape[2:], sp["seed"], first=first, guide=g, strength=sp["strength"], steps=sp["paint_steps"], cap=c, log=lambda q: print(q, flush=True))
+                g, far = carried_on(z, first, k), freedom(z, k, man)
+                c = np.where(man[k:k + SPAN], np.maximum(far[:, None, None], HALL) if c is None else np.minimum(c, np.maximum(far[:, None, None], HALL)), HALL).astype(np.float32)
+            if far is not None and not far.any():
+                x = g  # he stands, and there is nothing left to paint
+            else:
+                painter = painter or video.Painter(sp["models"])
+                x = painter.sample(np.load(sp["text"]), g.shape[2:], sp["seed"], first=first, guide=g, strength=sp["strength"], steps=sp["paint_steps"], cap=c, log=lambda q: print(q, flush=True))
             torch.save(x, box.with_suffix(".tmp"))
             box.with_suffix(".tmp").replace(box)
         parts.append(x)
@@ -760,8 +860,15 @@ def _paint(sp, out, road):
             return
         small = lambda q: cv2.resize(np.asarray(q), (640, 360), interpolation=cv2.INTER_AREA)
         was = [(small(g[..., :3]), small(g[..., 3])) for g in plan]
+        if sp.get("tripod") is not None:
+            found["settled"] = ground.stands(film, who, note, [int(q[3] * film.shape[1]) for q in marks])
         film, who, note, more = ground.hold(film, who, plan, marks, note, np.array(note["camera"], float) if road is None else road)
-        note["second_head"] = [round(float(q), 3) for q in second_head(who, plan)]
+        seen = plan
+        if sp.get("tripod") is not None:
+            seen = Seated(film, who, plan, marks)
+            K.crown = lambda take, who_, plan_: crown(take, who_, seen)
+            found["head_moved"] = [round(float(q), 1) for q in np.abs(seen.at).max(0)]
+        note["second_head"] = [round(float(q), 3) for q in second_head(who, seen)]
         f.write_text(json.dumps(note))
         found.update(more)
         top = min(int(q[3] * who.shape[1]) for q in marks)

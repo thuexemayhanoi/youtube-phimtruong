@@ -219,6 +219,46 @@ LIFT, HALF = 6, 16  # the patch a boot is followed by: its sole, and not its ank
 # comes down flat the creases above it sink towards the sole, and he was set down six pixels too high.
 
 
+def stands(film, who, note, hems, before=4):
+    """The first pictures of a man who stands before a camera on a tripod. The painter is not yet
+    settled there: one boot turned on the floor for half a second while the man waited. Below
+    the hem nothing moves then, neither boots nor carpet, so all of it is taken from the picture in
+    which he has settled, `before` pictures ahead of the first boot that goes. -> how many were changed"""
+    ends = [next((i for i, q in enumerate(flat(note[s])) if not q), len(film)) for s in "lr"]
+    m = min(ends) - before
+    if m < 3:
+        return 0
+    k = film.shape[1] / who.shape[1]
+    low = 0
+    for i in range(m + 1):  # the lowest row of his skirt: below it he is only two legs wide
+        h = int(hems[i] / k)
+        wide = (who[i] > 0.5).sum(1)
+        low = max(low, h, *(np.flatnonzero(wide[h:h + 24] > 0.7 * wide[max(0, h - 24):h].max()) + h))
+    row = int(k * (low + 1)) + 2
+    if row + 20 > film.shape[1]:
+        return 0
+    ease = lambda n, r: np.clip((np.arange(n, dtype=np.float32) - r) / 8, 0, 1)[:, None]
+    a, b = ease(film.shape[1], row)[..., None], ease(who.shape[1], row / k)
+    for i in range(m):
+        film[i] = (film[i] * (1 - a) + film[m] * a + 0.5).astype(np.uint8)
+        who[i] = who[i] * (1 - b) + who[m] * b
+    return m
+
+
+LIFTED = 5.0  # pixels: S04 never needed more than 4.2 to be held
+
+
+def off_the_floor(q, a, b):
+    """q: what a boot was to be moved by in the pictures a to b of one stand. A boot that must be pulled
+    down by more than a few pixels at the end of it, or at the beginning, does not slide: the
+    painter has lifted it earlier than it was staged, or set it down later. -> those pictures"""
+    up = q[:, 1] > LIFTED
+    n = len(up)
+    end = n - next((i for i, v in enumerate(up[::-1]) if not v), n)
+    start = next((i for i, v in enumerate(up) if not v), n)
+    return [] if up.all() else [*range(a, a + start), *range(a + end, b)]
+
+
 def at_rest(film, who, note, hems, go, creeps=True):
     """What is left of sliding once the floor goes with him. For each time a boot stands: its
     painted patch in every picture against the one in the middle, with the floor and the
@@ -226,7 +266,7 @@ def at_rest(film, who, note, hems, go, creeps=True):
     and a list of (side, first, last, largest remaining pixels, confidence)."""
     L, (h, w) = note["lens"], film.shape[1:3]
     n = len(film)
-    way, spots, found = {}, {}, []
+    way, spots, found, lifted = {}, {}, [], dict(l=[], r=[])
     down = longer(who, note, hems, (w, h))
     look = lambda i, at: sole(large(who[i], (w, h)), at[0], hems[i], at[1] + down)
     for s in "lr":
@@ -290,6 +330,10 @@ def at_rest(film, who, note, hems, go, creeps=True):
             q = q if own is None else q + own
             q = gaussian_filter1d(q - np.median(q, 0), 0.7, axis=0, mode="nearest")
             fix[a:b], sure[a:b] = q, sure[a:b][good].min()
+            gone = off_the_floor(q, a, b)
+            sure[gone], place[gone] = 0, np.nan
+            lifted[s] += gone
+            q = np.delete(q, np.array(gone, int) - a, 0)
             found.append((s, int(a), int(b), float(np.abs(q).max()), float(good.mean())))
         # Between two stands the boot is in the air, and goes over from one offset to the next.
         ok = np.flatnonzero(sure > 0)
@@ -297,7 +341,7 @@ def at_rest(film, who, note, hems, go, creeps=True):
         px = np.array(note[s]["ball_px"], float)
         known = np.isfinite(place[:, 0])
         spots[s] = np.where(known[:, None], np.nan_to_num(place), px + [0, down])
-    return way, spots, found
+    return way, spots, found, lifted
 
 
 def plane(L, go):
@@ -384,7 +428,7 @@ def hold(film, who, plan, marks, note, go):
     lower than the staged ones. -> film, outline, note for the checks, what was done"""
     n, (h, w) = len(film), film.shape[1:3]
     hems = [int(m[3] * h) for m in marks]
-    way, spots, found = at_rest(film, who, note, hems, go)
+    way, spots, found, lifted = at_rest(film, who, note, hems, go)
 
     def moved(way, i):
         return legs(film[i].astype(np.float32) / 255, large(who[i], (w, h)), i, way, spots, hems[i])
@@ -417,4 +461,6 @@ def hold(film, who, plan, marks, note, go):
     for s in "lr":
         at = [[round(float(v), 2) for v in q + d] for q, d in zip(spots[s], way[s])]
         new[s] = dict(note[s], heel_px=at, ball_px=at, hem_px=hems)
+        if lifted[s]:  # not standing there, as painted: the checks must know
+            new[s]["heel_on"] = [int(v and i not in lifted[s]) for i, v in enumerate(note[s]["heel_on"])]
     return out, outline_, new, dict(taken_up=[[s, a, b, round(q, 2), round(c, 2)] for s, a, b, q, c in found])
