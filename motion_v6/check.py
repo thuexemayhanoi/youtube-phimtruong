@@ -119,7 +119,8 @@ def specks(v, least=6):
     out = []
     for i, f in enumerate(v):
         top = f.max(2)
-        n = int(((top < 20) & (cv2.medianBlur(top, 7) > 110)).sum())
+        _, lab, st, _ = cv2.connectedComponentsWithStats((top < 20).astype(np.uint8), connectivity=8)
+        n = int((((st[:, 4] < 80) & (np.arange(len(st)) > 0))[lab] & (cv2.medianBlur(top, 7) > 110)).sum())  # a mouth, a sleeve is one large dark
         if n >= least:
             out.append((i, n))
     return out
