@@ -2,7 +2,7 @@
 
 [Chấm điểm và lỗi còn lại](QA-REPORT.md) · [Số đo](BENCHMARK.json) · [Nguồn và quyền](SOURCES.md)
 
-V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh cận, âm thanh và khâu dựng của V5. Cảnh đi có máy quay theo sau được vẽ hai lượt để sàn không trôi dưới chân, nên mất gấp đôi thời gian vẽ. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
+V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh cận, âm thanh và khâu dựng của V5. Cảnh đi có máy quay theo sau được vẽ hai lượt để sàn không trôi dưới chân, nên mất gấp đôi thời gian vẽ. Cảnh cận cũng chậm hơn V5 khoảng 4 đến 6 lần, vì vải được vẽ lại từng khung. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
 
 ## Chạy
 
@@ -54,7 +54,9 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 
 ## Giới hạn
 
-- Hành động tay mới có một: giơ tay ra hiệu dừng. Tay khác cần viết thêm đường đi và khớp trong `living/hand.py`.
+- Hành động tay mới có một: giơ tay ra hiệu dừng. Đường đi của tay được viết bằng tay rồi giải khớp, chưa có bản ghi người thật làm mẫu. Tay khác cần viết thêm trong `living/hand.py`.
+- Tay áo, tà áo và râu có chuyển động trễ rồi tắt dần. Tóc và búi tóc thì chưa: chúng đi liền với đầu.
+- `--quality preview` (480p) chỉ rút ngắn cảnh đi. Cảnh cận vẫn được vẽ đủ cỡ nên không nhanh hơn; chế độ này chưa chạy thử ở V6.
 - Cảnh đi cần ảnh nhìn từ sau lưng của diễn viên; hiện chỉ Hưng Đạo có. Thiếu ảnh thì engine báo trước khi dựng.
 - Đổi hoặc thêm ảnh diễn viên phải chạy `cast/ve_ao.py` cho ảnh đó. Chưa chạy thì phần cổ sau râu chỉ là mảng tô mịn.
 - Cảnh cận dài hơn 5 giây được vẽ làm hai lượt; chưa kiểm chỗ nối.
