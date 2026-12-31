@@ -286,6 +286,29 @@ def upright(m, limit=2.5, head=3.0):
     return build(m.fps, loc, m.pos["pelvis"], T, m.planted)
 
 
+def ahead(m, most=8.0):
+    """He looks where he goes. Before he sets off the recorded person looks over his left shoulder,
+    having come to rest over his right one: seen from behind that is a profile, and all there is of
+    his head is a photograph from behind. The painter, asked for a man like that, moved the head to
+    where it belongs, and so he had two. His head goes with the chest, slowly; of the glance the
+    first few degrees are left. The neck shares in it."""
+    T = _tools()
+    n = len(m.pos["pelvis"])
+    way = lambda k: np.unwrap(np.arctan2(*np.stack([m.rot[k][i] @ T["FWD"] for i in range(n)])[:, [0, 2]].T))
+    chest, neck, head = way("spine-3"), way("neck"), way("head")
+    wrap = lambda q: (q + np.pi) % (2 * np.pi) - np.pi
+    slow = lambda q, s: gaussian_filter1d(q, s * m.fps, mode="nearest")
+    lim = np.radians(most)
+    go = slow(chest, 0.35) + lim * np.tanh(slow(wrap(head - chest), 0.20) / (4 * lim))
+    about = lambda q: Rot.from_rotvec(q[:, None] * UP).as_matrix()
+    N = about(wrap(chest + 0.5 * wrap(go - chest) - neck)) @ m.rot["neck"]
+    H = about(wrap(go - head)) @ m.rot["head"]
+    loc = local(m, T)
+    loc["neck"] = np.einsum("nji,njk->nik", m.rot[T["PARENT"]["neck"]], N)
+    loc["head"] = np.einsum("nji,njk->nik", N, H)
+    return build(m.fps, loc, m.pos["pelvis"], T, m.planted)
+
+
 def step_and_stop(seconds=6.0, wait=1.25):
     """T02: he stands, takes three steps, stops and settles. A person of the CMU
     recordings sets off, a person of 100STYLE arrives and goes on standing."""
@@ -295,6 +318,6 @@ def step_and_stop(seconds=6.0, wait=1.25):
     m = join(cut(a, go - wait, 9.72), round((9.55 - go + wait) * a.fps), b, round(5.16 * b.fps), 0.45)  # right foot has landed, the left one leaves
     end = len(m) - 5
     m = join(m, end, c, round(2.0 * c.fps), 0.8)
-    m = upright(cut(m, 0, seconds + 0.6))
+    m = ahead(upright(cut(m, 0, seconds + 0.6)))
     m = stand(m, sync=False)
     return stand(m, shift=1.10, twist=1.10, sync=False)

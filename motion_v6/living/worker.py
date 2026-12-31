@@ -104,7 +104,12 @@ def close(sp, out):
 if __name__ == "__main__":
     spec = json.loads(Path(sys.argv[1]).read_text())
     out = Path(spec["out"])
-    m = dict(close=close, walk=walkshot.walking)[spec["kind"]](spec, out)
+    if spec.get("rig_preview"):
+        import rig_preview
+        m = getattr(rig_preview, spec["kind"])(spec, out)
+        m["mode"] = "rig_preview"
+    else:
+        m = dict(close=close, walk=walkshot.walking)[spec["kind"]](spec, out)
     m["faults"] = qa.verdict(spec["kind"], m)
     import resource
 
