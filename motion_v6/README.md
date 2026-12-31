@@ -23,7 +23,19 @@ python3 motion_v6/check.py phim.mp4                     # soi lỗi trên chính
 python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc          # gói so sánh mù hai bản
 ```
 
-`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách bám một mẩu da ủng qua từng khung lúc cả gót và mũi cùng chạm sàn, rồi trừ chuyển động của tấm thảm trong hình cạnh ủng (hoặc của máy quay đã tính, nếu không bám được thảm; khi đó có ghi rõ). Con số là quãng trượt từ đầu này tới đầu kia, tính ở khung cao 512; quá 2 là lỗi. Khung bị che, khung ủng đang lăn trên gót hoặc mũi, và khung không nhận ra ủng đều được ghi rõ ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
+`check.py` soi từng khung của tệp phim. Mã thoát: 0 không thấy lỗi, 1 có lỗi, 2 gọi sai.
+
+| Tìm gì | Cách đo và giới hạn |
+|---|---|
+| Khung đứng, người đứng hình trong lúc nền vẫn chạy | Hạt phim được loại ra trước khi so. Người được so riêng theo viền ghi lúc dựng cảnh (`<key>.him.npz`) |
+| Ảnh lạc chỗ, cả hình nhảy, hình đen, trắng | So mỗi khung với các khung trước và sau |
+| Chấm đen, chấm lạc màu | Soi cả tệp gốc của cảnh (`work/shots/<key>.mkv`), vì nén phim làm mất chấm li ti |
+| Chân trượt | Bám một mẩu da ủng bên trong viền, lúc cả gót và mũi cùng chạm sàn, rồi trừ chuyển động của tấm thảm cạnh ủng. Con số là quãng trượt từ đầu này tới đầu kia, tính ở khung cao 512, sai số khoảng 1 đến 2 px. Đo trên cả phim lẫn tệp gốc: quá 2 px ở cả hai là lỗi, quá ở một bên thì ghi là chưa chắc, phải xem bằng mắt |
+| Tiếng chân lệch | So cả hàng bước với cả hàng tiếng. Bước nghe không rõ hoặc lệch quá 2 khung được kể tên để nghe lại |
+| Đai đỏ chớp tắt | Từ nửa đai trở lên, sáng hoặc tối đột ngột |
+| Nếp áo không đổi | Số này đo lúc dựng cảnh, không đo trên phim |
+
+Khung bị che, ủng đang lăn trên gót hoặc mũi, và mọi thứ không đo được đều được kể ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. `check.py` **không** tìm biến dạng mặt và tay, nhấp nháy cục bộ, lỗi râu tóc và mép viền. Những thứ đó và diễn xuất phải có người xem.
 
 ## Viết thêm trong kịch bản
 

@@ -103,7 +103,8 @@ def beside(film, floor, m, i, at, who, least=0.75, r=20, s=9):
     """How far the floor painted around a boot at `at` has gone, from picture m to i, beyond where
     `floor` puts it: the floor of a painting goes its own way a little, and that is the floor a
     boot is seen to slide on. Patches of it, at both sides of him. The pattern of a painted carpet
-    changes too, so m and i have to be close. -> (dx, dy), or None with fewer than four found."""
+    changes too, so m and i have to be close. -> (dx, dy), or None with fewer than four found, or
+    with less than half of them of one mind: those saw other places of the carpet."""
     H, W = film.shape[1:3]
     z = H / 720
     r, s = round(r * z), round(s * z)
@@ -129,19 +130,81 @@ def beside(film, floor, m, i, at, who, least=0.75, r=20, s=9):
             if top >= least and 0 < px < 2 * s and 0 < py < 2 * s:
                 peak = lambda v, q: 0.5 * (v[q - 1] - v[q + 1]) / (v[q - 1] - 2 * v[q] + v[q + 1] - 1e-9)
                 out.append((k * (px + peak(c[py], px) - s), k * (py + peak(c[:, px], py) - s)))
-    return np.median(out, 0) if len(out) > 3 else None
+    way = np.median(out, 0) if len(out) > 3 else None
+    return way if way is not None and (np.linalg.norm(np.array(out) - way, axis=1) < 3 * z).mean() >= 0.5 else None
+
+
+def _floor_steps(film, floor, m, at, pictures, who):
+    """beside() from the first of `pictures` to the last, three at a time. Where the carpet jumped
+    too far to be found close by it is looked for three times as far. -> nodes, a step or None for each"""
+    nodes = sorted({*range(pictures[0], pictures[-1], 3), pictures[-1]})
+    gone = []
+    for i, j in zip(nodes, nodes[1:]):
+        f = beside(film, floor, i, j, floor(m, i, at), who)
+        gone.append(beside(film, floor, i, j, floor(m, i, at), who, s=27) if f is None else f)
+    return nodes, gone
 
 
 def floor_goes_off(film, floor, m, at, pictures, who):
-    """beside() from the first of `pictures` to the last, three at a time. at: a point of the
-    floor in picture m. -> (len(pictures), 2) pixels, or None if it could not be followed."""
-    nodes = sorted({*range(pictures[0], pictures[-1], 3), pictures[-1]})
-    gone = [beside(film, floor, i, j, floor(m, i, at), who) for i, j in zip(nodes, nodes[1:])]
+    """How far the painted floor under a boot leaves the way given, for the engine that puts the
+    boot back on it. at: a point of the floor in picture m. One stretch that could not be followed
+    goes like the others. -> (len(pictures), 2) pixels, or None if it could not be followed."""
+    nodes, gone = _floor_steps(film, floor, m, at, pictures, who)
     if len(nodes) < 2 or sum(f is not None for f in gone) < max(1, len(gone) - 1):
         return None
     some = np.mean([f for f in gone if f is not None], 0)
     gone = np.vstack([[0, 0], np.cumsum([some if f is None else f for f in gone], 0)])
     return np.stack([np.interp(pictures, nodes, gone[:, e]) for e in (0, 1)], 1)
+
+
+def floor_seen(film, floor, m, at, pictures, who):
+    """floor_goes_off() for the checker, where nothing may be made up: a carpet that jumped 12 pixels
+    under S04's boot was given the mean of the other stretches, and the slide was gone from the
+    figures. -> (len(pictures), 2) pixels, nan in what does not hang together with the longest
+    piece that was followed; or None if nothing was."""
+    nodes, gone = _floor_steps(film, floor, m, at, pictures, who)
+    pieces, out = [[nodes[0]]], np.full((len(pictures), 2), np.nan)
+    way = {nodes[0]: np.zeros(2)}
+    for i, j, f in zip(nodes, nodes[1:], gone):
+        if f is None:
+            pieces.append([])
+        way[j] = np.zeros(2) if f is None else way[i] + f
+        pieces[-1].append(j)
+    p = np.asarray(pictures)
+    q = max(pieces, key=lambda q: ((p >= q[0]) & (p <= q[-1])).sum())
+    if len(q) < 2:
+        return None
+    on = (p >= q[0]) & (p <= q[-1])
+    out[on] = np.stack([np.interp(p[on], q, [way[i][e] for i in q]) for e in (0, 1)], 1)
+    return out
+
+
+DETAIL = 5.0  # contrast inside the outline of a boot, in the levels of _boot_grey(): S04's boots have 10 to 41, painted flat under the film's grain 1 to 3
+APART = 0.03  # by how much a place must look more like the boot than any other place at hand
+
+
+def _boot_grey(f, z):
+    """A picture in which the creases of a black boot can be seen, as they cannot in the film."""
+    g = cv2.cvtColor(f, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    return cv2.GaussianBlur(np.clip(g / 255 / 0.35, 0, 1) ** 0.6 * 200, (0, 0), 1.2 * z)
+
+
+def _alike(win, ref, mask):
+    """How much each place of `win` looks like `ref`, -1..1. With a mask only what it covers counts:
+    painting everything else grey made his drawn outline the clearest thing in the picture, and
+    boots without one crease in them were "found standing still" by that line alone."""
+    if mask is None:
+        return cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
+    c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED, mask=mask)
+    return np.where(np.isfinite(c) & (np.abs(c) < 1.001), c, -1).astype(np.float32)
+
+
+def _only(c, at, near):
+    """Is the best place of c clearly better than every other peak more than `near` away from it?"""
+    q = c.copy()
+    cv2.circle(q, at, near, -1, -1)
+    peak = (q == cv2.dilate(q, np.ones((3, 3), np.uint8))) & (q > -1)
+    return not peak.any() or c[at[1], at[0]] - q[peak].max() >= APART
 
 
 def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20, least=0.66, who=None):
@@ -156,30 +219,38 @@ def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20,
     went. The patch sits `lift` pixels above the sole (at 720 high), and only what is him counts
     in it: a boot is narrower than the patch, and the carpet beside it, which of course stands
     still, was found instead of a sliding boot. Without `who` that cannot be ruled out.
+    What is looked for is what lies inside that outline, and never the line itself: that one
+    stands still also when the boot does not.
 
     px: from one end of its slide to the other, in pixels of a picture `height` high; one
     picture alone does not make a slide (median of three). sure: the share of the contact in
     which the boot was found. lost: [(from, to)] pictures of it in which it was not, for
     whatever reason; elsewhere: how far off something just like it was seen there, if so.
     floor: by how much the painted floor beside the boot left the way given meanwhile (it is
-    taken out of px), None if no floor could be followed there."""
+    taken out of px), None if no floor could be followed there. off_floor: pictures (among the
+    lost) in which the boot was seen, but not what the floor beside it did."""
     n, H, W = film.shape[:3]
-    flat_ = lambda g, a: g if a is None else (np.clip(g / 255 / 0.35, 0, 1) ** 0.6 * 200 * a + 110 * (1 - a)).astype(np.uint8)
-    g = lambda i: flat_(cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY), None if who is None else who(i))
+    z = H / 720
+    g = (lambda i: cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY)) if who is None else (lambda i: _boot_grey(film[i], z))
     sub = lambda v, k: 0.0 if not 0 < k < len(v) - 1 else 0.5 * (v[k - 1] - v[k + 1]) / (v[k - 1] - 2 * v[k] + v[k + 1] - 1e-9)
+    gaps = lambda a, b, there: [(int(a + p), int(a + q)) for p, q in runs(~np.isin(np.arange(a, b), list(there)), 1)]
     out = []
     for a, b in runs(on, 3):
         m = min(b - 1, a + round(0.7 * (b - a)))
-        up, r = lift * H / 720, round(box * H / 720)
+        up, r = lift * z, round(box * z)
         no = lambda why, sure=0.0: out.append(dict(a=int(a), b=int(b), px=None, sure=sure, lost=[(int(a), int(b))], why=why))
         x, y = spots[m][0], spots[m][1] - up
         if not (r + 1 < x < W - r - 1 and r + 1 < y < H - r - 1):
             no("ngoài khung")
             continue
-        ref = g(m)[round(y) - r:round(y) + r + 1, round(x) - r:round(x) + r + 1]
+        cut = lambda q: q[round(y) - r:round(y) + r + 1, round(x) - r:round(x) + r + 1]
+        ref, mask = cut(g(m)), None
+        if who is not None:
+            # Two pixels off his edge: with the carpet at the edge in it a boot pasted in place read 3 pixels.
+            mask = cut(cv2.erode((who(m) > 0.5).astype(np.uint8), np.ones((2 * round(2 * z) + 1,) * 2, np.uint8))).astype(np.float32)
         x, y = float(round(x)), float(round(y))
-        if ref.std() < 2.0:
-            no("không đủ chi tiết")
+        if ref.std() < 2.0 or who is not None and (mask.mean() < 0.15 or ref[mask > 0].std() < DETAIL):
+            no("ủng không đủ chi tiết để bám")
             continue
 
         def seen(i, s):
@@ -187,33 +258,38 @@ def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20,
             k = np.hypot(*np.subtract(floor(m, i, (x + 20, y + up)), floor(m, i, (x - 20, y + up)))) / 40  # how much larger there
             grid = np.arange(-r - s, r + s + 1, dtype=np.float32)
             u, v = np.meshgrid(grid * np.float32(k) + np.float32(fx), grid * np.float32(k) + np.float32(fy - up * k))
-            win = cv2.remap(g(i), u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-            c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
+            look = lambda q: cv2.remap(q, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+            c = _alike(look(g(i)), ref, mask)
             _, top, _, (px, py) = cv2.minMaxLoc(c)
-            if top >= least and 0 < px < 2 * s and 0 < py < 2 * s:  # best at the very rim: something else was found
-                return np.array([k * (px + sub(c[py], px) - s), k * (py + sub(c[:, px], py) - s)])
+            if not (top >= least and 0 < px < 2 * s and 0 < py < 2 * s):  # best at the very rim: something else was found
+                return None
+            if mask is not None:  # it has to be on him, and at one place only
+                if look(who(i))[py:py + 2 * r + 1, px:px + 2 * r + 1][mask > 0].mean() < 0.6 or not _only(c, (px, py), round(4 * z)):
+                    return None
+            return np.array([k * (px + sub(c[py], px) - s), k * (py + sub(c[:, px], py) - s)])
 
-        found = {i: seen(i, round(search * H / 720)) for i in range(a, b)}
-        found = _believed({i: q for i, q in found.items() if q is not None}, m, 3 * H / 720)
-        away = np.ones(b - a, bool)
-        away[[i - a for i in found]] = False
-        lost = [(int(a + p), int(a + q)) for p, q in runs(away, 1)]
-        q = dict(a=int(a), b=int(b), px=None, sure=round(len(found) / (b - a), 2), lost=lost)
-        far = [seen(i, round(3 * search * H / 720)) for p in lost for i in range(*p)]
+        found = {i: seen(i, round(search * z)) for i in range(a, b)}
+        found = _believed({i: q for i, q in found.items() if q is not None}, m, 3 * z)
+        q, gone = dict(a=int(a), b=int(b), px=None, sure=round(len(found) / (b - a), 2), lost=gaps(a, b, found), floor=None), None
+        far = [seen(i, round(3 * search * z)) for p in q["lost"] for i in range(*p)]
         far = [float(np.linalg.norm(f)) for f in far if f is not None]
-        if far and max(far) > 3 * H / 720:
+        if far and max(far) > 3 * z:
             q["elsewhere"] = round(max(far) * height / H, 1)
+        if who is not None and len(found) > 2:  # and what the painted floor did beside him meanwhile
+            at = sorted(found)
+            gone = floor_seen(film, floor, m, (x, y + up), at, who)
+            if gone is not None and np.isnan(gone).any():
+                q["off_floor"] = [int(i) for i in np.array(at)[np.isnan(gone[:, 0])]]
+                found = {i: found[i] for i in at if i not in q["off_floor"]}
+                q.update(sure=round(len(found) / (b - a), 2), lost=gaps(a, b, found))
+                gone = gone[np.isfinite(gone[:, 0])]
         if len(found) < 3:
-            out.append(dict(q, why="chân kia che hoặc không nhận ra"))
+            out.append(dict(q, lost=[(int(a), int(b))], why="mặt sàn cạnh ủng không bám được" if q.get("off_floor") else "chân kia che hoặc không nhận ra"))
             continue
-        at = sorted(found)
-        p = np.array([found[i] for i in at])
-        q["floor"] = None
-        if who is not None:  # and what the painted floor did beside him meanwhile
-            gone = floor_goes_off(film, floor, m, (x, y + up), at, who)
-            if gone is not None:
-                q["floor"] = round(float(np.linalg.norm(gone[:, None] - gone[None], axis=2).max()) * height / H, 2)
-                p = p - gone
+        p = np.array([found[i] for i in sorted(found)])
+        if gone is not None:
+            q["floor"] = round(float(np.linalg.norm(gone[:, None] - gone[None], axis=2).max()) * height / H, 2)
+            p = p - gone
         t = np.pad(p, ((1, 1), (0, 0)), mode="edge")
         p = np.median([t[:-2], t[1:-1], t[2:]], 0)
         q["px"] = round(float(np.linalg.norm(p[:, None] - p[None], axis=2).max()) * height / H, 2)
@@ -243,24 +319,35 @@ def jerks(track, fps=FPS, sharp=5.0):
 
 
 # --------------------------------------------------------------- cloth that lives
-def cloth_life(film, mask, stride=2):
+def _even(g, on, wide=24):
+    """Cloth with its lamp light taken out: every place against the cloth around it. A light that
+    swayed by a quarter was read as folds, 42 percent of them on a robe that was one dead picture."""
+    on = on.astype(np.float32)
+    round_ = cv2.GaussianBlur(g * on, (0, 0), wide) / (cv2.GaussianBlur(on, (0, 0), wide) + 1e-3)
+    return np.where(on > 0, 90 * g / (round_ + 4), 90).clip(0, 255).astype(np.float32)
+
+
+def cloth_life(film, mask, stride=2, stretch=24):
     """Does the robe change, or does one picture of a robe slide about?
 
-    Between pictures `stride` apart the cloth is laid back over itself with the
-    best affine movement; what is left is folds opening and closing. mask: (n, H, W)
-    where the cloth is, 0..1. -> dict(moves: px per second of the whole sheet,
-    folds: change of shading left after it, percent of the cloth's own contrast)."""
+    Between pictures half a second apart the cloth is laid back over itself with the best affine
+    movement; what is left is folds opening and closing. mask: (n, H, W) where the cloth is and
+    nothing in front of it, 0..1: an arm that rose before a dead robe passed for folds, so only
+    what is cloth in both pictures counts. -> dict(moves: px per second of the whole sheet, folds:
+    change of shading left after it, percent of the cloth's own contrast, lowest: the same over the
+    poorest `stretch` pictures; a robe that lived for 40 pictures and was dead for 80 had a good mean)."""
     size = (640, round(640 * film.shape[1] / film.shape[2]))
     g = lambda i: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(film[i], size, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY), (0, 0), 1.2).astype(np.float32)
-    left, way = [], []
+    cloth = lambda i: (cv2.resize(np.asarray(mask[i], np.float32), size, interpolation=cv2.INTER_AREA) > 0.6).astype(np.uint8)
+    left, way = {}, []
     for i in range(0, len(film) - 12, stride):
         k = i + 12  # half a second apart: long enough for a fold to change
-        m = cv2.resize(np.asarray(mask[i], np.float32), size, interpolation=cv2.INTER_AREA)
-        m = cv2.erode((m > 0.6).astype(np.uint8), np.ones((9, 9), np.uint8))
-        if m.sum() < 1500:
+        ma, mb = cloth(i), cloth(k)
+        inner = cv2.erode(ma, np.ones((9, 9), np.uint8))
+        if inner.sum() < 1500 or mb.sum() < 1500:
             continue
-        a, b = g(i), g(k)
-        pts = cv2.goodFeaturesToTrack(a.astype(np.uint8), 300, 0.004, 6, mask=m)
+        a, b = _even(g(i), ma), _even(g(k), mb)
+        pts = cv2.goodFeaturesToTrack(a.astype(np.uint8), 300, 0.004, 6, mask=inner)
         if pts is None or len(pts) < 12:
             continue
         q, ok, _ = cv2.calcOpticalFlowPyrLK(a.astype(np.uint8), b.astype(np.uint8), pts, None, winSize=(21, 21), maxLevel=3)
@@ -270,15 +357,19 @@ def cloth_life(film, mask, stride=2):
         M, _ = cv2.estimateAffine2D(pts[ok], q[ok], ransacReprojThreshold=2.0)
         if M is None:
             continue
-        c = cv2.warpAffine(b, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
-        on = m > 0
+        back = lambda x: cv2.warpAffine(x, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+        c, on = back(b), (inner > 0) & (cv2.erode(back(mb), np.ones((9, 9), np.uint8)) > 0)
+        if on.sum() < 1500:
+            continue
         aa, cc = a[on], c[on]
         cc = (cc - cc.mean()) * aa.std() / (cc.std() + 1e-6) + aa.mean()
-        left.append(float(np.abs(aa - cc).mean() / (aa.std() + 1e-6)))
+        left[i] = float(np.abs(aa - cc).mean() / (aa.std() + 1e-6))
         way.append(float(np.linalg.norm((q - pts)[ok].reshape(-1, 2), axis=1).mean()) * 2)
     if not left:
-        return dict(moves=None, folds=None)
-    return dict(moves=round(float(np.mean(way)) * film.shape[2] / 640, 1), folds=round(100 * float(np.mean(left)), 1))
+        return dict(moves=None, folds=None, lowest=None)
+    spans = [[left[i] for i in left if t <= i < t + stretch] for t in range(0, max(1, len(film) - 12 - stretch + 1), stride)]
+    lowest = min((np.mean(q) for q in spans if len(q) >= 0.6 * stretch / stride), default=np.mean(list(left.values())))
+    return dict(moves=round(float(np.mean(way)) * film.shape[2] / 640, 1), folds=round(100 * float(np.mean(list(left.values()))), 1), lowest=round(100 * float(lowest), 1))
 
 
 def flashes(film, mask, least=0.10):
@@ -296,12 +387,49 @@ def flashes(film, mask, least=0.10):
     return [int(i) for i in np.flatnonzero(v > base * (1 + 2.5 * least) + 0.02)]
 
 
-def stuck(film, least=0.10):
-    """Frozen pictures: nothing at all changes, not even the air. A man who stands
-    still on purpose is no fault, because lamps, breath and grain go on."""
-    s = np.stack([cv2.resize(f, (320, 180), interpolation=cv2.INTER_AREA) for f in film]).astype(np.float32).mean(3)
-    d = np.abs(np.diff(s, axis=0)).mean((1, 2))
-    return [int(i) + 1 for i in np.flatnonzero(d < least)]
+STILL = 0.45  # the 2 percent of 32-pixel patches of him that change most, in a shot as it was drawn: a man who listens 0.83 and more, one who holds up his hand 0.56, a frozen one under the engine's own grain 0.34
+
+
+def stuck(film, who=None, least=0.7, him=0.9, close=False):
+    """Pictures that are the one before once more, but for the film's grain, which is drawn anew for
+    each: with it every frozen picture used to pass for a living one. Seen in patches of 32 pixels
+    the grain is gone (the 2 percent that change most: up to 0.5 of a level, after compression too),
+    and even a man who only listens, with the lamps behind him, changes some of them (1.1 and more).
+    who: function(i) -> his outline, 0..1, or None. Then a man frozen before a hall that goes on
+    is found too, by the patches of 16 pixels inside it (0.4 frozen, 2.7 and more walking). close: he
+    does not walk, he only listens: that is told from grain in larger patches, and before it is compressed. -> [picture]"""
+    size, top, him = ((40, 22), 98, STILL) if close else ((80, 45), 90, him)
+    cells = lambda f, size: cv2.resize(f.astype(np.float32), size, interpolation=cv2.INTER_AREA)
+    out, last = [], None
+    for i, f in enumerate(film):
+        now = cells(f, (40, 22)), None if who is None else cells(f, size), None if who is None else cv2.resize(who(i), size, interpolation=cv2.INTER_AREA) > 0.9
+        if last is not None:
+            same = np.percentile(np.abs(now[0] - last[0]).mean(2), 98) < least
+            if who is not None and not same and (now[2] & last[2]).sum() >= 12:
+                same = np.percentile(np.abs(now[1] - last[1]).mean(2)[now[2] & last[2]], top) < him
+            if same:
+                out.append(i)
+        last = now
+    return out
+
+
+def leaps(film, odd=1.0, jump=1.85, light=0.4):
+    """What the eye calls a jerk, in the pictures of one shot: one that both its neighbours deny
+    (thrown aside, or out of its place in the row), a jump of the whole picture that does not come
+    back, and black, white or suddenly lighter ones. Every change is held against the changes
+    before and after it, so that a quick shot is not a fault. Sixty finished shots have 0.7, 1.5 and
+    0.05 at most; 8 pixels aside give 1.3, a jump of 8 gives 2.2, black 3.1 and white 1.5.
+    -> dict(odd=[], jump=[], light=[])"""
+    g = np.stack([cv2.cvtColor(cv2.resize(f, (320, 180), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY) for f in film]).astype(np.float32)
+    off = lambda a, b: np.abs(a - b).mean((1, 2))
+    n, m, d, two = len(g), g.mean((1, 2)), off(g[1:], g[:-1]), off(g[2:], g[:-2])
+    round_ = lambda v, i, k: np.median(np.r_[v[max(0, i - 6):i], v[i + k:i + k + 6]])
+    out = dict(odd=[i + 1 for i in range(n - 2) if min(d[i], d[i + 1]) > odd * (two[i] + 0.5)], jump=[], light=[])
+    if n > 4:
+        out["light"] = [i for i in range(n) if abs(np.log((m[i] + 2) / (round_(m, i, 1) + 2))) > light]
+        told = {*out["odd"], *out["light"]}
+        out["jump"] = [i + 1 for i in range(n - 1) if d[i] > jump * (round_(d, i, 1) + 0.5) and not {i, i + 1} & told]
+    return out
 
 
 # ------------------------------------------------------- body against its joints

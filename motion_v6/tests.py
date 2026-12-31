@@ -666,15 +666,16 @@ def test_boots_stand_where_the_feet_are_locked():
         assert slide and max(slide) < 0.006, slide
 
 
-def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0, crease=0.0):
+def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0, crease=0.0, lines=22, wide=60):
     """A painted man whose boots stand 70 pixels lower than the staged ones, over a carpet that
-    runs by at the staged speed. slide: pixels his right boot creeps sideways while it stands.
+    runs by at the staged speed. lines: contrast of the leather, wide: its
+    width; S04's are half as wide. slide: pixels his right boot creeps sideways while it stands.
     crease: rows by which the creases above his right sole are lower when it has just come down."""
     h, w, f, eye = 704, 1280, 1230.0, (640.0, 222.0)
     turn = [float(np.cos(np.radians(-13))), float(np.sin(np.radians(-13)))]
     r = np.random.default_rng(5)
     leather = cv2.GaussianBlur(r.normal(0, 1, (120, 60)).astype(np.float32), (0, 0), 2.5)
-    leather = (leather / leather.std() * 22 + 50).clip(6, 130)
+    leather = (leather / leather.std() * lines + 50).clip(6, 130)[:, :wide]
     carpet = cv2.GaussianBlur(r.normal(0, 1, (1200, 1200, 3)).astype(np.float32), (0, 0), 3)
     carpet = (carpet / carpet.std() * 20 + (110, 50, 40)).clip(0, 255)
     staged = np.stack([np.full(n, 0.8), np.full(n, 1.3), step * np.arange(n)], 1)
@@ -707,12 +708,12 @@ def _walk(slide=0.0, k=0.78, n=28, step=0.058, shake=0.0, sink=0.0, crease=0.0):
             px[i] = u, v - 70
             q = 3.3 / far
             if a <= i < b:
-                M = np.float32([[q, 0, u - 30 * q], [0, q, v + low - 119 * q]])
+                M = np.float32([[q, 0, u - wide / 2 * q], [0, q, v + low - 119 * q]])
                 skin = leather
                 if side == "r" and crease:
                     up = crease * max(0.0, 1 - (i - a) / 6)  # nothing in the foot, all of it at the ankle
                     v = np.arange(120, dtype=np.float32)[:, None] - up * np.clip((103 - np.arange(120, dtype=np.float32)[:, None]) / 8, 0, 1)
-                    skin = cv2.remap(leather, np.tile(np.arange(60, dtype=np.float32), (120, 1)), np.tile(v, (1, 60)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                    skin = cv2.remap(leather, np.tile(np.arange(wide, dtype=np.float32), (120, 1)), np.tile(v, (1, wide)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
                 boot, m = cv2.warpAffine(skin, M, (w, h)), cv2.warpAffine(np.ones_like(leather), M, (w, h))
                 m[:hem - 20] = 0
                 film[i] = (film[i] * (1 - m[..., None]) + boot[..., None] * m[..., None]).astype(np.uint8)
@@ -773,6 +774,55 @@ def test_a_boot_is_held_by_its_sole():
     spot = np.array(note["r"]["ball_px"]) + [0, 70]
     q = measure.tracked_slip(film, spot, lambda i, j, p: G.plane(note["lens"], true)(i, j, p)[0], check.flat(note["r"]), who=lambda i: cv2.resize(who[i], (1280, 704)), **check.SOLE)
     assert len(q) == 1 and q[0]["px"] < 1.5, q
+
+
+def test_a_boot_that_slides_inside_its_outline_is_held():
+    """His outline is the clearest thing about a narrow black boot with few lines in it, and it is
+    steadier than the leather: with the line in the patch S04's boots kept on creeping 3 pixels."""
+    from living import ground as G
+
+    film = _walk(slide=6.0, lines=9, wide=26)[0]
+    _, who, plan, note, marks, true = _walk(wide=26)  # the same man, with an outline that stands still
+    way = G.at_rest(film, who, note, [560] * len(film), true)[0]
+    r = way["r"][14:26, 0]
+    assert 4.0 < r[0] - r[-1] < 6.0, r.round(2).tolist()  # of 5.5; what is left hold() finds when it looks again
+    assert np.abs(way["l"][2:13]).max() < 0.6, way["l"][2:13].round(2).tolist()
+
+
+def test_a_boot_that_slides_inside_its_outline_is_measured():
+    film = _walk(slide=6.0, lines=9, wide=26)[0]
+    _, who, plan, note, marks, true = _walk(wide=26)
+    from living import ground as G
+    import check
+
+    floor = G.plane(note["lens"], true)
+    him = lambda i: cv2.resize(who[i], (1280, 704), interpolation=cv2.INTER_LINEAR)
+    q = measure.tracked_slip(film, np.array(note["r"]["ball_px"]) + [0, 70], lambda i, j, p: floor(i, j, p)[0], check.flat(note["r"]), who=him, **check.SOLE)[0]
+    assert q["px"] is not None and abs(q["px"] - 6 * 11 / 12 * 512 / 704) < 0.8, q
+
+
+def test_a_slide_seen_in_the_film_only_is_named_and_not_judged():
+    """The same contact of S04 read 3.06 in the film and 1.38 in the shot before it was compressed,
+    another 0.47 and 3.25: one of the two alone is no fault, and no clean bill either."""
+    import check
+
+    keep, note = measure.tracked_slip, dict(l=dict(heel_on=[1] * 8, ball_on=[1] * 8, heel_px=[[60, 160]] * 8, ball_px=[[60, 160]] * 8), r=dict(heel_on=[0] * 8, ball_on=[0] * 8, heel_px=[[60, 160]] * 8, ball_px=[[60, 160]] * 8),
+                      lens=dict(f=300.0, u0=160.0, v0=60.0, turn=[1.0, 0.0], size=[320, 176]), camera=[[0, 1.3, -4]] * 8)
+    film, drawn = np.zeros((8, 176, 320, 3), np.uint8), np.ones((8, 176, 320, 3), np.uint8)
+
+    def told(px, own, lost=()):
+        bad, blind = [], []
+        measure.tracked_slip = lambda pics, spots, floor, on, **k: [dict(a=0, b=8, px=own if pics is drawn else px, sure=1.0, lost=list(lost), floor=0.1)] if on.any() else []
+        check.slides(dict(id="S04"), film, note, lambda i: None, bad.append, blind.append, drawn)
+        return bad, [q for q in blind if "trái" in q]
+
+    try:
+        assert told(3.06, 1.38)[0] == [] and "3.06" in told(3.06, 1.38)[1][0] and "1.38" in told(3.06, 1.38)[1][0]
+        assert told(0.47, 3.25)[0] == [] and len(told(0.47, 3.25)[1]) == 1
+        assert len(told(3.4, 3.3)[0]) == 1 and told(1.2, 0.9) == ([], [])
+        assert "2–3" in told(1.2, 0.9, [(2, 4)])[1][0], "có số đo thì phần không thấy vẫn phải nói"
+    finally:
+        measure.tracked_slip = keep
 
 
 def test_a_boot_in_front_is_moved_all_the_way():
@@ -1060,6 +1110,74 @@ def test_black_dots_in_bright_skin_are_found():
     assert check.specks(v) == []
     v[1, np.arange(40, 54), 150 + (np.arange(14) % 2)] = 0
     assert [q[0] for q in check.specks(v)] == [1]
+    cheek = np.full((2, 200, 300, 3), (126, 92, 70), np.uint8)  # the lit side of S03's face; brighter is hardly any of it
+    cheek[1, 80:85, 150:155] = 0
+    assert [q[0] for q in check.specks(cheek)] == [1], "chấm đen trên da sáng vừa bị bỏ qua"
+
+
+def test_dots_of_one_colour_large_ones_and_showers_are_found():
+    """Each colour runs over by itself; dots of 7x7 and more disqualified themselves; and single
+    ones are washed away when the film is compressed, so the shot's own file is looked at."""
+    import check
+    import subprocess
+    import tempfile
+
+    r = np.random.default_rng(1)
+    skin = np.clip(np.float32([235, 193, 160]) + cv2.GaussianBlur(r.normal(0, 1, (720, 1280, 3)).astype(np.float32), (0, 0), 2) * 30, 0, 255).astype(np.uint8)
+    dots = lambda put: check.specks([put(skin.copy())])
+
+    def square(n, c=slice(None), to=0):
+        def put(f):
+            f[300:300 + n, 600:600 + n, c] = to
+            return f
+        return put
+
+    def shower(f):
+        f[r.integers(280, 310, 40), r.integers(600, 630, 40)] = 0
+        return f
+
+    assert dots(lambda f: f) == []
+    for put in (*[square(n) for n in (1, 3, 6, 7, 8, 10)], square(8, 0), square(8, 1), square(3, to=(43, 220, 149)), shower):
+        assert dots(put), "không thấy chấm"
+    assert dots(square(40)) == []  # an open mouth is no dot
+    hairs = skin.copy()
+    hairs[300:340, 600:640:4, 2] = 50  # blue between the hairs of a white beard
+    assert check.specks([hairs]) == []
+    with tempfile.TemporaryDirectory() as d:
+        own, bad, blind = Path(d) / "a.mkv", [], []
+        film = np.stack([np.roll(skin, 9 * i, 1) for i in range(3)])
+        dotted = np.stack([film[0], square(3, to=(43, 220, 149))(film[1].copy()), film[2]])
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", "24", "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-qp", "0", str(own)], input=dotted.tobytes(), check=True)
+        got = check.whole_picture(dict(id="S01"), film, None, own, bad.append, blind.append)
+        assert [q[0] for q in got["specks"]] == [1] and any("chấm" in q for q in bad) and not any("chấm" in q for q in blind), (got, bad, blind)
+        got = check.whole_picture(dict(id="S01"), film, None, Path(d) / "khong.mkv", bad.append, blind.append)
+        assert got["specks"] == [] and any("phim đã nén" in q for q in blind)
+
+
+def test_a_man_who_stops_dead_before_a_living_hall_is_caught_in_a_close_shot():
+    """Only walks had an outline to look at him by. In S02 he could stand frozen for 32 pictures
+    while the lamps went on: no fault, and not a word that nobody had looked."""
+    from living import worker
+    import check
+    import subprocess
+    import tempfile
+
+    him = np.zeros((720, 1280), np.float32)
+    him[200:700, 500:760] = 1
+    film = _stands(8, held=(4, 5), size=(720, 1280), him=him)
+    al = np.repeat((cv2.resize(him, (1280, 704)) * 255).astype(np.uint8)[None], 8, 0)
+    g = dict(al=al, ar=al * 0, hd=al * 0, pm=al * 0)
+    with tempfile.TemporaryDirectory() as d:
+        own, bad, blind = Path(d) / "a.mkv", [], []
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", "24", "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-qp", "0", str(own)], input=film.tobytes(), check=True)
+        assert check.whole_picture(dict(id="S02"), film, None, own, bad.append, blind.append)["frozen"] == [] and any("đứng hình" in q for q in blind)
+        blind.clear()
+        assert worker.alive(film, g, own)["stuck"] == [4, 5]  # the engine sees it itself, and leaves his outline for the check
+        assert check.whole_picture(dict(id="S02"), film, None, own, bad.append, blind.append)["frozen"] == [4, 5] and not any("đứng hình" in q for q in blind)
+        assert any("hình đứng" in q for q in bad)
+        film[6:] = np.roll(film[6:], 40, 2)
+        bad.clear()
+        assert check.whole_picture(dict(id="S02"), film, None, own, bad.append, blind.append)["leaps"]["jump"] == [6] and any("nhảy" in q for q in bad)  # and a jerk is not only measured, it is said
 
 
 def test_he_has_one_beard():
@@ -1552,18 +1670,19 @@ def test_slip_is_seen_in_the_picture_with_the_camera_moving():
     assert measure.tracked_slip(dark, np.full((20, 2), 200.0), lambda i, j, p: p, on)[0]["px"] is None  # not visible is not "no slip"
 
 
-def busy(way, wide=30, seed=4):
+def busy(way, wide=30, seed=4, plain=None, line=None, carpet=None):
     """A narrow boot (`wide` pixels, the patch is 45) on a floor with more detail than it has,
-    before a camera that stands still. way: per picture how far the boot is off its place."""
+    before a camera that stands still. way: per picture how far the boot is off its place.
+    plain: a boot of one grey. line: how far his drawn outline goes, if not with the boot.
+    carpet: how far the painted floor goes."""
     r = np.random.default_rng(seed)
     floor = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (720, 1280), np.uint8), (0, 0), 1.6), None, 60, 220, cv2.NORM_MINMAX)
     boot = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (60, wide), np.uint8), (0, 0), 2.0), None, 12, 60, cv2.NORM_MINMAX)
-    film, him = [], []
-    for d in way:
-        X = np.float32([[1, 0, 620 - wide / 2 + d], [0, 1, 400]])
-        m = cv2.warpAffine(np.full_like(boot, 255), X, (1280, 720))
-        film.append(np.repeat(np.where(m > 127, cv2.warpAffine(boot, X, (1280, 720)), floor)[..., None], 3, 2)), him.append((m / 255).astype(np.float32))
-    n = len(way)
+    boot = boot if plain is None else np.full_like(boot, plain)
+    film, him, n = [], [], len(way)
+    at = lambda q, d: cv2.warpAffine(q, np.float32([[1, 0, 620 - wide / 2 + d], [0, 1, 400]]), (1280, 720))
+    for d, e, c in zip(way, way if line is None else line, np.zeros(n) if carpet is None else carpet):
+        film.append(np.repeat(np.where(at(np.full_like(boot, 255), d) > 127, at(boot, d), np.roll(floor, round(c), 1))[..., None], 3, 2)), him.append((at(np.full_like(boot, 255), e) / 255).astype(np.float32))
     return measure.tracked_slip(np.stack(film), np.full((n, 2), (620.0, 458.0)), lambda i, j, p: p, np.ones(n, bool), who=lambda i: him[i])[0]
 
 
@@ -1587,6 +1706,74 @@ def test_a_boot_that_slides_over_a_busy_floor_is_caught():
     pop = np.zeros(20)
     pop[5] = 9.0  # one picture alone is a wrong match, not a slide
     assert busy(pop)["px"] < 0.7
+
+
+def test_a_floor_that_jumped_is_not_made_up():
+    """S04's carpet moved 12 pixels within three pictures: the step was lost and given the mean of
+    the others, and the slide of the boot on it was gone from the figures (0.0, sure 1.0)."""
+    put = lambda by, at=9: np.where(np.arange(18) < at, 0, by)
+    for by in (0, 6, 12, 20):
+        q = busy(np.zeros(18), carpet=put(by))
+        assert abs(q["px"] - by * 512 / 720) < 0.7 and not q["lost"], (by, q)
+    q = busy(np.zeros(18), carpet=put(60))  # too far to be followed at all: then it was not measured
+    assert q["px"] < 0.7 and q["sure"] < 0.75 and len(q["off_floor"]) > 4 and q["lost"], q
+    # The engine puts a boot back on the floor with the same figures: it goes on getting numbers.
+    r = np.random.default_rng(4)
+    floor = cv2.GaussianBlur(r.integers(0, 255, (720, 1280, 1), np.uint8), (0, 0), 1.6)
+    floor = np.repeat(cv2.normalize(floor, None, 60, 220, cv2.NORM_MINMAX)[..., None], 3, 2)
+    film = np.stack([np.roll(floor, c, 1) for c in put(60)])
+    way = measure.floor_goes_off(film, lambda i, j, p: p, 5, (620.0, 458.0), list(range(18)), lambda i: np.zeros((720, 1280), np.float32))
+    assert way.shape == (18, 2) and np.isfinite(way).all() and np.abs(way[:9]).max() < 0.5, way
+
+
+def test_a_boot_is_not_held_by_its_drawn_outline():
+    """Boots without one crease in them were "found standing still" by their outline, painted into
+    the patch; and one that slid up under an outline that stood read 0.92 for 5 pixels."""
+    for way in (np.zeros(12), np.arange(12) * 0.8):
+        q = busy(way, plain=9, line=np.zeros(12))
+        assert q["px"] is None and q["lost"] == [(0, 12)] and ("chi tiết" in q["why"] or way.any()), q
+    for far in (5.0, 10.0):
+        way = np.linspace(0, far, 12)
+        for line in (way, np.zeros(12)):  # his outline goes with the boot, or it does not
+            q = busy(way, line=line)
+            assert 0.9 < q["px"] / (far * 512 / 720) < 1.1 and not q["lost"], (far, q)
+
+
+def test_a_step_left_out_or_late_is_named():
+    """One of six steps missing in the mix: the next noise was taken for it with 2.5, and between
+    "clear" (over 3) and "drowned" (under 2) nobody said a word."""
+    import check
+    from engine import sound
+
+    r, down = np.random.default_rng(0), [0.6, 1.25, 1.9, 2.5, 3.1]
+    bed = np.convolve(r.normal(0, 0.02, 4 * sound.SR), np.ones(6) / 6, "same")
+
+    def said(late):
+        x = bed.copy()
+        for t, d in zip(down, late):
+            if d is not None:
+                k = sound.step(np.random.default_rng(1))
+                a = int((t + d) * sound.SR)
+                x[a:a + len(k)] += 0.3 * k[: len(x) - a]
+        bad, blind = [], []
+        check.steps(dict(id="S04"), np.interp(np.arange(0, 4, 1 / 16000), np.arange(len(x)) / sound.SR, x), 16000, down, bad.append, blind.append)
+        return bad, blind
+
+    assert said([0] * 5) == ([], [])
+    for i, t in enumerate(down):
+        for d in (None, 0.10, 0.25):
+            bad, blind = said([d if j == i else 0 for j in range(5)])
+            assert any(f"giây {t}" in q for q in blind), (t, d, blind)
+    # What the mix of the film ban7 gave with a step left out or late, and the ones between.
+    keep = check.steps_heard, check.walk_heard
+    try:
+        check.walk_heard = lambda *a: dict(frames30=-0.15, sure=5.9)
+        for off, clear, named in ((-4.14, 2.5, True), (0.1, 2.7, True), (-4.59, 2.7, True), (3.51, 4.9, True), (0.36, 5.0, False), (-0.09, 5.1, False)):
+            check.steps_heard, blind = lambda *a: [dict(seen=12.208, frames30=off, clear=clear)] * 1, []
+            check.steps(dict(id="S04"), None, 0, [1, 2, 3], None, blind.append)
+            assert (len(blind) == 1) == named, (off, clear, blind)
+    finally:
+        check.steps_heard, check.walk_heard = keep
 
 
 def test_footsteps_out_of_time_are_caught():
@@ -1625,6 +1812,43 @@ def test_a_robe_that_only_slides_is_caught():
     m[:, 40:320, 120:520] = 1
     dead, alive = (measure.cloth_life(robe_film(f), m)["folds"] for f in (0.0, 1.0))
     assert alive > 2 * dead, (dead, alive)
+
+
+def test_an_arm_or_a_lamp_makes_no_folds():
+    """A robe that was one dead picture had 33 percent of folds with an arm rising before it, 42
+    under a lamp that swayed, and lived for 40 pictures in the mean of 120."""
+    from living.worker import linen
+
+    n = 26
+    dead, life = robe_film(0.0, n), lambda film, mask: measure.cloth_life(film, mask, stride=4)
+    g = dict(al=np.zeros((n, 360, 640), np.uint8), hd=np.zeros((n, 360, 640), np.uint8), ar=np.zeros((n, 360, 640), np.uint8), pm=np.zeros((n, 360, 640), np.uint8))
+    g["al"][:, 40:320, 120:520] = 255
+    robe = linen(g)
+    plain, alive = life(dead, robe), life(robe_film(1.0, n), robe)
+    assert plain["folds"] < 12 and alive["folds"] > 32 and alive["lowest"] > 32, (plain, alive)
+    arm = dead.copy()
+    for i in range(n):
+        y = 320 - 9 * i
+        arm[i, max(0, y):320, 300:360], g["ar"][i, max(0, y):320, 300:360], g["pm"][i, max(0, y):max(0, y) + 40, 300:360] = (200, 150, 120), 255, 255
+    assert life(arm, robe)["folds"] > 20 and life(arm, linen(g))["folds"] < 14
+    import tempfile
+    from living import worker
+
+    with tempfile.TemporaryDirectory() as d:  # and it is this mask that the engine measures with
+        assert worker.alive(arm, g, Path(d) / "a.mkv")["cloth"]["folds"] < 14
+    assert linen(dict(g, ar=g["ar"] * 0))[5, 285:300, 310:350].max() == 0  # his hand alone is no cloth either
+    side = np.linspace(-1, 1, 640)[None, :, None]
+    for sway in (lambda i: 1 + 0.25 * np.sin(i / 5), lambda i: 1 + 0.25 * side * np.sin(i / 5)):
+        lit = np.stack([(q * sway(i)).clip(0, 255).astype(np.uint8) for i, q in enumerate(dead)])
+        assert life(lit, robe)["folds"] < 12
+    half = life(np.concatenate([robe_film(1.0, n), dead, dead[:12]]), np.concatenate([robe, robe, robe[:12]]))
+    assert half["folds"] > 20 and half["lowest"] < 12, half
+    import check
+
+    told = lambda **c: (lambda bad, blind: (check.folds(dict(id="S01", kind="close", cloth=c), bad.append, blind.append), bad, blind)[1:])([], [])
+    assert told(moves=20, folds=34.0, lowest=25.0) == ([], [])
+    assert "lúc dựng cảnh" in told(moves=20, folds=34.0, lowest=9.0)[0][0] and told(moves=20, folds=12.0, lowest=11.0)[0]
+    assert told(moves=20, folds=33.5)[1]  # measured the old way: nobody knows whether that was his arm
 
 
 def test_slip_is_measured_on_the_floor_one_sees():
@@ -1668,6 +1892,44 @@ def test_a_sash_that_goes_out_like_a_lamp_is_caught():
     gone = calm.copy()
     gone[40:44] = np.nan  # an arm in front of it is not a fault
     assert check.blinks(gone) == []
+
+
+def test_half_a_sash_in_shadow_for_two_pictures_is_caught():
+    """The arm's shadow lay over half of S04's sash and was gone again two pictures later. One
+    figure for all of the sash stayed at 41, 41, 39, 39, 41."""
+    import check
+
+    r, n = np.random.default_rng(0), 24
+    red = np.float32([1.0, 0.13, 0.10]) * (30 + 60 * np.exp(-np.arange(60) / 9.0) + 0.3 * np.arange(60))[None, :, None]
+    film = np.full((n, 176, 320, 3), (22, 28, 40), np.uint8)
+    for i in range(n):
+        film[i, 80:104, 130:190] = (red * (1 + 0.15 * np.sin(i / 4)) + r.normal(0, 2, (24, 60, 1))).clip(0, 255)
+    note = dict(lens=dict(size=[320, 176]), belt=[[130, 80, 190, 104]] * n)
+    seen = lambda f: check.blinks(check.sash(f, note))
+    assert seen(film) == []
+
+    def dark(a, b, k, when):
+        f = film.copy()
+        f[when, 80:104, 130 + a:130 + b] = (f[when, 80:104, 130 + a:130 + b] * k).astype(np.uint8)
+        return seen(f)
+
+    for a, b, k in ((0, 42, 0.1), (0, 36, 0.0), (0, 30, 0.0), (30, 60, 0.0), (0, 60, 0.6)):
+        assert {10, 11} <= set(dark(a, b, k, slice(10, 12))), (a, b, k)
+    assert set(range(5, 18)) <= set(dark(0, 42, 0.0, slice(4, 20, 2)))
+    assert dark(0, 60, 0.5, slice(12, None)) and dark(30, 60, 0.0, slice(12, None))  # and it does not come back
+    f = film.copy()
+    f[10:14, 80:104, 120:165] = (60, 75, 95)  # his sleeve goes by: covered is not dark
+    assert seen(f) == [] and np.isnan(check.sash(f, note)[10:14, :4]).all()
+    v5 = np.array([[166, 88, 52, 20, 10, 8], [156, 88, 43, 18, 12, 8], [33, 137, 83, 28, 13, 10], [12, 25, 27, 22, 18, 14], [10, 15, 18, 18, 18, 14], [12, 18, 23, 33, 46, 22], [12, 20, 29, 40, 56, 30], [13, 22, 32, 50, 73, 72], [12, 20, 34, 54, 76, 85], [13, 22, 37, 55, 80, 90.0]])  # V5 from 11.0 s on
+    assert 4 in check.blinks(v5)
+    x = np.full((24, 6), 60.0)
+    x[10:12, :3] = 38  # half of it by a third, for two pictures
+    assert set(check.blinks(x)) >= {10, 11}
+    x = np.full((24, 6), 60.0)
+    x[12:] = 34  # all of it, by less than half of it would need, and it stays so
+    assert check.blinks(x)
+    old = 60 * np.exp(0.2 * np.sin(np.arange(24) * 1.9))[:, None]  # the one loose figure of an old note is never at rest
+    assert check.blinks(old) and check.blinks(old, **check.LOOSE) == []
 
 
 def test_the_floor_is_followed_under_a_moving_camera():
@@ -1742,7 +2004,7 @@ def test_what_was_not_seen_is_not_called_good():
 
     keep = check.read, check.hear
     r = np.random.default_rng(0)
-    check.read = lambda p, a, n, size=None: r.integers(0, 60, (n, 72, 128, 3), np.uint8)
+    check.read = lambda p, a, n, size=None: r.integers(0, 60, (12 if size else n, 72, 128, 3), np.uint8)  # and 12 pictures after the last shot
     check.hear = lambda p, sr=16000: (r.normal(0, 0.01, sr * 4), sr)
     try:
         with tempfile.TemporaryDirectory() as d:
@@ -1753,7 +2015,85 @@ def test_what_was_not_seen_is_not_called_good():
             m = check.check(f, Path(d))
     finally:
         check.read, check.hear = keep
-    assert [q[:3] for q in m["faults"]] == ["S02"] and {q[:3] for q in m["blind"]} == {"S03", "S04"}, m
+    # Two of the figures for cloth are of the old kind, one is bad; no shot has a file of its own here.
+    own, after = [q for q in m["blind"] if "tệp gốc" in q or "người đứng hình" in q], [q for q in m["blind"] if "không thuộc cảnh nào" in q]
+    assert [q[:3] for q in m["faults"]] == ["S02"] and {q[:3] for q in m["blind"] if q not in own + after} == {"S01", "S03", "S04"} and len(own) == 8 and "12 khung" in after[0], m
+
+
+def _walked(belt, l, r, sound=None):
+    """check.check() on one second of a walk of which only the notes are true. -> its answer"""
+    import check
+    import tempfile
+
+    n, keep, rnd = 24, (check.read, check.hear), np.random.default_rng(0)
+    side = lambda heel, ball, lands: dict(heel_on=heel, ball_on=ball, lands=lands, heel_px=[[60, 160]] * n, ball_px=[[60, 160]] * n)
+    note = dict(lens=dict(f=300.0, u0=160.0, v0=60.0, turn=[1.0, 0.0], size=[320, 176]), camera=[[0, 1.3, -4]] * n, belt=belt, l=side(*l), r=side(*r))
+    still = cv2.GaussianBlur(rnd.integers(0, 90, (176, 320, 3), np.uint8), (0, 0), 1)
+    film = np.stack([np.roll(still, i, 1) for i in range(n)])
+    film[:, 80:104, 130:190] = (70, 9, 7)
+    check.read = lambda p, a, k, size=None: film[:0] if size else film
+    check.hear = lambda p, sr=16000: (rnd.normal(0, 0.01, 3 * sr) if sound is None else sound, sr)
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.mp4"
+            (Path(d) / "shots").mkdir()
+            (Path(d) / "shots" / "d.feet.json").write_text(json.dumps(note))
+            f.with_suffix(".qa.json").write_text(json.dumps(dict(shots=[dict(id="S04", kind="walk", seconds=1.0, key="d")])))
+            return check.check(f, Path(d))
+    finally:
+        check.read, check.hear = keep
+
+
+def test_what_was_not_looked_at_is_named():
+    """A sash behind an arm for 11 of 24 pictures, a walk without one contact, two steps: none of it
+    was said, or for a wrong reason ("no footsteps heard", with both loud and in time)."""
+    from engine import sound
+
+    sees, off, on = [[130, 80, 190, 104]] * 24, [False] * 24, [True] * 24
+    says = lambda m, *words: any(all(w in q for w in words) for q in m["blind"])
+    x = np.random.default_rng(1).normal(0, 0.002, 3 * sound.SR)
+    for t in (0.25, 0.75):
+        k = sound.step(np.random.default_rng(1))
+        x[int(t * sound.SR):int(t * sound.SR) + len(k)] += 0.3 * k
+    x = np.interp(np.arange(0, 3, 1 / 16000), np.arange(len(x)) / sound.SR, x)
+    m = _walked(sees, (on, on, [0.25]), (off, off, [0.75]), x)
+    assert not says(m, "đai lưng") and says(m, "2 bước", "quá ít") and not says(m, "không nghe r"), m["blind"]
+    assert says(m, "chân phải", "không có lần chạm") and not says(m, "chân trái", "không có lần chạm")
+    m = _walked(sees[:13] + [[400, 80, 460, 104]] * 11, (off, off, []), (off, off, []))
+    assert says(m, "đai lưng", "11/24", "13–23") and says(m, "tiếng chân", "không có lần đặt") and says(m, "chân trái", "không có lần chạm") and says(m, "chân phải", "không có lần chạm"), m["blind"]
+    two = [i in (5, 6, 14, 15) for i in range(24)]
+    m = _walked(sees, (two, two, []), (two, off, []))
+    assert says(m, "chân trái", "5–6, 14–15", "quá ngắn") and not says(m, "chân trái", "lăn") and says(m, "chân phải", "5–6, 14–15", "lăn"), m["blind"]
+
+
+def test_the_check_ends_with_a_code_and_says_what_it_does_not_look_for():
+    import check
+    import contextlib
+    import io
+    import tempfile
+
+    keep, out = check.check, io.StringIO()
+    try:
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            f = Path(d) / "a.mp4"
+            assert check.main([str(f)]) == 2
+            f.write_bytes(b"")
+            assert check.main([str(f)]) == 2  # nothing says which shot is where
+            for says in ("{}", '{"shots": []}', '{"shots": [{"id": "S0'):
+                f.with_suffix(".qa.json").write_text(says)
+                assert check.main([str(f)]) == 2, says  # and that is no film without faults
+            for faults, blind, code in (([], [], 0), ([], ["S01: nếp vải"], 0), (["S01: hình đứng"], [], 1)):
+                check.check = lambda *a: dict(shots=[], faults=faults, blind=blind)
+                assert check.main([str(f)]) == code
+            try:
+                check.main([])
+                assert False
+            except SystemExit as e:
+                assert e.code == 2
+    finally:
+        check.check = keep
+    last = out.getvalue().strip().split("\n")[-1]
+    assert "KHÔNG TÌM" in last and "mặt và tay" in last and "nhấp nháy cục bộ" in last, last
 
 
 def _lean(m):
@@ -1822,12 +2162,60 @@ def test_the_painter_works_in_a_window_and_leaves_the_rest():
 
 
 def test_a_frozen_picture_is_caught_and_stillness_is_not():
-    r = np.random.default_rng(0)
-    base = np.full((20, 180, 320, 3), 90, np.uint8)
-    film = np.clip(base + r.normal(0, 3, base.shape), 0, 255).astype(np.uint8)
+    film = _stands(20)
     assert measure.stuck(film) == []
     film[10] = film[9]
     assert measure.stuck(film) == [10]
+
+
+def _stands(n, held=(), size=(180, 320), him=None):
+    """A man who only stands, before lamps that flicker a little, under grain that is new in every
+    picture. held: pictures in which all of it (or what is in the outline `him`) is as before."""
+    r, (h, w) = np.random.default_rng(0), size
+    still, out, on = cv2.GaussianBlur(r.integers(0, 255, (h, w), np.uint8), (0, 0), 3).astype(np.float32), [], None
+    lamp = np.zeros((h, w), np.float32)
+    for y, x in zip(r.integers(0, h // 2, 14), r.integers(0, w, 14)):
+        cv2.circle(lamp, (int(x), int(y)), w // 40, 1.0, -1)
+    for i in range(n):
+        new = still + 25 * lamp * np.sin(i * 1.3) + (0 if him is None else np.roll(still, 2 * i, 1) - still)
+        on = new if on is None or i not in held else on if him is None else np.where(him > 0.5, on, new)
+        out.append(np.repeat((on + cv2.GaussianBlur(r.normal(0, 1, (h, w)), (0, 0), 0.7) * 4).clip(0, 255).astype(np.uint8)[..., None], 3, 2))
+    return np.stack(out)
+
+
+def test_a_frozen_picture_under_fresh_grain_is_caught():
+    """Every picture gets its own grain at the end, so a frozen shot was never the same twice: 0.66
+    of a level between two pictures, and the mark was 0.10."""
+    assert measure.stuck(_stands(8, held=(4, 5), size=(720, 1280))) == [4, 5]
+    him = np.zeros((720, 1280), np.float32)
+    him[200:700, 500:760] = 1  # he stops, and the hall goes on
+    film = _stands(8, held=(4, 5), size=(720, 1280), him=him)
+    assert measure.stuck(film) == [] and measure.stuck(film, lambda i: him) == [4, 5]
+
+
+def test_a_jerk_of_the_whole_picture_is_caught():
+    """Of a picture thrown 40 pixels aside, one out of its place in the row, a jump of all that
+    follows, a black and a white one nothing at all was reported."""
+    r = np.random.default_rng(0)
+    big = cv2.normalize(cv2.GaussianBlur(r.integers(0, 255, (260, 460), np.uint8), (0, 0), 5), None, 10, 160, cv2.NORM_MINMAX)
+    at = lambda x: np.repeat(cv2.warpAffine(big, np.float32([[1, 0, -x], [0, 1, -20]]), (320, 180))[..., None], 3, 2)
+    way = 20 + 8 * np.sin(np.arange(30) / 9.0) + 0.3 * np.arange(30)  # a hand-held camera pushes in
+    film = np.stack([at(x) for x in way])
+    calm = dict(odd=[], jump=[], light=[])
+    assert measure.leaps(film) == calm
+    turn = np.stack([at(x) for x in 20 + 60 * (0.5 - 0.5 * np.cos(np.pi * np.clip((np.arange(30) - 8) / 14.0, 0, 1)))])
+    assert measure.leaps(turn) == calm  # quick, but it gathers way and comes to rest
+
+    def with_(i, q):
+        f = film.copy()
+        f[i] = q
+        return measure.leaps(f)
+
+    assert with_(12, at(way[12] + 10)) == dict(calm, odd=[12]) and with_(12, film[0]) == dict(calm, odd=[12])
+    assert with_(slice(12, None), np.stack([at(x + 15) for x in way[12:]])) == dict(calm, jump=[12])
+    assert with_(slice(12, 14), np.stack([at(x + 10) for x in way[12:14]])) == dict(calm, jump=[12, 14])
+    for i in (0, 12, 29):
+        assert all(with_(i, q)["light"] == [i] for q in (0, 255)), i
 
 
 def test_the_painted_hall_moves_as_the_floor_does():

@@ -249,6 +249,9 @@ def at_rest(film, who, note, hems, go, creeps=True):
             x, y = q[2]
             r, i, off = HALF, np.arange(a, b), np.zeros((n, 2))
             ref = patch(film[m], large(who[m], (w, h)), (x, y - LIFT), 1.0, r)
+            inside = within(large(who[m], (w, h)), (x, y - LIFT), r)
+            if inside.mean() < 0.15 or ref[inside > 0].std() < 4:
+                inside = None  # not enough of his boot is seen: then with its outline, as well as it goes
             sure[m] = 1.0
             # From there outwards, each time near where it was last: so a slide can be followed however
             # far it goes. A boot creeps, it does not leap; what jumps was mistaken for it. When the
@@ -258,8 +261,10 @@ def at_rest(film, who, note, hems, go, creeps=True):
                 for j in way_:
                     (fx, fy), k = floor(m, j, (x, y))
                     win = patch(film[j], large(who[j], (w, h)), (fx + k * last[0], fy + k * (last[1] - LIFT)), k, r + 14)
-                    c = cv2.matchTemplate(win, ref, cv2.TM_CCOEFF_NORMED)
+                    c = measure._alike(win, ref, inside)
                     _, top, _, (px, py) = cv2.minMaxLoc(c)
+                    if inside is not None and not measure._only(c, (px, py), 4):
+                        continue
                     sub = lambda v, q: 0.0 if not 0 < q < len(v) - 1 else 0.5 * (v[q - 1] - v[q + 1]) / (v[q - 1] - 2 * v[q] + v[q + 1] - 1e-9)
                     step = np.array([px + sub(c[py], px) - 14, py + sub(c[:, px], py) - 14])
                     if top > 0.66 and 0 < px < 28 and 0 < py < 28 and np.abs(step).max() < (6.0 if top > 0.8 else 3.0) * min(3, abs(j - seen)):
@@ -319,6 +324,13 @@ def patch(y, a, at, k, r):
     if y[box].size == 0:
         return np.full((2 * r + 1,) * 2, 110, np.uint8)
     return cv2.remap(grey(y[box], a[box]), u - x0, v - y0, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def within(a, at, r):
+    """The part of patch() that is him, two pixels off his edge. His drawn outline is the clearest
+    thing about a black boot, and it stands where he was staged also when the boot slides."""
+    q = cv2.erode((a > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+    return (cv2.getRectSubPix(q, (2 * r + 1,) * 2, (float(at[0]), float(at[1]))) > 0.5).astype(np.float32)
 
 
 def legs(y, a, i, way, spots, hem):

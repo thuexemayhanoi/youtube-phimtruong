@@ -55,6 +55,20 @@ def guide(sp, nets):
     return {k: np.stack(q) for k, q in out.items()}, dict(actor=actor, fr=fr, act=a, track=track, air=air, look=look, loud=loud, rig=rig, speaks=speaks, arm=arm)
 
 
+def linen(g):
+    """Where his robe is and nothing before it: not his head, and not the arm and hand he lifts.
+    An arm going up before a robe that was one dead picture counted as folds that live."""
+    part = lambda k: g[k].astype(np.float32) / 255
+    return part("al") * (1 - part("hd")) * (1 - part("ar")) * (1 - part("pm"))
+
+
+def alive(film, g, out):
+    """What is known only here: which part of the picture is his robe, and which is he. His outline is
+    kept beside the shot, very small: with it the finished film can be searched for a man who
+    stopped dead while the lamps behind him went on."""
+    him = np.stack([cv2.resize(np.maximum(a, b), (80, 45), interpolation=cv2.INTER_AREA) for a, b in zip(g["al"], g["ar"])])
+    np.savez_compressed(Path(out).with_suffix(".him.npz"), him=him)
+    return dict(cloth=measure.cloth_life(film, linen(g)), stuck=measure.stuck(film, lambda i: (him[i] / 255).astype(np.float32), close=True))
 
 
 def close(sp, out):
@@ -81,9 +95,8 @@ def close(sp, out):
     actor, fr = k["actor"], k["fr"]
     ex, ey = actor.eyes * fr.s + fr.o
     fh = actor.face_h * fr.s
-    robe = (g["al"].astype(np.float32) / 255) * (1 - g["hd"].astype(np.float32) / 255)
     m = dict(picture=qa.picture(film), face=qa.face(nets, film, (ex, ey + 0.15 * fh, 0.85 * fh), actor.p, sp["models"], k["loud"], 1 if k["speaks"] else 2)[0],
-             acting=k["act"]["log"], joints_near_limit=k["track"][2], cloth=measure.cloth_life(film, robe), stuck=measure.stuck(film),
+             acting=k["act"]["log"], joints_near_limit=k["track"][2], **alive(film, g, out),
              device=nets.device, guide_s=round(t_guide, 1), paint_s=round(t_paint, 1), outline_s=round(t_cut, 1), finish_s=round(time.time() - t0 - t_cut, 1), s_per_frame=round((t_guide + t_paint + time.time() - t0) / n, 2))
     return m
 
