@@ -2,7 +2,7 @@
 
 [Chấm điểm và lỗi còn lại](QA-REPORT.md) · [Số đo](BENCHMARK.json) · [Nguồn và quyền](SOURCES.md)
 
-V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh cận, âm thanh và khâu dựng của V5. Cảnh đi dùng đại điện vẽ sẵn một lần (`sets/`) để sàn không trôi dưới chân. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
+V6 giữ kịch bản, giọng, khuôn mặt, bối cảnh cận, âm thanh và khâu dựng của V5. Cảnh đi có máy quay theo sau được vẽ hai lượt để sàn không trôi dưới chân, nên mất gấp đôi thời gian vẽ. Phần thay là thân người: hơi thở nâng vai và cổ áo, cúi đầu kéo theo lưng, tay giơ lên có khuỷu và ngón, bàn chân đứng yên khi chịu lực, vải đổi nếp theo từng động tác. Không card đồ họa, không dịch vụ trả phí. Lệnh V5 vẫn chạy như cũ.
 
 ## Chạy
 
@@ -23,7 +23,7 @@ python3 motion_v6/check.py phim.mp4                     # soi lỗi trên chính
 python3 motion_v6/ab.py cu.mp4 moi.mp4 thu-muc          # gói so sánh mù hai bản
 ```
 
-`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách bám một mẩu da ủng qua từng khung lúc cả gót và mũi cùng chạm sàn, rồi trừ chuyển động của máy quay. Con số là quãng trượt từ đầu này tới đầu kia, tính ở khung cao 512; quá 2 là lỗi. Khung bị che, khung ủng đang lăn trên gót hoặc mũi, và khung không nhận ra ủng đều được ghi rõ ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
+`check.py` tìm khung đứng, nếp áo không đổi, chân trượt, tiếng chân lệch và đai đỏ chớp tắt. Chân trượt được đo bằng cách bám một mẩu da ủng qua từng khung lúc cả gót và mũi cùng chạm sàn, rồi trừ chuyển động của tấm thảm trong hình cạnh ủng (hoặc của máy quay đã tính, nếu không bám được thảm; khi đó có ghi rõ). Con số là quãng trượt từ đầu này tới đầu kia, tính ở khung cao 512; quá 2 là lỗi. Khung bị che, khung ủng đang lăn trên gót hoặc mũi, và khung không nhận ra ủng đều được ghi rõ ở dòng `CHƯA ĐO ĐƯỢC`, không tính là đạt. Nó chỉ tìm lỗi kỹ thuật; diễn xuất phải có người xem.
 
 ## Viết thêm trong kịch bản
 
@@ -47,8 +47,8 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 | Tay | `living/hand.py` | Cánh tay 3D đủ năm ngón, tay áo mô phỏng, nối vào vai của ảnh |
 | Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
 | Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối |
-| Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ một lần rồi treo lại đúng khối tường sàn; ủng da đặt đúng chỗ bàn chân đã khóa |
-| Sàn đi theo chân | `living/ground.py` | Người vẽ được tự do vẽ tay, tay áo, tà áo. Sau đó đường máy quay được tính lại từ đôi ủng trong tranh, phần lệch còn lại do ống chân dưới gấu áo chịu |
+| Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ sẵn, treo đúng khối tường sàn để dàn cảnh; ủng da đặt đúng chỗ bàn chân đã khóa |
+| Sàn đi theo chân | `living/ground.py` | Lượt vẽ một cho biết đôi ủng đặt ở đâu và sàn phải chạy nhanh bao nhiêu. Lượt hai vẽ lại cả cảnh với sàn chạy đúng tốc độ đó. Vài điểm ảnh còn lệch do ống chân dưới gấu áo chịu |
 | Vẽ sẵn | `cast/ve_ao.py`, `sets/ve_san.py` | Chạy một lần cho mỗi ảnh diễn viên và mỗi sảnh: phần áo mà râu che, sảnh trống. Xem bằng mắt rồi cất vào kho |
 | Bộ dò lỗi | `living/measure.py`, `check.py` | Pha gót, mũi; trượt chân; tiếng chân; khung đứng; vải có đổi nếp hay không |
 

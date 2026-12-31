@@ -51,6 +51,12 @@ def face_beats(sh, beats):
     if p and len(p) > 2 and p[0][1] > p[1][1]:
         p[0][1] = p[1][1] + 0.45 * (p[0][1] - p[1][1])
         p[1][0] = min(p[1][0] + 0.15, 0.5 * (p[1][0] + p[2][0]))
+    z = a + sh.get("voice_len", 0.0)
+    if 0 < s - z < 0.6:  # hardly time to finish: no new movement of the head for the cut to run into
+        for k in ("yaw", "pitch"):
+            v = b.get(k, [])
+            if len(v) > 1 and v[-1][0] >= s and v[-2][0] >= z - 0.05:
+                v[-1][1] = v[-2][1] + 0.35 * (v[-1][1] - v[-2][1])
     stop = sh.get("pause")  # second at which the words stop for a moment
     if stop and sh.get("mood") in ("lo lắng", "buồn"):
         # Aside more than down, and the lids stay up: with them half shut he looked sleepy.
@@ -115,11 +121,12 @@ def body_keys(sh):
         # Then he needs air again: the robe lay still for the last second and a half.
         lift, e = 2.0, 1.15
         mid = (a + z) / 2
+        up = float(np.clip((last - z) / 0.9, 0, 1))  # with no time left he stays as the words left him
         k = {"l_clav.up": [(first, 1.5), (soon(0.12, a - 0.05), 6.5), (a + 0.35, 4.5), (mid - 0.10, 0.5), (mid + 0.15, 3.0), (z, -2.0), (late(z + 0.42), 3.2), (last, 1.5)],
              "r_clav.up": [(first, 1.0), (soon(0.18, a + 0.02), 5.0), (a + 0.45, 3.0), (mid, -0.5), (mid + 0.22, 1.8), (z + 0.05, -2.6), (late(z + 0.48), 2.0), (last, 0.8)],
-             "chest.bow": [(first, 0.6), (soon(0.12, a + 0.10), -0.9), (mid, 0.9), (mid + 0.2, -0.1), (z, 2.0), (late(z + 0.45), -0.3), (last, 0.8)],
-             "ribs.bow": [(first, 0.3), (soon(0.2, a + 0.12), -0.5), (mid + 0.1, 0.5), (z, 1.4), (late(z + 0.45), -0.2), (last, 0.6)],
-             "waist.bow": [(first, 0.0), (a + 0.2, 0.0), (a + 1.2, 0.9), (z, 0.7), (last, 0.2)],
+             "chest.bow": [(first, 0.6), (soon(0.12, a + 0.10), -0.9), (mid, 0.9), (mid + 0.2, -0.1), (z, 1.7), (late(z + 0.45), 1.7 - 0.9 * up), (last, 1.7 - 0.6 * up)],
+             "ribs.bow": [(first, 0.3), (soon(0.2, a + 0.12), -0.5), (mid + 0.1, 0.5), (z, 1.2), (late(z + 0.45), 1.2 - 0.7 * up), (last, 1.2 - 0.4 * up)],
+             "waist.bow": [(first, 0.0), (a + 0.2, 0.0), (a + 1.2, 0.9), (z, 0.8), (last, 0.8 - 0.3 * up)],
              "chest.turn": [(first, 0), (a + 0.3, 2.0 * sh["facing"]), (z, -1.5 * sh["facing"]), (last, 0)],
              "weight_side": [(first, 0.006), (a + 0.4, -0.010), (z, 0.004), (last, 0.010)]}
     elif a is not None:

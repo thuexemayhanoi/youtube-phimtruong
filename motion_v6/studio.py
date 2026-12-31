@@ -62,8 +62,6 @@ class Studio(base.Studio):
     def spec(self, sh):
         if sh["kind"] == "walk" and "back" not in self.cast[sh["who"]]["plates"]:
             raise SystemExit(f"Cảnh {sh['id']}: {self.cast[sh['who']]['name']} chưa có ảnh nhìn từ sau lưng nên V6 không dựng được cảnh đi. Làm ảnh đó bằng motion_v5/cast/make_back.py, hoặc dựng bằng V5.")
-        if sh["kind"] == "walk" and sh.get("clip") == "st-di-rung" and sh["seconds"] <= 4.4:
-            sh = dict(sh, clip=gait.WALK[0], clip_start=gait.WALK[1])  # a sounder recording, long enough for this shot
         s = super().spec(dict(sh, clip="st-di-rung") if sh.get("clip", "").startswith("v6:") else sh)
         if sh["kind"] == "walk":
             s["clip"] = sh["clip"]

@@ -99,6 +99,51 @@ def _believed(found, m, leap):
     return keep
 
 
+def beside(film, floor, m, i, at, who, least=0.75, r=20, s=9):
+    """How far the floor painted around a boot at `at` has gone, from picture m to i, beyond where
+    `floor` puts it: the floor of a painting goes its own way a little, and that is the floor a
+    boot is seen to slide on. Patches of it, at both sides of him. The pattern of a painted carpet
+    changes too, so m and i have to be close. -> (dx, dy), or None with fewer than four found."""
+    H, W = film.shape[1:3]
+    z = H / 720
+    r, s = round(r * z), round(s * z)
+    grey = lambda j: cv2.cvtColor(film[j], cv2.COLOR_RGB2GRAY).astype(np.float32)
+    clear = lambda a, x, y, q: a[max(0, int(y - q)):int(y + q) + 1, max(0, int(x - q)):int(x + q) + 1].max(initial=0) < 0.05
+    A, B, a, b, out = grey(m), grey(i), who(m), who(i), []
+    for dx in (-250, -215, -180, -145, -110, -75, 75, 110, 145, 180, 215, 250):
+        for dy in (-45, -20, 5):
+            x, y = round(at[0] + dx * z), round(at[1] + dy * z)
+            if not (r < x < W - r - 1 and r < y < H - r - 1) or not clear(a, x, y, r):
+                continue
+            ref = A[y - r:y + r + 1, x - r:x + r + 1]
+            (fx, fy) = floor(m, i, (x, y))
+            k = np.hypot(*np.subtract(floor(m, i, (x + 20, y)), floor(m, i, (x - 20, y)))) / 40
+            gx, gy = cv2.Sobel(ref, cv2.CV_32F, 1, 0), cv2.Sobel(ref, cv2.CV_32F, 0, 1)
+            e = np.linalg.eigvalsh([[(gx * gx).mean(), (gx * gy).mean()], [(gx * gy).mean(), (gy * gy).mean()]])
+            if ref.std() < 5 or e[0] < 0.2 * e[1] or not (0 < fx < W and 0 < fy < H - k * r) or not clear(b, fx, fy, k * r):
+                continue
+            grid = np.arange(-r - s, r + s + 1, dtype=np.float32) * np.float32(k)
+            u, v = np.meshgrid(grid + np.float32(fx), grid + np.float32(fy))
+            c = cv2.matchTemplate(cv2.remap(B, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), ref, cv2.TM_CCOEFF_NORMED)
+            _, top, _, (px, py) = cv2.minMaxLoc(c)
+            if top >= least and 0 < px < 2 * s and 0 < py < 2 * s:
+                peak = lambda v, q: 0.5 * (v[q - 1] - v[q + 1]) / (v[q - 1] - 2 * v[q] + v[q + 1] - 1e-9)
+                out.append((k * (px + peak(c[py], px) - s), k * (py + peak(c[:, px], py) - s)))
+    return np.median(out, 0) if len(out) > 3 else None
+
+
+def floor_goes_off(film, floor, m, at, pictures, who):
+    """beside() from the first of `pictures` to the last, three at a time. at: a point of the
+    floor in picture m. -> (len(pictures), 2) pixels, or None if it could not be followed."""
+    nodes = sorted({*range(pictures[0], pictures[-1], 3), pictures[-1]})
+    gone = [beside(film, floor, i, j, floor(m, i, at), who) for i, j in zip(nodes, nodes[1:])]
+    if len(nodes) < 2 or sum(f is not None for f in gone) < max(1, len(gone) - 1):
+        return None
+    some = np.mean([f for f in gone if f is not None], 0)
+    gone = np.vstack([[0, 0], np.cumsum([some if f is None else f for f in gone], 0)])
+    return np.stack([np.interp(pictures, nodes, gone[:, e]) for e in (0, 1)], 1)
+
+
 def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20, least=0.66, who=None):
     """Slip measured on the finished picture, camera taken out.
 
@@ -115,7 +160,9 @@ def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20,
     px: from one end of its slide to the other, in pixels of a picture `height` high; one
     picture alone does not make a slide (median of three). sure: the share of the contact in
     which the boot was found. lost: [(from, to)] pictures of it in which it was not, for
-    whatever reason; elsewhere: how far off something just like it was seen there, if so."""
+    whatever reason; elsewhere: how far off something just like it was seen there, if so.
+    floor: by how much the painted floor beside the boot left the way given meanwhile (it is
+    taken out of px), None if no floor could be followed there."""
     n, H, W = film.shape[:3]
     flat_ = lambda g, a: g if a is None else (np.clip(g / 255 / 0.35, 0, 1) ** 0.6 * 200 * a + 110 * (1 - a)).astype(np.uint8)
     g = lambda i: flat_(cv2.cvtColor(film[i], cv2.COLOR_RGB2GRAY), None if who is None else who(i))
@@ -159,7 +206,14 @@ def tracked_slip(film, spots, floor, on, height=512, box=22, search=14, lift=20,
         if len(found) < 3:
             out.append(dict(q, why="chân kia che hoặc không nhận ra"))
             continue
-        p = np.array([found[i] for i in sorted(found)])
+        at = sorted(found)
+        p = np.array([found[i] for i in at])
+        q["floor"] = None
+        if who is not None:  # and what the painted floor did beside him meanwhile
+            gone = floor_goes_off(film, floor, m, (x, y + up), at, who)
+            if gone is not None:
+                q["floor"] = round(float(np.linalg.norm(gone[:, None] - gone[None], axis=2).max()) * height / H, 2)
+                p = p - gone
         t = np.pad(p, ((1, 1), (0, 0)), mode="edge")
         p = np.median([t[:-2], t[1:-1], t[2:]], 0)
         q["px"] = round(float(np.linalg.norm(p[:, None] - p[None], axis=2).max()) * height / H, 2)

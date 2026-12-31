@@ -136,7 +136,9 @@ def chain(n, perf, breath, mood, facing, seed=0, speech=None, beat=None, keys=No
     if speech:
         a, z = speech
         t = np.arange(n) / FPS
-        into = gaussian_filter1d(((t > a - 0.28) & (t < z)).astype(float), 5.0, mode="nearest")
+        # The lean goes out of him slowly once it is said. Let go of at the last word he sprang
+        # upright, and seen from the side that was a man pulled across the picture.
+        into = gaussian_filter1d(np.where(t < z, (t > a - 0.28).astype(float), np.exp(-(t - z) / 2.5)), 5.0, mode="nearest")
         for k, d in (("waist", 1.4), ("ribs", 1.1), ("chest", 0.5)):
             j[k][:, 0] += d * energy * into
         sway[:, 2] += 0.012 * energy * into  # weight onto the front foot

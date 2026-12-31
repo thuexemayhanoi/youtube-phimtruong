@@ -238,6 +238,8 @@ def check(film, work):
                     where = f"{s['id']}: chân {SIDE[side]} ở khung {q['a']}–{q['b'] - 1}"
                     if q["px"] is not None and q["px"] > LEAST:
                         bad(where + f" trượt {q['px']} px (tính ở khung cao 512; trên phim {q['px'] * v.shape[1] / 512:.1f} px)")
+                    if q["px"] is not None and q.get("floor") is None and who is not None:
+                        blind(where + ": không bám được mặt sàn cạnh ủng, chỉ so với đường máy quay đã tính")
                     # What was not seen is said, also beside a good number: that is where a slide would hide.
                     if q["px"] is None or q["lost"]:
                         lost = ", ".join(f"{a}–{b - 1}" if b - a > 1 else str(a) for a, b in q["lost"])

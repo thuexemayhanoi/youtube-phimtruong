@@ -315,17 +315,27 @@ def tidy(film, plan, marks, who=None):
         him = cv2.GaussianBlur(cv2.dilate(np.asarray(g[..., 3]), np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 2)
         hem = np.clip((v - marks[i][3] + 0.005) / 0.015, 0, 1)
         l = y @ lum
-        dull = np.where(l > 0.09, 0.09 + 0.09 * np.tanh((l - 0.09) / 0.22), l)
+        dull = np.where(l > 0.12, 0.12 + 0.12 * np.tanh((l - 0.12) / 0.26), l)
         # who: his outline as painted, when he has been cut out: his boots reach lower than the staged ones
         boots = (him if who is None else ground.large(who[i], him.shape[::-1])) * hem
         boots = boots[..., None]
         leather = dull[..., None] * (0.6 * np.float32([1.04, 1.0, 0.95]) + 0.4 * y / np.maximum(l, 0.01)[..., None])
         y = y * (1 - boots) + leather * boots
         robe = him * (1 - hem) * np.clip((v - marks[i][0]) / 0.02, 0, 1) * (np.asarray(g[..., 6]) < 60)
-        least = 0.55 * cv2.GaussianBlur(np.asarray(g[..., :3]).astype(np.float32) / 255 @ lum, (0, 0), 6)
+        # What he was staged in there. Where the sash was staged and a sleeve painted over it, the
+        # cloth beside it counts, or the shade under his arm glows red.
+        q = np.asarray(g[..., :3]).astype(np.float32) / 255
+        red = lambda c: np.clip(((c[..., 0] - c[..., 2]) / (c @ lum + 0.03) - 0.25) / 0.35, 0, 1)
+        w = ((1 - red(q)) * (np.asarray(g[..., 3]) > 128)).astype(np.float32)
+        near_ = [cv2.GaussianBlur(v, (0, 0), 6) for v in (q * w[..., None], w)]
+        size = y.shape[1::-1]
+        far_ = [cv2.resize(cv2.GaussianBlur(cv2.resize(v, (size[0] // 8, size[1] // 8), interpolation=cv2.INTER_AREA), (0, 0), 5), size) for v in (q * w[..., None], w)]
+        cloth = (near_[0] + 0.03 * far_[0] + 1e-6) / (near_[1] + 0.03 * far_[1] + 1e-6)[..., None]
+        sash = cv2.GaussianBlur(red(y), (0, 0), 1.5)[..., None]
+        near = cv2.GaussianBlur(q, (0, 0), 6) * sash + cloth * (1 - sash)
+        least = 0.55 * (near @ lum)
         lift = np.where(l < 1.6 * least, least + 0.6 * least * np.exp(np.minimum(l - 1.6 * least, 0) / (0.6 * least + 1e-4)), l)
-        hue = cv2.GaussianBlur(np.asarray(g[..., :3]).astype(np.float32) / 255, (0, 0), 6)
-        hue = hue / (hue @ lum + 1e-3)[..., None]
+        hue = near / (near @ lum + 1e-3)[..., None]
         y = y + ((lift - l) * robe)[..., None] * hue
         # Nor does wool shine like wet silk: far above the light he was staged in, a fold stops
         # getting brighter. Scaled, not taken off, or its colour goes.
@@ -357,7 +367,8 @@ def steady(film, plan, marks, slow=3.6):
             continue
         x0, x1 = int(him[0]), int(him[-1]) + 1
         y, s = f[y0:y1, x0:x1].astype(np.float32) / 255, on[:, x0:x1].astype(np.float32)
-        s = s * (y[..., 0] >= y[..., 2])  # where he painted a blue sleeve over it there is no sash
+        # Where he painted a sleeve over it there is no sash, however dark the sleeve is.
+        s = s * cv2.GaussianBlur(np.clip(((y[..., 0] - y[..., 2]) / (y @ lum + 0.03) - 0.25) / 0.35, 0, 1), (0, 0), 0.8)
         few = lambda z: cv2.resize(z, (N, M), interpolation=cv2.INTER_AREA)
         have[i] = few(s)
         light[i] = few(np.log(y @ lum + 0.012) * s) / np.maximum(have[i], 1e-3)
@@ -382,84 +393,88 @@ def steady(film, plan, marks, slow=3.6):
     return out
 
 
-def locks(take, plan):
-    """The loose hair on his neck, from the still too. Left to the painter it was thin
-    enough to see the hall through, and looked like a beard put on from behind."""
-    lum = np.float32([0.3, 0.59, 0.11])
-    for (y, a), g in zip(take, plan):
-        t = (np.asarray(g[..., 6]).astype(np.float32) - np.asarray(g[..., 8]).astype(np.float32)).clip(0, 255) / 255
-        if t.max() > 0.5:
-            q = np.asarray(g[..., :3]).astype(np.float32) / 255
-            hair = np.clip((0.17 - q @ lum) / 0.05, 0, 1) * np.clip((0.07 - (q[..., 0] - q[..., 2])) / 0.03, 0, 1)  # not the ear, not the cheek
-            m = cv2.GaussianBlur(t * hair, (0, 0), 0.7)
-            y = y * (1 - m[..., None]) + (q * 0.85) * m[..., None]
-            a = np.maximum(a, m)
-        yield y, a
-
-
 def walking(sp, out):
-    """V5's worker.walking with the parts above put in, then put back. The painter is as free
-    as in V5; what he painted is cut out and hung on a floor that goes with his boots."""
-    keep = K.staged, K.finish, K.crown, K._who
-    set_, done = {}, {}
+    """V5's worker.walking with the parts above put in, then put back: once to see where the
+    painter sets the boots down, and once more in a hall that goes with them (ground.py). On a
+    tripod the floor stands still and once is enough."""
+    out = Path(out)
+    road, first = None, {}
+    if sp.get("tripod") is None:
+        known = out.with_suffix(".road.json")  # the file is named after all that goes into the shot
+        if not known.exists():
+            first = _paint(sp, out.with_name(out.stem + ".luot1.mkv"), None)
+            out.with_name(out.stem + ".luot1.mkv").unlink()
+            K._free()
+            known.with_suffix(".part").write_text(json.dumps(first | dict(road=np.asarray(first["road"]).tolist())))
+            known.with_suffix(".part").replace(known)
+        first = json.loads(known.read_text())
+        road = np.array(first.pop("road"))
+    m = _paint(sp, out, road)
+    m["ground"] |= first
+    feet = json.loads(out.with_suffix(".feet.json").read_text())
+    # A footstep is heard when the heel meets the floor in the picture.
+    m["steps"] = sorted([t, s, 1.0] for s in "lr" for t in feet[s]["lands"])
+    m["slip_mm"] = max([q[2] for s in "lr" for q in feet[s]["slip_mm"]] or [0.0])
+    return m
+
+
+def ours(match, room):
+    """V5's match, room and crown as this painting needs them. The painter's light on hall and
+    floor is better than the photograph's, so it is led back less than V5 did; but his robe has
+    to be the one of the close shots. Head and hair stay as he painted them: strands with the
+    lamps in them and an ear, where the still set in their place was one black shape, with a
+    smear of lamplight around the bun where his own had been taken out."""
+    def crown(take, who, plan):
+        for y, a in zip(take, who):
+            yield y, ground.large(a, y.shape[1::-1]).clip(0, 1)
+
+    return lambda film, guide: match(film, guide, 0.20), lambda take, who, plan: room(take, who, plan, 0.50), crown
+
+
+def _paint(sp, out, road):
+    """One painting. road: the way of the camera through the hall, for the pictures of the shot;
+    None on a tripod, or to find it out, and then that is all that comes back."""
+    keep = K.staged, K.finish, K.crown, K._who, K.match, K.room
+    find = road is None and sp.get("tripod") is None
+    found = {}
 
     def staged_(sp_, total, lead):
         w, st, cam = staged(sp_, total, lead)
-        set_.update(hall=st.hall, seen=(st.yaw, st.f, (walk.W, walk.H), (st.u0, st.v0)), origin=st.origin, cam=cam)  # no more than that: he is to be gone while the painter works
+        if road is not None:
+            st.hall = ground.Road(st.hall, cam, ground.onward(road, lead, total), st.origin)
         return w, st, cam
 
-    def hall():
-        """The empty hall as this shot's camera sees it, or None: then the painter's own stays."""
-        place, cam = set_["hall"], set_["cam"]
-        if sp.get("tripod") is None and not halls.ready(sp["set"], sp["facing"]):
-            return None
-        place = place.closer(2) if isinstance(place, halls.Painted) else place
-        look = lambda c: place.view(np.asarray(c) - set_["origin"], *set_["seen"]).clip(0, 1)
-        fixed = look(cam[0]) if sp.get("tripod") is not None else None
-        return lambda c: (look(c) if fixed is None else fixed, place.far)
-
     def finish(film, plan, who, marks, sp_):
-        view = hall()
+        f = Path(sp["out"]).with_suffix(".feet.json")  # staged() wrote it there, in either round
+        note = json.loads(f.read_text())
+        if find:
+            go, agree = ground.path(film, who, note, [int(q[3] * film.shape[1]) for q in marks])
+            fast = float(np.median(np.diff(go[:, 2]) / np.diff(np.array(note["camera"])[:, 2])))
+            found.update(road=go, floor_goes=round(fast, 3), boots_agree=round(float(np.nanmedian(agree)), 2))
+            yield from np.zeros((len(film), K.H, K.W, 3), np.uint8)  # nobody looks at these
+            return
         small = lambda q: cv2.resize(np.asarray(q), (640, 360), interpolation=cv2.INTER_AREA)
-        was = [(small(g[..., :3]), small(g[..., 3])) for g in plan]  # as he was staged, before the plan is written over
-        cut = None
-        if view is not None:
-            f = Path(out).with_suffix(".feet.json")
-            film, who, note, m = ground.hang(film, who, plan, marks, json.loads(f.read_text()), view, still=sp.get("tripod") is not None)
-            f.write_text(json.dumps(note))
-            done.update(m)
-            cut, top = who, min(int(q[3] * who.shape[1]) for q in marks)
-            np.savez_compressed(Path(out).with_suffix(".who.npz"), who=(who[:, top:] * 255).round().astype(np.uint8), top=top)  # his boots, for the check
+        was = [(small(g[..., :3]), small(g[..., 3])) for g in plan]
+        film, who, note, more = ground.hold(film, who, plan, marks, note, np.array(note["camera"], float) if road is None else road)
+        f.write_text(json.dumps(note))
+        found.update(more)
+        top = min(int(q[3] * who.shape[1]) for q in marks)
+        np.savez_compressed(out.with_suffix(".who.npz"), who=(who[:, top:] * 255).round().astype(np.uint8), top=top)  # his boots, for the check
         made = []
-        for f in keep[1](steady(tidy(film, plan, marks, cut), plan, marks), plan, who, marks, sp_):
+        for f in keep[1](steady(tidy(film, plan, marks, who), plan, marks), plan, who, marks, sp_):
             made.append(small(f))
             yield f
-        set_["follows"] = qa.follows([a for a, _ in was], made, [b for _, b in was])
+        found["follows"] = qa.follows([a for a, _ in was], made, [b for _, b in was])
 
     K.staged, K.finish = staged_, finish
-
-    def crown(take, who, plan):
-        """V5's, which takes the painter's own headcloth out of the hall by smearing the hall over
-        it. On a hall of ours there is none, so around his head the hall stays as it is."""
-        for y, a, g in zip(take, who, plan):
-            z, b = next(keep[2](iter([y]), [a], [g]))
-            if done:
-                m = cv2.GaussianBlur(cv2.dilate(np.maximum(g[..., 6], g[..., 8]), np.ones((3, 3), np.uint8)).astype(np.float32) / 255, (0, 0), 0.7)
-                end = np.flatnonzero((g[..., 8] > 127).any(1))
-                m[int(end[-1]) if len(end) else 0:] = 1
-                z = y * (1 - m[..., None]) + z * m[..., None]
-            yield z, b
-
-    K.crown = lambda take, who, plan: locks(crown(take, who, plan), plan)
+    K.match, K.room, K.crown = ours(keep[4], keep[5])
     K._who = lambda film, mattes, cutter: ground.outline(film, mattes, cutter, K, keep[3])
     try:
         m = K.walking(sp, out)
     finally:
-        K.staged, K.finish, K.crown, K._who = keep
-    feet = json.loads(Path(out).with_suffix(".feet.json").read_text())
-    # A footstep is heard when the heel meets the floor in the picture.
-    m["steps"] = sorted([t, s, 1.0] for s in "lr" for t in feet[s]["lands"])
-    m["slip_mm"] = max([q[2] for s in "lr" for q in feet[s]["slip_mm"]] or [0.0])
-    m["ground"] = done
-    m["follows"] = set_["follows"]  # V5 asks it of the plan, which by now is half the film itself
+        K.staged, K.finish, K.crown, K._who, K.match, K.room = keep
+    if find:
+        return found | dict(first_paint_s=m["paint_s"])
+    m["follows"] = found.pop("follows")
+    m["ground"] = found
     return m

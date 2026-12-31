@@ -33,6 +33,9 @@ LINING = {"lao-than-close": ([(348, 435), (400, 498), (430, 535), (462, 577), (4
           "lao-than-medium": ([(264, 177), (300, 218), (322, 247), (333, 264)], 5)}
 
 
+TUCKED = {"hung-dao-medium"}  # stills on which a lock hangs loose in his neck
+
+
 class Actor(S.Actor):
     """V5's actor in two layers: a robe with a neck in it, and a head that hangs in
     front of the collar. Bowing, the beard now goes over the cloth."""
@@ -44,6 +47,7 @@ class Actor(S.Actor):
         still_ = still
         pale, tip = _pale(self)
         self.white = tip > 0
+        self.tucked = plate.get("name") in TUCKED
         if self.tip - self.chin_y < 0.45 * fh and tip > self.tip + 0.2 * fh:  # a white beard which the still's own mask took for cloth
             still, self.tip = still * (1 - pale), tip
             keep = cv2.warpAffine(pale, self.Mk, (self.S, self.S), flags=cv2.INTER_LINEAR)
@@ -400,6 +404,10 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - 0.35 * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = ungreen(look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), actor.white), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
+        if actor.tucked:  # when he bows, the hair on his neck goes into the collar and not over it
+            back_, low = (actor.eyes[0] - mx) * actor.ahead, my - actor.eyes[1]
+            tail = np.clip((back_ / fh - 0.70) / 0.08, 0, 1) * np.clip((low / fh - 0.52) / 0.10, 0, 1)
+            hd = (hd * (1 - tail * np.clip((ra * (1 - neck) - 0.3) / 0.6, 0, 1))).astype(np.float32)
         ra = nape(hd, sewn(hd, ra, 0.22 * fh * frame.s), actor.ahead, 0.40 * fh * frame.s, ox + cx, oy + cy)
         shade = 1 - 0.38 * np.clip(cv2.GaussianBlur(np.roll(hd, round(0.10 * fh * frame.s), 0), (0, 0), 0.05 * fh * frame.s) - hd, 0, 1)  # the jaw's shadow falls on the collar and goes with it
         al = hd + ra * (1 - hd)
@@ -720,7 +728,7 @@ def outlines(film, g, models):
     return np.clip((who - 0.25) / 0.55, 0, 1).astype(np.float32)
 
 
-def weave(y, x, w, fine=2.4):
+def weave(y, x, w, fine=2.4, most=0.32):
     """His folds, the photograph's linen. What is broader than a few threads comes from the
     painter, the threads themselves and their colour from the photograph: painted by him
     coarse linen turned into brushwork, bluer than the face above it and without the rim of
@@ -730,7 +738,10 @@ def weave(y, x, w, fine=2.4):
     n = cv2.GaussianBlur(ws, (0, 0), fine)
     soft = lambda q: cv2.GaussianBlur(q * (ws if q.ndim == 2 else ws[..., None]), (0, 0), fine) / (n if q.ndim == 2 else n[..., None])
     ly, lx = (np.log((q @ lum).clip(0, 1) + 0.012).astype(np.float32) for q in (y, x))
-    L = np.exp(soft(ly) + (lx - soft(lx)).clip(-1.2, 1.2)) - 0.012
+    # How much darker or lighter than the photograph a fold of his may be: where he was unsure
+    # he dissolved a shoulder into dark smoke and rings.
+    fold = most * np.tanh((soft(ly) - soft(lx)) / most)
+    L = np.exp(fold + lx.clip(soft(lx) - 1.2, soft(lx) + 1.2)) - 0.012
     c = soft(x) + 3e-3
     return (L.clip(0, 1)[..., None] * c / (c @ lum)[..., None]).clip(0, 1).astype(np.float32)
 
