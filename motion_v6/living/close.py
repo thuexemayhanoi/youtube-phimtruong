@@ -58,6 +58,7 @@ class Actor(S.Actor):
         if plate.get("name") in LINING:
             line, wide = LINING[plate["name"]]
             cv2.polylines(self.lining, [np.int32([(self.w - 1 - x if plate.get("turned") else x, y) for x, y in line])], False, 1.0, wide, cv2.LINE_AA)
+        self.beard = self.long or bearded(self)
         self.t = self.combed(np.maximum(t, self.lining).clip(0, 1))
         # A rim of lamplight along the collar is not hair: only what hangs together
         # with the skull in more than a thread belongs to the head.
@@ -126,6 +127,8 @@ class Actor(S.Actor):
         on = (self.robe_a > 0.4).astype(np.uint8)  # a sliver of neck left standing beside the ear
         thorn = cv2.dilate(on - cv2.morphologyEx(on, cv2.MORPH_OPEN, dot(0.05 * fh)), np.ones((3, 3), np.uint8)) * (rows < self.chin_y)[:, None]
         self.robe_a = self.robe_a * (1 - cv2.GaussianBlur(thorn.astype(np.float32), (0, 0), 0.8).clip(0, 1))
+        flat = cv2.morphologyEx(self.robe_a, cv2.MORPH_CLOSE, np.ones((2 * max(2, round(0.02 * fh)) + 1, 1), np.uint8))  # and a slit as flat as a ruler beside his beard
+        self.robe_a = np.where((rows > self.chin_y - 0.05 * fh)[:, None], np.maximum(self.robe_a, flat), self.robe_a).astype(np.float32)
 
         # The skin of the neck, seen or filled in: it is his own and no cloth. Left to the
         # painter it became a hole through which one saw the red hall.
@@ -179,12 +182,13 @@ class Actor(S.Actor):
         cloth = ((t > 0.5) & (self.a > 0.5)).astype(np.uint8)
         off = cv2.distanceTransform(1 - cloth, cv2.DIST_L2, 5) / fh  # how far from cloth
         near = np.clip((0.30 - ahead * (chin - cols) / fh) / 0.05, 0, 1)  # beard, not nape
-        if self.long:
+        if self.beard:
             lum = (self.rgb @ np.float32([0.3, 0.59, 0.11])).astype(np.float32)
             broad = cv2.GaussianBlur(lum, (0, 0), 0.02 * fh)
             strand = ((lum - broad) / (0.35 * broad + 0.02)).clip(-1, 1)
-            reach = np.clip(off / 0.075 + 0.55 * strand - 0.15, 0, 1)
-            low = np.clip((rows - self.chin_y - 0.10 * fh) / (0.10 * fh), 0, 1) * near
+            wide, start = (0.075, 0.10) if self.long else (0.045, 0.0)
+            reach = np.clip(off / wide + 0.55 * strand - 0.15, 0, 1)
+            low = np.clip((rows - self.chin_y - start * fh) / (0.10 * fh), 0, 1) * near
             t = 1 - (1 - t) * (1 - low * (1 - reach * reach * (3 - 2 * reach)))
         side = np.clip((ahead * (chin - cols) / fh - 0.38) / 0.08, 0, 1) * np.clip((rows - self.chin_y + 0.55 * fh) / (0.08 * fh), 0, 1)
         line = np.clip((cv2.GaussianBlur((1 - t).astype(np.float32), (0, 0), 0.028 * fh) - 0.5) / 0.22 + 0.45, 0, 1)
@@ -194,8 +198,11 @@ class Actor(S.Actor):
 
     def layers(self, perf):
         """-> head (premultiplied by nothing), its own outline, chin shift."""
-        fh = self.face_h
+        fh, k = self.face_h, cv2.invertAffineTransform(self.Mk) * [[self.S / 512, self.S / 512, 1]]
+        lips = self.p.lm @ k[:, :2].T + k[:, 2]
+        box = (*(lips.min(0) + lips.max(0)) / 2, float((lips.max(0) - lips.min(0)).max()) * 0.75)
         for rgb, al, d in self.frames(perf):
+            rgb = mouth(rgb, self.p.n.landmarks((rgb.clip(0, 1) * 255).astype(np.uint8), box, 3), fh)
             # Below the chin, and that is where it is now: a jaw that opens wide is no neck.
             low = np.clip((np.arange(self.h, dtype=np.float32)[:, None] - self.chin_y - max(0.0, float(d[1])) + 0.04 * fh) / (0.06 * fh), 0, 1)
             # Whatever differs from the still is head; what does not, by the torso mask.
@@ -205,10 +212,55 @@ class Actor(S.Actor):
             soft = cv2.GaussianBlur(rgb.astype(np.float32), (0, 0), 0.008 * fh)
             skin = np.clip(((soft[..., 0] - soft[..., 2]) / (soft @ np.float32([0.3, 0.59, 0.11]) + 0.02) - 0.85) / 0.25, 0, 1)
             new = new * (1 - skin * low)
+            # Below the jaw it is beard or it is not. What was half of each, his old neck shining
+            # through, hung under the beard as two brown spots on the lapel whenever he bowed.
+            new = new * (1 - low) + np.clip((new - 0.75) / 0.20, 0, 1) * low
             new = cv2.GaussianBlur(cv2.morphologyEx(new.astype(np.float32), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
             m = np.maximum((1 - self.t) * self.mine, new * cv2.GaussianBlur(self.mine, (0, 0), 0.05 * self.face_h).clip(0, 1))
             m[int(min(self.h, self.tip + 0.45 * self.face_h)):] = 0
-            yield rgb * self.shy, al * m, d
+            yield (*self.bearing(rgb * self.shy, al * m, d), d)
+
+    def bearing(self, rgb, a, d):
+        """A short beard goes where the chin goes. V5 keeps robe and neck as they are on the still,
+        and with them the place where the beard ends: bowing, he lost half of it. The rest of it
+        lies on his collar, from the still, moved with the chin; not all the way, for a beard that
+        points at the camera is seen shorter."""
+        if self.long or not self.beard or abs(d[0]) + abs(d[1]) < 0.5:
+            return rgb, a
+        if not hasattr(self, "tuft"):
+            rows, cols = np.arange(self.h, dtype=np.float32)[:, None], np.arange(self.w, dtype=np.float32)[None]
+            chin = float(self.p.pts[self.p.pts[:, 1].argmax(), 0])
+            near = np.clip((0.62 - np.abs(cols - chin) / self.face_h) / 0.12, 0, 1) * np.clip((rows - self.chin_y + 0.40 * self.face_h) / (0.10 * self.face_h), 0, 1)
+            self.tuft = ((1 - self.t) * self.a * self.mine * near).astype(np.float32)
+        go = np.float32([[1, 0, d[0]], [0, 1, 0.65 * max(0.0, float(d[1]))]])
+        way = lambda q: cv2.warpAffine(q, go, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        p = way(self.tuft)
+        both = a + p * (1 - a)
+        c = (rgb * a[..., None] + way(self.rgb.astype(np.float32)) * (p * (1 - a))[..., None]) / np.maximum(both, 1e-3)[..., None]
+        return np.where(both[..., None] > 1e-3, c, rgb).astype(np.float32), both
+
+
+def mouth(rgb, points, fh):
+    """The network lights whatever is behind his lips like a cheek: at every open vowel an old man
+    had a grey lump in his mouth. Teeth and tongue are in the shade of the upper lip, darker than
+    the lips and as warm. points: the 203 of the face; 84 to 107 go round the inside of the lips."""
+    ring = points[84:108].astype(np.float32)
+    lo, hi = ring.min(0), ring.max(0)
+    wide = float(np.clip(((points[102] - points[90])[1] / fh - 0.015) / 0.025, 0, 1))
+    if wide <= 0:
+        return rgb
+    m = np.zeros(rgb.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(ring * 8).astype(np.int32)], 1, cv2.LINE_8, 3)
+    r = max(1, round(0.012 * fh))
+    lip = cv2.dilate(m, np.ones((6 * r + 1, 6 * r + 1), np.uint8)) - cv2.dilate(m, np.ones((2 * r + 1, 2 * r + 1), np.uint8))
+    ly = rgb @ np.float32([0.3, 0.59, 0.11])
+    most = 0.50 * float(np.median(ly[lip > 0]))
+    down = np.clip((np.arange(len(m), dtype=np.float32)[:, None] - lo[1]) / max(1.0, float(hi[1] - lo[1])), 0, 1)
+    most = most * (0.65 + 0.35 * down)
+    dim = most * np.tanh(ly / most)
+    k = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), max(0.7, 0.005 * fh)) * wide)[..., None]
+    out = rgb * 0.5 + ly[..., None] * np.float32([1.30, 0.90, 0.76]) * 0.5
+    return (rgb * (1 - k) + out * (dim / np.maximum(ly, 1e-3))[..., None] * k).astype(np.float32)
 
 
 def unbeaded(robe, a, lamp, fh):
@@ -273,8 +325,15 @@ def nape(hd, ra, ahead, big, x, y):
     right = np.minimum.accumulate(np.where(full > 0.92, at, 1e6)[:, ::-1], axis=1)[:, ::-1]
     m = (full < 0.92) & (right - left < big) & (at < x)
     m[: max(0, int(y))] = False
-    _, lab = cv2.connectedComponents(m.astype(np.uint8))
-    m &= np.isin(lab, np.unique(lab[m & (full < 0.5)]))  # the soft rim of his hair is no gap: in one, the hall is really seen
+    # The soft rim of his hair is no gap: in one, the hall is really seen. How much of it is seen
+    # says how far the gap is filled; a yes or no from a few pixels blinked, a dark block with a
+    # straight edge, there in one picture and gone in the next.
+    k, lab = cv2.connectedComponents(m.astype(np.uint8))
+    size, open_ = np.bincount(lab.ravel(), minlength=k), np.bincount(lab[m & (full < 0.5)], minlength=k)
+    w = np.clip((open_ / np.maximum(size, 1) - 0.30) / 0.25, 0, 1) * np.clip(open_ / (0.06 * big) ** 2 - 0.5, 0, 1)
+    w[0] = 0
+    real = w[lab].astype(np.float32)
+    m &= real > 0
     if not m.any():
         return ra
     # Where the hair ends, the last rows of the gap have none beside them: from above to the cloth below.
@@ -283,7 +342,8 @@ def nape(hd, ra, ahead, big, x, y):
     below = np.minimum.accumulate(np.where(solid, down, 1e6)[::-1], axis=0)[::-1]
     slit = ~solid & (below - above < 0.2 * big) & (at < x) & (down > y)
     m |= slit & (cv2.dilate(m.astype(np.uint8), np.ones((2 * int(0.2 * big) + 3, 5), np.uint8)) > 0)
-    m = cv2.dilate(m.astype(np.float32), np.ones((3, 5), np.uint8))
+    far = cv2.dilate(real, np.ones((2 * int(0.2 * big) + 3, 5), np.uint8))  # how sure, carried on to the slit
+    m = cv2.dilate(m.astype(np.float32), np.ones((3, 5), np.uint8)) * far
     return np.maximum(ra, cv2.GaussianBlur(m, (0, 0), 0.8))
 
 
@@ -339,10 +399,12 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
     d = rig.moves(fk, a["breath"])
     go, size = rig.skull(fk)
     fh, ex, chin, f = actor.face_h, actor.eyes[0], actor.chin_y, a["facing"]
-    # A beard hangs from the jaw: late, and more so towards its tip.
+    # A beard hangs from the jaw: late, and more so towards its tip. Sideways it swings; along
+    # its own length hair neither stretches nor folds, and goes with the jaw nearly at once.
+    # Late there too, it was pressed into a grey band under his chin at every open vowel.
     jaw = chins + go
     long = float(np.clip(((actor.tip - chin) / fh - 0.10) / 0.60, 0.25, 1))
-    slow = np.stack([act.spring(gaussian_filter1d(jaw[:, q], 0.8), 2.0 - 0.7 * long, 0.42) for q in (0, 1)], 1)  # the longer, the later
+    slow = np.stack([act.spring(gaussian_filter1d(jaw[:, q], s), hz, damp) for q, s, hz, damp in ((0, 0.8, 2.0 - 0.7 * long, 0.42), (1, 0.5, 6.0 - 2.0 * long, 0.80))], 1)  # the longer, the later
     pivot = actor.eyes + [0, 0.35 * fh]
     if arm:
         arm.solve(fk)
@@ -401,7 +463,7 @@ def compose(actor, rig, a, track, back, frame, camera, air, look=None, arm=None)
         reach = np.clip((my - chin) / max(1.0, actor.tip - chin), 0, 1)
         hang = np.clip((my - chin + 0.10 * fh) / (0.30 * fh), 0, 1) ** 1.3 * np.exp(-((mx - ex - 0.10 * fh * f) / (0.28 * fh)) ** 2)
         led = np.interp(my, np.arange(actor.h), actor.led)
-        swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - 0.35 * reach)) for q in (0, 1)]
+        swing = [hang * long * ((slow[i, q] - jaw[i, q]) * (0.35 + 0.65 * reach) + chins[i, q] * (1 - led) * (1 - (0.35, 0.05)[q] * reach)) for q in (0, 1)]
         mx, my = mx - swing[0], my - swing[1]
         c, hd = ungreen(look_(rgb, mx, my, cv2.BORDER_REPLICATE, 65535), actor.white), look_(al, mx, my, cv2.BORDER_CONSTANT, 255).clip(0, 1)
         if actor.tucked:  # when he bows, the hair on his neck goes into the collar and not over it
@@ -431,7 +493,11 @@ def _plate(actor, x, beard=None):
         mid = float(actor.p.pts[actor.p.pts[:, 1].argmax(), 0])
         side = np.clip((np.abs(np.arange(actor.w) - mid) / actor.face_h - 0.30) / 0.08, 0, 1)[None].astype(np.float32)
         low = low * np.maximum(beard, side)
-    return y + low * (1 - inside)  # y is weighted by `inside` already
+    t = y + low * (1 - inside)  # y is weighted by `inside` already
+    # Along the seam of the square both are a little less than one: a slit in his robe, one
+    # pixel high, that cut the beard off with a ruler.
+    seam = cv2.dilate(((inside > 0.01) & (inside < 0.99)).astype(np.uint8), np.ones((5, 5), np.uint8)) * low
+    return np.maximum(t, cv2.morphologyEx(t, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) * seam).astype(np.float32)
 
 
 def plate(c, size="close", facing=1):
@@ -515,6 +581,15 @@ def brows(actor):
 
 
 SKIN = 0.95  # below the chin against the cheek: his beard 0.62 to 0.68, the necks of four people without one 1.35 to 1.51
+
+
+def bearded(actor):
+    """Is it hair that he has on his chin? Skin there is as red as his cheek."""
+    fh, y0, eyes = actor.face_h, actor.chin_y, float(np.asarray(actor.eyes, float)[1])
+    chin = float(actor.p.pts[actor.p.pts[:, 1].argmax(), 0])
+    red = (actor.rgb[..., 0] - actor.rgb[..., 2]) / (actor.rgb @ np.float32([0.3, 0.59, 0.11]) + 0.02)
+    mid = lambda y1, y2, w: float(np.median(red[int(y1):int(y2), max(0, int(chin - w * fh)):int(chin + w * fh)]))
+    return mid(y0 - 0.12 * fh, y0 + 0.02 * fh, 0.12) < 0.80 * mid(eyes + 0.10 * fh, eyes + 0.30 * fh, 0.22)
 
 
 def _pale(actor):

@@ -5,6 +5,7 @@ recording may be joined from two and set down again (gait.py), the camera may
 stand still, contact comes from heel and ball, and the hall is one that was painted once
 (hall.py) and goes with the boots the painter gave him (ground.py)."""
 
+import inspect
 import json
 from pathlib import Path
 
@@ -41,8 +42,8 @@ class Walker(walk.Walker):
 
     def pose(self, t):
         """V5's pose, but: he finishes turning away with chest and head only, for the
-        foot he stands on cannot turn with him; and his arms swing like those of an
-        older man in a heavy robe, from the shoulder, with the elbow nearly quiet."""
+        foot he stands on cannot turn with him; and his arms swing a little
+        less than the recorded man's, who wore no robe."""
         late, self.late = self.late, None
         try:
             p = super().pose(t)
@@ -73,7 +74,7 @@ class Walker(walk.Walker):
             turn(("head",), walk._about((head - chest) * (1 - walk._soft((t - 0.1) / 1.1))), at("neck") if "neck" in p else at("head"))
         return self.reach(p, t) if self.lock else p
 
-    SWING = (0.55, 0.60)  # what is left of the recorded swing: shoulder, elbow
+    SWING = (0.90, 0.85)  # what is left of the recorded swing: shoulder, elbow
 
     lock = None  # per foot: how far, at each moment, the ankle must go to stand still
 
@@ -82,7 +83,23 @@ class Walker(walk.Walker):
         self.lock, self.path = None, None
         for _ in range(2):
             self.anchor()
-        return super().dress(*a, **k)
+        frames = super().dress(*a, **k)
+        for fr in self.frames if frames is None else frames:
+            for s in "lr":
+                fr[s] = self.hem(fr[s])
+        return frames
+
+    CUFF = 0.92  # how much of V5's sleeve is left
+
+    def hem(self, q):
+        """V5's sleeve ends beyond the wrist and only the tips of his fingers look out of it;
+        from those the painter makes a small fist or nothing. Taken up, it shows him a hand."""
+        q = np.asarray(q)
+        x = q.reshape(18, -1, 3)
+        at = np.linspace(0, 17 * self.CUFF, 18)
+        i = np.minimum(at.astype(int), 16)
+        t = (at - i)[:, None, None].astype(x.dtype)
+        return (x[i] * (1 - t) + x[i + 1] * t).reshape(q.shape)
 
     def anchor(self):
         """One path for the whole man, by the lowest point of the soles he stands on,
@@ -262,6 +279,7 @@ def staged(sp, total, lead):
         st.origin = cam[0] - np.array([0.48 * side, 1.30, 0.95])
         if halls.ready(sp["set"], side):
             st.hall, st.soft = halls.load(st.hall, sp["set"], side), 1.4  # sharp by itself, so less lens on it
+    st.pal = dict(st.pal, skin=tuple(1.6 * q for q in st.pal["skin"]))  # V5 kept his hands in the dark of the sleeve; nobody could see them there
     st.wear(w, cam[0], back, flip=side != back.get("faces", 1))
     st.under = [[] for _ in range(total)]
     for heel, ball in w.feet().values():
@@ -418,17 +436,73 @@ def walking(sp, out):
     return m
 
 
-def ours(match, room):
-    """V5's match, room and crown as this painting needs them. The painter's light on hall and
-    floor is better than the photograph's, so it is led back less than V5 did; but his robe has
-    to be the one of the close shots. Head and hair stay as he painted them: strands with the
-    lamps in them and an ear, where the still set in their place was one black shape, with a
-    smear of lamplight around the bun where his own had been taken out."""
-    def crown(take, who, plan):
-        for y, a in zip(take, who):
-            yield y, ground.large(a, y.shape[1::-1]).clip(0, 1)
+def crown(take, who, plan):
+    """His own headcloth and bun from the still, as in V5; hair, ear and neck stay as painted.
+    The painter gives him a taller bun that thins out before a lamp and blurs with every step.
+    V5 filled the place of it from the pictures around, which left a smear of lamplight; here the
+    staged hall is behind it, led to the light and colour the painter gave the same hall."""
+    lum, soft = np.float32([0.3, 0.59, 0.11]), lambda q, s: cv2.GaussianBlur(q, (0, 0), s)
+    disc = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
+    for y, a, g in zip(take, who, plan):
+        a, g = ground.large(a, y.shape[1::-1]).clip(0, 1), np.asarray(g)
+        if g[..., 8].max() < 128:
+            yield y, a
+            continue
+        ys, xs = np.nonzero(g[..., 8] > 8)
+        box = slice(max(0, ys.min() - 70), ys.max() + 40), slice(max(0, xs.min() - 70), xs.max() + 70)
+        v, me = y[box], a[box]
+        q, man, t = (g[box][..., c].astype(np.float32) / 255 for c in (slice(0, 3), 3, 8))
+        end = int(np.flatnonzero((t > 0.5).any(1))[-1])  # the lower edge of the headcloth
+        # the staged hall in the painter's light: one curve for each colour, learnt on the whole upper
+        # hall so that the lamps are in it, then what is left of the difference nearby
+        Q, V = g[:ys.max(), :, :3][::3, ::3].astype(np.float32) / 255, y[:ys.max()][::3, ::3]
+        out_ = (cv2.dilate(a, disc(41))[:ys.max()][::3, ::3] < 0.05) & (g[:ys.max(), :, 3][::3, ::3] < 5)
+        bend = lambda c, k: np.polyval(k, np.log(c + 0.02))
+        hall, free = q.copy(), ((cv2.dilate(me, disc(25)) < 0.05) & (man < 0.02)).astype(np.float32)
+        for c in range(3):
+            k = np.polyfit(np.log(Q[..., c][out_] + 0.02), np.log(V[..., c][out_] + 0.02), 2)
+            hall[..., c] = np.exp(bend(q[..., c], k)) - 0.02
+        near_ = soft(free, 14)[..., None]
+        hall = (hall + np.clip(soft((v - hall) * free[..., None], 14) / (near_ + 0.05), -0.06, 0.06)).clip(0, 1)
+        # what he has around the cloth that is not the cloth: his outline, and close to it what is darker than the hall
+        ring = cv2.dilate((t > 0.3).astype(np.uint8), disc(61)).astype(np.float32)
+        ring[end - 4:] = 0
+        dark = np.clip(((hall - v) @ lum - 0.04) / 0.08, 0, 1) * (cv2.dilate(me, disc(17)) > 0.10)
+        gone = cv2.dilate(((np.maximum(me, dark) > 0.10) & (ring > 0) & (man < 0.5)).astype(np.uint8), disc(7)).astype(np.float32)
+        gone[end - 4:] = 0
+        gone = soft(gone, 1.8) * (1 - np.clip((man - t) * 4, 0, 1))
+        clean = v * (1 - gone[..., None]) + hall * gone[..., None]
+        light = lambda c: soft((c @ lum) * t, 10) / (soft(t, 10) + 1e-3)
+        fine = q @ lum
+        broad = soft(fine * t, 5) / (soft(t, 5) + 1e-3)
+        tone = (broad + 0.55 * (fine - broad)) * np.clip(light(v) / np.maximum(light(q), 1e-3), 0.5, 1.1) ** 0.6 * 0.80  # V5: the still was lit from the front
+        m = soft(t, 0.7)
+        y = y.copy()
+        y[box] = clean * (1 - m[..., None]) + tone.clip(0, 1)[..., None] * np.float32([1.03, 1.0, 0.98]) * m[..., None]
+        a[box] = np.maximum(me * (1 - gone), t)
+        yield y, a
 
+
+def ours(match, room):
+    """V5's match and room as this painting needs them, and the headcloth above. The painter's
+    light on hall and floor is better than the photograph's, so it is led back less than V5 did;
+    but his robe has to be the one of the close shots."""
     return lambda film, guide: match(film, guide, 0.20), lambda take, who, plan: room(take, who, plan, 0.50), crown
+
+
+LEAD = 8
+
+
+def led_in():
+    """V5's worker.walking, with eight pictures painted before the shot begins and not four. It
+    takes the painter that long to get from the photograph he is given to his own hand: the
+    first four pictures of the shot had a brighter sash and other folds on the back."""
+    src, a = inspect.getsource(K.walking), "    lead = 4  #"
+    if src.count(a) != 1:
+        raise SystemExit("motion_v5/engine/worker.py đã đổi: không còn thấy số khung mồi trong walking()")
+    made = {}
+    exec(compile(src.replace(a, f"    lead = {LEAD}  #"), "walking", "exec"), K.__dict__, made)
+    return made["walking"]
 
 
 def _paint(sp, out, road):
@@ -470,7 +544,7 @@ def _paint(sp, out, road):
     K.match, K.room, K.crown = ours(keep[4], keep[5])
     K._who = lambda film, mattes, cutter: ground.outline(film, mattes, cutter, K, keep[3])
     try:
-        m = K.walking(sp, out)
+        m = led_in()(sp, out)
     finally:
         K.staged, K.finish, K.crown, K._who, K.match, K.room = keep
     if find:

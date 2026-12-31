@@ -43,10 +43,10 @@ Mỗi cảnh trong JSON có thể thêm khối `"v6"`:
 |---|---|---|
 | Khung xương | `living/body.py` | Hông, sống lưng, lồng ngực, hai xương đòn, cổ, đầu. Mỗi khớp có giới hạn, hai vai không bao giờ đối xứng tuyệt đối |
 | Diễn | `living/play.py` | Hơi thở, dồn trọng lượng, mắt đi trước, cổ, vai, ngực theo sau |
-| Tách lớp | `living/close.py` | Ảnh diễn viên tách thành áo và đầu. Râu treo trước cổ áo, xương áo và xương đầu chuyển động riêng |
+| Tách lớp | `living/close.py` | Ảnh diễn viên tách thành áo và đầu. Râu nằm trên cổ áo và đi theo cằm, xương áo và xương đầu chuyển động riêng |
 | Tay | `living/hand.py` | Cánh tay 3D đủ năm ngón, tay áo mô phỏng, nối vào vai của ảnh |
 | Vẽ vải | `living/close.py` | FastWan2.2 chỉ được vẽ lại vải. Khuôn mặt là ảnh gốc; màu và độ sâu nếp vải bị ghìm theo ảnh |
-| Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối |
+| Bước đi | `living/gait.py`, `living/walkshot.py` | Bản ghi người thật, dồn trọng lượng lên chân trụ, khóa từng bàn chân bằng hông và gối. Khăn búi lấy từ ảnh diễn viên, tóc gáy theo tranh |
 | Đại điện, ủng | `living/hall.py`, `living/boots.py` | Sảnh vẽ sẵn, treo đúng khối tường sàn để dàn cảnh; ủng da đặt đúng chỗ bàn chân đã khóa |
 | Sàn đi theo chân | `living/ground.py` | Lượt vẽ một cho biết đôi ủng đặt ở đâu và sàn phải chạy nhanh bao nhiêu. Lượt hai vẽ lại cả cảnh với sàn chạy đúng tốc độ đó. Vài điểm ảnh còn lệch do ống chân dưới gấu áo chịu |
 | Vẽ sẵn | `cast/ve_ao.py`, `sets/ve_san.py` | Chạy một lần cho mỗi ảnh diễn viên và mỗi sảnh: phần áo mà râu che, sảnh trống. Xem bằng mắt rồi cất vào kho |
