@@ -994,6 +994,18 @@ def test_a_closed_lid_has_pores():
     assert np.corrcoef(x.ravel(), y.ravel())[0, 1] > 0.95
 
 
+def test_black_dots_in_bright_skin_are_found():
+    """The fault was real: skin over 1 wrapped round to black beside an eye, and no other check saw it."""
+    import check
+
+    v = np.full((3, 200, 300, 3), (225, 180, 140), np.uint8)
+    v[:, 120:160, 40:120] = 10  # a dark sleeve and an open mouth are no fault
+    v[:, 60:70, 200:230] = (30, 12, 10)
+    assert check.specks(v) == []
+    v[1, np.arange(40, 54), 150 + (np.arange(14) % 2)] = 0
+    assert [q[0] for q in check.specks(v)] == [1]
+
+
 def test_he_has_one_beard():
     """The beard of the still, moved with his chin, stood out behind the cheek he turned away: a second one.
     It is there for the bow, and under the chin."""

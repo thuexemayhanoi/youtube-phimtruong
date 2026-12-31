@@ -113,6 +113,18 @@ def sash(v, note):
     return out
 
 
+def specks(v, least=6):
+    """Pictures with black dots in what is bright all round: numbers that ran over their end
+    and began again at 0. -> [(picture, how many)]"""
+    out = []
+    for i, f in enumerate(v):
+        top = f.max(2)
+        n = int(((top < 20) & (cv2.medianBlur(top, 7) > 110)).sum())
+        if n >= least:
+            out.append((i, n))
+    return out
+
+
 def blinks(x, within=3, twice=1.8):
     """Pictures where a brightness doubles or halves within `within` pictures."""
     ok = np.flatnonzero(np.isfinite(x))
@@ -202,6 +214,9 @@ def check(film, work):
             bad(f"{s['id']}: thiếu khung {len(v)}/{n}")
         if r["frozen"]:
             bad(f"{s['id']}: hình đứng ở khung {r['frozen'][:6]}")
+        r["specks"] = specks(v)
+        if r["specks"]:
+            bad(f"{s['id']}: chấm đen trên nền sáng ở khung {[q[0] for q in r['specks']][:6]}")
         cloth = s.get("cloth")
         if not isinstance(cloth, dict):  # of a walk only the swing of the hem is noted, for the sound
             blind(f"{s['id']}: nếp vải" + (" (cảnh đi, phải xem bằng mắt)" if s.get("kind") == "walk" else ""))
